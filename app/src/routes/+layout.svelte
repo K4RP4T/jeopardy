@@ -1,0 +1,33 @@
+<div class="layout">
+	<slot />
+</div>
+
+<style>
+    :root {
+        --body: #3a3a6a;
+        --text: #ffffe0;
+        --text-hover: #ffffa0;
+        --background: #2a2a4a;
+        --background-hover: #1a1a2a;
+    }
+
+	:global(body) {
+		margin: 0;
+		padding: 0;
+		font-family: 'Lora', serif;
+		font-optical-sizing: auto;
+		font-weight: 400;
+		font-style: normal;
+		font-size: 24px;
+		color: var(--text);
+		background-color: var(--body);
+	}
+
+	.layout {
+		display: flex;
+        flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		min-height: 80vh;
+	}
+</style>
