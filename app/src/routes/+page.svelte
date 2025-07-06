@@ -2,13 +2,14 @@
 	import { goto } from '$app/navigation';
 	import { type Game } from '$lib/game';
 
+	let fileInput = $state<HTMLInputElement | null>(null);
+
 	function selectFile() {
-		const input = document.getElementById('load-game-input') as HTMLInputElement;
-		if (!input) {
+		if (!fileInput) {
 			alert('Something went wrong. Please try again.');
 			return;
 		}
-		input.click();
+		fileInput.click();
 	}
 
 	function loadFile(e: Event) {
@@ -50,7 +51,13 @@
 	<div class="main-buttons">
 		<a title="Create Game" href="/create">Create Game</a>
 		<button title="Load Game" onclick={() => selectFile()}>Load Game</button>
-		<input id="load-game-input" type="file" accept=".json" onchange={(e) => loadFile(e)} />
+		<input
+			id="load-game-input"
+			type="file"
+			accept=".json"
+			bind:this={fileInput}
+			onchange={(e) => loadFile(e)}
+		/>
 	</div>
 </div>
 

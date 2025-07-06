@@ -2,7 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { type Game } from '$lib/game';
 
-	let game: Game = { name: '', columns: [] };
+	let game: Game = $state({ name: '', columns: [] });
 
 	function downloadJson() {
 		const blob = new Blob([JSON.stringify(game)], { type: 'application/json;charset=utf-8;' });
