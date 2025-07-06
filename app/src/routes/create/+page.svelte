@@ -1,8 +1,8 @@
 <script lang="ts">
-	let game: {
-		name: string;
-		columns: { category: string; questions: { value: number; text: string; answer: string }[] }[];
-	} = $state({ name: '', columns: [] });
+	import { goto } from '$app/navigation';
+	import { type Game } from '$lib/game';
+
+	let game: Game = { name: '', columns: [] };
 
 	function downloadJson() {
 		const blob = new Blob([JSON.stringify(game)], { type: 'application/json;charset=utf-8;' });
@@ -121,8 +121,8 @@
 			title="Main Menu"
 			href="/"
 			onclick={(e) =>
-				confirm('All unsaved progress will be lost. Are you sure you want to leave?')
-					? (window.location.href = '/')
+				confirm('Are you sure you want to leave? All unsaved progress will be lost.')
+					? goto('/')
 					: e.preventDefault()}>Main Menu</a
 		>
 	</div>
@@ -271,24 +271,24 @@
 		border-color: var(--text-hover);
 		scale: 1.1;
 	}
-    
+
 	textarea::-webkit-scrollbar {
-        width: 0.5rem;
+		width: 0.5rem;
 	}
-    
+
 	::-webkit-scrollbar-track {
-        background: var(--background-hover);
-        border-radius: 0;
+		background: var(--background-hover);
+		border-radius: 0;
 	}
-    
-    textarea::-webkit-scrollbar-corner {
-        background: var(--background-hover);
-        border-radius: 0;
-    }
+
+	textarea::-webkit-scrollbar-corner {
+		background: var(--background-hover);
+		border-radius: 0;
+	}
 
 	::-webkit-scrollbar-thumb {
 		background: var(--text);
-        border-radius: 0;
+		border-radius: 0;
 	}
 
 	::-webkit-scrollbar-thumb:hover {
