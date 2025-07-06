@@ -11,10 +11,13 @@
         --background-hover: #1a1a2a;
     }
 
+	:global(*) {
+		font-family: 'Lora', serif;
+	}
+
 	:global(body) {
 		margin: 0;
 		padding: 0;
-		font-family: 'Lora', serif;
 		font-optical-sizing: auto;
 		font-weight: 400;
 		font-style: normal;
@@ -28,6 +31,7 @@
         flex-direction: column;
 		justify-content: center;
 		align-items: center;
-		min-height: 80vh;
+		min-height: calc(100vh - 1rem);
+		min-width: fit-content;
 	}
 </style>
