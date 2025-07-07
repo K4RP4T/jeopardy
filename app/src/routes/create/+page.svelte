@@ -27,7 +27,7 @@
 			id="name-input"
 			title="Game Name"
 			autocomplete="off"
-			maxlength="100"
+			maxlength="64"
 			rows="1"
 			placeholder="Game Name"
 			bind:value={game.name}
@@ -36,7 +36,12 @@
 			class="add-column-button"
 			title="Add Column"
 			aria-label="Add Column"
-			onclick={async () => {
+			disabled={game.columns.length >= 10}
+			onclick={() => {
+				if (game.columns.length >= 10) {
+					alert('You can only have up to 10 columns.');
+					return;
+				}
 				game.columns.push({
 					category: '',
 					questions: [
@@ -65,6 +70,7 @@
 						class="game-input"
 						title="Category"
 						autocomplete="off"
+						maxlength="64"
 						placeholder="Category"
 						bind:value={column.category}
 					></textarea>
@@ -111,7 +117,12 @@
 		<button
 			class="save-game-button"
 			title="Save Game"
+			disabled={!game.name || game.columns.length === 0}
 			onclick={() => {
+				if (!game.name || game.columns.length === 0) {
+					alert('Please enter a game name and add at least one column.');
+					return;
+				}
 				downloadJson();
 			}}
 		>
@@ -120,10 +131,13 @@
 		<a
 			title="Main Menu"
 			href="/"
-			onclick={(e) =>
-				confirm('Are you sure you want to leave? All unsaved progress will be lost.')
-					? goto('/')
-					: e.preventDefault()}>Main Menu</a
+			onclick={(e) => {
+				if (game.name || game.columns.length > 0) {
+					confirm('Are you sure you want to leave? All unsaved progress will be lost.')
+						? goto('/')
+						: e.preventDefault();
+				}
+			}}>Main Menu</a
 		>
 	</div>
 </div>
@@ -235,6 +249,18 @@
 		background-color: var(--background-hover);
 		border-color: var(--text-hover);
 		scale: 1.1;
+	}
+
+	button:disabled {
+		cursor: not-allowed;
+		opacity: 0.5;
+	}
+
+	button:disabled:hover {
+		color: var(--text);
+		background-color: var(--background);
+		border-color: var(--text);
+		scale: 1;
 	}
 
 	.buttons {
