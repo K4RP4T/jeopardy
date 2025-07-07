@@ -32,7 +32,7 @@
 				<div class="category" title="Category">{column.category}</div>
 				<div class="question-list">
 					{#each column.questions as question, qIndex (qIndex)}
-						<button class="question-button" title={question.value.toString()}
+						<button class="question-button-{qIndex}" title={question.value.toString()}
 							>{question.value}</button
 						>
 					{/each}
@@ -66,7 +66,7 @@
 	.game-grid {
 		display: flex;
 		flex-direction: row;
-		gap: 3rem;
+		gap: 2rem;
 		margin: auto;
 		padding: 0 4rem 0;
 	}
@@ -74,14 +74,24 @@
 	.game-column {
 		display: flex;
 		flex-direction: column;
-		gap: 3rem;
+		gap: 2rem;
 		width: 15rem;
 	}
 
 	.question-list {
 		display: flex;
 		flex-direction: column;
-		gap: 2rem;
+		gap: 1rem;
+		--blue: #008064;
+		--blue-bg: #ccfff4;
+		--green: #428000;
+		--green-bg: #e6ffcc;
+		--yellow: #808000;
+		--yellow-bg: #ffffcc;
+		--orange: #804200;
+		--orange-bg: #ffe6cc;
+		--red: #800000;
+		--red-bg: #ffcccc;
 	}
 
 	.category {
@@ -95,10 +105,10 @@
 		font-weight: 500;
 		padding: 0.5rem 0.5rem;
 		height: 7.5rem;
-		border: 0.2rem solid var(--text-hover);
+		border: 0.2rem solid var(--text);
 		border-radius: 1rem;
-		color: var(--text-hover);
-		background-color: var(--background-hover);
+		color: var(--text);
+		background-color: var(--background);
 		overflow: hidden;
 		overflow-wrap: anywhere;
 	}
@@ -124,9 +134,39 @@
 	}
 
 	button:hover {
-		color: var(--text-hover);
+		color: var(--text);
 		background-color: var(--background-hover);
-		border-color: var(--text-hover);
+		border-color: var(--text);
 		scale: 1.1;
+	}
+
+	.question-button-0 {
+		border-color: var(--blue);
+		color: var(--blue);
+		background-color: var(--blue-bg);
+	}
+
+	.question-button-1 {
+		border-color: var(--green);
+		color: var(--green);
+		background-color: var(--green-bg);
+	}
+
+	.question-button-2 {
+		border-color: var(--yellow);
+		color: var(--yellow);
+		background-color: var(--yellow-bg);
+	}
+
+	.question-button-3 {
+		border-color: var(--orange);
+		color: var(--orange);
+		background-color: var(--orange-bg);
+	}
+
+	.question-button-4 {
+		border-color: var(--red);
+		color: var(--red);
+		background-color: var(--red-bg);
 	}
 </style>
