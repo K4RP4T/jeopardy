@@ -31,12 +31,12 @@
 			if (typeof contents === 'string') {
 				try {
 					const game: Game = JSON.parse(contents);
-					if (game && game.name && Array.isArray(game.columns)) {
-						localStorage.setItem('game', JSON.stringify(game));
-						goto('/game');
-					} else {
+					if (!game || !game.name || !Array.isArray(game.columns)) {
 						alert('Invalid JSON format. Please ensure the JSON file is correct.');
+						return;
 					}
+					localStorage.setItem('game', JSON.stringify(game));
+					goto('/game');
 				} catch (error) {
 					alert('Error parsing JSON file. Please ensure it is valid JSON.');
 				}
