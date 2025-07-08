@@ -6,9 +6,10 @@
 	type Question = {
 		category: string;
 		value: number;
-		text: string;
-		answer: string;
-		image: string;
+		q: string;
+		a: string;
+		qImage: string;
+		aImage: string;
 	};
 
 	let game: Game = $state({ name: '', columns: [] });
@@ -16,9 +17,10 @@
 	let selectedQuestion: Question = $state({
 		category: '',
 		value: 0,
-		text: '',
-		answer: '',
-		image: ''
+		q: '',
+		a: '',
+		qImage: '',
+		aImage: ''
 	});
 	let isModalHidden: boolean = $state(true);
 
@@ -68,9 +70,13 @@
 		<span>{selectedQuestion.category}</span>
 	{/snippet}
 	{#snippet content()}
-		<span>{selectedQuestion.text} </span>
-		{#if selectedQuestion.image}
-			<img src={selectedQuestion.image} alt="Visualization of the question" style="max-width: 100%;" />
+		<span>{selectedQuestion.q} </span>
+		{#if selectedQuestion.qImage}
+			<img
+				src={selectedQuestion.qImage}
+				alt="Visualization of the question"
+				style="max-width: 100%;"
+			/>
 		{/if}
 	{/snippet}
 	{#snippet footer()}
@@ -94,9 +100,10 @@
 								selectedQuestion = {
 									category: column.category,
 									value: question.value,
-									text: question.text,
-									answer: question.answer,
-									image: question.image
+									q: question.q,
+									a: question.a,
+									qImage: question.qImage,
+									aImage: question.aImage
 								};
 								isModalHidden = false;
 							}}>{question.value}</button

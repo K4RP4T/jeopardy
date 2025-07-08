@@ -2,7 +2,21 @@
 	import { goto } from '$app/navigation';
 	import { type Game } from '$lib/types/game';
 
-	let game: Game = $state({ name: '', columns: [] });
+	let game: Game = $state({
+		name: '',
+		columns: [
+			{
+				category: '',
+				questions: [
+					{ value: 100, q: '', a: '', qImage: '', aImage: '' },
+					{ value: 200, q: '', a: '', qImage: '', aImage: '' },
+					{ value: 300, q: '', a: '', qImage: '', aImage: '' },
+					{ value: 400, q: '', a: '', qImage: '', aImage: '' },
+					{ value: 500, q: '', a: '', qImage: '', aImage: '' }
+				]
+			}
+		]
+	});
 
 	function downloadJson() {
 		const blob = new Blob([JSON.stringify(game)], { type: 'application/json;charset=utf-8;' });
@@ -45,15 +59,14 @@
 				game.columns.push({
 					category: '',
 					questions: [
-						{ value: 100, text: '', answer: '', image: '' },
-						{ value: 200, text: '', answer: '', image: '' },
-						{ value: 300, text: '', answer: '', image: '' },
-						{ value: 400, text: '', answer: '', image: '' },
-						{ value: 500, text: '', answer: '', image: '' }
+						{ value: 100, q: '', a: '', qImage: '', aImage: '' },
+						{ value: 200, q: '', a: '', qImage: '', aImage: '' },
+						{ value: 300, q: '', a: '', qImage: '', aImage: '' },
+						{ value: 400, q: '', a: '', qImage: '', aImage: '' },
+						{ value: 500, q: '', a: '', qImage: '', aImage: '' }
 					]
 				});
-			}}
-			><iconify-icon icon="material-symbols:add-2-rounded" width="1.25rem"></iconify-icon></button
+			}}><iconify-icon icon="material-symbols:add-2-rounded" width="1.25rem"></iconify-icon></button
 		>
 	</div>
 	<div class="game-grid">
@@ -62,7 +75,7 @@
 				<div class="column-header">
 					<textarea
 						id="category-input-{cIndex}"
-						class="game-input"
+						class="game-input category-input"
 						title="Category"
 						autocomplete="off"
 						maxlength="60"
@@ -73,29 +86,54 @@
 						class="delete-column-button"
 						title="Delete Column"
 						aria-label="Delete Column"
-						onclick={() => game.columns.splice(cIndex, 1)}
+						disabled={game.columns.length <= 1}
+						onclick={() => {
+							if (game.columns.length <= 1) {
+								alert('You cannot have less than one column.');
+								return;
+							}
+							game.columns.splice(cIndex, 1);
+						}}
 						><iconify-icon icon="material-symbols:close-rounded" width="1.25rem"></iconify-icon>
 					</button>
 				</div>
-				<div class="question-list">
+				<div class="item-list">
 					{#each column.questions as question, qIndex (qIndex)}
-						<div class="question-item">
-							<textarea
-								id="question-input-{cIndex}-{qIndex}"
-								class="game-input question-input"
-								title="{question.value} Question"
-								autocomplete="off"
-								placeholder="{question.value} Question"
-								bind:value={question.text}
-							></textarea>
-							<textarea
-								id="answer-input-{cIndex}-{qIndex}"
-								class="game-input answer-input"
-								title="{question.value} Answer"
-								autocomplete="off"
-								placeholder="{question.value} Answer"
-								bind:value={question.answer}
-							></textarea>
+						<div class="item-section">
+							<div class="question">
+								<textarea
+									id="question-input-{cIndex}-{qIndex}"
+									class="game-input question-input"
+									title="{question.value} Question"
+									autocomplete="off"
+									placeholder="{question.value} Question"
+									bind:value={question.q}
+								></textarea>
+								<input
+									id="question-image-input-{cIndex}-{qIndex}"
+									class="game-input url-input"
+									type="text"
+									bind:value={question.qImage}
+									placeholder="{question.value} Question Image URL"
+								/>
+							</div>
+							<div class="answer">
+								<textarea
+									id="answer-input-{cIndex}-{qIndex}"
+									class="game-input answer-input"
+									title="{question.value} Answer"
+									autocomplete="off"
+									placeholder="{question.value} Answer"
+									bind:value={question.a}
+								></textarea>
+								<input
+									id="answer-image-input-{cIndex}-{qIndex}"
+									class="game-input url-input"
+									type="text"
+									bind:value={question.aImage}
+									placeholder="{question.value} Answer Image URL"
+								/>
+							</div>
 						</div>
 					{/each}
 				</div>
@@ -139,7 +177,7 @@
 		align-items: center;
 		gap: 2rem;
 		width: 100%;
-		padding: 3rem 0;
+		padding: 2rem 0;
 	}
 
 	#name-input {
@@ -147,6 +185,7 @@
 		width: 40rem;
 		padding: 0.5rem;
 		border: 0.2rem solid var(--text);
+		border-right: 0.1rem solid var(--text);
 		border-radius: 1rem 0 0 1rem;
 		color: var(--text);
 		background-color: var(--background);
@@ -157,19 +196,19 @@
 	.game-header {
 		display: flex;
 		flex-direction: row;
-		gap: 0.5rem;
 	}
 
 	.add-column-button {
 		font-size: 1.25rem;
 		border: 0.2rem solid var(--text);
+		border-left: 0.1rem solid var(--text);
 		border-radius: 0 1rem 1rem 0;
 	}
 
 	.game-grid {
 		display: flex;
 		flex-direction: row;
-		gap: 3rem;
+		gap: 2rem;
 		margin: auto;
 		padding: 0 4rem;
 	}
@@ -177,30 +216,35 @@
 	.game-column {
 		display: flex;
 		flex-direction: column;
-		gap: 1.5rem;
+		gap: 1rem;
 		width: 20rem;
 	}
 
 	.column-header {
 		display: flex;
 		flex-direction: row;
-		gap: 0.5rem;
 	}
 
 	.column-header .game-input {
 		flex: 1;
 	}
 
-	.question-list {
+	.item-list {
 		display: flex;
 		flex-direction: column;
-		gap: 1.5rem;
+		gap: 1rem;
 	}
 
-	.question-item {
+	.item-section {
 		display: flex;
 		flex-direction: column;
-		gap: 0.5rem;
+	}
+
+	.question,
+	.answer {
+		display: flex;
+		flex-direction: column;
+		gap: 0;
 	}
 
 	.game-input {
@@ -214,12 +258,28 @@
 		min-height: 1.6rem;
 	}
 
+	.category-input {
+		border-right: 0.05rem solid var(--text);
+	}
+
 	.question-input {
 		border-radius: 1rem 0 0 0;
+		border-bottom: none;
 	}
 
 	.answer-input {
-		border-radius: 0 0 0 1rem;
+		border-radius: 0;
+		border-top: none;
+		border-bottom: none;
+	}
+
+	.url-input {
+		border-radius: 0;
+		min-height: unset;
+	}
+
+	.answer .url-input {
+		border-radius: 0 0 1rem 1rem;
 	}
 
 	button {
@@ -230,6 +290,7 @@
 		font-size: 0.75rem;
 		padding: 0.5rem;
 		border: 0.1rem solid var(--text);
+		border-left: 0.05rem solid var(--text);
 		border-radius: 0 1rem 1rem 0;
 		color: var(--text);
 		background-color: var(--background);
