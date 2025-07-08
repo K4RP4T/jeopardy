@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { type Game } from '$lib/game';
+	import { type Game } from '$lib/types/game';
 
 	let fileInput = $state<HTMLInputElement | null>(null);
 
