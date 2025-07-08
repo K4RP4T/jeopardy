@@ -1,6 +1,5 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import Icon from '$lib/components/Icon.svelte';
 	import { type Game } from '$lib/types/game';
 
 	let game: Game = $state({ name: '', columns: [] });
@@ -28,7 +27,7 @@
 			id="name-input"
 			title="Game Name"
 			autocomplete="off"
-			maxlength="64"
+			maxlength="60"
 			rows="1"
 			placeholder="Game Name"
 			bind:value={game.name}
@@ -54,10 +53,7 @@
 					]
 				});
 			}}
-			><Icon
-				size="1.25rem"
-				d="M12 21q-.425 0-.712-.288T11 20v-7H4q-.425 0-.712-.288T3 12t.288-.712T4 11h7V4q0-.425.288-.712T12 3t.713.288T13 4v7h7q.425 0 .713.288T21 12t-.288.713T20 13h-7v7q0 .425-.288.713T12 21z"
-			/></button
+			><iconify-icon icon="material-symbols:add-2-rounded" width="1.25rem"></iconify-icon></button
 		>
 	</div>
 	<div class="game-grid">
@@ -69,7 +65,7 @@
 						class="game-input"
 						title="Category"
 						autocomplete="off"
-						maxlength="64"
+						maxlength="60"
 						placeholder="Category"
 						bind:value={column.category}
 					></textarea>
@@ -78,9 +74,7 @@
 						title="Delete Column"
 						aria-label="Delete Column"
 						onclick={() => game.columns.splice(cIndex, 1)}
-						><Icon
-							d="m12 13.4l-4.9 4.9q-.275.275-.7.275t-.7-.275t-.275-.7t.275-.7l4.9-4.9l-4.9-4.9q-.275-.275-.275-.7t.275-.7t.7-.275t.7.275l4.9 4.9l4.9-4.9q.275-.275.7-.275t.7.275t.275.7t-.275.7L13.4 12l4.9 4.9q.275.275.275.7t-.275.7t-.7.275t-.7-.275z"
-						/>
+						><iconify-icon icon="material-symbols:close-rounded" width="1.25rem"></iconify-icon>
 					</button>
 				</div>
 				<div class="question-list">
@@ -88,7 +82,7 @@
 						<div class="question-item">
 							<textarea
 								id="question-input-{cIndex}-{qIndex}"
-								class="game-input"
+								class="game-input question-input"
 								title="{question.value} Question"
 								autocomplete="off"
 								placeholder="{question.value} Question"
@@ -96,7 +90,7 @@
 							></textarea>
 							<textarea
 								id="answer-input-{cIndex}-{qIndex}"
-								class="game-input"
+								class="game-input answer-input"
 								title="{question.value} Answer"
 								autocomplete="off"
 								placeholder="{question.value} Answer"
@@ -151,7 +145,7 @@
 	#name-input {
 		font-size: 1.25rem;
 		width: 40rem;
-		padding: 0.5rem 0.5rem;
+		padding: 0.5rem;
 		border: 0.2rem solid var(--text);
 		border-radius: 1rem 0 0 1rem;
 		color: var(--text);
@@ -177,7 +171,7 @@
 		flex-direction: row;
 		gap: 3rem;
 		margin: auto;
-		padding: 0 4rem 0;
+		padding: 0 4rem;
 	}
 
 	.game-column {
@@ -211,7 +205,7 @@
 
 	.game-input {
 		font-size: 0.75rem;
-		padding: 0.5rem 0.5rem;
+		padding: 0.5rem;
 		border: 0.1rem solid var(--text);
 		border-radius: 1rem 0 0 1rem;
 		color: var(--text);
@@ -220,13 +214,21 @@
 		min-height: 1.6rem;
 	}
 
+	.question-input {
+		border-radius: 1rem 1rem 0 0;
+	}
+
+	.answer-input {
+		border-radius: 0 0 0 1rem;
+	}
+
 	button {
 		display: flex;
 		flex-direction: row;
 		align-items: center;
 		justify-content: center;
 		font-size: 0.75rem;
-		padding: 0.5rem 0.5rem;
+		padding: 0.5rem;
 		border: 0.1rem solid var(--text);
 		border-radius: 0 1rem 1rem 0;
 		color: var(--text);

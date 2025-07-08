@@ -1,9 +1,39 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import Modal from '$lib/components/Modal.svelte';
 	import type { Game } from '$lib/types/game';
+
+	type Question = {
+		category: string;
+		value: number;
+		text: string;
+		answer: string;
+	};
 
 	let game: Game = $state({ name: '', columns: [] });
 	let score: number = $state(0);
+	let selectedQuestion: Question = $state({
+		category: '',
+		value: 0,
+		text: '',
+		answer: ''
+	});
+	let isModalHidden: boolean = $state(true);
+
+	const valueToColor = (value: number): string => {
+		switch (value) {
+			case 100:
+				return 'blue';
+			case 200:
+				return 'green';
+			case 300:
+				return 'yellow';
+			case 400:
+				return 'orange';
+			default:
+				return 'red';
+		}
+	};
 
 	$effect.pre(() => {
 		const gameData = localStorage.getItem('game');
@@ -24,16 +54,49 @@
 	});
 </script>
 
+<Modal
+	bind:isHidden={isModalHidden}
+	--color={`var(--${valueToColor(selectedQuestion.value)})`}
+	--color-bg={`var(--${valueToColor(selectedQuestion.value)}-bg`}
+>
+	{#snippet icon()}
+		<span>{selectedQuestion.value}</span>
+	{/snippet}
+	{#snippet header()}
+		<span>{selectedQuestion.category}</span>
+	{/snippet}
+	{#snippet content()}
+		<span
+			>To jest testowe pytanie na potrzeby testów tego konkretnego modala, który wyświetla pytanie
+			testowe.</span
+		>
+	{/snippet}
+	{#snippet footer()}
+		<button class="modal-button correct">Correct!</button>
+		<button class="modal-button wrong">Wrong!</button>
+	{/snippet}
+</Modal>
+
 <div class="container">
 	<h1>{game.name}</h1>
-	<div class="game-grid">
+	<div class="game-grid" style="--columns: {game.columns.length}">
 		{#each game.columns as column, cIndex (cIndex)}
 			<div class="game-column">
 				<div class="category" title="Category">{column.category}</div>
 				<div class="question-list">
 					{#each column.questions as question, qIndex (qIndex)}
-						<button class="question-button-{qIndex}" title={question.value.toString()}
-							>{question.value}</button
+						<button
+							class="question-button-{qIndex}"
+							title={question.value.toString()}
+							onclick={() => {
+								selectedQuestion = {
+									category: column.category,
+									value: question.value,
+									text: question.text,
+									answer: question.answer
+								};
+								isModalHidden = false;
+							}}>{question.value}</button
 						>
 					{/each}
 				</div>
@@ -44,6 +107,19 @@
 </div>
 
 <style>
+	:root {
+		--blue: #008064;
+		--blue-bg: #ccfff4;
+		--green: #428000;
+		--green-bg: #e6ffcc;
+		--yellow: #808000;
+		--yellow-bg: #ffffcc;
+		--orange: #804200;
+		--orange-bg: #ffe6cc;
+		--red: #800000;
+		--red-bg: #ffcccc;
+	}
+
 	.container {
 		display: flex;
 		flex-direction: column;
@@ -66,32 +142,23 @@
 	.game-grid {
 		display: flex;
 		flex-direction: row;
-		gap: 2rem;
+		gap: 1%;
 		margin: auto;
-		padding: 0 4rem 0;
+		padding: 0 2%;
+		width: 96%;
 	}
 
 	.game-column {
 		display: flex;
 		flex-direction: column;
-		gap: 2rem;
-		width: 15rem;
+		gap: 1rem;
+		width: calc(100% / var(--columns));
 	}
 
 	.question-list {
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
-		--blue: #008064;
-		--blue-bg: #ccfff4;
-		--green: #428000;
-		--green-bg: #e6ffcc;
-		--yellow: #808000;
-		--yellow-bg: #ffffcc;
-		--orange: #804200;
-		--orange-bg: #ffe6cc;
-		--red: #800000;
-		--red-bg: #ffcccc;
 	}
 
 	.category {
@@ -103,8 +170,8 @@
 		text-align: center;
 		font-size: 1.5rem;
 		font-weight: 500;
-		padding: 0.5rem 0.5rem;
-		height: 7.5rem;
+		padding: 0.25rem;
+		height: calc(2rem * var(--columns));
 		border: 0.2rem solid var(--text);
 		border-radius: 1rem;
 		color: var(--text);
@@ -120,7 +187,7 @@
 		justify-content: center;
 		font-size: 1.5rem;
 		font-weight: 500;
-		padding: 0.5rem 0.5rem;
+		padding: 0.25rem;
 		border: 0.2rem solid var(--text);
 		border-radius: 1rem;
 		color: var(--text);
@@ -138,6 +205,28 @@
 		background-color: var(--background-hover);
 		border-color: var(--text);
 		scale: 1.1;
+	}
+
+	.modal-button {
+		padding: 0.5rem;
+	}
+
+	.modal-button.correct {
+		border-color: var(--green);
+		color: var(--green);
+		background-color: var(--green-bg);
+	}
+
+	.modal-button.wrong {
+		border-color: var(--red);
+		color: var(--red);
+		background-color: var(--red-bg);
+	}
+
+	.modal-button:hover {
+		color: var(--text);
+		background-color: var(--background);
+		border-color: var(--text);
 	}
 
 	.question-button-0 {
