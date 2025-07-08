@@ -8,6 +8,7 @@
 		value: number;
 		text: string;
 		answer: string;
+		image: string;
 	};
 
 	let game: Game = $state({ name: '', columns: [] });
@@ -16,7 +17,8 @@
 		category: '',
 		value: 0,
 		text: '',
-		answer: ''
+		answer: '',
+		image: ''
 	});
 	let isModalHidden: boolean = $state(true);
 
@@ -66,10 +68,10 @@
 		<span>{selectedQuestion.category}</span>
 	{/snippet}
 	{#snippet content()}
-		<span
-			>To jest testowe pytanie na potrzeby testów tego konkretnego modala, który wyświetla pytanie
-			testowe.</span
-		>
+		<span>{selectedQuestion.text} </span>
+		{#if selectedQuestion.image}
+			<img src={selectedQuestion.image} alt="Visualization of the question" style="max-width: 100%;" />
+		{/if}
 	{/snippet}
 	{#snippet footer()}
 		<button class="modal-button correct">Correct!</button>
@@ -93,7 +95,8 @@
 									category: column.category,
 									value: question.value,
 									text: question.text,
-									answer: question.answer
+									answer: question.answer,
+									image: question.image
 								};
 								isModalHidden = false;
 							}}>{question.value}</button
@@ -107,19 +110,6 @@
 </div>
 
 <style>
-	:root {
-		--blue: #008064;
-		--blue-bg: #ccfff4;
-		--green: #428000;
-		--green-bg: #e6ffcc;
-		--yellow: #808000;
-		--yellow-bg: #ffffcc;
-		--orange: #804200;
-		--orange-bg: #ffe6cc;
-		--red: #800000;
-		--red-bg: #ffcccc;
-	}
-
 	.container {
 		display: flex;
 		flex-direction: column;
@@ -144,8 +134,8 @@
 		flex-direction: row;
 		gap: 1%;
 		margin: auto;
-		padding: 0 2%;
-		width: 96%;
+		padding: 0 2.5%;
+		width: 95%;
 	}
 
 	.game-column {
@@ -204,7 +194,7 @@
 		color: var(--text);
 		background-color: var(--background-hover);
 		border-color: var(--text);
-		scale: 1.1;
+		scale: 1.05;
 	}
 
 	.modal-button {

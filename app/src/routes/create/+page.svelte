@@ -45,11 +45,11 @@
 				game.columns.push({
 					category: '',
 					questions: [
-						{ value: 100, text: '', answer: '' },
-						{ value: 200, text: '', answer: '' },
-						{ value: 300, text: '', answer: '' },
-						{ value: 400, text: '', answer: '' },
-						{ value: 500, text: '', answer: '' }
+						{ value: 100, text: '', answer: '', image: '' },
+						{ value: 200, text: '', answer: '', image: '' },
+						{ value: 300, text: '', answer: '', image: '' },
+						{ value: 400, text: '', answer: '', image: '' },
+						{ value: 500, text: '', answer: '', image: '' }
 					]
 				});
 			}}
@@ -215,7 +215,7 @@
 	}
 
 	.question-input {
-		border-radius: 1rem 1rem 0 0;
+		border-radius: 1rem 0 0 0;
 	}
 
 	.answer-input {
@@ -293,28 +293,5 @@
 		background-color: var(--background-hover);
 		border-color: var(--text-hover);
 		scale: 1.1;
-	}
-
-	textarea::-webkit-scrollbar {
-		width: 0.5rem;
-	}
-
-	::-webkit-scrollbar-track {
-		background: var(--background-hover);
-		border-radius: 0;
-	}
-
-	textarea::-webkit-scrollbar-corner {
-		background: var(--background-hover);
-		border-radius: 0;
-	}
-
-	::-webkit-scrollbar-thumb {
-		background: var(--text);
-		border-radius: 0;
-	}
-
-	::-webkit-scrollbar-thumb:hover {
-		background: var(--text-hover);
 	}
 </style>

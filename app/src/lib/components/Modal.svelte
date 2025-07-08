@@ -79,15 +79,21 @@
 		flex-direction: column;
 		justify-content: space-between;
 		position: absolute;
-		top: 20vh;
+		top: 50%;
+		left: 50%;
+		transform: translate(-50%, -50%);
 		border-width: 0.2rem;
 		border-style: solid;
 		border-radius: 1rem;
 		border-color: var(--color, var(--text));
 		color: var(--text);
 		background-color: var(--background-hover);
-		height: 60vh;
-		width: 60vw;
+		min-height: 30vh;
+		max-height: 90vh;
+		height: fit-content;
+		min-width: 30vw;
+		max-width: 90vw;
+		width: fit-content;
 		z-index: 100;
 	}
 
@@ -96,26 +102,25 @@
 	}
 
 	.modal-icon {
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        font-weight: 700;
-		padding: 0.25rem;
-        color: var(--color, var(--text));
+		align-items: center;
+		justify-content: center;
+		text-align: center;
+		font-weight: 700;
+		color: var(--color, var(--text));
 	}
 
 	.modal-header {
 		flex-direction: row;
 		align-items: center;
 		justify-content: space-between;
-		gap: 0.5rem;
+		gap: 1rem;
 		background-color: var(--color-bg, var(--background));
 		border-bottom-width: 0.2rem;
 		border-bottom-style: solid;
 		border-bottom-color: var(--color, var(--text));
 		border-top-left-radius: 0.8rem;
 		border-top-right-radius: 0.8rem;
-		padding: 0.5rem;
+		padding: 1rem;
 		overflow: hidden;
 		overflow-wrap: anywhere;
 	}
@@ -123,26 +128,29 @@
 	.modal-caption {
 		flex: 1;
 		align-items: center;
-        justify-content: center;
-        text-align: center;
+		justify-content: center;
+		text-align: center;
 		font-weight: 500;
-		padding: 0.25rem;
-        color: var(--color, var(--text));
+		color: var(--color, var(--text));
 	}
 
 	.modal-content {
-		flex-flow: column;
+		flex-direction: column;
 		align-items: center;
-		justify-content: center;
+		justify-content: flex-start;
 		text-align: center;
-		padding: 1rem;
+		height: 100%;
+		padding: 1rem 1rem 0;
+		gap: 1rem;
 		color: var(--text);
+		overflow: auto;
+		overflow-wrap: anywhere;
 	}
 
 	.modal-footer {
-		flex-flow: row;
+		flex-direction: row;
 		justify-content: space-evenly;
-		padding-bottom: 1rem;
+		padding: 1rem;
 	}
 
 	.modal-cancel {
@@ -150,7 +158,6 @@
 		flex-direction: row;
 		align-items: center;
 		justify-content: center;
-		padding: 0.25rem;
 		border: none;
 		border-radius: 1rem;
 		color: var(--color, var(--text));

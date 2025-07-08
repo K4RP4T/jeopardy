@@ -17,6 +17,17 @@
 		--text-hover: #ffffa0;
 		--background: #2a2a4a;
 		--background-hover: #1a1a2a;
+
+		--blue: #008064;
+		--blue-bg: #ccfff4;
+		--green: #428000;
+		--green-bg: #e6ffcc;
+		--yellow: #808000;
+		--yellow-bg: #ffffcc;
+		--orange: #804200;
+		--orange-bg: #ffe6cc;
+		--red: #800000;
+		--red-bg: #ffcccc;
 	}
 
 	:global(*) {
@@ -47,5 +58,28 @@
 		align-items: center;
 		min-height: calc(100vh - 1rem);
 		min-width: fit-content;
+	}
+
+	:global(::-webkit-scrollbar) {
+		width: 0.5rem;
+	}
+
+	:global(::-webkit-scrollbar-track) {
+		background-color: var(--background-hover);
+		border-radius: 0;
+	}
+
+	:global(::-webkit-scrollbar-corner) {
+		background-color: var(--background-hover);
+		border-radius: 0;
+	}
+
+	:global(::-webkit-scrollbar-thumb) {
+		background-color: var(--text);
+		border-radius: 0;
+	}
+
+	:global(::-webkit-scrollbar-thumb:hover) {
+		background-color: var(--text-hover);
 	}
 </style>
