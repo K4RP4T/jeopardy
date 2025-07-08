@@ -5,6 +5,7 @@
 
 	type Question = {
 		category: string;
+		solved: boolean;
 		value: number;
 		q: string;
 		a: string;
@@ -16,6 +17,7 @@
 	let score: number = $state(0);
 	let selectedQuestion: Question = $state({
 		category: '',
+		solved: false,
 		value: 0,
 		q: '',
 		a: '',
@@ -70,7 +72,7 @@
 		<span>{selectedQuestion.category}</span>
 	{/snippet}
 	{#snippet content()}
-		<span>{selectedQuestion.q} </span>
+		<span>{selectedQuestion.q}</span>
 		{#if selectedQuestion.qImage}
 			<img
 				src={selectedQuestion.qImage}
@@ -99,6 +101,7 @@
 							onclick={() => {
 								selectedQuestion = {
 									category: column.category,
+									solved: false,
 									value: question.value,
 									q: question.q,
 									a: question.a,

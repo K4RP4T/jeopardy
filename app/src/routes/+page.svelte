@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { type Game } from '$lib/types/game';
+	import loadFile from '$lib/utils/loadFile';
 
 	let fileInput = $state<HTMLInputElement | null>(null);
 
@@ -11,52 +11,21 @@
 		}
 		fileInput.click();
 	}
-
-	function loadFile(e: Event) {
-		const input = e.target as HTMLInputElement;
-		if (!input.files || input.files.length === 0) {
-			alert('No file selected. Please try again.');
-			return;
-		}
-
-		const file = input.files[0];
-		if (file.type !== 'application/json') {
-			alert('Invalid file type. Please select a JSON file.');
-			return;
-		}
-
-		const reader = new FileReader();
-		reader.onload = (e) => {
-			const contents = e.target?.result;
-			if (typeof contents === 'string') {
-				try {
-					const game: Game = JSON.parse(contents);
-					if (!game || !game.name || !Array.isArray(game.columns)) {
-						alert('Invalid JSON format. Please ensure the JSON file is correct.');
-						return;
-					}
-					localStorage.setItem('game', JSON.stringify(game));
-					goto('/game');
-				} catch (error) {
-					alert('Error parsing JSON file. Please ensure it is valid JSON.');
-				}
-			}
-		};
-		reader.readAsText(file);
-	}
 </script>
 
 <div class="container">
 	<h1>Jeopardy!</h1>
 	<div class="main-buttons">
 		<a title="Create Game" href="/create">Create Game</a>
-		<button title="Load Game" onclick={() => selectFile()}>Load Game</button>
+		<button title="Play Game" onclick={() => selectFile()}>Play Game</button>
 		<input
 			id="load-game-input"
 			type="file"
 			accept=".json"
 			bind:this={fileInput}
-			onchange={(e) => loadFile(e)}
+			onchange={async (e) => {
+				if (await loadFile(e)) goto('/game');
+			}}
 		/>
 	</div>
 </div>

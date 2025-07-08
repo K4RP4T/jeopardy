@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { type Game } from '$lib/types/game';
+	import loadFile from '$lib/utils/loadFile';
 
 	let game: Game = $state({
 		name: '',
@@ -17,6 +18,34 @@
 			}
 		]
 	});
+
+	let fileInput = $state<HTMLInputElement | null>(null);
+
+	function selectFile() {
+		if (!fileInput) {
+			alert('Something went wrong. Please try again.');
+			return;
+		}
+		fileInput.click();
+	}
+
+	function loadGame() {
+		const gameData = localStorage.getItem('game');
+		if (!gameData) {
+			alert('Failed loading the game.');
+			goto('/');
+			return;
+		}
+
+		const parsedGame: Game = JSON.parse(gameData);
+		if (!parsedGame || !parsedGame.name || !Array.isArray(parsedGame.columns)) {
+			alert('Invalid JSON format. Please ensure the JSON file is correct.');
+			goto('/');
+			return;
+		}
+
+		game = parsedGame;
+	}
 
 	function downloadJson() {
 		const blob = new Blob([JSON.stringify(game)], { type: 'application/json;charset=utf-8;' });
@@ -155,6 +184,18 @@
 		>
 			Save Game
 		</button>
+		<button class="save-game-button" title="Load File" onclick={() => selectFile()}
+			>Load File</button
+		>
+		<input
+			id="load-game-input"
+			type="file"
+			accept=".json"
+			bind:this={fileInput}
+			onchange={async (e) => {
+				if (await loadFile(e)) loadGame();
+			}}
+		/>
 		<a
 			title="Main Menu"
 			href="/"
@@ -354,5 +395,9 @@
 		background-color: var(--background-hover);
 		border-color: var(--text-hover);
 		scale: 1.1;
+	}
+
+	#load-game-input {
+		display: none;
 	}
 </style>
