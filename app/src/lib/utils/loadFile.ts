@@ -1,0 +1,47 @@
+import { type Game } from '$lib/types/game';
+
+export default function loadFile(e: Event): Promise<boolean> {
+    return new Promise((resolve) => {
+        const input = e.target as HTMLInputElement;
+        if (!input.files || input.files.length === 0) {
+            alert('No file selected. Please try again.');
+            return resolve(false);
+        }
+
+        const file = input.files[0];
+        if (file.type !== 'application/json') {
+            alert('Invalid file type. Please select a JSON file.');
+            return resolve(false);
+        }
+
+        const reader = new FileReader();
+
+        reader.onload = (e) => {
+            const contents = e.target?.result;
+            if (typeof contents !== 'string') {
+                alert('Error reading file. Please ensure it is a valid JSON file.');
+                return resolve(false);
+            }
+            try {
+                const game: Game = JSON.parse(contents);
+                if (!game || !game.name || !Array.isArray(game.columns)) {
+                    alert('Invalid JSON format. Please ensure the JSON file is correct.');
+                    return resolve(false);
+                }
+                localStorage.setItem('game', JSON.stringify(game));
+                localStorage.setItem('score', '0');
+                return resolve(true);
+            } catch (error) {
+                alert('Error parsing JSON file. Please ensure it is a valid JSON.');
+                return resolve(false);
+            }
+        };
+
+        reader.onerror = () => {
+            alert('Error reading file. Please try again.');
+            return resolve(false);
+        };
+
+        reader.readAsText(file);
+    });
+}

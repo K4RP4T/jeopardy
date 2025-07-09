@@ -1,23 +1,56 @@
 <script lang="ts">
+	import playSound from '$lib/utils/playSound';
+
 	interface Props {
 		children?: import('svelte').Snippet;
 	}
 
 	let { children }: Props = $props();
+
+	const clickSFX = '/audio/click.wav';
+
+	function handleButtonClick(e: MouseEvent) {
+		const target = (e.target as HTMLElement).closest('button, a');
+		if (target && !target.classList.contains('correct') && !target.classList.contains('wrong')) {
+			playSound(clickSFX);
+		}
+	}
 </script>
+
+<svelte:body
+	onclick={(e) => {
+		handleButtonClick(e);
+	}}
+/>
 
 <div class="layout">
 	{@render children?.()}
 </div>
 
 <style>
-    :root {
-        --body: #3a3a6a;
-        --text: #ffffe0;
-        --text-hover: #ffffa0;
-        --background: #2a2a4a;
-        --background-hover: #1a1a2a;
-    }
+	:root {
+		--body: #3a3a6a;
+		--text: #ffffe0;
+		--text-hover: #ffffa0;
+		--background: #2a2a4a;
+		--background-hover: #1a1a2a;
+
+		--blue: #008064;
+		--blue-bg: #ccfff4;
+		--green: #428000;
+		--green-bg: #e6ffcc;
+		--yellow: #808000;
+		--yellow-bg: #ffffcc;
+		--orange: #804200;
+		--orange-bg: #ffe6cc;
+		--red: #800000;
+		--red-bg: #ffcccc;
+
+		--win: #00cc00;
+		--win-bg: #ccffcc;
+		--lose: #cc0000;
+		--lose-bg: #ffcccc;
+	}
 
 	:global(*) {
 		font-family: 'Lora', serif;
@@ -34,12 +67,41 @@
 		background-color: var(--body);
 	}
 
+	:global(iconify-icon) {
+		display: inline-block;
+		width: 1.25rem;
+		height: 1.25rem;
+	}
+
 	.layout {
 		display: flex;
-        flex-direction: column;
+		flex-direction: column;
 		justify-content: center;
 		align-items: center;
 		min-height: calc(100vh - 1rem);
 		min-width: fit-content;
+	}
+
+	:global(::-webkit-scrollbar) {
+		width: 0.5rem;
+	}
+
+	:global(::-webkit-scrollbar-track) {
+		background-color: var(--background-hover);
+		border-radius: 0;
+	}
+
+	:global(::-webkit-scrollbar-corner) {
+		background-color: var(--background-hover);
+		border-radius: 0;
+	}
+
+	:global(::-webkit-scrollbar-thumb) {
+		background-color: var(--text);
+		border-radius: 0;
+	}
+
+	:global(::-webkit-scrollbar-thumb:hover) {
+		background-color: var(--text-hover);
 	}
 </style>
