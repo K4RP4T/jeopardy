@@ -5,7 +5,7 @@
 
 	type Question = {
 		category: string;
-		solved: boolean;
+		solved: number;
 		value: number;
 		q: string;
 		a: string;
@@ -17,13 +17,15 @@
 	let score: number = $state(0);
 	let selectedQuestion: Question = $state({
 		category: '',
-		solved: false,
+		solved: 0,
 		value: 0,
 		q: '',
 		a: '',
 		qImage: '',
 		aImage: ''
 	});
+	let cId: number = $state(-1);
+	let qId: number = $state(-1);
 	let isModalHidden: boolean = $state(true);
 
 	const valueToColor = (value: number): string => {
@@ -41,9 +43,16 @@
 		}
 	};
 
+	function autosave() {
+		localStorage.setItem('game', JSON.stringify(game));
+		localStorage.setItem('score', score.toString());
+		return;
+	}
+
 	$effect.pre(() => {
 		const gameData = localStorage.getItem('game');
-		if (!gameData) {
+		const savedScore = localStorage.getItem('score');
+		if (!gameData || !savedScore) {
 			alert('Failed loading the game.');
 			goto('/');
 			return;
@@ -57,33 +66,88 @@
 		}
 
 		game = parsedGame;
+		score = parseInt(savedScore, 10);
 	});
 </script>
 
 <Modal
 	bind:isHidden={isModalHidden}
-	--color={`var(--${valueToColor(selectedQuestion.value)})`}
-	--color-bg={`var(--${valueToColor(selectedQuestion.value)}-bg`}
+	--color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'lose'})`}
+	--color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'lose'}-bg)`}
 >
 	{#snippet icon()}
-		<span>{selectedQuestion.value}</span>
+		<span>
+			{selectedQuestion.solved === -1 ? '-' : selectedQuestion.solved === 1 ? '+' : ''}
+			{selectedQuestion.value}
+		</span>
 	{/snippet}
 	{#snippet header()}
 		<span>{selectedQuestion.category}</span>
 	{/snippet}
 	{#snippet content()}
-		<span>{selectedQuestion.q}</span>
-		{#if selectedQuestion.qImage}
-			<img
-				src={selectedQuestion.qImage}
-				alt="Visualization of the question"
-				style="max-width: 100%;"
-			/>
+		{#if selectedQuestion.solved !== 0}
+			<span>{selectedQuestion.a}</span>
+			{#if selectedQuestion.aImage}
+				<img
+					src={selectedQuestion.aImage}
+					alt="Visualization of the answer"
+					style="max-width: 100%;"
+				/>
+			{/if}
+		{:else}
+			<span>{selectedQuestion.q}</span>
+			{#if selectedQuestion.qImage}
+				<img
+					src={selectedQuestion.qImage}
+					alt="Visualization of the question"
+					style="max-width: 100%;"
+				/>
+			{/if}
 		{/if}
 	{/snippet}
 	{#snippet footer()}
-		<button class="modal-button correct">Correct!</button>
-		<button class="modal-button wrong">Wrong!</button>
+		{#if selectedQuestion.solved === 0}
+			<button
+				class="modal-button correct"
+				disabled={selectedQuestion.solved !== 0}
+				onclick={() => {
+					if (selectedQuestion.solved !== 0) return;
+					game.columns[cId].questions[qId].solved = 1;
+					selectedQuestion.solved = 1;
+					score += selectedQuestion.value;
+					autosave();
+				}}>Correct!</button
+			>
+			<button
+				class="modal-button wrong"
+				disabled={selectedQuestion.solved !== 0}
+				onclick={() => {
+					if (selectedQuestion.solved !== 0) return;
+					game.columns[cId].questions[qId].solved = -1;
+					selectedQuestion.solved = -1;
+					score -= selectedQuestion.value;
+					autosave();
+				}}>Wrong!</button
+			>
+		{:else}
+			<button
+				class="modal-button"
+				onclick={() => {
+					isModalHidden = true;
+					selectedQuestion = {
+						category: '',
+						solved: 0,
+						value: 0,
+						q: '',
+						a: '',
+						qImage: '',
+						aImage: ''
+					};
+					cId = -1;
+					qId = -1;
+				}}>Proceed</button
+			>
+		{/if}
 	{/snippet}
 </Modal>
 
@@ -98,16 +162,20 @@
 						<button
 							class="question-button-{qIndex}"
 							title={question.value.toString()}
+							disabled={question.solved !== 0}
 							onclick={() => {
+								if (question.solved !== 0) return;
 								selectedQuestion = {
 									category: column.category,
-									solved: false,
+									solved: question.solved,
 									value: question.value,
 									q: question.q,
 									a: question.a,
 									qImage: question.qImage,
 									aImage: question.aImage
 								};
+								cId = cIndex;
+								qId = qIndex;
 								isModalHidden = false;
 							}}>{question.value}</button
 						>
@@ -116,7 +184,7 @@
 			</div>
 		{/each}
 	</div>
-	<h2>Score: {score}</h2>
+	<h1 style="color: var(--{score < 0 ? 'lose' : score > 0 ? 'win' : 'text'})">Score: {score}</h1>
 </div>
 
 <style>
@@ -132,11 +200,6 @@
 	h1 {
 		font-weight: 700;
 		font-size: 3rem;
-	}
-
-	h2 {
-		font-weight: 500;
-		font-size: 2rem;
 	}
 
 	.game-grid {
@@ -207,23 +270,41 @@
 		scale: 1.05;
 	}
 
+	button:disabled,
+	button:disabled:hover {
+		cursor: default;
+		opacity: 0.5;
+		color: var(--text);
+		background-color: var(--background);
+		border-color: var(--text);
+		scale: 1;
+	}
+
 	.modal-button {
 		padding: 0.5rem;
 	}
 
 	.modal-button.correct {
-		border-color: var(--green);
-		color: var(--green);
-		background-color: var(--green-bg);
+		border-color: var(--win);
+		color: var(--win);
+		background-color: var(--win-bg);
 	}
 
 	.modal-button.wrong {
-		border-color: var(--red);
-		color: var(--red);
-		background-color: var(--red-bg);
+		border-color: var(--lose);
+		color: var(--lose);
+		background-color: var(--lose-bg);
 	}
 
 	.modal-button:hover {
+		color: var(--text-hover);
+		background-color: var(--background-hover);
+		border-color: var(--text-hover);
+		scale: 1.1;
+	}
+
+	.modal-button.correct:hover,
+	.modal-button.wrong:hover {
 		color: var(--text);
 		background-color: var(--background);
 		border-color: var(--text);

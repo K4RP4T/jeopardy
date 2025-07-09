@@ -9,11 +9,11 @@
 			{
 				category: '',
 				questions: [
-					{ value: 100, q: '', a: '', qImage: '', aImage: '' },
-					{ value: 200, q: '', a: '', qImage: '', aImage: '' },
-					{ value: 300, q: '', a: '', qImage: '', aImage: '' },
-					{ value: 400, q: '', a: '', qImage: '', aImage: '' },
-					{ value: 500, q: '', a: '', qImage: '', aImage: '' }
+					{ solved: 0, value: 100, q: '', a: '', qImage: '', aImage: '' },
+					{ solved: 0, value: 200, q: '', a: '', qImage: '', aImage: '' },
+					{ solved: 0, value: 300, q: '', a: '', qImage: '', aImage: '' },
+					{ solved: 0, value: 400, q: '', a: '', qImage: '', aImage: '' },
+					{ solved: 0, value: 500, q: '', a: '', qImage: '', aImage: '' }
 				]
 			}
 		]
@@ -88,11 +88,11 @@
 				game.columns.push({
 					category: '',
 					questions: [
-						{ value: 100, q: '', a: '', qImage: '', aImage: '' },
-						{ value: 200, q: '', a: '', qImage: '', aImage: '' },
-						{ value: 300, q: '', a: '', qImage: '', aImage: '' },
-						{ value: 400, q: '', a: '', qImage: '', aImage: '' },
-						{ value: 500, q: '', a: '', qImage: '', aImage: '' }
+						{ solved: 0, value: 100, q: '', a: '', qImage: '', aImage: '' },
+						{ solved: 0, value: 200, q: '', a: '', qImage: '', aImage: '' },
+						{ solved: 0, value: 300, q: '', a: '', qImage: '', aImage: '' },
+						{ solved: 0, value: 400, q: '', a: '', qImage: '', aImage: '' },
+						{ solved: 0, value: 500, q: '', a: '', qImage: '', aImage: '' }
 					]
 				});
 			}}><iconify-icon icon="material-symbols:add-2-rounded" width="1.25rem"></iconify-icon></button
@@ -350,12 +350,10 @@
 		scale: 1.1;
 	}
 
-	button:disabled {
+	button:disabled,
+	button:disabled:hover {
 		cursor: not-allowed;
 		opacity: 0.5;
-	}
-
-	button:disabled:hover {
 		color: var(--text);
 		background-color: var(--background);
 		border-color: var(--text);

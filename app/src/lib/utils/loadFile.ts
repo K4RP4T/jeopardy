@@ -29,6 +29,7 @@ export default function loadFile(e: Event): Promise<boolean> {
                     return resolve(false);
                 }
                 localStorage.setItem('game', JSON.stringify(game));
+                localStorage.setItem('score', '0');
                 return resolve(true);
             } catch (error) {
                 alert('Error parsing JSON file. Please ensure it is a valid JSON.');

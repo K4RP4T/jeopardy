@@ -3,6 +3,7 @@
 	import loadFile from '$lib/utils/loadFile';
 
 	let fileInput = $state<HTMLInputElement | null>(null);
+	let isGameStarted = $state(false);
 
 	function selectFile() {
 		if (!fileInput) {
@@ -11,6 +12,13 @@
 		}
 		fileInput.click();
 	}
+
+	$effect.pre(() => {
+		const gameData = localStorage.getItem('game');
+		if (gameData) {
+			isGameStarted = true;
+		}
+	});
 </script>
 
 <div class="container">
@@ -27,6 +35,9 @@
 				if (await loadFile(e)) goto('/game');
 			}}
 		/>
+		{#if isGameStarted}
+			<a title="Resume Game" href="/game">Resume Game</a>
+		{/if}
 	</div>
 </div>
 

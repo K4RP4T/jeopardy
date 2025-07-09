@@ -28,6 +28,11 @@
 		--orange-bg: #ffe6cc;
 		--red: #800000;
 		--red-bg: #ffcccc;
+
+		--win: #00cc00;
+		--win-bg: #ccffcc;
+		--lose: #cc0000;
+		--lose-bg: #ffcccc;
 	}
 
 	:global(*) {
