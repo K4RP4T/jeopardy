@@ -141,7 +141,9 @@
 								<input
 									id="question-image-input-{cIndex}-{qIndex}"
 									class="game-input url-input"
+									title="{question.value} Question Image URL"
 									type="text"
+									autocomplete="off"
 									bind:value={question.qImage}
 									placeholder="{question.value} Question Image URL"
 								/>
@@ -158,7 +160,9 @@
 								<input
 									id="answer-image-input-{cIndex}-{qIndex}"
 									class="game-input url-input"
+									title="{question.value} Answer Image URL"
 									type="text"
+									autocomplete="off"
 									bind:value={question.aImage}
 									placeholder="{question.value} Answer Image URL"
 								/>
@@ -184,8 +188,8 @@
 		>
 			Save Game
 		</button>
-		<button class="save-game-button" title="Load File" onclick={() => selectFile()}
-			>Load File</button
+		<button class="save-game-button" title="Load Game" onclick={() => selectFile()}
+			>Load Game</button
 		>
 		<input
 			id="load-game-input"

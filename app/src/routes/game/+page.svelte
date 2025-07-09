@@ -85,21 +85,21 @@
 		<span>{selectedQuestion.category}</span>
 	{/snippet}
 	{#snippet content()}
-		{#if selectedQuestion.solved !== 0}
-			<span>{selectedQuestion.a}</span>
-			{#if selectedQuestion.aImage}
-				<img
-					src={selectedQuestion.aImage}
-					alt="Visualization of the answer"
-					style="max-width: 100%;"
-				/>
-			{/if}
-		{:else}
+		{#if selectedQuestion.solved === 0}
 			<span>{selectedQuestion.q}</span>
 			{#if selectedQuestion.qImage}
 				<img
 					src={selectedQuestion.qImage}
 					alt="Visualization of the question"
+					style="max-width: 100%;"
+				/>
+			{/if}
+		{:else}
+			<span>{selectedQuestion.a}</span>
+			{#if selectedQuestion.aImage}
+				<img
+					src={selectedQuestion.aImage}
+					alt="Visualization of the answer"
 					style="max-width: 100%;"
 				/>
 			{/if}
@@ -109,6 +109,7 @@
 		{#if selectedQuestion.solved === 0}
 			<button
 				class="modal-button correct"
+				title="Correct!"
 				disabled={selectedQuestion.solved !== 0}
 				onclick={() => {
 					if (selectedQuestion.solved !== 0) return;
@@ -120,6 +121,7 @@
 			>
 			<button
 				class="modal-button wrong"
+				title="Wrong!"
 				disabled={selectedQuestion.solved !== 0}
 				onclick={() => {
 					if (selectedQuestion.solved !== 0) return;
@@ -132,6 +134,7 @@
 		{:else}
 			<button
 				class="modal-button"
+				title="Proceed"
 				onclick={() => {
 					isModalHidden = true;
 					selectedQuestion = {
