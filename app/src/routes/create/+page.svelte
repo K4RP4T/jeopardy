@@ -16,7 +16,9 @@
 					{ solved: 0, value: 500, q: '', a: '', qImage: '', aImage: '' }
 				]
 			}
-		]
+		],
+		winImage: '',
+		lossImage: ''
 	});
 
 	let fileInput = $state<HTMLInputElement | null>(null);
@@ -65,38 +67,61 @@
 </script>
 
 <div class="container">
-	<div class="game-header">
-		<textarea
-			id="name-input"
-			title="Game Name"
-			autocomplete="off"
-			maxlength="60"
-			rows="1"
-			placeholder="Game Name"
-			bind:value={game.name}
-		></textarea>
-		<button
-			class="add-column-button"
-			title="Add Column"
-			aria-label="Add Column"
-			disabled={game.columns.length >= 10}
-			onclick={() => {
-				if (game.columns.length >= 10) {
-					alert('You can only have up to 10 columns.');
-					return;
-				}
-				game.columns.push({
-					category: '',
-					questions: [
-						{ solved: 0, value: 100, q: '', a: '', qImage: '', aImage: '' },
-						{ solved: 0, value: 200, q: '', a: '', qImage: '', aImage: '' },
-						{ solved: 0, value: 300, q: '', a: '', qImage: '', aImage: '' },
-						{ solved: 0, value: 400, q: '', a: '', qImage: '', aImage: '' },
-						{ solved: 0, value: 500, q: '', a: '', qImage: '', aImage: '' }
-					]
-				});
-			}}><iconify-icon icon="material-symbols:add-2-rounded" width="1.25rem"></iconify-icon></button
-		>
+	<div class="header-container">
+		<div class="game-header">
+			<textarea
+				id="name-input"
+				title="Game Name"
+				autocomplete="off"
+				maxlength="60"
+				rows="1"
+				placeholder="Game Name"
+				bind:value={game.name}
+			></textarea>
+			<button
+				class="add-column-button"
+				title="Add Column"
+				aria-label="Add Column"
+				disabled={game.columns.length >= 10}
+				onclick={() => {
+					if (game.columns.length >= 10) {
+						alert('You can only have up to 10 columns.');
+						return;
+					}
+					game.columns.push({
+						category: '',
+						questions: [
+							{ solved: 0, value: 100, q: '', a: '', qImage: '', aImage: '' },
+							{ solved: 0, value: 200, q: '', a: '', qImage: '', aImage: '' },
+							{ solved: 0, value: 300, q: '', a: '', qImage: '', aImage: '' },
+							{ solved: 0, value: 400, q: '', a: '', qImage: '', aImage: '' },
+							{ solved: 0, value: 500, q: '', a: '', qImage: '', aImage: '' }
+						]
+					});
+				}}
+				><iconify-icon icon="material-symbols:add-2-rounded" width="1.25rem"></iconify-icon></button
+			>
+		</div>
+		<div class="images-header">
+			<input
+				id="win-image-input"
+				class="game-input url-input"
+				title="Win Image URL"
+				type="text"
+				autocomplete="off"
+				placeholder="Win Image URL"
+				bind:value={game.winImage}
+			/>
+			<input
+				id="loss-image-input"
+				class="game-input url-input"
+				title="Loss Image URL"
+				type="text"
+				autocomplete="off"
+				placeholder="Loss Image URL"
+				bind:value={game.lossImage}
+			/>
+		</div>
 	</div>
 	<div class="game-grid">
 		{#each game.columns as column, cIndex (cIndex)}
@@ -144,8 +169,8 @@
 									title="{question.value} Question Image URL"
 									type="text"
 									autocomplete="off"
-									bind:value={question.qImage}
 									placeholder="{question.value} Question Image URL"
+									bind:value={question.qImage}
 								/>
 							</div>
 							<div class="answer">
@@ -163,8 +188,8 @@
 									title="{question.value} Answer Image URL"
 									type="text"
 									autocomplete="off"
-									bind:value={question.aImage}
 									placeholder="{question.value} Answer Image URL"
+									bind:value={question.aImage}
 								/>
 							</div>
 						</div>
@@ -238,9 +263,35 @@
 		min-height: 1.6rem;
 	}
 
+	.header-container {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
 	.game-header {
 		display: flex;
 		flex-direction: row;
+	}
+
+	.images-header {
+		display: flex;
+		flex-direction: column;
+	}
+
+	#win-image-input {
+		border-radius: 1rem 1rem 0 0;
+		border-bottom: 0.05rem solid var(--text);
+	}
+
+	#loss-image-input {
+		border-radius: 0 0 1rem 1rem;
+		border-top: 0.05rem solid var(--text);
+	}
+
+	#win-image-input,
+	#loss-image-input {
+		flex: 1;
 	}
 
 	.add-column-button {

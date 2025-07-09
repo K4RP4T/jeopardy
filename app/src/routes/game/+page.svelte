@@ -14,7 +14,7 @@
 		aImage: string;
 	};
 
-	let game: Game = $state({ name: '', columns: [] });
+	let game: Game = $state({ name: '', columns: [], winImage: '', lossImage: '' });
 	let score: number = $state(0);
 	let selectedQuestion: Question = $state({
 		category: '',
@@ -27,10 +27,13 @@
 	});
 	let cId: number = $state(-1);
 	let qId: number = $state(-1);
-	let isModalHidden: boolean = $state(true);
+	let isQuestionModalHidden: boolean = $state(true);
+	let isScoreModalHidden: boolean = $state(true);
 
 	const correctSFX = '/audio/correct.wav';
 	const wrongSFX = '/audio/wrong.wav';
+	const winSFX = '/audio/win.mp3';
+	const lossSFX = '/audio/loss.wav';
 
 	const valueToColor = (value: number): string => {
 		switch (value) {
@@ -46,6 +49,36 @@
 				return 'red';
 		}
 	};
+
+	function hideQuestionModal() {
+		isQuestionModalHidden = true;
+		selectedQuestion = {
+			category: '',
+			solved: 0,
+			value: 0,
+			q: '',
+			a: '',
+			qImage: '',
+			aImage: ''
+		};
+		cId = -1;
+		qId = -1;
+
+		if (
+			game.columns.every((column) => column.questions.every((question) => question.solved !== 0))
+		) {
+			if (score > 0) playSound(winSFX);
+			if (score < 0) playSound(lossSFX);
+			isScoreModalHidden = false;
+		}
+	}
+
+	function endGame() {
+		isScoreModalHidden = true;
+		localStorage.removeItem('game');
+		localStorage.removeItem('score');
+		goto('/');
+	}
 
 	function autosave() {
 		localStorage.setItem('game', JSON.stringify(game));
@@ -74,7 +107,47 @@
 </script>
 
 <Modal
-	bind:isHidden={isModalHidden}
+	bind:isHidden={isScoreModalHidden}
+	hide={() => endGame()}
+	--color={`var(--${score < 0 ? 'lose' : score > 0 ? 'win' : 'text'})`}
+	--color-bg={`var(--${score < 0 ? 'lose-bg' : score > 0 ? 'win-bg' : 'background'})`}
+>
+	{#snippet icon()}
+		<span>
+			<iconify-icon
+				icon="material-symbols:sentiment-{score > 0
+					? 'excited'
+					: score < 0
+						? 'sad'
+						: 'neutral'}-rounded"
+				width="2rem"
+			></iconify-icon>
+		</span>
+	{/snippet}
+	{#snippet header()}
+		<span>{game.name}</span>
+	{/snippet}
+	{#snippet content()}
+		<span style="font-weight: 700; color: var(--{score < 0 ? 'lose' : score > 0 ? 'win' : 'text'})"
+			>{score < 0 ? 'YOU LOSE!' : score > 0 ? 'YOU WIN!' : 'TIE...?'}</span
+		>
+		<span style="font-weight: 700; color: var(--{score < 0 ? 'lose' : score > 0 ? 'win' : 'text'})"
+			>{score} / {game.columns.length * 1500}</span
+		>
+		{#if score > 0 && game.winImage}
+			<img src={game.winImage} alt="Win" style="max-width: 100%;" />
+		{:else if score < 0 && game.lossImage}
+			<img src={game.lossImage} alt="Loss" style="max-width: 100%;" />
+		{/if}
+	{/snippet}
+	{#snippet footer()}
+		<button class="modal-button" title="End Game" onclick={() => endGame()}>End Game</button>
+	{/snippet}
+</Modal>
+
+<Modal
+	bind:isHidden={isQuestionModalHidden}
+	hide={hideQuestionModal}
 	--color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'lose'})`}
 	--color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'lose'}-bg)`}
 >
@@ -141,18 +214,7 @@
 				class="modal-button"
 				title="Proceed"
 				onclick={() => {
-					isModalHidden = true;
-					selectedQuestion = {
-						category: '',
-						solved: 0,
-						value: 0,
-						q: '',
-						a: '',
-						qImage: '',
-						aImage: ''
-					};
-					cId = -1;
-					qId = -1;
+					hideQuestionModal();
 				}}>Proceed</button
 			>
 		{/if}
@@ -184,7 +246,7 @@
 								};
 								cId = cIndex;
 								qId = qIndex;
-								isModalHidden = false;
+								isQuestionModalHidden = false;
 							}}>{question.value}</button
 						>
 					{/each}
@@ -193,9 +255,15 @@
 		{/each}
 	</div>
 	<h1 style="color: var(--{score < 0 ? 'lose' : score > 0 ? 'win' : 'text'})">Score: {score}</h1>
+	<a title="Main Menu" href="/">Main Menu</a>
 </div>
 
 <style>
+	iconify-icon {
+		width: 2rem;
+		height: 2rem;
+	}
+
 	.container {
 		display: flex;
 		flex-direction: column;
@@ -346,5 +414,27 @@
 		border-color: var(--red);
 		color: var(--red);
 		background-color: var(--red-bg);
+	}
+
+	a {
+		text-decoration: none;
+		font-size: 1.25rem;
+		padding: 0.75rem 1.5rem;
+		border: 0.2rem solid var(--text);
+		border-radius: 1rem;
+		color: var(--text);
+		background-color: var(--background);
+		transition:
+			color 0.3s,
+			background-color 0.3s,
+			border-color 0.3s,
+			scale 0.3s;
+	}
+
+	a:hover {
+		color: var(--text-hover);
+		background-color: var(--background-hover);
+		border-color: var(--text-hover);
+		scale: 1.1;
 	}
 </style>

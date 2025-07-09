@@ -8,16 +8,24 @@
 		content: Snippet;
 		footer: Snippet;
 		isHidden: boolean;
+		hide?: () => void;
 	}
 
-	let { icon, header, content, footer, isHidden = $bindable(true) }: Props = $props();
+	let {
+		icon,
+		header,
+		content,
+		footer,
+		isHidden = $bindable(true),
+		hide = () => (isHidden = true)
+	}: Props = $props();
 
 	let isClickable: boolean = $state(false);
 
 	function handleClick(e: MouseEvent) {
 		if (isClickable && !isHidden && !(e.target as HTMLElement).closest('.modal')) {
 			e.stopImmediatePropagation();
-			isHidden = true;
+			hide();
 		}
 	}
 </script>
@@ -35,11 +43,7 @@
 			<div class="modal-header">
 				<div class="modal-icon">{@render icon()}</div>
 				<div class="modal-caption">{@render header()}</div>
-				<button
-					class="modal-cancel"
-					title="Cancel"
-					aria-label="Cancel"
-					onclick={() => (isHidden = true)}
+				<button class="modal-cancel" title="Cancel" aria-label="Cancel" onclick={() => hide()}
 					><iconify-icon icon="material-symbols:close-rounded" width="2rem"></iconify-icon></button
 				>
 			</div>
