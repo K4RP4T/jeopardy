@@ -95,6 +95,10 @@
 		max-width: 90vw;
 		width: fit-content;
 		z-index: 100;
+		transition:
+			border-color 0.3s,
+			color 0.3s,
+			background-color 0.3s;
 	}
 
 	.modal div {
@@ -107,6 +111,7 @@
 		text-align: center;
 		font-weight: 700;
 		color: var(--color, var(--text));
+		transition: color 0.3s;
 	}
 
 	.modal-header {
@@ -123,6 +128,9 @@
 		padding: 1rem;
 		overflow: hidden;
 		overflow-wrap: anywhere;
+		transition:
+			border-color 0.3s,
+			background-color 0.3s;
 	}
 
 	.modal-caption {
@@ -132,6 +140,7 @@
 		text-align: center;
 		font-weight: 500;
 		color: var(--color, var(--text));
+		transition: color 0.3s;
 	}
 
 	.modal-content {

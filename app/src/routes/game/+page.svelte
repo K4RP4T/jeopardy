@@ -2,6 +2,7 @@
 	import { goto } from '$app/navigation';
 	import Modal from '$lib/components/Modal.svelte';
 	import type { Game } from '$lib/types/game';
+	import playSound from '$lib/utils/playSound';
 
 	type Question = {
 		category: string;
@@ -28,6 +29,9 @@
 	let qId: number = $state(-1);
 	let isModalHidden: boolean = $state(true);
 
+	const correctSFX = '/audio/correct.wav';
+	const wrongSFX = '/audio/wrong.wav';
+
 	const valueToColor = (value: number): string => {
 		switch (value) {
 			case 100:
@@ -46,7 +50,6 @@
 	function autosave() {
 		localStorage.setItem('game', JSON.stringify(game));
 		localStorage.setItem('score', score.toString());
-		return;
 	}
 
 	$effect.pre(() => {
@@ -113,6 +116,7 @@
 				disabled={selectedQuestion.solved !== 0}
 				onclick={() => {
 					if (selectedQuestion.solved !== 0) return;
+					playSound(correctSFX);
 					game.columns[cId].questions[qId].solved = 1;
 					selectedQuestion.solved = 1;
 					score += selectedQuestion.value;
@@ -125,6 +129,7 @@
 				disabled={selectedQuestion.solved !== 0}
 				onclick={() => {
 					if (selectedQuestion.solved !== 0) return;
+					playSound(wrongSFX);
 					game.columns[cId].questions[qId].solved = -1;
 					selectedQuestion.solved = -1;
 					score -= selectedQuestion.value;
