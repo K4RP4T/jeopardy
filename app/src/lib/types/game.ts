@@ -2,8 +2,10 @@ export type Game = {
     name: string;
     columns: {
         category: string;
-        questions: { solved: number; value: number; q: string; a: string; qImage: string; aImage: string }[];
+        questions: { solved: number; value: number; q: string; a: string; qUrl: string; aUrl: string; qIsVideo: boolean; aIsVideo: boolean }[];
     }[];
-    winImage: string;
-    lossImage: string;
+    winUrl: string;
+    lossUrl: string;
+    winIsVideo: boolean;
+    lossIsVideo: boolean;
 };

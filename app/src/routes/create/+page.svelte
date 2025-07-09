@@ -9,16 +9,63 @@
 			{
 				category: '',
 				questions: [
-					{ solved: 0, value: 100, q: '', a: '', qImage: '', aImage: '' },
-					{ solved: 0, value: 200, q: '', a: '', qImage: '', aImage: '' },
-					{ solved: 0, value: 300, q: '', a: '', qImage: '', aImage: '' },
-					{ solved: 0, value: 400, q: '', a: '', qImage: '', aImage: '' },
-					{ solved: 0, value: 500, q: '', a: '', qImage: '', aImage: '' }
+					{
+						solved: 0,
+						value: 100,
+						q: '',
+						a: '',
+						qUrl: '',
+						aUrl: '',
+						qIsVideo: false,
+						aIsVideo: false
+					},
+					{
+						solved: 0,
+						value: 200,
+						q: '',
+						a: '',
+						qUrl: '',
+						aUrl: '',
+						qIsVideo: false,
+						aIsVideo: false
+					},
+					{
+						solved: 0,
+						value: 300,
+						q: '',
+						a: '',
+						qUrl: '',
+						aUrl: '',
+						qIsVideo: false,
+						aIsVideo: false
+					},
+					{
+						solved: 0,
+						value: 400,
+						q: '',
+						a: '',
+						qUrl: '',
+						aUrl: '',
+						qIsVideo: false,
+						aIsVideo: false
+					},
+					{
+						solved: 0,
+						value: 500,
+						q: '',
+						a: '',
+						qUrl: '',
+						aUrl: '',
+						qIsVideo: false,
+						aIsVideo: false
+					}
 				]
 			}
 		],
-		winImage: '',
-		lossImage: ''
+		winUrl: '',
+		lossUrl: '',
+		winIsVideo: false,
+		lossIsVideo: false
 	});
 
 	let fileInput = $state<HTMLInputElement | null>(null);
@@ -91,11 +138,56 @@
 					game.columns.push({
 						category: '',
 						questions: [
-							{ solved: 0, value: 100, q: '', a: '', qImage: '', aImage: '' },
-							{ solved: 0, value: 200, q: '', a: '', qImage: '', aImage: '' },
-							{ solved: 0, value: 300, q: '', a: '', qImage: '', aImage: '' },
-							{ solved: 0, value: 400, q: '', a: '', qImage: '', aImage: '' },
-							{ solved: 0, value: 500, q: '', a: '', qImage: '', aImage: '' }
+							{
+								solved: 0,
+								value: 100,
+								q: '',
+								a: '',
+								qUrl: '',
+								aUrl: '',
+								qIsVideo: false,
+								aIsVideo: false
+							},
+							{
+								solved: 0,
+								value: 200,
+								q: '',
+								a: '',
+								qUrl: '',
+								aUrl: '',
+								qIsVideo: false,
+								aIsVideo: false
+							},
+							{
+								solved: 0,
+								value: 300,
+								q: '',
+								a: '',
+								qUrl: '',
+								aUrl: '',
+								qIsVideo: false,
+								aIsVideo: false
+							},
+							{
+								solved: 0,
+								value: 400,
+								q: '',
+								a: '',
+								qUrl: '',
+								aUrl: '',
+								qIsVideo: false,
+								aIsVideo: false
+							},
+							{
+								solved: 0,
+								value: 500,
+								q: '',
+								a: '',
+								qUrl: '',
+								aUrl: '',
+								qIsVideo: false,
+								aIsVideo: false
+							}
 						]
 					});
 				}}
@@ -103,24 +195,52 @@
 			>
 		</div>
 		<div class="images-header">
-			<input
-				id="win-image-input"
-				class="game-input url-input"
-				title="Win Image URL"
-				type="text"
-				autocomplete="off"
-				placeholder="Win Image URL"
-				bind:value={game.winImage}
-			/>
-			<input
-				id="loss-image-input"
-				class="game-input url-input"
-				title="Loss Image URL"
-				type="text"
-				autocomplete="off"
-				placeholder="Loss Image URL"
-				bind:value={game.lossImage}
-			/>
+			<div class="url-input-container">
+				<input
+					id="win-image-input"
+					class="game-input url-input"
+					title="Win {game.winIsVideo ? 'YT Video' : 'Image'} URL"
+					type="text"
+					autocomplete="off"
+					placeholder="Win {game.winIsVideo ? 'YT Video' : 'Image'} URL"
+					bind:value={game.winUrl}
+				/>
+				<button
+					class="url-button win"
+					title="Toggle Media Type"
+					aria-label="Toggle Media Type"
+					onclick={() => {
+						game.winIsVideo = !game.winIsVideo;
+					}}
+					><iconify-icon
+						icon="material-symbols:{game.winIsVideo ? 'videocam' : 'imagesmode'}-rounded"
+						width="1.25rem"
+					></iconify-icon>
+				</button>
+			</div>
+			<div class="url-input-container">
+				<input
+					id="loss-image-input"
+					class="game-input url-input"
+					title="Loss {game.lossIsVideo ? 'YT Video' : 'Image'} URL"
+					type="text"
+					autocomplete="off"
+					placeholder="Loss {game.lossIsVideo ? 'YT Video' : 'Image'} URL"
+					bind:value={game.lossUrl}
+				/>
+				<button
+					class="url-button loss"
+					title="Toggle Media Type"
+					aria-label="Toggle Media Type"
+					onclick={() => {
+						game.lossIsVideo = !game.lossIsVideo;
+					}}
+					><iconify-icon
+						icon="material-symbols:{game.lossIsVideo ? 'videocam' : 'imagesmode'}-rounded"
+						width="1.25rem"
+					></iconify-icon>
+				</button>
+			</div>
 		</div>
 	</div>
 	<div class="game-grid">
@@ -163,15 +283,33 @@
 									placeholder="{question.value} Question"
 									bind:value={question.q}
 								></textarea>
-								<input
-									id="question-image-input-{cIndex}-{qIndex}"
-									class="game-input url-input"
-									title="{question.value} Question Image URL"
-									type="text"
-									autocomplete="off"
-									placeholder="{question.value} Question Image URL"
-									bind:value={question.qImage}
-								/>
+								<div class="url-input-container">
+									<input
+										id="question-image-input-{cIndex}-{qIndex}"
+										class="game-input url-input"
+										title="{question.value} Question {question.qIsVideo ? 'YT Video' : 'Image'} URL"
+										type="text"
+										autocomplete="off"
+										placeholder="{question.value} Question {question.qIsVideo
+											? 'YT Video'
+											: 'Image'} URL"
+										bind:value={question.qUrl}
+									/>
+									<button
+										class="url-button"
+										title="Toggle Media Type"
+										aria-label="Toggle Media Type"
+										onclick={() => {
+											question.qIsVideo = !question.qIsVideo;
+										}}
+										><iconify-icon
+											icon="material-symbols:{question.qIsVideo
+												? 'videocam'
+												: 'imagesmode'}-rounded"
+											width="1.25rem"
+										></iconify-icon>
+									</button>
+								</div>
 							</div>
 							<div class="answer">
 								<textarea
@@ -182,15 +320,33 @@
 									placeholder="{question.value} Answer"
 									bind:value={question.a}
 								></textarea>
-								<input
-									id="answer-image-input-{cIndex}-{qIndex}"
-									class="game-input url-input"
-									title="{question.value} Answer Image URL"
-									type="text"
-									autocomplete="off"
-									placeholder="{question.value} Answer Image URL"
-									bind:value={question.aImage}
-								/>
+								<div class="url-input-container">
+									<input
+										id="answer-image-input-{cIndex}-{qIndex}"
+										class="game-input url-input"
+										title="{question.value} Answer {question.aIsVideo ? 'YT Video' : 'Image'} URL"
+										type="text"
+										autocomplete="off"
+										placeholder="{question.value} Answer {question.aIsVideo
+											? 'YT Video'
+											: 'Image'} URL"
+										bind:value={question.aUrl}
+									/>
+									<button
+										class="url-button"
+										title="Toggle Media Type"
+										aria-label="Toggle Media Type"
+										onclick={() => {
+											question.aIsVideo = !question.aIsVideo;
+										}}
+										><iconify-icon
+											icon="material-symbols:{question.aIsVideo
+												? 'videocam'
+												: 'imagesmode'}-rounded"
+											width="1.25rem"
+										></iconify-icon>
+									</button>
+								</div>
 							</div>
 						</div>
 					{/each}
@@ -280,12 +436,12 @@
 	}
 
 	#win-image-input {
-		border-radius: 1rem 1rem 0 0;
+		border-radius: 1rem 0 0 0;
 		border-bottom: 0.05rem solid var(--text);
 	}
 
 	#loss-image-input {
-		border-radius: 0 0 1rem 1rem;
+		border-radius: 0 0 0 1rem;
 		border-top: 0.05rem solid var(--text);
 	}
 
@@ -370,12 +526,39 @@
 	}
 
 	.url-input {
+		flex: 1;
 		border-radius: 0;
+		border-right: 0.05rem solid var(--text);
 		min-height: unset;
 	}
 
 	.answer .url-input {
-		border-radius: 0 0 1rem 1rem;
+		border-radius: 0 0 0 1rem;
+	}
+
+	.url-button {
+		border-left: 0.05rem solid var(--text);
+		border-radius: 0;
+	}
+
+	.url-button.win {
+		border-radius: 0 1rem 0 0;
+		border-bottom: 0.05rem solid var(--text);
+	}
+
+	.url-button.loss {
+		border-radius: 0 0 1rem 0;
+		border-top: 0.05rem solid var(--text);
+	}
+
+	.answer .url-button {
+		border-radius: 0 0 1rem 0;
+	}
+
+	.url-input-container {
+		display: flex;
+		flex-direction: row;
+		align-items: stretch;
 	}
 
 	button {

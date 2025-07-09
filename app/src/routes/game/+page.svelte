@@ -10,11 +10,20 @@
 		value: number;
 		q: string;
 		a: string;
-		qImage: string;
-		aImage: string;
+		qUrl: string;
+		aUrl: string;
+		qIsVideo: boolean;
+		aIsVideo: boolean;
 	};
 
-	let game: Game = $state({ name: '', columns: [], winImage: '', lossImage: '' });
+	let game: Game = $state({
+		name: '',
+		columns: [],
+		winUrl: '',
+		lossUrl: '',
+		winIsVideo: false,
+		lossIsVideo: false
+	});
 	let score: number = $state(0);
 	let selectedQuestion: Question = $state({
 		category: '',
@@ -22,8 +31,10 @@
 		value: 0,
 		q: '',
 		a: '',
-		qImage: '',
-		aImage: ''
+		qUrl: '',
+		aUrl: '',
+		qIsVideo: false,
+		aIsVideo: false
 	});
 	let cId: number = $state(-1);
 	let qId: number = $state(-1);
@@ -50,6 +61,17 @@
 		}
 	};
 
+	const embedUrl = (url: string): string => {
+		const urlObj = new URL(url);
+		if (urlObj.hostname === 'www.youtube.com' || urlObj.hostname === 'youtu.be') {
+			return (
+				'https://www.youtube.com/embed/' +
+				(urlObj.searchParams.get('v') || urlObj.pathname.split('/').pop() || '')
+			);
+		}
+		return '';
+	};
+
 	function hideQuestionModal() {
 		isQuestionModalHidden = true;
 		selectedQuestion = {
@@ -58,8 +80,10 @@
 			value: 0,
 			q: '',
 			a: '',
-			qImage: '',
-			aImage: ''
+			qUrl: '',
+			aUrl: '',
+			qIsVideo: false,
+			aIsVideo: false
 		};
 		cId = -1;
 		qId = -1;
@@ -134,10 +158,28 @@
 		<span style="font-weight: 700; color: var(--{score < 0 ? 'lose' : score > 0 ? 'win' : 'text'})"
 			>{score} / {game.columns.length * 1500}</span
 		>
-		{#if score > 0 && game.winImage}
-			<img src={game.winImage} alt="Win" style="max-width: 100%;" />
-		{:else if score < 0 && game.lossImage}
-			<img src={game.lossImage} alt="Loss" style="max-width: 100%;" />
+		{#if score > 0 && game.winUrl}
+			{#if game.winIsVideo}
+				<iframe
+					title="Win"
+					src={embedUrl(game.winUrl)}
+					allowfullscreen
+					style="width: 54rem; aspect-ratio: 16/9; border: none;"
+				></iframe>
+			{:else}
+				<img src={game.winUrl} alt="Win" style="max-width: 100%;" />
+			{/if}
+		{:else if score < 0 && game.lossUrl}
+			{#if game.lossIsVideo}
+				<iframe
+					title="Loss"
+					src={embedUrl(game.lossUrl)}
+					allowfullscreen
+					style="width: 54rem; aspect-ratio: 16/9; border: none;"
+				></iframe>
+			{:else}
+				<img src={game.lossUrl} alt="Loss" style="max-width: 100%;" />
+			{/if}
 		{/if}
 	{/snippet}
 	{#snippet footer()}
@@ -163,21 +205,39 @@
 	{#snippet content()}
 		{#if selectedQuestion.solved === 0}
 			<span>{selectedQuestion.q}</span>
-			{#if selectedQuestion.qImage}
-				<img
-					src={selectedQuestion.qImage}
-					alt="Visualization of the question"
-					style="max-width: 100%;"
-				/>
+			{#if selectedQuestion.qUrl}
+				{#if selectedQuestion.qIsVideo}
+					<iframe
+						title="Visualization of the question"
+						src={embedUrl(selectedQuestion.qUrl)}
+						allowfullscreen
+						style="width: 54rem; aspect-ratio: 16/9; border: none;"
+					></iframe>
+				{:else}
+					<img
+						src={selectedQuestion.qUrl}
+						alt="Visualization of the question"
+						style="max-width: 100%;"
+					/>
+				{/if}
 			{/if}
 		{:else}
 			<span>{selectedQuestion.a}</span>
-			{#if selectedQuestion.aImage}
-				<img
-					src={selectedQuestion.aImage}
-					alt="Visualization of the answer"
-					style="max-width: 100%;"
-				/>
+			{#if selectedQuestion.aUrl}
+				{#if selectedQuestion.aIsVideo}
+					<iframe
+						title="Visualization of the answer"
+						src={embedUrl(selectedQuestion.aUrl)}
+						allowfullscreen
+						style="width: 54rem; aspect-ratio: 16/9; border: none;"
+					></iframe>
+				{:else}
+					<img
+						src={selectedQuestion.aUrl}
+						alt="Visualization of the answer"
+						style="max-width: 100%;"
+					/>
+				{/if}
 			{/if}
 		{/if}
 	{/snippet}
@@ -241,8 +301,10 @@
 									value: question.value,
 									q: question.q,
 									a: question.a,
-									qImage: question.qImage,
-									aImage: question.aImage
+									qUrl: question.qUrl,
+									aUrl: question.aUrl,
+									qIsVideo: question.qIsVideo,
+									aIsVideo: question.aIsVideo
 								};
 								cId = cIndex;
 								qId = qIndex;
