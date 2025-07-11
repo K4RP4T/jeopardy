@@ -162,23 +162,25 @@
 			{#if game.winIsVideo}
 				<iframe
 					title="Win"
-					src={embedUrl(game.winUrl)}
+					src={embedUrl(game.winUrl) + '?autoplay=1'}
 					allowfullscreen
+					allow="autoplay"
 					style="width: 54rem; aspect-ratio: 16/9; border: none;"
 				></iframe>
 			{:else}
-				<img src={game.winUrl} alt="Win" style="max-width: 100%;" />
+				<img src={game.winUrl} alt="Win" style="max-width: 100%; max-height: 65vh;" />
 			{/if}
 		{:else if score < 0 && game.lossUrl}
 			{#if game.lossIsVideo}
 				<iframe
 					title="Loss"
-					src={embedUrl(game.lossUrl)}
+					src={embedUrl(game.lossUrl)  + '?autoplay=1'}
 					allowfullscreen
+					allow="autoplay"
 					style="width: 54rem; aspect-ratio: 16/9; border: none;"
 				></iframe>
 			{:else}
-				<img src={game.lossUrl} alt="Loss" style="max-width: 100%;" />
+				<img src={game.lossUrl} alt="Loss" style="max-width: 100%; max-height: 65vh;" />
 			{/if}
 		{/if}
 	{/snippet}
@@ -209,15 +211,16 @@
 				{#if selectedQuestion.qIsVideo}
 					<iframe
 						title="Visualization of the question"
-						src={embedUrl(selectedQuestion.qUrl)}
+						src={embedUrl(selectedQuestion.qUrl) + '?autoplay=1'}
 						allowfullscreen
+						allow="autoplay"
 						style="width: 54rem; aspect-ratio: 16/9; border: none;"
 					></iframe>
 				{:else}
 					<img
 						src={selectedQuestion.qUrl}
 						alt="Visualization of the question"
-						style="max-width: 100%;"
+						style="max-width: 100%; max-height: 65vh;"
 					/>
 				{/if}
 			{/if}
@@ -227,15 +230,16 @@
 				{#if selectedQuestion.aIsVideo}
 					<iframe
 						title="Visualization of the answer"
-						src={embedUrl(selectedQuestion.aUrl)}
+						src={embedUrl(selectedQuestion.aUrl) + '?autoplay=1'}
 						allowfullscreen
+						allow="autoplay"
 						style="width: 54rem; aspect-ratio: 16/9; border: none;"
 					></iframe>
 				{:else}
 					<img
 						src={selectedQuestion.aUrl}
 						alt="Visualization of the answer"
-						style="max-width: 100%;"
+						style="max-width: 100%; max-height: 65vh;"
 					/>
 				{/if}
 			{/if}
