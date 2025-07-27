@@ -1,4 +1,4 @@
-import { type Game } from '$lib/types/game';
+import { type Game } from '$lib/classes/game.svelte';
 
 export default function loadFile(e: Event): Promise<boolean> {
     return new Promise((resolve) => {

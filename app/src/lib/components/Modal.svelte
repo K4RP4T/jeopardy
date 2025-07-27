@@ -20,7 +20,7 @@
 		hide = () => (isHidden = true)
 	}: Props = $props();
 
-	let isClickable: boolean = $state(false);
+	let isClickable = $state<boolean>(false);
 
 	function handleClick(e: MouseEvent) {
 		if (isClickable && !isHidden && !(e.target as HTMLElement).closest('.modal')) {

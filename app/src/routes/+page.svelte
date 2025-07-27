@@ -4,7 +4,7 @@
 	import jeopardyLogo from '$lib/assets/jeopardy-logo.png';
 
 	let fileInput = $state<HTMLInputElement | null>(null);
-	let isGameStarted = $state(false);
+	let isGameStarted = $state<boolean>(false);
 
 	function selectFile() {
 		if (!fileInput) {

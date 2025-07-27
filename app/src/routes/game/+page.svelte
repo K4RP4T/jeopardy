@@ -1,31 +1,12 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import Modal from '$lib/components/Modal.svelte';
-	import type { Game } from '$lib/types/game';
+	import { Game } from '$lib/classes/game.svelte';
 	import playSound from '$lib/utils/playSound';
 
-	type Question = {
-		category: string;
-		solved: number;
-		value: number;
-		q: string;
-		a: string;
-		qUrl: string;
-		aUrl: string;
-		qIsVideo: boolean;
-		aIsVideo: boolean;
-	};
-
-	let game: Game = $state({
-		name: '',
-		columns: [],
-		winUrl: '',
-		lossUrl: '',
-		winIsVideo: false,
-		lossIsVideo: false
-	});
-	let score: number = $state(0);
-	let selectedQuestion: Question = $state({
+	let game = $state<Game>(new Game());
+	let score = $state<number>(0);
+	let selectedQuestion = $state({
 		category: '',
 		solved: 0,
 		value: 0,
@@ -36,10 +17,10 @@
 		qIsVideo: false,
 		aIsVideo: false
 	});
-	let cId: number = $state(-1);
-	let qId: number = $state(-1);
-	let isQuestionModalHidden: boolean = $state(true);
-	let isScoreModalHidden: boolean = $state(true);
+	let cId = $state<number>(-1);
+	let qId = $state<number>(-1);
+	let isQuestionModalHidden = $state<boolean>(true);
+	let isScoreModalHidden = $state<boolean>(true);
 
 	const correctSFX = '/audio/correct.wav';
 	const wrongSFX = '/audio/wrong.wav';

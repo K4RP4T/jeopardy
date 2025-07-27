@@ -1,72 +1,10 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { type Game } from '$lib/types/game';
+	import { Game } from '$lib/classes/game.svelte';
+	import { Category } from '$lib/classes/category.svelte';
 	import loadFile from '$lib/utils/loadFile';
 
-	let game: Game = $state({
-		name: '',
-		columns: [
-			{
-				category: '',
-				questions: [
-					{
-						solved: 0,
-						value: 100,
-						q: '',
-						a: '',
-						qUrl: '',
-						aUrl: '',
-						qIsVideo: false,
-						aIsVideo: false
-					},
-					{
-						solved: 0,
-						value: 200,
-						q: '',
-						a: '',
-						qUrl: '',
-						aUrl: '',
-						qIsVideo: false,
-						aIsVideo: false
-					},
-					{
-						solved: 0,
-						value: 300,
-						q: '',
-						a: '',
-						qUrl: '',
-						aUrl: '',
-						qIsVideo: false,
-						aIsVideo: false
-					},
-					{
-						solved: 0,
-						value: 400,
-						q: '',
-						a: '',
-						qUrl: '',
-						aUrl: '',
-						qIsVideo: false,
-						aIsVideo: false
-					},
-					{
-						solved: 0,
-						value: 500,
-						q: '',
-						a: '',
-						qUrl: '',
-						aUrl: '',
-						qIsVideo: false,
-						aIsVideo: false
-					}
-				]
-			}
-		],
-		winUrl: '',
-		lossUrl: '',
-		winIsVideo: false,
-		lossIsVideo: false
-	});
+	let game = $state<Game>(new Game([new Category()]));
 
 	let fileInput = $state<HTMLInputElement | null>(null);
 
@@ -135,61 +73,7 @@
 						alert('You can only have up to 10 columns.');
 						return;
 					}
-					game.columns.push({
-						category: '',
-						questions: [
-							{
-								solved: 0,
-								value: 100,
-								q: '',
-								a: '',
-								qUrl: '',
-								aUrl: '',
-								qIsVideo: false,
-								aIsVideo: false
-							},
-							{
-								solved: 0,
-								value: 200,
-								q: '',
-								a: '',
-								qUrl: '',
-								aUrl: '',
-								qIsVideo: false,
-								aIsVideo: false
-							},
-							{
-								solved: 0,
-								value: 300,
-								q: '',
-								a: '',
-								qUrl: '',
-								aUrl: '',
-								qIsVideo: false,
-								aIsVideo: false
-							},
-							{
-								solved: 0,
-								value: 400,
-								q: '',
-								a: '',
-								qUrl: '',
-								aUrl: '',
-								qIsVideo: false,
-								aIsVideo: false
-							},
-							{
-								solved: 0,
-								value: 500,
-								q: '',
-								a: '',
-								qUrl: '',
-								aUrl: '',
-								qIsVideo: false,
-								aIsVideo: false
-							}
-						]
-					});
+					game.columns.push(new Category());
 				}}
 				><iconify-icon icon="material-symbols:add-2-rounded" width="1.25rem"></iconify-icon></button
 			>
