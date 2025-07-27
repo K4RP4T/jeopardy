@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import loadFile from '$lib/utils/loadFile';
+	import jeopardyLogo from '$lib/assets/jeopardy-logo.png';
 
 	let fileInput = $state<HTMLInputElement | null>(null);
 	let isGameStarted = $state(false);
@@ -22,7 +23,7 @@
 </script>
 
 <div class="container">
-	<h1>Jeopardy!</h1>
+	<img src={jeopardyLogo} alt="Jeopardy!" />
 	<div class="main-buttons">
 		<a title="Create Game" href="/create">Create Game</a>
 		<button title="Play Game" onclick={() => selectFile()}>Play Game</button>
@@ -49,9 +50,7 @@
 		align-items: center;
 	}
 
-	h1 {
-		font-weight: 700;
-		font-size: 4rem;
+	img {
 		margin-bottom: 4rem;
 	}
 
@@ -59,33 +58,32 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		align-items: center;
+		align-items: stretch;
 		gap: 2rem;
 	}
 
 	a,
 	button {
 		text-decoration: none;
-		font-size: 1.5rem;
+		text-align: center;
+		font-size: 2.5rem;
 		font-weight: 500;
 		padding: 1rem 2rem;
-		border: 0.2rem solid var(--text);
-		border-radius: 1rem;
+		border: none;
+		border-radius: 0.5rem;
 		color: var(--text);
-		background-color: var(--background);
+		background-image: radial-gradient(var(--background-light), var(--background-dark));
 		cursor: pointer;
 		transition:
 			color 0.3s,
-			background-color 0.3s,
-			border-color 0.3s,
 			scale 0.3s;
 	}
 
 	a:hover,
 	button:hover {
 		color: var(--text-hover);
-		background-color: var(--background-hover);
-		border-color: var(--text-hover);
+		background-image: none;
+		background-color: var(--background-light);
 		scale: 1.1;
 	}
 

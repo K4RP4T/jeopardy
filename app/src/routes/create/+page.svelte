@@ -410,11 +410,10 @@
 		font-size: 1.25rem;
 		width: 40rem;
 		padding: 0.5rem;
-		border: 0.2rem solid var(--text);
-		border-right: 0.1rem solid var(--text);
-		border-radius: 1rem 0 0 1rem;
+		border: none;
+		border-radius: 0.5rem 0 0 0.5rem;
 		color: var(--text);
-		background-color: var(--background);
+		background-color: var(--background-dark);
 		resize: vertical;
 		min-height: 1.6rem;
 	}
@@ -436,13 +435,13 @@
 	}
 
 	#win-image-input {
-		border-radius: 1rem 0 0 0;
-		border-bottom: 0.05rem solid var(--text);
+		border: none;
+		border-radius: 0.5rem 0 0 0;
 	}
 
 	#loss-image-input {
-		border-radius: 0 0 0 1rem;
-		border-top: 0.05rem solid var(--text);
+		border: none;
+		border-radius: 0 0 0 0.5rem;
 	}
 
 	#win-image-input,
@@ -452,9 +451,8 @@
 
 	.add-column-button {
 		font-size: 1.25rem;
-		border: 0.2rem solid var(--text);
-		border-left: 0.1rem solid var(--text);
-		border-radius: 0 1rem 1rem 0;
+		border: none;
+		border-radius: 0 0.5rem 0.5rem 0;
 	}
 
 	.game-grid {
@@ -502,57 +500,56 @@
 	.game-input {
 		font-size: 0.75rem;
 		padding: 0.5rem;
-		border: 0.1rem solid var(--text);
-		border-radius: 1rem 0 0 1rem;
+		border: none;
+		border-radius: 0.5rem 0 0 0.5rem;
 		color: var(--text);
-		background-color: var(--background);
+		background-color: var(--background-dark);
 		resize: vertical;
 		min-height: 1.6rem;
 	}
 
 	.category-input {
-		border-right: 0.05rem solid var(--text);
+		border: none;
 	}
 
 	.question-input {
-		border-radius: 1rem 0 0 0;
-		border-bottom: none;
+		border: none;
+		border-radius: 0.5rem 0 0 0;
 	}
 
 	.answer-input {
+		border: none;
 		border-radius: 0;
-		border-top: none;
-		border-bottom: none;
 	}
 
 	.url-input {
 		flex: 1;
+		border: none;
 		border-radius: 0;
-		border-right: 0.05rem solid var(--text);
 		min-height: unset;
 	}
 
 	.answer .url-input {
-		border-radius: 0 0 0 1rem;
+		border-radius: 0 0 0 0.5rem;
 	}
 
 	.url-button {
-		border-left: 0.05rem solid var(--text);
+		border: none;
 		border-radius: 0;
 	}
 
 	.url-button.win {
-		border-radius: 0 1rem 0 0;
-		border-bottom: 0.05rem solid var(--text);
+		border: none;
+		border-radius: 0 0.5rem 0 0;
 	}
 
 	.url-button.loss {
-		border-radius: 0 0 1rem 0;
-		border-top: 0.05rem solid var(--text);
+		border: none;
+		border-radius: 0 0 0.5rem 0;
 	}
 
 	.answer .url-button {
-		border-radius: 0 0 1rem 0;
+		border-radius: 0 0 0.5rem 0;
 	}
 
 	.url-input-container {
@@ -568,23 +565,20 @@
 		justify-content: center;
 		font-size: 0.75rem;
 		padding: 0.5rem;
-		border: 0.1rem solid var(--text);
-		border-left: 0.05rem solid var(--text);
-		border-radius: 0 1rem 1rem 0;
+		border: none;
+		border-radius: 0 0.5rem 0.5rem 0;
 		color: var(--text);
-		background-color: var(--background);
+		background-color: var(--background-dark);
 		cursor: pointer;
 		transition:
 			color 0.3s,
-			background-color 0.3s,
-			border-color 0.3s,
 			scale 0.3s;
 	}
 
 	button:hover {
 		color: var(--text-hover);
-		background-color: var(--background-hover);
-		border-color: var(--text-hover);
+		background-image: none;
+		background-color: var(--background-light);
 		scale: 1.1;
 	}
 
@@ -593,8 +587,7 @@
 		cursor: not-allowed;
 		opacity: 0.5;
 		color: var(--text);
-		background-color: var(--background);
-		border-color: var(--text);
+		background-color: var(--background-dark);
 		scale: 1;
 	}
 
@@ -604,10 +597,14 @@
 		gap: 1rem;
 	}
 
+	.buttons button {
+		background-image: radial-gradient(var(--background-light), var(--background-dark));
+	}
+
 	.save-game-button {
 		font-size: 1.25rem;
-		border: 0.2rem solid var(--text);
-		border-radius: 1rem;
+		border: none;
+		border-radius: 0.5rem;
 		padding: 0.75rem 1.5rem;
 	}
 
@@ -615,21 +612,19 @@
 		text-decoration: none;
 		font-size: 1.25rem;
 		padding: 0.75rem 1.5rem;
-		border: 0.2rem solid var(--text);
-		border-radius: 1rem;
+		border: none;
+		border-radius: 0.5rem;
 		color: var(--text);
-		background-color: var(--background);
+		background-image: radial-gradient(var(--background-light), var(--background-dark));
 		transition:
 			color 0.3s,
-			background-color 0.3s,
-			border-color 0.3s,
 			scale 0.3s;
 	}
 
 	a:hover {
 		color: var(--text-hover);
-		background-color: var(--background-hover);
-		border-color: var(--text-hover);
+		background-image: none;
+		background-color: var(--background-light);
 		scale: 1.1;
 	}
 

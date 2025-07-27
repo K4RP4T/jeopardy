@@ -276,10 +276,10 @@
 		{:else}
 			<button
 				class="modal-button"
-				title="Proceed"
+				title="Continue"
 				onclick={() => {
 					hideQuestionModal();
-				}}>Proceed</button
+				}}>Continue</button
 			>
 		{/if}
 	{/snippet}
@@ -373,14 +373,14 @@
 		align-items: center;
 		justify-content: center;
 		text-align: center;
-		font-size: 1.5rem;
+		font-size: 2rem;
 		font-weight: 500;
 		padding: 0.25rem;
 		height: calc(2rem * var(--columns));
-		border: 0.2rem solid var(--text);
-		border-radius: 1rem;
+		border: none;
+		border-radius: 0.5rem;
 		color: var(--text);
-		background-color: var(--background);
+		background-image: radial-gradient(var(--background-light), var(--background-dark));
 		overflow: hidden;
 		overflow-wrap: anywhere;
 	}
@@ -390,25 +390,23 @@
 		flex-direction: row;
 		align-items: center;
 		justify-content: center;
-		font-size: 1.5rem;
+		font-size: 2rem;
 		font-weight: 500;
-		padding: 0.25rem;
-		border: 0.2rem solid var(--text);
-		border-radius: 1rem;
+		padding: 1rem 0rem;
+		border: none;
+		border-radius: 0.5rem;
 		color: var(--text);
-		background-color: var(--background);
+		background-color: var(--background-dark);
 		cursor: pointer;
 		transition:
 			color 0.3s,
-			background-color 0.3s,
-			border-color 0.3s,
 			scale 0.3s;
 	}
 
 	button:hover {
 		color: var(--text);
-		background-color: var(--background-hover);
-		border-color: var(--text);
+		background-image: none;
+		background-color: var(--background-light);
 		scale: 1.05;
 	}
 
@@ -417,8 +415,7 @@
 		cursor: default;
 		opacity: 0.5;
 		color: var(--text);
-		background-color: var(--background);
-		border-color: var(--text);
+		background-color: var(--background-dark);
 		scale: 1;
 	}
 
@@ -427,80 +424,69 @@
 	}
 
 	.modal-button.correct {
-		border-color: var(--win);
 		color: var(--win);
 		background-color: var(--win-bg);
 	}
 
 	.modal-button.wrong {
-		border-color: var(--lose);
 		color: var(--lose);
 		background-color: var(--lose-bg);
 	}
 
 	.modal-button:hover {
 		color: var(--text-hover);
-		background-color: var(--background-hover);
-		border-color: var(--text-hover);
+		background-color: var(--background-light);
 		scale: 1.1;
 	}
 
 	.modal-button.correct:hover,
 	.modal-button.wrong:hover {
 		color: var(--text);
-		background-color: var(--background);
-		border-color: var(--text);
+		background-color: var(--background-light);
 	}
 
 	.question-button-0 {
-		border-color: var(--blue);
 		color: var(--blue);
 		background-color: var(--blue-bg);
 	}
 
 	.question-button-1 {
-		border-color: var(--green);
 		color: var(--green);
 		background-color: var(--green-bg);
 	}
 
 	.question-button-2 {
-		border-color: var(--yellow);
 		color: var(--yellow);
 		background-color: var(--yellow-bg);
 	}
 
 	.question-button-3 {
-		border-color: var(--orange);
 		color: var(--orange);
 		background-color: var(--orange-bg);
 	}
 
 	.question-button-4 {
-		border-color: var(--red);
 		color: var(--red);
 		background-color: var(--red-bg);
 	}
 
 	a {
 		text-decoration: none;
-		font-size: 1.25rem;
+		font-size: 2rem;
 		padding: 0.75rem 1.5rem;
-		border: 0.2rem solid var(--text);
-		border-radius: 1rem;
+		border: none;
+		border-radius: 0.5rem;
 		color: var(--text);
-		background-color: var(--background);
+		background-image: radial-gradient(var(--background-light), var(--background-dark));
 		transition:
 			color 0.3s,
-			background-color 0.3s,
-			border-color 0.3s,
 			scale 0.3s;
 	}
 
 	a:hover {
 		color: var(--text-hover);
-		background-color: var(--background-hover);
-		border-color: var(--text-hover);
+		background-image: none;
+		background-color: var(--background-light);
 		scale: 1.1;
 	}
 </style>

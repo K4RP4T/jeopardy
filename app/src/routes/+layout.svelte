@@ -29,11 +29,12 @@
 
 <style>
 	:root {
-		--body: #3a3a6a;
-		--text: #ffffe0;
-		--text-hover: #ffffa0;
-		--background: #2a2a4a;
-		--background-hover: #1a1a2a;
+		--body-light: #122ea1;
+		--body-dark: #061347;
+		--text: #f5faff;
+		--text-hover: #cce6ff;
+		--background-light: #0d1c59;
+		--background-dark: #131b39;
 
 		--blue: #008064;
 		--blue-bg: #ccfff4;
@@ -64,7 +65,7 @@
 		font-style: normal;
 		font-size: 24px;
 		color: var(--text);
-		background-color: var(--body);
+		background-image: radial-gradient(circle, var(--body-light), var(--body-dark));
 	}
 
 	:global(iconify-icon) {
@@ -87,12 +88,12 @@
 	}
 
 	:global(::-webkit-scrollbar-track) {
-		background-color: var(--background-hover);
+		background-color: var(--background-light);
 		border-radius: 0;
 	}
 
 	:global(::-webkit-scrollbar-corner) {
-		background-color: var(--background-hover);
+		background-color: var(--background-light);
 		border-radius: 0;
 	}
 

@@ -73,7 +73,7 @@
 		right: 0;
 		width: 100%;
 		height: 100%;
-		background: rgba(0, 0, 0, 0.6);
+		background: rgba(0, 0, 0, 0.75);
 		backdrop-filter: blur(2px);
 		z-index: 99;
 	}
@@ -86,12 +86,10 @@
 		top: 50%;
 		left: 50%;
 		transform: translate(-50%, -50%);
-		border-width: 0.2rem;
-		border-style: solid;
-		border-radius: 1rem;
-		border-color: var(--color, var(--text));
+		border: none;
+		border-radius: 0.5rem;
 		color: var(--text);
-		background-color: var(--background-hover);
+		background-color: var(--background-light);
 		min-height: 30vh;
 		max-height: 90vh;
 		height: fit-content;
@@ -99,10 +97,7 @@
 		max-width: 90vw;
 		width: fit-content;
 		z-index: 100;
-		transition:
-			border-color 0.3s,
-			color 0.3s,
-			background-color 0.3s;
+		transition: color 0.3s;
 	}
 
 	.modal div {
@@ -123,18 +118,12 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-		background-color: var(--color-bg, var(--background));
-		border-bottom-width: 0.2rem;
-		border-bottom-style: solid;
-		border-bottom-color: var(--color, var(--text));
-		border-top-left-radius: 0.8rem;
-		border-top-right-radius: 0.8rem;
+		background-color: var(--color-bg, var(--background-light));
+		border: none;
+		border-radius: 0.5rem 0.5rem 0 0;
 		padding: 1rem;
 		overflow: hidden;
 		overflow-wrap: anywhere;
-		transition:
-			border-color 0.3s,
-			background-color 0.3s;
 	}
 
 	.modal-caption {
@@ -172,7 +161,7 @@
 		align-items: center;
 		justify-content: center;
 		border: none;
-		border-radius: 1rem;
+		border-radius: 0.5rem;
 		color: var(--color, var(--text));
 		background-color: transparent;
 		cursor: pointer;
@@ -182,7 +171,7 @@
 	}
 
 	.modal-cancel:hover {
-		color: var(--background-hover, var(--text-hover));
+		color: var(--background-dark, var(--text-hover));
 		scale: 1.1;
 	}
 </style>
