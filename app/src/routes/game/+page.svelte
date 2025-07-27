@@ -48,16 +48,18 @@
 
 	const valueToColor = (value: number): string => {
 		switch (value) {
-			case 100:
-				return 'blue';
 			case 200:
-				return 'green';
-			case 300:
-				return 'yellow';
+				return 'blue';
 			case 400:
+				return 'green';
+			case 600:
+				return 'yellow';
+			case 800:
 				return 'orange';
-			default:
+			case 1000:
 				return 'red';
+			default:
+				return '';
 		}
 	};
 
@@ -133,8 +135,8 @@
 <Modal
 	bind:isHidden={isScoreModalHidden}
 	hide={() => endGame()}
-	--color={`var(--${score < 0 ? 'lose' : score > 0 ? 'win' : 'text'})`}
-	--color-bg={`var(--${score < 0 ? 'lose-bg' : score > 0 ? 'win-bg' : 'background'})`}
+	--color={`var(--${score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})`}
+	--color-bg={`var(--${score < 0 ? 'loss-bg' : score > 0 ? 'win-bg' : 'background'})`}
 >
 	{#snippet icon()}
 		<span>
@@ -152,10 +154,10 @@
 		<span>{game.name}</span>
 	{/snippet}
 	{#snippet content()}
-		<span style="font-weight: 700; color: var(--{score < 0 ? 'lose' : score > 0 ? 'win' : 'text'})"
+		<span style="font-weight: 700; color: var(--{score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})"
 			>{score < 0 ? 'YOU LOSE!' : score > 0 ? 'YOU WIN!' : 'TIE...?'}</span
 		>
-		<span style="font-weight: 700; color: var(--{score < 0 ? 'lose' : score > 0 ? 'win' : 'text'})"
+		<span style="font-weight: 700; color: var(--{score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})"
 			>${score}</span
 		>
 		{#if score > 0 && game.winUrl}
@@ -192,8 +194,8 @@
 <Modal
 	bind:isHidden={isQuestionModalHidden}
 	hide={hideQuestionModal}
-	--color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'lose'})`}
-	--color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'lose'}-bg)`}
+	--color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
+	--color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
 >
 	{#snippet icon()}
 		<span>
@@ -320,7 +322,11 @@
 			</div>
 		{/each}
 	</div>
-	<h1 style="color: var(--{score < 0 ? 'lose' : score > 0 ? 'win' : 'text'})">${score}</h1>
+	<h1 style="color: var(--{score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})">
+		{score.toString()[0] === '-'
+			? score.toString()[0] + '$' + score.toString().slice(1)
+			: '$' + score}
+	</h1>
 	<a title="Main Menu" href="/">Main Menu</a>
 </div>
 
@@ -404,12 +410,12 @@
 		cursor: pointer;
 		transition:
 			color 0.3s,
+			background-color 0.3s,
 			scale 0.3s;
 	}
 
 	button:hover {
 		color: var(--text);
-		background-image: none;
 		background-color: var(--background-light);
 		scale: 1.05;
 	}
@@ -424,7 +430,26 @@
 	}
 
 	.modal-button {
-		padding: 0.5rem;
+		flex: 1;
+		border-radius: 0rem;
+		padding: 1rem 0rem;
+		transition:
+			color 0.3s,
+			background-color 0.3s;
+	}
+
+	.modal-button:hover {
+		color: var(--text-hover);
+		background-color: var(--background-light);
+		scale: 1;
+	}
+
+	.modal-button:first-child {
+		border-bottom-left-radius: 0.5rem;
+	}
+
+	.modal-button:last-child {
+		border-bottom-right-radius: 0.5rem;
 	}
 
 	.modal-button.correct {
@@ -432,21 +457,19 @@
 		background-color: var(--win-bg);
 	}
 
+	.modal-button.correct:hover {
+		color: var(--win-hover);
+		background-color: var(--win-bg-hover);
+	}
+
 	.modal-button.wrong {
-		color: var(--lose);
-		background-color: var(--lose-bg);
+		color: var(--loss);
+		background-color: var(--loss-bg);
 	}
 
-	.modal-button:hover {
-		color: var(--text-hover);
-		background-color: var(--background-light);
-		scale: 1.1;
-	}
-
-	.modal-button.correct:hover,
 	.modal-button.wrong:hover {
-		color: var(--text);
-		background-color: var(--background-light);
+		color: var(--loss-hover);
+		background-color: var(--loss-bg-hover);
 	}
 
 	.question-button-0 {
@@ -454,9 +477,19 @@
 		background-color: var(--blue-bg);
 	}
 
+	.question-button-0:hover {
+		color: var(--blue-hover);
+		background-color: var(--blue-bg-hover);
+	}
+
 	.question-button-1 {
 		color: var(--green);
 		background-color: var(--green-bg);
+	}
+
+	.question-button-1:hover {
+		color: var(--green-hover);
+		background-color: var(--green-bg-hover);
 	}
 
 	.question-button-2 {
@@ -464,14 +497,29 @@
 		background-color: var(--yellow-bg);
 	}
 
+	.question-button-2:hover {
+		color: var(--yellow-hover);
+		background-color: var(--yellow-bg-hover);
+	}
+
 	.question-button-3 {
 		color: var(--orange);
 		background-color: var(--orange-bg);
 	}
 
+	.question-button-3:hover {
+		color: var(--orange-hover);
+		background-color: var(--orange-bg-hover);
+	}
+
 	.question-button-4 {
 		color: var(--red);
 		background-color: var(--red-bg);
+	}
+
+	.question-button-4:hover {
+		color: var(--red-hover);
+		background-color: var(--red-bg-hover);
 	}
 
 	a {

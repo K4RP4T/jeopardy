@@ -37,20 +37,39 @@
 		--background-dark: #131b39;
 
 		--blue: #008064;
+		--blue-hover: #009978;
 		--blue-bg: #ccfff4;
+		--blue-bg-hover: #e6fff9;
+
 		--green: #428000;
+		--green-hover: #4f9900;
 		--green-bg: #e6ffcc;
+		--green-bg-hover: #f3ffe6;
+
 		--yellow: #808000;
+		--yellow-hover: #999900;
 		--yellow-bg: #ffffcc;
+		--yellow-bg-hover: #ffffe6;
+
 		--orange: #804200;
+		--orange-hover: #994f00;
 		--orange-bg: #ffe6cc;
+		--orange-bg-hover: #fff3e6;
+
 		--red: #800000;
-		--red-bg: #ffcccc;
+		--red-hover: #990000;
+		--red-bg: #fccfcf;
+		--red-bg-hover: #fde7e7;
 
 		--win: #00cc00;
+		--win-hover: #00e600;
 		--win-bg: #ccffcc;
-		--lose: #cc0000;
-		--lose-bg: #ffcccc;
+		--win-bg-hover: #e6ffe6;
+
+		--loss: #cc0000;
+		--loss-hover: #e60000;
+		--loss-bg: #ffcccc;
+		--loss-bg-hover: #ffe6e6;
 	}
 
 	:global(*) {

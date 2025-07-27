@@ -142,7 +142,7 @@
 		justify-content: flex-start;
 		text-align: center;
 		height: 100%;
-		padding: 1rem 1rem 0;
+		padding: 1rem;
 		gap: 1rem;
 		color: var(--text);
 		overflow: auto;
@@ -151,8 +151,7 @@
 
 	.modal-footer {
 		flex-direction: row;
-		justify-content: space-evenly;
-		padding: 1rem;
+		justify-content: center;
 	}
 
 	.modal-cancel {
