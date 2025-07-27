@@ -156,7 +156,7 @@
 			>{score < 0 ? 'YOU LOSE!' : score > 0 ? 'YOU WIN!' : 'TIE...?'}</span
 		>
 		<span style="font-weight: 700; color: var(--{score < 0 ? 'lose' : score > 0 ? 'win' : 'text'})"
-			>{score} / {game.columns.length * 1500}</span
+			>${score}</span
 		>
 		{#if score > 0 && game.winUrl}
 			{#if game.winIsVideo}
@@ -174,7 +174,7 @@
 			{#if game.lossIsVideo}
 				<iframe
 					title="Loss"
-					src={embedUrl(game.lossUrl)  + '?autoplay=1'}
+					src={embedUrl(game.lossUrl) + '?autoplay=1'}
 					allowfullscreen
 					allow="autoplay"
 					style="width: 54rem; aspect-ratio: 16/9; border: none;"
@@ -185,7 +185,7 @@
 		{/if}
 	{/snippet}
 	{#snippet footer()}
-		<button class="modal-button" title="End Game" onclick={() => endGame()}>End Game</button>
+		<button class="modal-button" title="Main Menu" onclick={() => endGame()}>Main Menu</button>
 	{/snippet}
 </Modal>
 
@@ -198,7 +198,7 @@
 	{#snippet icon()}
 		<span>
 			{selectedQuestion.solved === -1 ? '-' : selectedQuestion.solved === 1 ? '+' : ''}
-			{selectedQuestion.value}
+			${selectedQuestion.value}
 		</span>
 	{/snippet}
 	{#snippet header()}
@@ -313,14 +313,14 @@
 								cId = cIndex;
 								qId = qIndex;
 								isQuestionModalHidden = false;
-							}}>{question.value}</button
+							}}>${question.value}</button
 						>
 					{/each}
 				</div>
 			</div>
 		{/each}
 	</div>
-	<h1 style="color: var(--{score < 0 ? 'lose' : score > 0 ? 'win' : 'text'})">Score: {score}</h1>
+	<h1 style="color: var(--{score < 0 ? 'lose' : score > 0 ? 'win' : 'text'})">${score}</h1>
 	<a title="Main Menu" href="/">Main Menu</a>
 </div>
 
@@ -383,6 +383,10 @@
 		background-image: radial-gradient(var(--background-light), var(--background-dark));
 		overflow: hidden;
 		overflow-wrap: anywhere;
+	}
+
+	.question-list button {
+		font-weight: 700;
 	}
 
 	button {
