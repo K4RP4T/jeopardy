@@ -1,74 +1,112 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { type Game } from '$lib/types/game';
+	import { Game } from '$lib/classes/game.svelte';
+	import Modal from '$lib/components/Modal.svelte';
 	import loadFile from '$lib/utils/loadFile';
+	import valueToColor from '$lib/utils/valueToColor';
 
-	let game: Game = $state({
-		name: '',
-		columns: [
+	const categoryTemplate = {
+		category: '',
+		questions: [
 			{
-				category: '',
-				questions: [
-					{
-						solved: 0,
-						value: 100,
-						q: '',
-						a: '',
-						qUrl: '',
-						aUrl: '',
-						qIsVideo: false,
-						aIsVideo: false
-					},
-					{
-						solved: 0,
-						value: 200,
-						q: '',
-						a: '',
-						qUrl: '',
-						aUrl: '',
-						qIsVideo: false,
-						aIsVideo: false
-					},
-					{
-						solved: 0,
-						value: 300,
-						q: '',
-						a: '',
-						qUrl: '',
-						aUrl: '',
-						qIsVideo: false,
-						aIsVideo: false
-					},
-					{
-						solved: 0,
-						value: 400,
-						q: '',
-						a: '',
-						qUrl: '',
-						aUrl: '',
-						qIsVideo: false,
-						aIsVideo: false
-					},
-					{
-						solved: 0,
-						value: 500,
-						q: '',
-						a: '',
-						qUrl: '',
-						aUrl: '',
-						qIsVideo: false,
-						aIsVideo: false
-					}
-				]
+				solved: 0,
+				value: 200,
+				q: '',
+				a: '',
+				qUrl: '',
+				aUrl: '',
+				qIsVideo: false,
+				aIsVideo: false
+			},
+			{
+				solved: 0,
+				value: 400,
+				q: '',
+				a: '',
+				qUrl: '',
+				aUrl: '',
+				qIsVideo: false,
+				aIsVideo: false
+			},
+			{
+				solved: 0,
+				value: 600,
+				q: '',
+				a: '',
+				qUrl: '',
+				aUrl: '',
+				qIsVideo: false,
+				aIsVideo: false
+			},
+			{
+				solved: 0,
+				value: 800,
+				q: '',
+				a: '',
+				qUrl: '',
+				aUrl: '',
+				qIsVideo: false,
+				aIsVideo: false
+			},
+			{
+				solved: 0,
+				value: 1000,
+				q: '',
+				a: '',
+				qUrl: '',
+				aUrl: '',
+				qIsVideo: false,
+				aIsVideo: false
 			}
-		],
+		]
+	};
+
+	let game = $state<Game>({
+		name: '',
+		columns: [categoryTemplate],
 		winUrl: '',
+		tieUrl: '',
 		lossUrl: '',
 		winIsVideo: false,
+		tieIsVideo: false,
 		lossIsVideo: false
 	});
 
+	interface SelectedQuestion {
+		category: string;
+		value: number;
+		cId: number;
+		qId: number;
+	}
+
+	let selectedQuestion = $state<SelectedQuestion>({
+		category: '',
+		value: 0,
+		cId: 0,
+		qId: 0
+	});
+
+	const options = [
+		{ id: 0, value: 200 },
+		{ id: 1, value: 400 },
+		{ id: 2, value: 600 },
+		{ id: 3, value: 800 },
+		{ id: 4, value: 1000 }
+	];
+	let selectedId = $state<number>(-1);
+
+	let isQuestionModalHidden = $state<boolean>(true);
 	let fileInput = $state<HTMLInputElement | null>(null);
+
+	function hideQuestionModal() {
+		isQuestionModalHidden = true;
+		selectedQuestion = {
+			category: '',
+			value: 0,
+			cId: 0,
+			qId: 0
+		};
+	}
 
 	function selectFile() {
 		if (!fileInput) {
@@ -113,149 +151,186 @@
 	}
 </script>
 
-<div class="container">
-	<div class="header-container">
-		<div class="game-header">
+<Modal
+	bind:isHidden={isQuestionModalHidden}
+	hide={hideQuestionModal}
+	--header-color={`var(--${valueToColor(selectedQuestion.value)})`}
+	--header-color-bg={`var(--${valueToColor(selectedQuestion.value)}-bg)`}
+	--modal-color-bg="var(--body-light)"
+>
+	{#snippet icon()}
+		<select
+			id="question-value-select"
+			class="question-button-{selectedId}"
+			bind:value={selectedId}
+			onchange={() => {
+				const current = game.columns[selectedQuestion.cId].questions[selectedQuestion.qId];
+				const target = game.columns[selectedQuestion.cId].questions[selectedId];
+				game.columns[selectedQuestion.cId].questions[selectedQuestion.qId] = {
+					...target,
+					value: current.value
+				};
+				game.columns[selectedQuestion.cId].questions[selectedId] = {
+					...current,
+					value: target.value
+				};
+
+				selectedQuestion.value = target.value;
+				selectedQuestion.qId = selectedId;
+			}}
+		>
+			{#each options as option}
+				<option class="question-button-{option.id}" value={option.id}>${option.value}</option>
+			{/each}
+		</select>
+	{/snippet}
+	{#snippet header()}
+		<span>{selectedQuestion.category}</span>
+	{/snippet}
+	{#snippet content()}
+		<div class="question">
 			<textarea
-				id="name-input"
-				title="Game Name"
+				id="question-input"
+				class="game-input question-input"
+				title="Question"
 				autocomplete="off"
-				maxlength="60"
-				rows="1"
-				placeholder="Game Name"
-				bind:value={game.name}
+				placeholder="Question"
+				bind:value={game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].q}
 			></textarea>
-			<button
-				class="add-column-button"
-				title="Add Column"
-				aria-label="Add Column"
-				disabled={game.columns.length >= 10}
-				onclick={() => {
-					if (game.columns.length >= 10) {
-						alert('You can only have up to 10 columns.');
-						return;
-					}
-					game.columns.push({
-						category: '',
-						questions: [
-							{
-								solved: 0,
-								value: 100,
-								q: '',
-								a: '',
-								qUrl: '',
-								aUrl: '',
-								qIsVideo: false,
-								aIsVideo: false
-							},
-							{
-								solved: 0,
-								value: 200,
-								q: '',
-								a: '',
-								qUrl: '',
-								aUrl: '',
-								qIsVideo: false,
-								aIsVideo: false
-							},
-							{
-								solved: 0,
-								value: 300,
-								q: '',
-								a: '',
-								qUrl: '',
-								aUrl: '',
-								qIsVideo: false,
-								aIsVideo: false
-							},
-							{
-								solved: 0,
-								value: 400,
-								q: '',
-								a: '',
-								qUrl: '',
-								aUrl: '',
-								qIsVideo: false,
-								aIsVideo: false
-							},
-							{
-								solved: 0,
-								value: 500,
-								q: '',
-								a: '',
-								qUrl: '',
-								aUrl: '',
-								qIsVideo: false,
-								aIsVideo: false
-							}
-						]
-					});
-				}}
-				><iconify-icon icon="material-symbols:add-2-rounded" width="1.25rem"></iconify-icon></button
-			>
-		</div>
-		<div class="images-header">
 			<div class="url-input-container">
 				<input
-					id="win-image-input"
+					id="question-image-input"
 					class="game-input url-input"
-					title="Win {game.winIsVideo ? 'YT Video' : 'Image'} URL"
+					title="Question {game.columns[selectedQuestion.cId].questions[selectedQuestion.qId]
+						.qIsVideo
+						? 'YT Video'
+						: 'Image'} URL"
 					type="text"
 					autocomplete="off"
-					placeholder="Win {game.winIsVideo ? 'YT Video' : 'Image'} URL"
-					bind:value={game.winUrl}
+					placeholder="Question {game.columns[selectedQuestion.cId].questions[selectedQuestion.qId]
+						.qIsVideo
+						? 'YT Video'
+						: 'Image'} URL"
+					bind:value={game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].qUrl}
 				/>
 				<button
-					class="url-button win"
+					class="url-button"
 					title="Toggle Media Type"
 					aria-label="Toggle Media Type"
 					onclick={() => {
-						game.winIsVideo = !game.winIsVideo;
+						game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].qIsVideo =
+							!game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].qIsVideo;
 					}}
 					><iconify-icon
-						icon="material-symbols:{game.winIsVideo ? 'videocam' : 'imagesmode'}-rounded"
-						width="1.25rem"
-					></iconify-icon>
-				</button>
-			</div>
-			<div class="url-input-container">
-				<input
-					id="loss-image-input"
-					class="game-input url-input"
-					title="Loss {game.lossIsVideo ? 'YT Video' : 'Image'} URL"
-					type="text"
-					autocomplete="off"
-					placeholder="Loss {game.lossIsVideo ? 'YT Video' : 'Image'} URL"
-					bind:value={game.lossUrl}
-				/>
-				<button
-					class="url-button loss"
-					title="Toggle Media Type"
-					aria-label="Toggle Media Type"
-					onclick={() => {
-						game.lossIsVideo = !game.lossIsVideo;
-					}}
-					><iconify-icon
-						icon="material-symbols:{game.lossIsVideo ? 'videocam' : 'imagesmode'}-rounded"
-						width="1.25rem"
+						icon="material-symbols:{game.columns[selectedQuestion.cId].questions[
+							selectedQuestion.qId
+						].qIsVideo
+							? 'videocam'
+							: 'imagesmode'}-rounded"
+						width="1.5rem"
 					></iconify-icon>
 				</button>
 			</div>
 		</div>
+		<div class="answer">
+			<textarea
+				id="answer-input"
+				class="game-input answer-input"
+				title="Answer"
+				autocomplete="off"
+				placeholder="Answer"
+				bind:value={game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].a}
+			></textarea>
+			<div class="url-input-container">
+				<input
+					id="answer-image-input"
+					class="game-input url-input"
+					title="Answer {game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].aIsVideo
+						? 'YT Video'
+						: 'Image'} URL"
+					type="text"
+					autocomplete="off"
+					placeholder="Answer {game.columns[selectedQuestion.cId].questions[selectedQuestion.qId]
+						.aIsVideo
+						? 'YT Video'
+						: 'Image'} URL"
+					bind:value={game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].aUrl}
+				/>
+				<button
+					class="url-button"
+					title="Toggle Media Type"
+					aria-label="Toggle Media Type"
+					onclick={() => {
+						game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].aIsVideo =
+							!game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].aIsVideo;
+					}}
+					><iconify-icon
+						icon="material-symbols:{game.columns[selectedQuestion.cId].questions[
+							selectedQuestion.qId
+						].aIsVideo
+							? 'videocam'
+							: 'imagesmode'}-rounded"
+						width="1.5rem"
+					></iconify-icon>
+				</button>
+			</div>
+		</div>
+	{/snippet}
+	{#snippet footer()}
+		<button
+			class="modal-button"
+			title="Done"
+			onclick={() => {
+				hideQuestionModal();
+			}}>Done</button
+		>
+	{/snippet}
+</Modal>
+
+<div class="container">
+	<div class="game-header">
+		<input
+			id="name-input"
+			class="game-input"
+			title="Game Name"
+			autocomplete="off"
+			maxlength="60"
+			placeholder="Game Name"
+			bind:value={game.name}
+		/>
+		<button
+			class="add-column-button"
+			title="Add Column"
+			aria-label="Add Column"
+			disabled={game.columns.length >= 8}
+			onclick={() => {
+				if (game.columns.length >= 8) {
+					alert('You can only have up to 8 columns.');
+					return;
+				}
+				game.columns.push(categoryTemplate);
+			}}><iconify-icon icon="material-symbols:add-2-rounded" width="1.5rem"></iconify-icon></button
+		>
 	</div>
-	<div class="game-grid">
+	<div class="game-grid" style="--columns: {game.columns.length}">
 		{#each game.columns as column, cIndex (cIndex)}
 			<div class="game-column">
-				<div class="column-header">
-					<textarea
-						id="category-input-{cIndex}"
-						class="game-input category-input"
-						title="Category"
-						autocomplete="off"
-						maxlength="60"
-						placeholder="Category"
-						bind:value={column.category}
-					></textarea>
+				<div class="column-buttons">
+					<button
+						class="left-column-button"
+						title="Move Column Left"
+						aria-label="Move Column Left"
+						disabled={cIndex === 0}
+						onclick={() => {
+							if (cIndex === 0) {
+								alert('You cannot move the first column left.');
+								return;
+							}
+							game.columns.splice(cIndex - 1, 2, game.columns[cIndex], game.columns[cIndex - 1]);
+						}}
+						><iconify-icon icon="material-symbols:arrow-left-alt-rounded" width="1.5rem"
+						></iconify-icon>
+					</button>
 					<button
 						class="delete-column-button"
 						title="Delete Column"
@@ -268,95 +343,129 @@
 							}
 							game.columns.splice(cIndex, 1);
 						}}
-						><iconify-icon icon="material-symbols:close-rounded" width="1.25rem"></iconify-icon>
+						><iconify-icon icon="material-symbols:close-rounded" width="1.5rem"></iconify-icon>
+					</button>
+					<button
+						class="right-column-button"
+						title="Move Column Right"
+						aria-label="Move Column Right"
+						disabled={cIndex === game.columns.length - 1}
+						onclick={() => {
+							if (cIndex === game.columns.length - 1) {
+								alert('You cannot move the last column right.');
+								return;
+							}
+							game.columns.splice(cIndex, 2, game.columns[cIndex + 1], game.columns[cIndex]);
+						}}
+						><iconify-icon icon="material-symbols:arrow-right-alt-rounded" width="1.5rem"
+						></iconify-icon>
 					</button>
 				</div>
-				<div class="item-list">
+				<div class="column-header">
+					<textarea
+						id="category-input-{cIndex}"
+						class="game-input category-input"
+						title="Category"
+						autocomplete="off"
+						maxlength="60"
+						placeholder="Category"
+						bind:value={column.category}
+					></textarea>
+				</div>
+				<div class="question-list">
 					{#each column.questions as question, qIndex (qIndex)}
-						<div class="item-section">
-							<div class="question">
-								<textarea
-									id="question-input-{cIndex}-{qIndex}"
-									class="game-input question-input"
-									title="{question.value} Question"
-									autocomplete="off"
-									placeholder="{question.value} Question"
-									bind:value={question.q}
-								></textarea>
-								<div class="url-input-container">
-									<input
-										id="question-image-input-{cIndex}-{qIndex}"
-										class="game-input url-input"
-										title="{question.value} Question {question.qIsVideo ? 'YT Video' : 'Image'} URL"
-										type="text"
-										autocomplete="off"
-										placeholder="{question.value} Question {question.qIsVideo
-											? 'YT Video'
-											: 'Image'} URL"
-										bind:value={question.qUrl}
-									/>
-									<button
-										class="url-button"
-										title="Toggle Media Type"
-										aria-label="Toggle Media Type"
-										onclick={() => {
-											question.qIsVideo = !question.qIsVideo;
-										}}
-										><iconify-icon
-											icon="material-symbols:{question.qIsVideo
-												? 'videocam'
-												: 'imagesmode'}-rounded"
-											width="1.25rem"
-										></iconify-icon>
-									</button>
-								</div>
-							</div>
-							<div class="answer">
-								<textarea
-									id="answer-input-{cIndex}-{qIndex}"
-									class="game-input answer-input"
-									title="{question.value} Answer"
-									autocomplete="off"
-									placeholder="{question.value} Answer"
-									bind:value={question.a}
-								></textarea>
-								<div class="url-input-container">
-									<input
-										id="answer-image-input-{cIndex}-{qIndex}"
-										class="game-input url-input"
-										title="{question.value} Answer {question.aIsVideo ? 'YT Video' : 'Image'} URL"
-										type="text"
-										autocomplete="off"
-										placeholder="{question.value} Answer {question.aIsVideo
-											? 'YT Video'
-											: 'Image'} URL"
-										bind:value={question.aUrl}
-									/>
-									<button
-										class="url-button"
-										title="Toggle Media Type"
-										aria-label="Toggle Media Type"
-										onclick={() => {
-											question.aIsVideo = !question.aIsVideo;
-										}}
-										><iconify-icon
-											icon="material-symbols:{question.aIsVideo
-												? 'videocam'
-												: 'imagesmode'}-rounded"
-											width="1.25rem"
-										></iconify-icon>
-									</button>
-								</div>
-							</div>
-						</div>
+						<button
+							class="question-button-{question.q && question.a ? qIndex : ''}"
+							title={question.value.toString()}
+							onclick={() => {
+								selectedQuestion = {
+									category: column.category,
+									value: question.value,
+									cId: cIndex,
+									qId: qIndex
+								};
+								selectedId = qIndex;
+								isQuestionModalHidden = false;
+							}}>${question.value}</button
+						>
 					{/each}
 				</div>
 			</div>
 		{/each}
 	</div>
-	<div class="buttons">
+	<div class="images-header">
+		<div class="url-input-container">
+			<input
+				id="win-image-input"
+				class="game-input url-input"
+				title="Win {game.winIsVideo ? 'YT Video' : 'Image'} URL"
+				type="text"
+				autocomplete="off"
+				placeholder="Win {game.winIsVideo ? 'YT Video' : 'Image'} URL"
+				bind:value={game.winUrl}
+			/>
+			<button
+				class="url-button win"
+				title="Toggle Media Type"
+				aria-label="Toggle Media Type"
+				onclick={() => {
+					game.winIsVideo = !game.winIsVideo;
+				}}
+				><iconify-icon
+					icon="material-symbols:{game.winIsVideo ? 'videocam' : 'imagesmode'}-rounded"
+					width="1.5rem"
+				></iconify-icon>
+			</button>
+		</div>
+		<div class="url-input-container">
+			<input
+				id="tie-image-input"
+				class="game-input url-input"
+				title="Tie {game.tieIsVideo ? 'YT Video' : 'Image'} URL"
+				type="text"
+				autocomplete="off"
+				placeholder="Tie {game.tieIsVideo ? 'YT Video' : 'Image'} URL"
+				bind:value={game.tieUrl}
+			/>
+			<button
+				class="url-button tie"
+				title="Toggle Media Type"
+				aria-label="Toggle Media Type"
+				onclick={() => {
+					game.tieIsVideo = !game.tieIsVideo;
+				}}
+				><iconify-icon
+					icon="material-symbols:{game.tieIsVideo ? 'videocam' : 'imagesmode'}-rounded"
+					width="1.5rem"
+				></iconify-icon>
+			</button>
+		</div>
+		<div class="url-input-container">
+			<input
+				id="loss-image-input"
+				class="game-input url-input"
+				title="Loss {game.lossIsVideo ? 'YT Video' : 'Image'} URL"
+				type="text"
+				autocomplete="off"
+				placeholder="Loss {game.lossIsVideo ? 'YT Video' : 'Image'} URL"
+				bind:value={game.lossUrl}
+			/>
+			<button
+				class="url-button loss"
+				title="Toggle Media Type"
+				aria-label="Toggle Media Type"
+				onclick={() => {
+					game.lossIsVideo = !game.lossIsVideo;
+				}}
+				><iconify-icon
+					icon="material-symbols:{game.lossIsVideo ? 'videocam' : 'imagesmode'}-rounded"
+					width="1.5rem"
+				></iconify-icon>
+			</button>
+		</div>
+	</div>
+	<div class="main-buttons">
 		<button
-			class="save-game-button"
 			title="Save Game"
 			disabled={!game.name || game.columns.length === 0}
 			onclick={() => {
@@ -367,11 +476,9 @@
 				downloadJson();
 			}}
 		>
-			Save Game
+			Save
 		</button>
-		<button class="save-game-button" title="Load Game" onclick={() => selectFile()}
-			>Load Game</button
-		>
+		<button title="Load Game" onclick={() => selectFile()}>Load</button>
 		<input
 			id="load-game-input"
 			type="file"
@@ -396,6 +503,11 @@
 </div>
 
 <style>
+	iconify-icon {
+		width: 1.5rem;
+		height: 1.5rem;
+	}
+
 	.container {
 		display: flex;
 		flex-direction: column;
@@ -406,153 +518,196 @@
 		padding: 2rem 0;
 	}
 
-	#name-input {
-		font-size: 1.25rem;
-		width: 40rem;
-		padding: 0.5rem;
-		border: 0.2rem solid var(--text);
-		border-right: 0.1rem solid var(--text);
-		border-radius: 1rem 0 0 1rem;
-		color: var(--text);
-		background-color: var(--background);
-		resize: vertical;
-		min-height: 1.6rem;
-	}
-
-	.header-container {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-	}
-
 	.game-header {
 		display: flex;
 		flex-direction: row;
+		width: 33%;
 	}
 
-	.images-header {
-		display: flex;
-		flex-direction: column;
-	}
-
-	#win-image-input {
-		border-radius: 1rem 0 0 0;
-		border-bottom: 0.05rem solid var(--text);
-	}
-
-	#loss-image-input {
-		border-radius: 0 0 0 1rem;
-		border-top: 0.05rem solid var(--text);
-	}
-
-	#win-image-input,
-	#loss-image-input {
+	#name-input {
 		flex: 1;
 	}
 
-	.add-column-button {
-		font-size: 1.25rem;
-		border: 0.2rem solid var(--text);
-		border-left: 0.1rem solid var(--text);
-		border-radius: 0 1rem 1rem 0;
+	.add-column-button,
+	.url-button {
+		font-size: 1.5rem;
+		border-radius: 0 0.5rem 0.5rem 0;
+		padding: 0.5rem;
+	}
+
+	.column-buttons {
+		display: flex;
+		flex-direction: row;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.column-buttons button {
+		flex: 1;
+		font-size: 1.5rem;
+		padding: 0.5rem;
+		border-radius: 0;
+	}
+
+	.column-buttons button:hover {
+		z-index: 1;
+	}
+
+	.column-buttons button:first-child {
+		border-radius: 0.5rem 0 0 0.5rem;
+	}
+
+	.column-buttons button:last-child {
+		border-radius: 0 0.5rem 0.5rem 0;
 	}
 
 	.game-grid {
 		display: flex;
 		flex-direction: row;
-		gap: 2rem;
-		margin: auto;
-		padding: 0 4rem;
+		justify-content: center;
+		gap: 1rem;
+		width: 88%;
 	}
 
 	.game-column {
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
-		width: 20rem;
+		width: min(22%, calc(88% / var(--columns)));
 	}
 
 	.column-header {
 		display: flex;
 		flex-direction: row;
+		height: 8.75rem;
 	}
 
 	.column-header .game-input {
 		flex: 1;
 	}
 
-	.item-list {
+	.game-input {
+		font-size: 1.5rem;
+		padding: 0.5rem;
+		border: none;
+		border-radius: 0.5rem 0 0 0.5rem;
+		color: var(--text);
+		background-color: var(--background-dark);
+		resize: none;
+	}
+
+	.category-input {
+		border-radius: 0.5rem;
+	}
+
+	.question-list {
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
 	}
 
-	.item-section {
+	.question-list button {
+		font-weight: 700;
+	}
+
+	.question-list button:hover {
+		scale: 1.05;
+	}
+
+	button {
 		display: flex;
-		flex-direction: column;
+		flex-direction: row;
+		align-items: center;
+		justify-content: center;
+		font-size: 2rem;
+		font-weight: 500;
+		padding: 1rem 0;
+		border: none;
+		border-radius: 0.5rem;
+		color: var(--text);
+		background-color: var(--background-dark);
+		cursor: pointer;
+		transition:
+			color 0.3s,
+			background-color 0.3s,
+			scale 0.3s;
+	}
+
+	button:hover {
+		color: var(--text-hover);
+		background-color: var(--background-light);
+		scale: 1.1;
+	}
+
+	.modal-button {
+		flex: 1;
+		border-radius: 0;
+		padding: 1rem 0;
+		transition:
+			color 0.3s,
+			background-color 0.3s;
+	}
+
+	.modal-button:hover {
+		color: var(--text-hover);
+		background-color: var(--background-light);
+		scale: 1;
+	}
+
+	.modal-button:first-child {
+		border-bottom-left-radius: 0.5rem;
+	}
+
+	.modal-button:last-child {
+		border-bottom-right-radius: 0.5rem;
 	}
 
 	.question,
 	.answer {
 		display: flex;
 		flex-direction: column;
-		gap: 0;
+		width: 100%;
+		border-radius: 0.5rem;
+		background-color: var(--background-dark);
 	}
 
-	.game-input {
-		font-size: 0.75rem;
-		padding: 0.5rem;
-		border: 0.1rem solid var(--text);
-		border-radius: 1rem 0 0 1rem;
-		color: var(--text);
-		background-color: var(--background);
-		resize: vertical;
-		min-height: 1.6rem;
-	}
-
-	.category-input {
-		border-right: 0.05rem solid var(--text);
-	}
-
-	.question-input {
-		border-radius: 1rem 0 0 0;
-		border-bottom: none;
-	}
-
+	.question-input,
 	.answer-input {
-		border-radius: 0;
-		border-top: none;
-		border-bottom: none;
+		border-radius: 0.5rem 0.5rem 0 0;
+		height: 8rem;
+	}
+
+	#question-image-input,
+	#answer-image-input {
+		border-radius: 0 0 0 0.5rem;
+	}
+
+	.question .url-button,
+	.answer .url-button {
+		border-radius: 0 0 0.5rem 0;
+	}
+
+	.images-header {
+		display: flex;
+		flex-direction: column;
+		width: 33%;
 	}
 
 	.url-input {
 		flex: 1;
 		border-radius: 0;
-		border-right: 0.05rem solid var(--text);
-		min-height: unset;
-	}
-
-	.answer .url-input {
-		border-radius: 0 0 0 1rem;
-	}
-
-	.url-button {
-		border-left: 0.05rem solid var(--text);
-		border-radius: 0;
 	}
 
 	.url-button.win {
-		border-radius: 0 1rem 0 0;
-		border-bottom: 0.05rem solid var(--text);
+		border-radius: 0 0.5rem 0 0;
+	}
+
+	.url-button.tie {
+		border-radius: 0;
 	}
 
 	.url-button.loss {
-		border-radius: 0 0 1rem 0;
-		border-top: 0.05rem solid var(--text);
-	}
-
-	.answer .url-button {
-		border-radius: 0 0 1rem 0;
+		border-radius: 0 0 0.5rem 0;
 	}
 
 	.url-input-container {
@@ -561,30 +716,42 @@
 		align-items: stretch;
 	}
 
-	button {
+	#win-image-input {
+		border-radius: 0.5rem 0 0 0;
+	}
+
+	#loss-image-input {
+		border-radius: 0 0 0 0.5rem;
+	}
+
+	.main-buttons {
 		display: flex;
 		flex-direction: row;
-		align-items: center;
-		justify-content: center;
-		font-size: 0.75rem;
-		padding: 0.5rem;
-		border: 0.1rem solid var(--text);
-		border-left: 0.05rem solid var(--text);
-		border-radius: 0 1rem 1rem 0;
+		gap: 1rem;
+		width: 33%;
+	}
+
+	.main-buttons button,
+	.main-buttons a {
+		flex: 1;
+		text-decoration: none;
+		text-align: center;
+		font-size: 1.5rem;
+		padding: 0.75rem 1.5rem;
+		border: none;
+		border-radius: 0.5rem;
 		color: var(--text);
-		background-color: var(--background);
-		cursor: pointer;
+		background-image: radial-gradient(var(--background-light), var(--background-dark));
 		transition:
 			color 0.3s,
-			background-color 0.3s,
-			border-color 0.3s,
 			scale 0.3s;
 	}
 
-	button:hover {
+	.main-buttons button:hover,
+	.main-buttons a:hover {
 		color: var(--text-hover);
-		background-color: var(--background-hover);
-		border-color: var(--text-hover);
+		background-image: none;
+		background-color: var(--background-light);
 		scale: 1.1;
 	}
 
@@ -593,44 +760,94 @@
 		cursor: not-allowed;
 		opacity: 0.5;
 		color: var(--text);
-		background-color: var(--background);
-		border-color: var(--text);
+		background-image: none;
+		background-color: var(--background-dark);
 		scale: 1;
 	}
 
-	.buttons {
-		display: flex;
-		flex-direction: row;
-		gap: 1rem;
+	.question-button-0 {
+		color: var(--blue);
+		background-color: var(--blue-bg);
 	}
 
-	.save-game-button {
-		font-size: 1.25rem;
-		border: 0.2rem solid var(--text);
-		border-radius: 1rem;
-		padding: 0.75rem 1.5rem;
+	.question-button-0:hover {
+		color: var(--blue-hover);
+		background-color: var(--blue-bg-hover);
 	}
 
-	a {
-		text-decoration: none;
-		font-size: 1.25rem;
-		padding: 0.75rem 1.5rem;
-		border: 0.2rem solid var(--text);
-		border-radius: 1rem;
-		color: var(--text);
-		background-color: var(--background);
+	select.question-button-0 {
+		border: 2px solid var(--blue);
+	}
+
+	.question-button-1 {
+		color: var(--green);
+		background-color: var(--green-bg);
+	}
+
+	.question-button-1:hover {
+		color: var(--green-hover);
+		background-color: var(--green-bg-hover);
+	}
+
+	select.question-button-1 {
+		border: 2px solid var(--green);
+	}
+
+	.question-button-2 {
+		color: var(--yellow);
+		background-color: var(--yellow-bg);
+	}
+
+	.question-button-2:hover {
+		color: var(--yellow-hover);
+		background-color: var(--yellow-bg-hover);
+	}
+
+	select.question-button-2 {
+		border: 2px solid var(--yellow);
+	}
+
+	.question-button-3 {
+		color: var(--orange);
+		background-color: var(--orange-bg);
+	}
+
+	.question-button-3:hover {
+		color: var(--orange-hover);
+		background-color: var(--orange-bg-hover);
+	}
+
+	select.question-button-3 {
+		border: 2px solid var(--orange);
+	}
+
+	.question-button-4 {
+		color: var(--red);
+		background-color: var(--red-bg);
+	}
+
+	.question-button-4:hover {
+		color: var(--red-hover);
+		background-color: var(--red-bg-hover);
+	}
+
+	select.question-button-4 {
+		border: 2px solid var(--red);
+	}
+
+	select {
+		border-radius: 0.5rem;
+		padding: 0.5rem;
+		font-size: 1.5rem;
+		font-weight: 700;
 		transition:
 			color 0.3s,
-			background-color 0.3s,
-			border-color 0.3s,
-			scale 0.3s;
+			background-color 0.3s;
 	}
 
-	a:hover {
-		color: var(--text-hover);
-		background-color: var(--background-hover);
-		border-color: var(--text-hover);
-		scale: 1.1;
+	option {
+		font-size: 1.5rem;
+		font-weight: 700;
 	}
 
 	#load-game-input {
