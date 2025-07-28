@@ -7,65 +7,65 @@
 	import loadFile from '$lib/utils/loadFile';
 	import valueToColor from '$lib/utils/valueToColor';
 
+	const categoryTemplate = {
+		category: '',
+		questions: [
+			{
+				solved: 0,
+				value: 200,
+				q: '',
+				a: '',
+				qUrl: '',
+				aUrl: '',
+				qIsVideo: false,
+				aIsVideo: false
+			},
+			{
+				solved: 0,
+				value: 400,
+				q: '',
+				a: '',
+				qUrl: '',
+				aUrl: '',
+				qIsVideo: false,
+				aIsVideo: false
+			},
+			{
+				solved: 0,
+				value: 600,
+				q: '',
+				a: '',
+				qUrl: '',
+				aUrl: '',
+				qIsVideo: false,
+				aIsVideo: false
+			},
+			{
+				solved: 0,
+				value: 800,
+				q: '',
+				a: '',
+				qUrl: '',
+				aUrl: '',
+				qIsVideo: false,
+				aIsVideo: false
+			},
+			{
+				solved: 0,
+				value: 1000,
+				q: '',
+				a: '',
+				qUrl: '',
+				aUrl: '',
+				qIsVideo: false,
+				aIsVideo: false
+			}
+		]
+	};
+
 	let game = $state<Game>({
 		name: '',
-		columns: [
-			{
-				category: '',
-				questions: [
-					{
-						solved: 0,
-						value: 200,
-						q: '',
-						a: '',
-						qUrl: '',
-						aUrl: '',
-						qIsVideo: false,
-						aIsVideo: false
-					},
-					{
-						solved: 0,
-						value: 400,
-						q: '',
-						a: '',
-						qUrl: '',
-						aUrl: '',
-						qIsVideo: false,
-						aIsVideo: false
-					},
-					{
-						solved: 0,
-						value: 600,
-						q: '',
-						a: '',
-						qUrl: '',
-						aUrl: '',
-						qIsVideo: false,
-						aIsVideo: false
-					},
-					{
-						solved: 0,
-						value: 800,
-						q: '',
-						a: '',
-						qUrl: '',
-						aUrl: '',
-						qIsVideo: false,
-						aIsVideo: false
-					},
-					{
-						solved: 0,
-						value: 1000,
-						q: '',
-						a: '',
-						qUrl: '',
-						aUrl: '',
-						qIsVideo: false,
-						aIsVideo: false
-					}
-				]
-			}
-		],
+		columns: [categoryTemplate],
 		winUrl: '',
 		tieUrl: '',
 		lossUrl: '',
@@ -91,7 +91,19 @@
 
 	function hideQuestionModal() {
 		isQuestionModalHidden = true;
-		selectedQuestion = new SelectedQuestion();
+		selectedQuestion = {
+			category: '',
+			solved: 0,
+			value: 0,
+			q: '',
+			a: '',
+			qUrl: '',
+			aUrl: '',
+			qIsVideo: false,
+			aIsVideo: false,
+			cId: 0,
+			qId: 0
+		};
 	}
 
 	function selectFile() {
@@ -190,27 +202,59 @@
 					alert('You can only have up to 8 columns.');
 					return;
 				}
-				game.columns.push(new Category());
+				game.columns.push(categoryTemplate);
 			}}><iconify-icon icon="material-symbols:add-2-rounded" width="1.5rem"></iconify-icon></button
 		>
 	</div>
 	<div class="game-grid" style="--columns: {game.columns.length}">
 		{#each game.columns as column, cIndex (cIndex)}
 			<div class="game-column">
-				<button
-					class="delete-column-button"
-					title="Delete Column"
-					aria-label="Delete Column"
-					disabled={game.columns.length <= 1}
-					onclick={() => {
-						if (game.columns.length <= 1) {
-							alert('You cannot have less than one column.');
-							return;
-						}
-						game.columns.splice(cIndex, 1);
-					}}
-					><iconify-icon icon="material-symbols:close-rounded" width="1.5rem"></iconify-icon>
-				</button>
+				<div class="column-buttons">
+					<button
+						class="left-column-button"
+						title="Move Column Left"
+						aria-label="Move Column Left"
+						disabled={cIndex === 0}
+						onclick={() => {
+							if (cIndex === 0) {
+								alert('You cannot move the first column left.');
+								return;
+							}
+							game.columns.splice(cIndex - 1, 2, game.columns[cIndex], game.columns[cIndex - 1]);
+						}}
+						><iconify-icon icon="material-symbols:arrow-left-alt-rounded" width="1.5rem"
+						></iconify-icon>
+					</button>
+					<button
+						class="delete-column-button"
+						title="Delete Column"
+						aria-label="Delete Column"
+						disabled={game.columns.length <= 1}
+						onclick={() => {
+							if (game.columns.length <= 1) {
+								alert('You cannot have less than one column.');
+								return;
+							}
+							game.columns.splice(cIndex, 1);
+						}}
+						><iconify-icon icon="material-symbols:close-rounded" width="1.5rem"></iconify-icon>
+					</button>
+					<button
+						class="right-column-button"
+						title="Move Column Right"
+						aria-label="Move Column Right"
+						disabled={cIndex === game.columns.length - 1}
+						onclick={() => {
+							if (cIndex === game.columns.length - 1) {
+								alert('You cannot move the last column right.');
+								return;
+							}
+							game.columns.splice(cIndex, 2, game.columns[cIndex + 1], game.columns[cIndex]);
+						}}
+						><iconify-icon icon="material-symbols:arrow-right-alt-rounded" width="1.5rem"
+						></iconify-icon>
+					</button>
+				</div>
 				<div class="column-header">
 					<textarea
 						id="category-input-{cIndex}"
@@ -471,9 +515,26 @@
 		padding: 0.5rem;
 	}
 
-	.delete-column-button {
+	.column-buttons {
+		display: flex;
+		flex-direction: row;
+		justify-content: center;
+		align-items: center;
+	}
+
+	.column-buttons button {
+		flex: 1;
 		font-size: 1.5rem;
 		padding: 0.5rem;
+		border-radius: 0;
+	}
+
+	.column-buttons button:first-child {
+		border-radius: 0.5rem 0 0 0.5rem;
+	}
+
+	.column-buttons button:last-child {
+		border-radius: 0 0.5rem 0.5rem 0;
 	}
 
 	.game-grid {
