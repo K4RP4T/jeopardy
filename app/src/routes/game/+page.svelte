@@ -39,12 +39,16 @@
 	const lossSFX = '/audio/loss.wav';
 
 	const embedUrl = (url: string): string => {
-		const urlObj = new URL(url);
-		if (urlObj.hostname === 'www.youtube.com' || urlObj.hostname === 'youtu.be') {
-			return (
-				'https://www.youtube.com/embed/' +
-				(urlObj.searchParams.get('v') || urlObj.pathname.split('/').pop() || '')
-			);
+		try {
+			const urlObj = new URL(url);
+			if (urlObj.hostname === 'www.youtube.com' || urlObj.hostname === 'youtu.be') {
+				return (
+					'https://www.youtube.com/embed/' +
+					(urlObj.searchParams.get('v') || urlObj.pathname.split('/').pop() || '')
+				);
+			}
+		} catch {
+			return '';
 		}
 		return '';
 	};
@@ -110,8 +114,8 @@
 <Modal
 	bind:isHidden={isScoreModalHidden}
 	hide={() => endGame()}
-	--color={`var(--${score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})`}
-	--color-bg={`var(--${score < 0 ? 'loss-bg' : score > 0 ? 'win-bg' : 'background'})`}
+	--header-color={`var(--${score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})`}
+	--header-color-bg={`var(--${score < 0 ? 'loss-bg' : score > 0 ? 'win-bg' : 'background'})`}
 >
 	{#snippet icon()}
 		<span>
@@ -136,7 +140,7 @@
 			>${score}</span
 		>
 		{#if score > 0 && game.winUrl}
-			{#if game.winIsVideo}
+			{#if game.winIsVideo && embedUrl(game.winUrl)}
 				<iframe
 					title="Win"
 					src={embedUrl(game.winUrl) + '?autoplay=1'}
@@ -147,8 +151,20 @@
 			{:else}
 				<img src={game.winUrl} alt="Win" style="max-width: 100%; max-height: 65vh;" />
 			{/if}
+		{:else if score == 0 && game.tieUrl}
+			{#if game.tieIsVideo && embedUrl(game.tieUrl)}
+				<iframe
+					title="Tie"
+					src={embedUrl(game.tieUrl) + '?autoplay=1'}
+					allowfullscreen
+					allow="autoplay"
+					style="width: 54rem; aspect-ratio: 16/9; border: none;"
+				></iframe>
+			{:else}
+				<img src={game.tieUrl} alt="Tie" style="max-width: 100%; max-height: 65vh;" />
+			{/if}
 		{:else if score < 0 && game.lossUrl}
-			{#if game.lossIsVideo}
+			{#if game.lossIsVideo && embedUrl(game.lossUrl)}
 				<iframe
 					title="Loss"
 					src={embedUrl(game.lossUrl) + '?autoplay=1'}
@@ -169,8 +185,8 @@
 <Modal
 	bind:isHidden={isQuestionModalHidden}
 	hide={hideQuestionModal}
-	--color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
-	--color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
+	--header-color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
+	--header-color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
 >
 	{#snippet icon()}
 		<span>
@@ -185,7 +201,7 @@
 		{#if selectedQuestion.solved === 0}
 			<span>{selectedQuestion.q}</span>
 			{#if selectedQuestion.qUrl}
-				{#if selectedQuestion.qIsVideo}
+				{#if selectedQuestion.qIsVideo && embedUrl(selectedQuestion.qUrl)}
 					<iframe
 						title="Visualization of the question"
 						src={embedUrl(selectedQuestion.qUrl) + '?autoplay=1'}
@@ -204,7 +220,7 @@
 		{:else}
 			<span>{selectedQuestion.a}</span>
 			{#if selectedQuestion.aUrl}
-				{#if selectedQuestion.aIsVideo}
+				{#if selectedQuestion.aIsVideo && embedUrl(selectedQuestion.aUrl)}
 					<iframe
 						title="Visualization of the answer"
 						src={embedUrl(selectedQuestion.aUrl) + '?autoplay=1'}
@@ -329,17 +345,16 @@
 	.game-grid {
 		display: flex;
 		flex-direction: row;
-		gap: 1%;
-		margin: auto;
-		padding: 0 2.5%;
-		width: 95%;
+		justify-content: center;
+		gap: 1rem;
+		width: 88%;
 	}
 
 	.game-column {
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
-		width: calc(100% / var(--columns));
+		width: min(22%, calc(88% / var(--columns)));
 	}
 
 	.question-list {
@@ -369,6 +384,10 @@
 
 	.question-list button {
 		font-weight: 700;
+	}
+
+	.question-list button:hover {
+		scale: 1.05;
 	}
 
 	button {
@@ -416,7 +435,7 @@
 
 	.modal-button:hover {
 		color: var(--text-hover);
-		background-color: var(--background-light);
+		background-color: var(--body-dark);
 		scale: 1;
 	}
 

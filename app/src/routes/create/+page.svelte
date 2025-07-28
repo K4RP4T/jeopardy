@@ -152,8 +152,9 @@
 <Modal
 	bind:isHidden={isQuestionModalHidden}
 	hide={hideQuestionModal}
-	--color={`var(--${valueToColor(selectedQuestion.value)})`}
-	--color-bg={`var(--${valueToColor(selectedQuestion.value)}-bg)`}
+	--header-color={`var(--${valueToColor(selectedQuestion.value)})`}
+	--header-color-bg={`var(--${valueToColor(selectedQuestion.value)}-bg)`}
+	--modal-color-bg="var(--body-light)"
 >
 	{#snippet icon()}
 		<span>
@@ -164,11 +165,93 @@
 		<span>{selectedQuestion.category}</span>
 	{/snippet}
 	{#snippet content()}
-		{#if selectedQuestion.solved === 0}
-			<span>{selectedQuestion.q}</span>
-		{:else}
-			<span>{selectedQuestion.a}</span>
-		{/if}
+		<div class="question">
+			<textarea
+				id="question-input"
+				class="game-input question-input"
+				title="Question"
+				autocomplete="off"
+				placeholder="Question"
+				bind:value={game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].q}
+			></textarea>
+			<div class="url-input-container">
+				<input
+					id="question-image-input"
+					class="game-input url-input"
+					title="Question {game.columns[selectedQuestion.cId].questions[selectedQuestion.qId]
+						.qIsVideo
+						? 'YT Video'
+						: 'Image'} URL"
+					type="text"
+					autocomplete="off"
+					placeholder="Question {game.columns[selectedQuestion.cId].questions[selectedQuestion.qId]
+						.qIsVideo
+						? 'YT Video'
+						: 'Image'} URL"
+					bind:value={game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].qUrl}
+				/>
+				<button
+					class="url-button"
+					title="Toggle Media Type"
+					aria-label="Toggle Media Type"
+					onclick={() => {
+						game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].qIsVideo =
+							!game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].qIsVideo;
+					}}
+					><iconify-icon
+						icon="material-symbols:{game.columns[selectedQuestion.cId].questions[
+							selectedQuestion.qId
+						].qIsVideo
+							? 'videocam'
+							: 'imagesmode'}-rounded"
+						width="1.5rem"
+					></iconify-icon>
+				</button>
+			</div>
+		</div>
+		<div class="answer">
+			<textarea
+				id="answer-input"
+				class="game-input answer-input"
+				title="Answer"
+				autocomplete="off"
+				placeholder="Answer"
+				bind:value={game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].a}
+			></textarea>
+			<div class="url-input-container">
+				<input
+					id="answer-image-input"
+					class="game-input url-input"
+					title="Answer {game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].aIsVideo
+						? 'YT Video'
+						: 'Image'} URL"
+					type="text"
+					autocomplete="off"
+					placeholder="Answer {game.columns[selectedQuestion.cId].questions[selectedQuestion.qId]
+						.aIsVideo
+						? 'YT Video'
+						: 'Image'} URL"
+					bind:value={game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].aUrl}
+				/>
+				<button
+					class="url-button"
+					title="Toggle Media Type"
+					aria-label="Toggle Media Type"
+					onclick={() => {
+						game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].aIsVideo =
+							!game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].aIsVideo;
+					}}
+					><iconify-icon
+						icon="material-symbols:{game.columns[selectedQuestion.cId].questions[
+							selectedQuestion.qId
+						].aIsVideo
+							? 'videocam'
+							: 'imagesmode'}-rounded"
+						width="1.5rem"
+					></iconify-icon>
+				</button>
+			</div>
+		</div>
 	{/snippet}
 	{#snippet footer()}
 		<button
@@ -290,86 +373,6 @@
 						>
 					{/each}
 				</div>
-				<!-- <div class="item-list">
-					{#each column.questions as question, qIndex (qIndex)}
-						<div class="item-section">
-							<div class="question">
-								<textarea
-									id="question-input-{cIndex}-{qIndex}"
-									class="game-input question-input"
-									title="{question.value} Question"
-									autocomplete="off"
-									placeholder="{question.value} Question"
-									bind:value={question.q}
-								></textarea>
-								<div class="url-input-container">
-									<input
-										id="question-image-input-{cIndex}-{qIndex}"
-										class="game-input url-input"
-										title="{question.value} Question {question.qIsVideo ? 'YT Video' : 'Image'} URL"
-										type="text"
-										autocomplete="off"
-										placeholder="{question.value} Question {question.qIsVideo
-											? 'YT Video'
-											: 'Image'} URL"
-										bind:value={question.qUrl}
-									/>
-									<button
-										class="url-button"
-										title="Toggle Media Type"
-										aria-label="Toggle Media Type"
-										onclick={() => {
-											question.qIsVideo = !question.qIsVideo;
-										}}
-										><iconify-icon
-											icon="material-symbols:{question.qIsVideo
-												? 'videocam'
-												: 'imagesmode'}-rounded"
-											width="1.25rem"
-										></iconify-icon>
-									</button>
-								</div>
-							</div>
-							<div class="answer">
-								<textarea
-									id="answer-input-{cIndex}-{qIndex}"
-									class="game-input answer-input"
-									title="{question.value} Answer"
-									autocomplete="off"
-									placeholder="{question.value} Answer"
-									bind:value={question.a}
-								></textarea>
-								<div class="url-input-container">
-									<input
-										id="answer-image-input-{cIndex}-{qIndex}"
-										class="game-input url-input"
-										title="{question.value} Answer {question.aIsVideo ? 'YT Video' : 'Image'} URL"
-										type="text"
-										autocomplete="off"
-										placeholder="{question.value} Answer {question.aIsVideo
-											? 'YT Video'
-											: 'Image'} URL"
-										bind:value={question.aUrl}
-									/>
-									<button
-										class="url-button"
-										title="Toggle Media Type"
-										aria-label="Toggle Media Type"
-										onclick={() => {
-											question.aIsVideo = !question.aIsVideo;
-										}}
-										><iconify-icon
-											icon="material-symbols:{question.aIsVideo
-												? 'videocam'
-												: 'imagesmode'}-rounded"
-											width="1.25rem"
-										></iconify-icon>
-									</button>
-								</div>
-							</div>
-						</div>
-					{/each}
-				</div> -->
 			</div>
 		{/each}
 	</div>
@@ -638,6 +641,31 @@
 		border-bottom-right-radius: 0.5rem;
 	}
 
+	.question,
+	.answer {
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		border-radius: 0.5rem;
+		background-color: var(--background-dark);
+	}
+
+	.question-input,
+	.answer-input {
+		border-radius: 0.5rem 0.5rem 0 0;
+		height: 8rem;
+	}
+
+	#question-image-input,
+	#answer-image-input {
+		border-radius: 0 0 0 0.5rem;
+	}
+
+	.question .url-button,
+	.answer .url-button {
+		border-radius: 0 0 0.5rem 0;
+	}
+
 	.images-header {
 		display: flex;
 		flex-direction: column;
@@ -647,7 +675,6 @@
 	.url-input {
 		flex: 1;
 		border-radius: 0;
-		min-height: unset;
 	}
 
 	.url-button.win {
@@ -669,18 +696,11 @@
 	}
 
 	#win-image-input {
-		border: none;
 		border-radius: 0.5rem 0 0 0;
 	}
 
 	#loss-image-input {
-		border: none;
 		border-radius: 0 0 0 0.5rem;
-	}
-
-	#win-image-input,
-	#loss-image-input {
-		flex: 1;
 	}
 
 	.main-buttons {

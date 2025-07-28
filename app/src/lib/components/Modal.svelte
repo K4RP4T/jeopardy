@@ -89,7 +89,7 @@
 		border: none;
 		border-radius: 0.5rem;
 		color: var(--text);
-		background-color: var(--background-light);
+		background-color: var(--modal-color-bg, var(--background-light));
 		min-height: 30vh;
 		max-height: 90vh;
 		height: fit-content;
@@ -97,7 +97,6 @@
 		max-width: 90vw;
 		width: fit-content;
 		z-index: 100;
-		transition: color 0.3s;
 	}
 
 	.modal div {
@@ -109,7 +108,7 @@
 		justify-content: center;
 		text-align: center;
 		font-weight: 700;
-		color: var(--color, var(--text));
+		color: var(--header-color, var(--text));
 		transition: color 0.3s;
 	}
 
@@ -118,7 +117,7 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-		background-color: var(--color-bg, var(--background-light));
+		background-color: var(--header-color-bg, var(--background-light));
 		border: none;
 		border-radius: 0.5rem 0.5rem 0 0;
 		padding: 1rem;
@@ -132,7 +131,7 @@
 		justify-content: center;
 		text-align: center;
 		font-weight: 500;
-		color: var(--color, var(--text));
+		color: var(--header-color, var(--text));
 		transition: color 0.3s;
 	}
 
@@ -161,7 +160,7 @@
 		justify-content: center;
 		border: none;
 		border-radius: 0.5rem;
-		color: var(--color, var(--text));
+		color: var(--header-color, var(--text));
 		background-color: transparent;
 		cursor: pointer;
 		transition:
