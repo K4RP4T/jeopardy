@@ -11,7 +11,7 @@ export class Category {
             new Question(400),
             new Question(600),
             new Question(800),
-            new Question(1000),
+            new Question(1000)
         ]);
     }
 }

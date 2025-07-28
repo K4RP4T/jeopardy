@@ -25,8 +25,8 @@
 <div class="container">
 	<img src={jeopardyLogo} alt="Jeopardy!" />
 	<div class="main-buttons">
-		<a title="Create game" href="/create">Create</a>
-		<button title="Play game" onclick={() => selectFile()}>Play</button>
+		<a title="Create Game" href="/create">Create</a>
+		<button title="Play Game" onclick={() => selectFile()}>Play</button>
 		<input
 			id="load-game-input"
 			type="file"
@@ -37,7 +37,7 @@
 			}}
 		/>
 		{#if isGameStarted}
-			<a title="Resume game" href="/game">Resume</a>
+			<a title="Resume Game" href="/game">Resume</a>
 		{/if}
 	</div>
 </div>

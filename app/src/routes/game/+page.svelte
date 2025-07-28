@@ -1,12 +1,23 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import Modal from '$lib/components/Modal.svelte';
 	import { Game } from '$lib/classes/game.svelte';
+	import { SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
+	import Modal from '$lib/components/Modal.svelte';
 	import playSound from '$lib/utils/playSound';
+	import valueToColor from '$lib/utils/valueToColor';
 
-	let game = $state<Game>(new Game());
+	let game = $state<Game>({
+		name: '',
+		columns: [],
+		winUrl: '',
+		tieUrl: '',
+		lossUrl: '',
+		winIsVideo: false,
+		tieIsVideo: false,
+		lossIsVideo: false
+	});
 	let score = $state<number>(0);
-	let selectedQuestion = $state({
+	let selectedQuestion = $state<SelectedQuestion>({
 		category: '',
 		solved: 0,
 		value: 0,
@@ -15,10 +26,10 @@
 		qUrl: '',
 		aUrl: '',
 		qIsVideo: false,
-		aIsVideo: false
+		aIsVideo: false,
+		cId: 0,
+		qId: 0
 	});
-	let cId = $state<number>(-1);
-	let qId = $state<number>(-1);
 	let isQuestionModalHidden = $state<boolean>(true);
 	let isScoreModalHidden = $state<boolean>(true);
 
@@ -26,23 +37,6 @@
 	const wrongSFX = '/audio/wrong.wav';
 	const winSFX = '/audio/win.mp3';
 	const lossSFX = '/audio/loss.wav';
-
-	const valueToColor = (value: number): string => {
-		switch (value) {
-			case 200:
-				return 'blue';
-			case 400:
-				return 'green';
-			case 600:
-				return 'yellow';
-			case 800:
-				return 'orange';
-			case 1000:
-				return 'red';
-			default:
-				return '';
-		}
-	};
 
 	const embedUrl = (url: string): string => {
 		const urlObj = new URL(url);
@@ -66,10 +60,10 @@
 			qUrl: '',
 			aUrl: '',
 			qIsVideo: false,
-			aIsVideo: false
+			aIsVideo: false,
+			cId: 0,
+			qId: 0
 		};
-		cId = -1;
-		qId = -1;
 
 		if (
 			game.columns.every((column) => column.questions.every((question) => question.solved !== 0))
@@ -237,7 +231,7 @@
 				onclick={() => {
 					if (selectedQuestion.solved !== 0) return;
 					playSound(correctSFX);
-					game.columns[cId].questions[qId].solved = 1;
+					game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].solved = 1;
 					selectedQuestion.solved = 1;
 					score += selectedQuestion.value;
 					autosave();
@@ -250,7 +244,7 @@
 				onclick={() => {
 					if (selectedQuestion.solved !== 0) return;
 					playSound(wrongSFX);
-					game.columns[cId].questions[qId].solved = -1;
+					game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].solved = -1;
 					selectedQuestion.solved = -1;
 					score -= selectedQuestion.value;
 					autosave();
@@ -291,10 +285,10 @@
 									qUrl: question.qUrl,
 									aUrl: question.aUrl,
 									qIsVideo: question.qIsVideo,
-									aIsVideo: question.aIsVideo
+									aIsVideo: question.aIsVideo,
+									cId: cIndex,
+									qId: qIndex
 								};
-								cId = cIndex;
-								qId = qIndex;
 								isQuestionModalHidden = false;
 							}}>${question.value}</button
 						>
@@ -324,6 +318,7 @@
 		align-items: center;
 		gap: 2rem;
 		width: 100%;
+		padding: 2rem 0;
 	}
 
 	h1 {
@@ -363,7 +358,7 @@
 		font-size: 2rem;
 		font-weight: 500;
 		padding: 0.25rem;
-		height: calc(2rem * var(--columns));
+		height: calc(2.5rem + 2.5rem * var(--columns));
 		border: none;
 		border-radius: 0.5rem;
 		color: var(--text);
@@ -383,7 +378,7 @@
 		justify-content: center;
 		font-size: 2rem;
 		font-weight: 500;
-		padding: 1rem 0rem;
+		padding: 1rem 0;
 		border: none;
 		border-radius: 0.5rem;
 		color: var(--text);
@@ -398,7 +393,7 @@
 	button:hover {
 		color: var(--text);
 		background-color: var(--background-light);
-		scale: 1.05;
+		scale: 1.1;
 	}
 
 	button:disabled,
@@ -412,8 +407,8 @@
 
 	.modal-button {
 		flex: 1;
-		border-radius: 0rem;
-		padding: 1rem 0rem;
+		border-radius: 0;
+		padding: 1rem 0;
 		transition:
 			color 0.3s,
 			background-color 0.3s;

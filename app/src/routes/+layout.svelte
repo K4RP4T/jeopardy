@@ -99,7 +99,6 @@
 		justify-content: center;
 		align-items: center;
 		min-height: calc(100vh - 1rem);
-		min-width: fit-content;
 	}
 
 	:global(::-webkit-scrollbar) {
