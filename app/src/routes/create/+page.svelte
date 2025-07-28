@@ -1,8 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { Game } from '$lib/classes/game.svelte';
-	import { Category } from '$lib/classes/category.svelte';
-	import { SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 	import Modal from '$lib/components/Modal.svelte';
 	import loadFile from '$lib/utils/loadFile';
 	import valueToColor from '$lib/utils/valueToColor';
@@ -73,19 +71,30 @@
 		tieIsVideo: false,
 		lossIsVideo: false
 	});
+
+	interface SelectedQuestion {
+		category: string;
+		value: number;
+		cId: number;
+		qId: number;
+	}
+
 	let selectedQuestion = $state<SelectedQuestion>({
 		category: '',
-		solved: 0,
 		value: 0,
-		q: '',
-		a: '',
-		qUrl: '',
-		aUrl: '',
-		qIsVideo: false,
-		aIsVideo: false,
 		cId: 0,
 		qId: 0
 	});
+
+	const options = [
+		{ id: 0, value: 200 },
+		{ id: 1, value: 400 },
+		{ id: 2, value: 600 },
+		{ id: 3, value: 800 },
+		{ id: 4, value: 1000 }
+	];
+	let selectedId = $state<number>(-1);
+
 	let isQuestionModalHidden = $state<boolean>(true);
 	let fileInput = $state<HTMLInputElement | null>(null);
 
@@ -93,14 +102,7 @@
 		isQuestionModalHidden = true;
 		selectedQuestion = {
 			category: '',
-			solved: 0,
 			value: 0,
-			q: '',
-			a: '',
-			qUrl: '',
-			aUrl: '',
-			qIsVideo: false,
-			aIsVideo: false,
 			cId: 0,
 			qId: 0
 		};
@@ -157,9 +159,30 @@
 	--modal-color-bg="var(--body-light)"
 >
 	{#snippet icon()}
-		<span>
-			${selectedQuestion.value}
-		</span>
+		<select
+			id="question-value-select"
+			class="question-button-{selectedId}"
+			bind:value={selectedId}
+			onchange={() => {
+				const current = game.columns[selectedQuestion.cId].questions[selectedQuestion.qId];
+				const target = game.columns[selectedQuestion.cId].questions[selectedId];
+				game.columns[selectedQuestion.cId].questions[selectedQuestion.qId] = {
+					...target,
+					value: current.value
+				};
+				game.columns[selectedQuestion.cId].questions[selectedId] = {
+					...current,
+					value: target.value
+				};
+
+				selectedQuestion.value = target.value;
+				selectedQuestion.qId = selectedId;
+			}}
+		>
+			{#each options as option}
+				<option class="question-button-{option.id}" value={option.id}>${option.value}</option>
+			{/each}
+		</select>
 	{/snippet}
 	{#snippet header()}
 		<span>{selectedQuestion.category}</span>
@@ -352,22 +375,16 @@
 				<div class="question-list">
 					{#each column.questions as question, qIndex (qIndex)}
 						<button
-							class="question-button-{qIndex}"
+							class="question-button-{question.q && question.a ? qIndex : ''}"
 							title={question.value.toString()}
 							onclick={() => {
 								selectedQuestion = {
 									category: column.category,
-									solved: question.solved,
 									value: question.value,
-									q: question.q,
-									a: question.a,
-									qUrl: question.qUrl,
-									aUrl: question.aUrl,
-									qIsVideo: question.qIsVideo,
-									aIsVideo: question.aIsVideo,
 									cId: cIndex,
 									qId: qIndex
 								};
+								selectedId = qIndex;
 								isQuestionModalHidden = false;
 							}}>${question.value}</button
 						>
@@ -532,6 +549,10 @@
 		border-radius: 0;
 	}
 
+	.column-buttons button:hover {
+		z-index: 1;
+	}
+
 	.column-buttons button:first-child {
 		border-radius: 0.5rem 0 0 0.5rem;
 	}
@@ -613,7 +634,7 @@
 	}
 
 	button:hover {
-		color: var(--text);
+		color: var(--text-hover);
 		background-color: var(--background-light);
 		scale: 1.1;
 	}
@@ -742,6 +763,91 @@
 		background-image: none;
 		background-color: var(--background-dark);
 		scale: 1;
+	}
+
+	.question-button-0 {
+		color: var(--blue);
+		background-color: var(--blue-bg);
+	}
+
+	.question-button-0:hover {
+		color: var(--blue-hover);
+		background-color: var(--blue-bg-hover);
+	}
+
+	select.question-button-0 {
+		border: 2px solid var(--blue);
+	}
+
+	.question-button-1 {
+		color: var(--green);
+		background-color: var(--green-bg);
+	}
+
+	.question-button-1:hover {
+		color: var(--green-hover);
+		background-color: var(--green-bg-hover);
+	}
+
+	select.question-button-1 {
+		border: 2px solid var(--green);
+	}
+
+	.question-button-2 {
+		color: var(--yellow);
+		background-color: var(--yellow-bg);
+	}
+
+	.question-button-2:hover {
+		color: var(--yellow-hover);
+		background-color: var(--yellow-bg-hover);
+	}
+
+	select.question-button-2 {
+		border: 2px solid var(--yellow);
+	}
+
+	.question-button-3 {
+		color: var(--orange);
+		background-color: var(--orange-bg);
+	}
+
+	.question-button-3:hover {
+		color: var(--orange-hover);
+		background-color: var(--orange-bg-hover);
+	}
+
+	select.question-button-3 {
+		border: 2px solid var(--orange);
+	}
+
+	.question-button-4 {
+		color: var(--red);
+		background-color: var(--red-bg);
+	}
+
+	.question-button-4:hover {
+		color: var(--red-hover);
+		background-color: var(--red-bg-hover);
+	}
+
+	select.question-button-4 {
+		border: 2px solid var(--red);
+	}
+
+	select {
+		border-radius: 0.5rem;
+		padding: 0.5rem;
+		font-size: 1.5rem;
+		font-weight: 700;
+		transition:
+			color 0.3s,
+			background-color 0.3s;
+	}
+
+	option {
+		font-size: 1.5rem;
+		font-weight: 700;
 	}
 
 	#load-game-input {
