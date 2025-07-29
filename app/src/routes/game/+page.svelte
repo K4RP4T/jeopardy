@@ -115,7 +115,7 @@
 	bind:isHidden={isScoreModalHidden}
 	hide={() => endGame()}
 	--header-color={`var(--${score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})`}
-	--header-color-bg={`var(--${score < 0 ? 'loss-bg' : score > 0 ? 'win-bg' : 'background'})`}
+	--header-color-bg={`var(--${score < 0 ? 'loss-bg' : score > 0 ? 'win-bg' : 'background-dark'})`}
 >
 	{#snippet icon()}
 		<span>
