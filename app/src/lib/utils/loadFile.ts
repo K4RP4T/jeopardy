@@ -1,4 +1,4 @@
-import { type Game } from '$lib/types/game';
+import { type Game } from '$lib/classes/game.svelte';
 
 export default function loadFile(e: Event): Promise<boolean> {
     return new Promise((resolve) => {
@@ -28,6 +28,16 @@ export default function loadFile(e: Event): Promise<boolean> {
                     alert('Invalid JSON format. Please ensure the JSON file is correct.');
                     return resolve(false);
                 }
+
+                // convert old question values to new ones
+                if (game.columns[0]?.questions[0]?.value === 100) {
+                    game.columns.forEach((column) => {
+                        column.questions.forEach((question) => {
+                            question.value *= 2;
+                        });
+                    });
+                }
+
                 localStorage.setItem('game', JSON.stringify(game));
                 localStorage.setItem('score', '0');
                 return resolve(true);

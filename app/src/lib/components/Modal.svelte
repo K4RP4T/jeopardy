@@ -20,7 +20,7 @@
 		hide = () => (isHidden = true)
 	}: Props = $props();
 
-	let isClickable: boolean = $state(false);
+	let isClickable = $state<boolean>(false);
 
 	function handleClick(e: MouseEvent) {
 		if (isClickable && !isHidden && !(e.target as HTMLElement).closest('.modal')) {
@@ -73,7 +73,7 @@
 		right: 0;
 		width: 100%;
 		height: 100%;
-		background: rgba(0, 0, 0, 0.6);
+		background: rgba(0, 0, 0, 0.75);
 		backdrop-filter: blur(2px);
 		z-index: 99;
 	}
@@ -86,12 +86,10 @@
 		top: 50%;
 		left: 50%;
 		transform: translate(-50%, -50%);
-		border-width: 0.2rem;
-		border-style: solid;
-		border-radius: 1rem;
-		border-color: var(--color, var(--text));
+		border: none;
+		border-radius: 0.5rem;
 		color: var(--text);
-		background-color: var(--background-hover);
+		background-color: var(--modal-color-bg, var(--background-light));
 		min-height: 30vh;
 		max-height: 90vh;
 		height: fit-content;
@@ -99,10 +97,6 @@
 		max-width: 90vw;
 		width: fit-content;
 		z-index: 100;
-		transition:
-			border-color 0.3s,
-			color 0.3s,
-			background-color 0.3s;
 	}
 
 	.modal div {
@@ -114,7 +108,7 @@
 		justify-content: center;
 		text-align: center;
 		font-weight: 700;
-		color: var(--color, var(--text));
+		color: var(--header-color, var(--text));
 		transition: color 0.3s;
 	}
 
@@ -123,18 +117,12 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-		background-color: var(--color-bg, var(--background));
-		border-bottom-width: 0.2rem;
-		border-bottom-style: solid;
-		border-bottom-color: var(--color, var(--text));
-		border-top-left-radius: 0.8rem;
-		border-top-right-radius: 0.8rem;
+		background-color: var(--header-color-bg, var(--background-light));
+		border: none;
+		border-radius: 0.5rem 0.5rem 0 0;
 		padding: 1rem;
 		overflow: hidden;
 		overflow-wrap: anywhere;
-		transition:
-			border-color 0.3s,
-			background-color 0.3s;
 	}
 
 	.modal-caption {
@@ -143,7 +131,7 @@
 		justify-content: center;
 		text-align: center;
 		font-weight: 500;
-		color: var(--color, var(--text));
+		color: var(--header-color, var(--text));
 		transition: color 0.3s;
 	}
 
@@ -153,7 +141,7 @@
 		justify-content: flex-start;
 		text-align: center;
 		height: 100%;
-		padding: 1rem 1rem 0;
+		padding: 1rem;
 		gap: 1rem;
 		color: var(--text);
 		overflow: auto;
@@ -162,8 +150,7 @@
 
 	.modal-footer {
 		flex-direction: row;
-		justify-content: space-evenly;
-		padding: 1rem;
+		justify-content: center;
 	}
 
 	.modal-cancel {
@@ -172,8 +159,8 @@
 		align-items: center;
 		justify-content: center;
 		border: none;
-		border-radius: 1rem;
-		color: var(--color, var(--text));
+		border-radius: 0.5rem;
+		color: var(--header-color, var(--text));
 		background-color: transparent;
 		cursor: pointer;
 		transition:
@@ -182,7 +169,7 @@
 	}
 
 	.modal-cancel:hover {
-		color: var(--background-hover, var(--text-hover));
+		color: var(--background-dark, var(--text-hover));
 		scale: 1.1;
 	}
 </style>

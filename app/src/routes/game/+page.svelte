@@ -1,31 +1,23 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { Game } from '$lib/classes/game.svelte';
+	import { SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 	import Modal from '$lib/components/Modal.svelte';
-	import type { Game } from '$lib/types/game';
 	import playSound from '$lib/utils/playSound';
+	import valueToColor from '$lib/utils/valueToColor';
 
-	type Question = {
-		category: string;
-		solved: number;
-		value: number;
-		q: string;
-		a: string;
-		qUrl: string;
-		aUrl: string;
-		qIsVideo: boolean;
-		aIsVideo: boolean;
-	};
-
-	let game: Game = $state({
+	let game = $state<Game>({
 		name: '',
 		columns: [],
 		winUrl: '',
+		tieUrl: '',
 		lossUrl: '',
 		winIsVideo: false,
+		tieIsVideo: false,
 		lossIsVideo: false
 	});
-	let score: number = $state(0);
-	let selectedQuestion: Question = $state({
+	let score = $state<number>(0);
+	let selectedQuestion = $state<SelectedQuestion>({
 		category: '',
 		solved: 0,
 		value: 0,
@@ -34,40 +26,29 @@
 		qUrl: '',
 		aUrl: '',
 		qIsVideo: false,
-		aIsVideo: false
+		aIsVideo: false,
+		cId: 0,
+		qId: 0
 	});
-	let cId: number = $state(-1);
-	let qId: number = $state(-1);
-	let isQuestionModalHidden: boolean = $state(true);
-	let isScoreModalHidden: boolean = $state(true);
+	let isQuestionModalHidden = $state<boolean>(true);
+	let isScoreModalHidden = $state<boolean>(true);
 
 	const correctSFX = '/audio/correct.wav';
 	const wrongSFX = '/audio/wrong.wav';
 	const winSFX = '/audio/win.mp3';
 	const lossSFX = '/audio/loss.wav';
 
-	const valueToColor = (value: number): string => {
-		switch (value) {
-			case 100:
-				return 'blue';
-			case 200:
-				return 'green';
-			case 300:
-				return 'yellow';
-			case 400:
-				return 'orange';
-			default:
-				return 'red';
-		}
-	};
-
 	const embedUrl = (url: string): string => {
-		const urlObj = new URL(url);
-		if (urlObj.hostname === 'www.youtube.com' || urlObj.hostname === 'youtu.be') {
-			return (
-				'https://www.youtube.com/embed/' +
-				(urlObj.searchParams.get('v') || urlObj.pathname.split('/').pop() || '')
-			);
+		try {
+			const urlObj = new URL(url);
+			if (urlObj.hostname === 'www.youtube.com' || urlObj.hostname === 'youtu.be') {
+				return (
+					'https://www.youtube.com/embed/' +
+					(urlObj.searchParams.get('v') || urlObj.pathname.split('/').pop() || '')
+				);
+			}
+		} catch {
+			return '';
 		}
 		return '';
 	};
@@ -83,10 +64,10 @@
 			qUrl: '',
 			aUrl: '',
 			qIsVideo: false,
-			aIsVideo: false
+			aIsVideo: false,
+			cId: 0,
+			qId: 0
 		};
-		cId = -1;
-		qId = -1;
 
 		if (
 			game.columns.every((column) => column.questions.every((question) => question.solved !== 0))
@@ -133,8 +114,8 @@
 <Modal
 	bind:isHidden={isScoreModalHidden}
 	hide={() => endGame()}
-	--color={`var(--${score < 0 ? 'lose' : score > 0 ? 'win' : 'text'})`}
-	--color-bg={`var(--${score < 0 ? 'lose-bg' : score > 0 ? 'win-bg' : 'background'})`}
+	--header-color={`var(--${score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})`}
+	--header-color-bg={`var(--${score < 0 ? 'loss-bg' : score > 0 ? 'win-bg' : 'background'})`}
 >
 	{#snippet icon()}
 		<span>
@@ -152,14 +133,14 @@
 		<span>{game.name}</span>
 	{/snippet}
 	{#snippet content()}
-		<span style="font-weight: 700; color: var(--{score < 0 ? 'lose' : score > 0 ? 'win' : 'text'})"
+		<span style="font-weight: 700; color: var(--{score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})"
 			>{score < 0 ? 'YOU LOSE!' : score > 0 ? 'YOU WIN!' : 'TIE...?'}</span
 		>
-		<span style="font-weight: 700; color: var(--{score < 0 ? 'lose' : score > 0 ? 'win' : 'text'})"
-			>{score} / {game.columns.length * 1500}</span
+		<span style="font-weight: 700; color: var(--{score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})"
+			>${score}</span
 		>
 		{#if score > 0 && game.winUrl}
-			{#if game.winIsVideo}
+			{#if game.winIsVideo && embedUrl(game.winUrl)}
 				<iframe
 					title="Win"
 					src={embedUrl(game.winUrl) + '?autoplay=1'}
@@ -170,11 +151,23 @@
 			{:else}
 				<img src={game.winUrl} alt="Win" style="max-width: 100%; max-height: 65vh;" />
 			{/if}
+		{:else if score == 0 && game.tieUrl}
+			{#if game.tieIsVideo && embedUrl(game.tieUrl)}
+				<iframe
+					title="Tie"
+					src={embedUrl(game.tieUrl) + '?autoplay=1'}
+					allowfullscreen
+					allow="autoplay"
+					style="width: 54rem; aspect-ratio: 16/9; border: none;"
+				></iframe>
+			{:else}
+				<img src={game.tieUrl} alt="Tie" style="max-width: 100%; max-height: 65vh;" />
+			{/if}
 		{:else if score < 0 && game.lossUrl}
-			{#if game.lossIsVideo}
+			{#if game.lossIsVideo && embedUrl(game.lossUrl)}
 				<iframe
 					title="Loss"
-					src={embedUrl(game.lossUrl)  + '?autoplay=1'}
+					src={embedUrl(game.lossUrl) + '?autoplay=1'}
 					allowfullscreen
 					allow="autoplay"
 					style="width: 54rem; aspect-ratio: 16/9; border: none;"
@@ -185,20 +178,20 @@
 		{/if}
 	{/snippet}
 	{#snippet footer()}
-		<button class="modal-button" title="End Game" onclick={() => endGame()}>End Game</button>
+		<button class="modal-button" title="Main Menu" onclick={() => endGame()}>Main Menu</button>
 	{/snippet}
 </Modal>
 
 <Modal
 	bind:isHidden={isQuestionModalHidden}
 	hide={hideQuestionModal}
-	--color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'lose'})`}
-	--color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'lose'}-bg)`}
+	--header-color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
+	--header-color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
 >
 	{#snippet icon()}
 		<span>
 			{selectedQuestion.solved === -1 ? '-' : selectedQuestion.solved === 1 ? '+' : ''}
-			{selectedQuestion.value}
+			${selectedQuestion.value}
 		</span>
 	{/snippet}
 	{#snippet header()}
@@ -208,7 +201,7 @@
 		{#if selectedQuestion.solved === 0}
 			<span>{selectedQuestion.q}</span>
 			{#if selectedQuestion.qUrl}
-				{#if selectedQuestion.qIsVideo}
+				{#if selectedQuestion.qIsVideo && embedUrl(selectedQuestion.qUrl)}
 					<iframe
 						title="Visualization of the question"
 						src={embedUrl(selectedQuestion.qUrl) + '?autoplay=1'}
@@ -227,7 +220,7 @@
 		{:else}
 			<span>{selectedQuestion.a}</span>
 			{#if selectedQuestion.aUrl}
-				{#if selectedQuestion.aIsVideo}
+				{#if selectedQuestion.aIsVideo && embedUrl(selectedQuestion.aUrl)}
 					<iframe
 						title="Visualization of the answer"
 						src={embedUrl(selectedQuestion.aUrl) + '?autoplay=1'}
@@ -254,7 +247,7 @@
 				onclick={() => {
 					if (selectedQuestion.solved !== 0) return;
 					playSound(correctSFX);
-					game.columns[cId].questions[qId].solved = 1;
+					game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].solved = 1;
 					selectedQuestion.solved = 1;
 					score += selectedQuestion.value;
 					autosave();
@@ -267,7 +260,7 @@
 				onclick={() => {
 					if (selectedQuestion.solved !== 0) return;
 					playSound(wrongSFX);
-					game.columns[cId].questions[qId].solved = -1;
+					game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].solved = -1;
 					selectedQuestion.solved = -1;
 					score -= selectedQuestion.value;
 					autosave();
@@ -276,10 +269,10 @@
 		{:else}
 			<button
 				class="modal-button"
-				title="Proceed"
+				title="Continue"
 				onclick={() => {
 					hideQuestionModal();
-				}}>Proceed</button
+				}}>Continue</button
 			>
 		{/if}
 	{/snippet}
@@ -308,19 +301,23 @@
 									qUrl: question.qUrl,
 									aUrl: question.aUrl,
 									qIsVideo: question.qIsVideo,
-									aIsVideo: question.aIsVideo
+									aIsVideo: question.aIsVideo,
+									cId: cIndex,
+									qId: qIndex
 								};
-								cId = cIndex;
-								qId = qIndex;
 								isQuestionModalHidden = false;
-							}}>{question.value}</button
+							}}>${question.value}</button
 						>
 					{/each}
 				</div>
 			</div>
 		{/each}
 	</div>
-	<h1 style="color: var(--{score < 0 ? 'lose' : score > 0 ? 'win' : 'text'})">Score: {score}</h1>
+	<h1 style="color: var(--{score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})">
+		{score.toString()[0] === '-'
+			? score.toString()[0] + '$' + score.toString().slice(1)
+			: '$' + score}
+	</h1>
 	<a title="Main Menu" href="/">Main Menu</a>
 </div>
 
@@ -337,6 +334,7 @@
 		align-items: center;
 		gap: 2rem;
 		width: 100%;
+		padding: 2rem 0;
 	}
 
 	h1 {
@@ -347,17 +345,16 @@
 	.game-grid {
 		display: flex;
 		flex-direction: row;
-		gap: 1%;
-		margin: auto;
-		padding: 0 2.5%;
-		width: 95%;
+		justify-content: center;
+		gap: 1rem;
+		width: 88%;
 	}
 
 	.game-column {
 		display: flex;
 		flex-direction: column;
 		gap: 1rem;
-		width: calc(100% / var(--columns));
+		width: min(22%, calc(88% / var(--columns)));
 	}
 
 	.question-list {
@@ -373,16 +370,24 @@
 		align-items: center;
 		justify-content: center;
 		text-align: center;
-		font-size: 1.5rem;
+		font-size: 2rem;
 		font-weight: 500;
 		padding: 0.25rem;
-		height: calc(2rem * var(--columns));
-		border: 0.2rem solid var(--text);
-		border-radius: 1rem;
+		height: calc(2.5rem + 2.5rem * var(--columns));
+		border: none;
+		border-radius: 0.5rem;
 		color: var(--text);
-		background-color: var(--background);
+		background-image: radial-gradient(var(--background-light), var(--background-dark));
 		overflow: hidden;
 		overflow-wrap: anywhere;
+	}
+
+	.question-list button {
+		font-weight: 700;
+	}
+
+	.question-list button:hover {
+		scale: 1.05;
 	}
 
 	button {
@@ -390,26 +395,24 @@
 		flex-direction: row;
 		align-items: center;
 		justify-content: center;
-		font-size: 1.5rem;
+		font-size: 2rem;
 		font-weight: 500;
-		padding: 0.25rem;
-		border: 0.2rem solid var(--text);
-		border-radius: 1rem;
+		padding: 1rem 0;
+		border: none;
+		border-radius: 0.5rem;
 		color: var(--text);
-		background-color: var(--background);
+		background-color: var(--background-dark);
 		cursor: pointer;
 		transition:
 			color 0.3s,
 			background-color 0.3s,
-			border-color 0.3s,
 			scale 0.3s;
 	}
 
 	button:hover {
 		color: var(--text);
-		background-color: var(--background-hover);
-		border-color: var(--text);
-		scale: 1.05;
+		background-color: var(--background-light);
+		scale: 1.1;
 	}
 
 	button:disabled,
@@ -417,90 +420,120 @@
 		cursor: default;
 		opacity: 0.5;
 		color: var(--text);
-		background-color: var(--background);
-		border-color: var(--text);
+		background-color: var(--background-dark);
 		scale: 1;
 	}
 
 	.modal-button {
-		padding: 0.5rem;
-	}
-
-	.modal-button.correct {
-		border-color: var(--win);
-		color: var(--win);
-		background-color: var(--win-bg);
-	}
-
-	.modal-button.wrong {
-		border-color: var(--lose);
-		color: var(--lose);
-		background-color: var(--lose-bg);
+		flex: 1;
+		border-radius: 0;
+		padding: 1rem 0;
+		transition:
+			color 0.3s,
+			background-color 0.3s;
 	}
 
 	.modal-button:hover {
 		color: var(--text-hover);
-		background-color: var(--background-hover);
-		border-color: var(--text-hover);
-		scale: 1.1;
+		background-color: var(--body-dark);
+		scale: 1;
 	}
 
-	.modal-button.correct:hover,
+	.modal-button:first-child {
+		border-bottom-left-radius: 0.5rem;
+	}
+
+	.modal-button:last-child {
+		border-bottom-right-radius: 0.5rem;
+	}
+
+	.modal-button.correct {
+		color: var(--win);
+		background-color: var(--win-bg);
+	}
+
+	.modal-button.correct:hover {
+		color: var(--win-hover);
+		background-color: var(--win-bg-hover);
+	}
+
+	.modal-button.wrong {
+		color: var(--loss);
+		background-color: var(--loss-bg);
+	}
+
 	.modal-button.wrong:hover {
-		color: var(--text);
-		background-color: var(--background);
-		border-color: var(--text);
+		color: var(--loss-hover);
+		background-color: var(--loss-bg-hover);
 	}
 
 	.question-button-0 {
-		border-color: var(--blue);
 		color: var(--blue);
 		background-color: var(--blue-bg);
 	}
 
+	.question-button-0:hover {
+		color: var(--blue-hover);
+		background-color: var(--blue-bg-hover);
+	}
+
 	.question-button-1 {
-		border-color: var(--green);
 		color: var(--green);
 		background-color: var(--green-bg);
 	}
 
+	.question-button-1:hover {
+		color: var(--green-hover);
+		background-color: var(--green-bg-hover);
+	}
+
 	.question-button-2 {
-		border-color: var(--yellow);
 		color: var(--yellow);
 		background-color: var(--yellow-bg);
 	}
 
+	.question-button-2:hover {
+		color: var(--yellow-hover);
+		background-color: var(--yellow-bg-hover);
+	}
+
 	.question-button-3 {
-		border-color: var(--orange);
 		color: var(--orange);
 		background-color: var(--orange-bg);
 	}
 
+	.question-button-3:hover {
+		color: var(--orange-hover);
+		background-color: var(--orange-bg-hover);
+	}
+
 	.question-button-4 {
-		border-color: var(--red);
 		color: var(--red);
 		background-color: var(--red-bg);
 	}
 
+	.question-button-4:hover {
+		color: var(--red-hover);
+		background-color: var(--red-bg-hover);
+	}
+
 	a {
 		text-decoration: none;
-		font-size: 1.25rem;
+		font-size: 2rem;
 		padding: 0.75rem 1.5rem;
-		border: 0.2rem solid var(--text);
-		border-radius: 1rem;
+		border: none;
+		border-radius: 0.5rem;
 		color: var(--text);
-		background-color: var(--background);
+		background-image: radial-gradient(var(--background-light), var(--background-dark));
 		transition:
 			color 0.3s,
-			background-color 0.3s,
-			border-color 0.3s,
 			scale 0.3s;
 	}
 
 	a:hover {
 		color: var(--text-hover);
-		background-color: var(--background-hover);
-		border-color: var(--text-hover);
+		background-image: none;
+		background-color: var(--background-light);
 		scale: 1.1;
 	}
 </style>
