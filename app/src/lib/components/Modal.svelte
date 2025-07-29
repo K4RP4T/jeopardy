@@ -146,6 +146,7 @@
 		color: var(--text);
 		overflow: auto;
 		overflow-wrap: anywhere;
+		white-space: break-spaces;
 	}
 
 	.modal-footer {
