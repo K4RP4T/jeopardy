@@ -70,6 +70,10 @@
 		--loss-hover: #e60000;
 		--loss-bg: #ffcccc;
 		--loss-bg-hover: #ffe6e6;
+
+		--gold: #bda000;
+		--gold-bg: #ebdbad;
+		--gold-overlay: #4d410099;
 	}
 
 	:global(*) {

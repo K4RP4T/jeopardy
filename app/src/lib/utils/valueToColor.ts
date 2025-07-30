@@ -1,4 +1,7 @@
-const valueToColor = (value: number): string => {
+const valueToColor = (value: number, dailyDouble: boolean): string => {
+    if (dailyDouble) {
+        return 'gold';
+    }
     switch (value) {
         case 200:
             return 'blue';

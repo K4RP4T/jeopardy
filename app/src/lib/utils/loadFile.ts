@@ -38,8 +38,14 @@ export default function loadFile(e: Event): Promise<boolean> {
                     });
                 }
 
+                const dailyDouble = {
+                    cId: Math.floor(Math.random() * game.columns.length),
+                    qId: Math.floor(Math.random() * 5)
+                }
+
                 localStorage.setItem('game', JSON.stringify(game));
                 localStorage.setItem('score', '0');
+                localStorage.setItem('dailyDouble', JSON.stringify(dailyDouble));
                 return resolve(true);
             } catch (error) {
                 alert('Error parsing JSON file. Please ensure it is a valid JSON.');

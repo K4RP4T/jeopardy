@@ -10,6 +10,7 @@ export class SelectedQuestion {
     aIsVideo: boolean;
     cId: number;
     qId: number;
+    dailyDouble: boolean;
 
     constructor() {
         this.category = $state<string>('');
@@ -23,5 +24,6 @@ export class SelectedQuestion {
         this.aIsVideo = $state<boolean>(false);
         this.cId = $state<number>(-1);
         this.qId = $state<number>(-1);
+        this.dailyDouble = $state<boolean>(false);
     }
 }
