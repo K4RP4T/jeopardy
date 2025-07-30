@@ -73,7 +73,7 @@
 		right: 0;
 		width: 100%;
 		height: 100%;
-		background: rgba(0, 0, 0, 0.75);
+		background: var(--overlay-color-bg, rgba(0, 0, 0, 0.75));
 		backdrop-filter: blur(2px);
 		z-index: 99;
 	}
@@ -88,6 +88,7 @@
 		transform: translate(-50%, -50%);
 		border: none;
 		border-radius: 0.5rem;
+		box-shadow: var(--modal-shadow, none);
 		color: var(--text);
 		background-color: var(--modal-color-bg, var(--background-light));
 		min-height: 30vh;
@@ -117,7 +118,7 @@
 		align-items: center;
 		justify-content: space-between;
 		gap: 1rem;
-		background-color: var(--header-color-bg, var(--background-light));
+		background-color: var(--header-color-bg, var(--background-dark));
 		border: none;
 		border-radius: 0.5rem 0.5rem 0 0;
 		padding: 1rem;
@@ -143,9 +144,10 @@
 		height: 100%;
 		padding: 1rem;
 		gap: 1rem;
-		color: var(--text);
+		color: var(--modal-text, --text);
 		overflow: auto;
 		overflow-wrap: anywhere;
+		white-space: break-spaces;
 	}
 
 	.modal-footer {

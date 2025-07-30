@@ -28,15 +28,24 @@
 		qIsVideo: false,
 		aIsVideo: false,
 		cId: 0,
-		qId: 0
+		qId: 0,
+		dailyDouble: false
 	});
 	let isQuestionModalHidden = $state<boolean>(true);
 	let isScoreModalHidden = $state<boolean>(true);
+	let dailyDouble = $state<{
+		cId: number;
+		qId: number;
+	}>({
+		cId: -1,
+		qId: -1
+	});
 
 	const correctSFX = '/audio/correct.wav';
 	const wrongSFX = '/audio/wrong.wav';
 	const winSFX = '/audio/win.mp3';
 	const lossSFX = '/audio/loss.wav';
+	const dailyDoubleSFX = '/audio/dailydouble.mp3';
 
 	const embedUrl = (url: string): string => {
 		try {
@@ -66,7 +75,8 @@
 			qIsVideo: false,
 			aIsVideo: false,
 			cId: 0,
-			qId: 0
+			qId: 0,
+			dailyDouble: false
 		};
 
 		if (
@@ -82,6 +92,7 @@
 		isScoreModalHidden = true;
 		localStorage.removeItem('game');
 		localStorage.removeItem('score');
+		localStorage.removeItem('dailyDouble');
 		goto('/');
 	}
 
@@ -93,7 +104,8 @@
 	$effect.pre(() => {
 		const gameData = localStorage.getItem('game');
 		const savedScore = localStorage.getItem('score');
-		if (!gameData || !savedScore) {
+		const dailyDoubleData = localStorage.getItem('dailyDouble');
+		if (!gameData || !savedScore || !dailyDoubleData) {
 			alert('Failed loading the game.');
 			goto('/');
 			return;
@@ -101,13 +113,25 @@
 
 		const parsedGame: Game = JSON.parse(gameData);
 		if (!parsedGame || !parsedGame.name || !Array.isArray(parsedGame.columns)) {
-			alert('Invalid JSON format. Please ensure the JSON file is correct.');
+			alert('Invalid game JSON format. Please ensure the JSON file is correct.');
+			goto('/');
+			return;
+		}
+
+		const parsedDailyDouble = JSON.parse(dailyDoubleData);
+		if (
+			!parsedDailyDouble ||
+			typeof parsedDailyDouble.cId !== 'number' ||
+			typeof parsedDailyDouble.qId !== 'number'
+		) {
+			alert('Invalid daily double format.');
 			goto('/');
 			return;
 		}
 
 		game = parsedGame;
 		score = parseInt(savedScore, 10);
+		dailyDouble = parsedDailyDouble;
 	});
 </script>
 
@@ -115,7 +139,7 @@
 	bind:isHidden={isScoreModalHidden}
 	hide={() => endGame()}
 	--header-color={`var(--${score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})`}
-	--header-color-bg={`var(--${score < 0 ? 'loss-bg' : score > 0 ? 'win-bg' : 'background'})`}
+	--header-color-bg={`var(--${score < 0 ? 'loss-bg' : score > 0 ? 'win-bg' : 'background-dark'})`}
 >
 	{#snippet icon()}
 		<span>
@@ -185,8 +209,11 @@
 <Modal
 	bind:isHidden={isQuestionModalHidden}
 	hide={hideQuestionModal}
-	--header-color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
-	--header-color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
+	--header-color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value, selectedQuestion.dailyDouble) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
+	--header-color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value, selectedQuestion.dailyDouble) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
+	--modal-shadow={selectedQuestion.dailyDouble ? '0 0 5rem 1rem var(--gold)' : 'none'}
+	--modal-text={selectedQuestion.dailyDouble ? 'var(--gold)' : 'var(--text)'}
+	--overlay-color-bg={selectedQuestion.dailyDouble ? 'var(--gold-overlay)' : 'rgba(0, 0, 0, 0.75)'}
 >
 	{#snippet icon()}
 		<span>
@@ -303,8 +330,14 @@
 									qIsVideo: question.qIsVideo,
 									aIsVideo: question.aIsVideo,
 									cId: cIndex,
-									qId: qIndex
+									qId: qIndex,
+									dailyDouble: cIndex === dailyDouble.cId && qIndex === dailyDouble.qId
 								};
+								if (selectedQuestion.dailyDouble) {
+									selectedQuestion.value *= 2;
+									selectedQuestion.q = `Daily Double!\n\n${selectedQuestion.q}`;
+									playSound(dailyDoubleSFX);
+								}
 								isQuestionModalHidden = false;
 							}}>${question.value}</button
 						>

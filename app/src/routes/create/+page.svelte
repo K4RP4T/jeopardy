@@ -154,8 +154,8 @@
 <Modal
 	bind:isHidden={isQuestionModalHidden}
 	hide={hideQuestionModal}
-	--header-color={`var(--${valueToColor(selectedQuestion.value)})`}
-	--header-color-bg={`var(--${valueToColor(selectedQuestion.value)}-bg)`}
+	--header-color={`var(--${valueToColor(selectedQuestion.value, false)})`}
+	--header-color-bg={`var(--${valueToColor(selectedQuestion.value, false)}-bg)`}
 	--modal-color-bg="var(--body-light)"
 >
 	{#snippet icon()}
