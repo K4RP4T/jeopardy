@@ -144,10 +144,10 @@
 	{#snippet icon()}
 		<span>
 			<iconify-icon
-				icon="material-symbols:sentiment-{score > 0
-					? 'excited'
-					: score < 0
-						? 'sad'
+				icon="material-symbols:sentiment-{score < 0
+					? 'sad'
+					: score > 0
+						? 'excited'
 						: 'neutral'}-rounded"
 				width="2rem"
 			></iconify-icon>
@@ -161,7 +161,7 @@
 			>{score < 0 ? 'YOU LOSE!' : score > 0 ? 'YOU WIN!' : 'TIE...?'}</span
 		>
 		<span style="font-weight: 700; color: var(--{score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})"
-			>${score}</span
+			>{score < 0 ? score.toString()[0] + '$' + score.toString().slice(1) : '$' + score}</span
 		>
 		{#if score > 0 && game.winUrl}
 			{#if game.winIsVideo && embedUrl(game.winUrl)}
@@ -315,6 +315,11 @@
 					{#each column.questions as question, qIndex (qIndex)}
 						<button
 							class="question-button-{qIndex}"
+							style="color: var(--{question.solved === 1
+								? 'win'
+								: question.solved === -1
+									? 'loss'
+									: ''});"
 							title={question.value.toString()}
 							disabled={question.solved !== 0}
 							onclick={() => {
@@ -339,7 +344,10 @@
 									playSound(dailyDoubleSFX);
 								}
 								isQuestionModalHidden = false;
-							}}>${question.value}</button
+							}}
+							>${dailyDouble.cId === cIndex && dailyDouble.qId === qIndex && question.solved !== 0
+								? question.value * 2
+								: question.value}</button
 						>
 					{/each}
 				</div>
@@ -347,9 +355,7 @@
 		{/each}
 	</div>
 	<h1 style="color: var(--{score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})">
-		{score.toString()[0] === '-'
-			? score.toString()[0] + '$' + score.toString().slice(1)
-			: '$' + score}
+		{score < 0 ? score.toString()[0] + '$' + score.toString().slice(1) : '$' + score}
 	</h1>
 	<a title="Main Menu" href="/">Main Menu</a>
 </div>
