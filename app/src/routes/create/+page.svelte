@@ -375,7 +375,7 @@
 				<div class="question-list">
 					{#each column.questions as question, qIndex (qIndex)}
 						<button
-							class="question-button-{question.q && question.a ? qIndex : ''}"
+							class="question-button-{(question.q || question.qUrl) && (question.a || question.aUrl) ? qIndex : ''}"
 							title={question.value.toString()}
 							onclick={() => {
 								selectedQuestion = {
@@ -594,6 +594,11 @@
 		color: var(--text);
 		background-color: var(--background-dark);
 		resize: none;
+	}
+
+	.game-input:focus,
+	button:focus {
+		z-index: 1;
 	}
 
 	.category-input {
