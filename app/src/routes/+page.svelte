@@ -33,7 +33,7 @@
 			accept=".json"
 			bind:this={fileInput}
 			onchange={async (e) => {
-				if (await loadFile(e)) goto('/game');
+				if (await loadFile(e, 'root')) goto('/game');
 			}}
 		/>
 		{#if isGameStarted}
