@@ -142,16 +142,14 @@
 	--header-color-bg={`var(--${score < 0 ? 'loss-bg' : score > 0 ? 'win-bg' : 'background-dark'})`}
 >
 	{#snippet icon()}
-		<span>
-			<iconify-icon
-				icon="material-symbols:sentiment-{score < 0
-					? 'sad'
-					: score > 0
-						? 'excited'
-						: 'neutral'}-rounded"
-				width="2rem"
-			></iconify-icon>
-		</span>
+		<iconify-icon
+			icon="material-symbols:sentiment-{score < 0
+				? 'sad'
+				: score > 0
+					? 'excited'
+					: 'neutral'}-rounded"
+			width="2rem"
+		></iconify-icon>
 	{/snippet}
 	{#snippet header()}
 		<span>{game.name}</span>
@@ -356,13 +354,13 @@
 									qId: qIndex,
 									dailyDouble: cIndex === dailyDouble.cId && qIndex === dailyDouble.qId
 								};
-								
+
 								if (selectedQuestion.dailyDouble) {
 									selectedQuestion.value *= 2;
 									selectedQuestion.q = `Daily Double!\n\n${selectedQuestion.q}`;
 									playSound(dailyDoubleSFX);
 								}
-								
+
 								isQuestionModalHidden = false;
 							}}
 							>${dailyDouble.cId === cIndex && dailyDouble.qId === qIndex && question.solved !== 0
