@@ -375,9 +375,10 @@
 				<div class="question-list">
 					{#each column.questions as question, qIndex (qIndex)}
 						<button
-							class="question-button-{(question.q || question.qUrl) && (question.a || question.aUrl)
+							class="question-button question-button-{(question.q || question.qUrl) && (question.a || question.aUrl)
 								? qIndex
 								: ''}"
+							class:filled={question.q}
 							title={question.value.toString()}
 							onclick={() => {
 								selectedQuestion = {
@@ -388,7 +389,7 @@
 								};
 								selectedId = qIndex;
 								isQuestionModalHidden = false;
-							}}>${question.value}</button
+							}}>{question.q ? question.q : '$' + question.value}</button
 						>
 					{/each}
 				</div>
@@ -613,14 +614,6 @@
 		gap: 1rem;
 	}
 
-	.question-list button {
-		font-weight: 700;
-	}
-
-	.question-list button:hover {
-		scale: 1.05;
-	}
-
 	button {
 		display: flex;
 		flex-direction: row;
@@ -628,7 +621,7 @@
 		justify-content: center;
 		font-size: 2rem;
 		font-weight: 500;
-		padding: 1rem 0;
+		padding: 1rem;
 		border: none;
 		border-radius: 0.5rem;
 		color: var(--text);
@@ -649,7 +642,7 @@
 	.modal-button {
 		flex: 1;
 		border-radius: 0;
-		padding: 1rem 0;
+		padding: 1rem;
 		transition:
 			color 0.3s,
 			background-color 0.3s;
@@ -772,6 +765,26 @@
 		background-image: none;
 		background-color: var(--background-dark);
 		scale: 1;
+	}
+
+	.question-button {
+		display: inline-block;
+		text-align: center;
+		text-overflow: ellipsis;
+		overflow: hidden;
+		white-space: normal;
+		width: 100%;
+		font-weight: 700;
+		height: 5.5rem;
+	}
+
+	.question-button:hover {
+		scale: 1.05;
+	}
+
+	.question-button.filled {
+		font-size: 1rem;
+		padding: 0.25rem;
 	}
 
 	.question-button-0 {

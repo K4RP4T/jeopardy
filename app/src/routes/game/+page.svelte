@@ -314,7 +314,7 @@
 				<div class="question-list">
 					{#each column.questions as question, qIndex (qIndex)}
 						<button
-							class="question-button-{qIndex}"
+							class="question-button question-button-{qIndex}"
 							style={(question.solved !== 0
 								? 'background-color: var(--background-dark); opacity: 0.5;'
 								: '') +
@@ -326,11 +326,22 @@
 							title={question.value.toString()}
 							onclick={() => {
 								if (question.solved !== 0) {
-									if (question.solved === 1) score -= question.value;
-									else score += question.value;
+									let multiplier = 1;
+
+									if (cIndex === dailyDouble.cId && qIndex === dailyDouble.qId) {
+										multiplier = 2;
+									}
+
+									if (question.solved === 1) {
+										score -= question.value * multiplier;
+									} else {
+										score += question.value * multiplier;
+									}
+
 									question.solved = 0;
 									autosave();
 								}
+
 								selectedQuestion = {
 									category: column.category,
 									solved: question.solved,
@@ -345,11 +356,13 @@
 									qId: qIndex,
 									dailyDouble: cIndex === dailyDouble.cId && qIndex === dailyDouble.qId
 								};
+								
 								if (selectedQuestion.dailyDouble) {
 									selectedQuestion.value *= 2;
 									selectedQuestion.q = `Daily Double!\n\n${selectedQuestion.q}`;
 									playSound(dailyDoubleSFX);
 								}
+								
 								isQuestionModalHidden = false;
 							}}
 							>${dailyDouble.cId === cIndex && dailyDouble.qId === qIndex && question.solved !== 0
@@ -473,14 +486,6 @@
 		overflow-wrap: anywhere;
 	}
 
-	.question-list button {
-		font-weight: 700;
-	}
-
-	.question-list button:hover {
-		scale: 1.05;
-	}
-
 	button {
 		display: flex;
 		flex-direction: row;
@@ -488,7 +493,7 @@
 		justify-content: center;
 		font-size: 2rem;
 		font-weight: 500;
-		padding: 1rem 0;
+		padding: 1rem;
 		border: none;
 		border-radius: 0.5rem;
 		color: var(--text);
@@ -518,7 +523,7 @@
 	.modal-button {
 		flex: 1;
 		border-radius: 0;
-		padding: 1rem 0;
+		padding: 1rem;
 		transition:
 			color 0.3s,
 			background-color 0.3s;
@@ -556,6 +561,21 @@
 	.modal-button.wrong:hover {
 		color: var(--loss-hover);
 		background-color: var(--loss-bg-hover);
+	}
+
+	.question-button {
+		display: inline-block;
+		text-align: center;
+		text-overflow: ellipsis;
+		overflow: hidden;
+		white-space: normal;
+		width: 100%;
+		font-weight: 700;
+		height: 5.5rem;
+	}
+
+	.question-button:hover {
+		scale: 1.05;
 	}
 
 	.question-button-0 {
