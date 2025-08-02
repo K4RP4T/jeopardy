@@ -160,6 +160,7 @@
 		flex-direction: row;
 		align-items: center;
 		justify-content: center;
+		padding: 0.5rem;
 		border: none;
 		border-radius: 0.5rem;
 		color: var(--header-color, var(--text));

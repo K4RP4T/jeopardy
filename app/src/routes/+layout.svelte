@@ -29,12 +29,12 @@
 
 <style>
 	:root {
-		--body-light: #122ea1;
-		--body-dark: #061347;
+		--body-light: #245c94;
+		--body-dark: #011c50;
 		--text: #f5faff;
 		--text-hover: #cce6ff;
-		--background-light: #0d1c59;
-		--background-dark: #131b39;
+		--background-light: #012979;
+		--background-dark: #001d3d;
 
 		--blue: #008064;
 		--blue-hover: #009978;
@@ -71,9 +71,9 @@
 		--loss-bg: #ffcccc;
 		--loss-bg-hover: #ffe6e6;
 
-		--gold: #bda000;
-		--gold-bg: #ebdbad;
-		--gold-overlay: #4d410099;
+		--gold: #caa52b;
+		--gold-bg: #f1e3bc;
+		--gold-overlay: #55451199;
 	}
 
 	:global(*) {

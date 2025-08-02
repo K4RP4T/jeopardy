@@ -144,10 +144,10 @@
 	{#snippet icon()}
 		<span>
 			<iconify-icon
-				icon="material-symbols:sentiment-{score > 0
-					? 'excited'
-					: score < 0
-						? 'sad'
+				icon="material-symbols:sentiment-{score < 0
+					? 'sad'
+					: score > 0
+						? 'excited'
 						: 'neutral'}-rounded"
 				width="2rem"
 			></iconify-icon>
@@ -161,7 +161,7 @@
 			>{score < 0 ? 'YOU LOSE!' : score > 0 ? 'YOU WIN!' : 'TIE...?'}</span
 		>
 		<span style="font-weight: 700; color: var(--{score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})"
-			>${score}</span
+			>{score < 0 ? score.toString()[0] + '$' + score.toString().slice(1) : '$' + score}</span
 		>
 		{#if score > 0 && game.winUrl}
 			{#if game.winIsVideo && embedUrl(game.winUrl)}
@@ -315,10 +315,22 @@
 					{#each column.questions as question, qIndex (qIndex)}
 						<button
 							class="question-button-{qIndex}"
+							style={(question.solved !== 0
+								? 'background-color: var(--background-dark); opacity: 0.5;'
+								: '') +
+								(question.solved === -1
+									? 'color: var(--loss);'
+									: question.solved === 1
+										? 'color: var(--win);'
+										: '')}
 							title={question.value.toString()}
-							disabled={question.solved !== 0}
 							onclick={() => {
-								if (question.solved !== 0) return;
+								if (question.solved !== 0) {
+									if (question.solved === 1) score -= question.value;
+									else score += question.value;
+									question.solved = 0;
+									autosave();
+								}
 								selectedQuestion = {
 									category: column.category,
 									solved: question.solved,
@@ -339,19 +351,64 @@
 									playSound(dailyDoubleSFX);
 								}
 								isQuestionModalHidden = false;
-							}}>${question.value}</button
+							}}
+							>${dailyDouble.cId === cIndex && dailyDouble.qId === qIndex && question.solved !== 0
+								? question.value * 2
+								: question.value}</button
 						>
 					{/each}
 				</div>
 			</div>
 		{/each}
 	</div>
-	<h1 style="color: var(--{score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})">
-		{score.toString()[0] === '-'
-			? score.toString()[0] + '$' + score.toString().slice(1)
-			: '$' + score}
-	</h1>
-	<a title="Main Menu" href="/">Main Menu</a>
+	<div class="score-buttons">
+		<button
+			class="subtract-button"
+			title="Subtract 100"
+			onclick={() => {
+				score -= 100;
+				autosave();
+			}}>-$100</button
+		>
+		<h1 title="Score" style="color: var(--{score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})">
+			{score < 0 ? score.toString()[0] + '$' + score.toString().slice(1) : '$' + score}
+		</h1>
+		<button
+			class="add-button"
+			title="Add 100"
+			onclick={() => {
+				score += 100;
+				autosave();
+			}}>+$100</button
+		>
+	</div>
+	<div class="main-buttons">
+		<button
+			class="main-button"
+			title="Restart Game"
+			onclick={() => {
+				if (confirm('Are you sure you want to restart the game?')) {
+					game.columns.forEach((column) => {
+						column.questions.forEach((question) => {
+							question.solved = 0;
+						});
+					});
+
+					score = 0;
+
+					dailyDouble = {
+						cId: Math.floor(Math.random() * game.columns.length),
+						qId: Math.floor(Math.random() * 5)
+					};
+
+					localStorage.setItem('game', JSON.stringify(game));
+					localStorage.setItem('score', '0');
+					localStorage.setItem('dailyDouble', JSON.stringify(dailyDouble));
+				}
+			}}>Restart</button
+		>
+		<a title="Main Menu" href="/">Main Menu</a>
+	</div>
 </div>
 
 <style>
@@ -373,6 +430,7 @@
 	h1 {
 		font-weight: 700;
 		font-size: 3rem;
+		margin: 0;
 	}
 
 	.game-grid {
@@ -550,8 +608,58 @@
 		background-color: var(--red-bg-hover);
 	}
 
-	a {
+	.score-buttons {
+		display: flex;
+		flex-direction: row;
+		justify-content: space-between;
+		align-items: center;
+		margin-top: 2rem;
+		gap: 1rem;
+		width: 25%;
+	}
+
+	.subtract-button,
+	.add-button {
+		padding: 0.75rem 1.5rem;
+		font-weight: 700;
+		background-color: var(--background-dark);
+	}
+
+	.subtract-button {
+		color: var(--loss);
+	}
+
+	.subtract-button:hover {
+		color: var(--loss-hover);
+	}
+
+	.add-button {
+		color: var(--win);
+	}
+
+	.add-button:hover {
+		color: var(--win-hover);
+	}
+
+	.subtract-button:hover,
+	.add-button:hover {
+		background-color: var(--background-light);
+	}
+
+	.main-buttons {
+		display: flex;
+		flex-direction: row;
+		justify-content: center;
+		align-items: center;
+		gap: 1rem;
+		width: 25%;
+	}
+
+	a,
+	.main-button {
+		flex: 1;
 		text-decoration: none;
+		text-align: center;
 		font-size: 2rem;
 		padding: 0.75rem 1.5rem;
 		border: none;
@@ -563,7 +671,8 @@
 			scale 0.3s;
 	}
 
-	a:hover {
+	a:hover,
+	.main-button:hover {
 		color: var(--text-hover);
 		background-image: none;
 		background-color: var(--background-light);
