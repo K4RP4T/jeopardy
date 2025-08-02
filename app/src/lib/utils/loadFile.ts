@@ -1,6 +1,6 @@
 import { type Game } from '$lib/classes/game.svelte';
 
-export default function loadFile(e: Event): Promise<boolean> {
+export default function loadFile(e: Event, source: 'root' | 'create'): Promise<boolean> {
     return new Promise((resolve) => {
         const input = e.target as HTMLInputElement;
         if (!input.files || input.files.length === 0) {
@@ -38,14 +38,19 @@ export default function loadFile(e: Event): Promise<boolean> {
                     });
                 }
 
-                const dailyDouble = {
-                    cId: Math.floor(Math.random() * game.columns.length),
-                    qId: Math.floor(Math.random() * 5)
+                if (source === 'root') {
+                    const dailyDouble = {
+                        cId: Math.floor(Math.random() * game.columns.length),
+                        qId: Math.floor(Math.random() * 5)
+                    }
+
+                    localStorage.setItem('game', JSON.stringify(game));
+                    localStorage.setItem('score', '0');
+                    localStorage.setItem('dailyDouble', JSON.stringify(dailyDouble));
+                } else if (source === 'create') {
+                    localStorage.setItem('create', JSON.stringify(game));
                 }
 
-                localStorage.setItem('game', JSON.stringify(game));
-                localStorage.setItem('score', '0');
-                localStorage.setItem('dailyDouble', JSON.stringify(dailyDouble));
                 return resolve(true);
             } catch (error) {
                 alert('Error parsing JSON file. Please ensure it is a valid JSON.');

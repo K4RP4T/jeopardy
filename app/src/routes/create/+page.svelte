@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { goto } from '$app/navigation';
 	import { Game } from '$lib/classes/game.svelte';
 	import Modal from '$lib/components/Modal.svelte';
 	import loadFile from '$lib/utils/loadFile';
@@ -116,18 +115,16 @@
 		fileInput.click();
 	}
 
-	function loadGame() {
-		const gameData = localStorage.getItem('game');
+	function loadGame(onLoad: boolean) {
+		const gameData = localStorage.getItem('create');
 		if (!gameData) {
-			alert('Failed loading the game.');
-			goto('/');
+			if (!onLoad) alert('Failed loading the game.');
 			return;
 		}
 
 		const parsedGame: Game = JSON.parse(gameData);
-		if (!parsedGame || !parsedGame.name || !Array.isArray(parsedGame.columns)) {
-			alert('Invalid JSON format. Please ensure the JSON file is correct.');
-			goto('/');
+		if (!parsedGame || !Array.isArray(parsedGame.columns)) {
+			if (!onLoad) alert('Invalid JSON format. Please ensure the JSON file is correct.');
 			return;
 		}
 
@@ -148,7 +145,17 @@
 
 		document.body.removeChild(element);
 		URL.revokeObjectURL(element.href);
+
+		localStorage.removeItem('create');
 	}
+
+	function autosave() {
+		localStorage.setItem('create', JSON.stringify(game));
+	}
+
+	$effect.pre(() => {
+		loadGame(true);
+	});
 </script>
 
 <Modal
@@ -177,6 +184,8 @@
 
 				selectedQuestion.value = target.value;
 				selectedQuestion.qId = selectedId;
+
+				autosave();
 			}}
 		>
 			{#each options as option}
@@ -196,6 +205,9 @@
 				autocomplete="off"
 				placeholder="Question"
 				bind:value={game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].q}
+				onfocusout={() => {
+					autosave();
+				}}
 			></textarea>
 			<div class="url-input-container">
 				<input
@@ -212,6 +224,9 @@
 						? 'YT Video'
 						: 'Image'} URL"
 					bind:value={game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].qUrl}
+					onfocusout={() => {
+						autosave();
+					}}
 				/>
 				<button
 					class="url-button"
@@ -220,6 +235,7 @@
 					onclick={() => {
 						game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].qIsVideo =
 							!game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].qIsVideo;
+						autosave();
 					}}
 					><iconify-icon
 						icon="material-symbols:{game.columns[selectedQuestion.cId].questions[
@@ -240,6 +256,9 @@
 				autocomplete="off"
 				placeholder="Answer"
 				bind:value={game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].a}
+				onfocusout={() => {
+					autosave();
+				}}
 			></textarea>
 			<div class="url-input-container">
 				<input
@@ -255,6 +274,9 @@
 						? 'YT Video'
 						: 'Image'} URL"
 					bind:value={game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].aUrl}
+					onfocusout={() => {
+						autosave();
+					}}
 				/>
 				<button
 					class="url-button"
@@ -263,6 +285,7 @@
 					onclick={() => {
 						game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].aIsVideo =
 							!game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].aIsVideo;
+						autosave();
 					}}
 					><iconify-icon
 						icon="material-symbols:{game.columns[selectedQuestion.cId].questions[
@@ -297,6 +320,9 @@
 			maxlength="60"
 			placeholder="Game Name"
 			bind:value={game.name}
+			onfocusout={() => {
+				autosave();
+			}}
 		/>
 		<button
 			class="add-column-button"
@@ -309,6 +335,7 @@
 					return;
 				}
 				game.columns.push(categoryTemplate);
+				autosave();
 			}}><iconify-icon icon="material-symbols:add-2-rounded" width="1.5rem"></iconify-icon></button
 		>
 	</div>
@@ -327,6 +354,7 @@
 								return;
 							}
 							game.columns.splice(cIndex - 1, 2, game.columns[cIndex], game.columns[cIndex - 1]);
+							autosave();
 						}}
 						><iconify-icon icon="material-symbols:arrow-left-alt-rounded" width="1.5rem"
 						></iconify-icon>
@@ -342,6 +370,7 @@
 								return;
 							}
 							game.columns.splice(cIndex, 1);
+							autosave();
 						}}
 						><iconify-icon icon="material-symbols:close-rounded" width="1.5rem"></iconify-icon>
 					</button>
@@ -356,6 +385,7 @@
 								return;
 							}
 							game.columns.splice(cIndex, 2, game.columns[cIndex + 1], game.columns[cIndex]);
+							autosave();
 						}}
 						><iconify-icon icon="material-symbols:arrow-right-alt-rounded" width="1.5rem"
 						></iconify-icon>
@@ -370,12 +400,16 @@
 						maxlength="60"
 						placeholder="Category"
 						bind:value={column.category}
+						onfocusout={() => {
+							autosave();
+						}}
 					></textarea>
 				</div>
 				<div class="question-list">
 					{#each column.questions as question, qIndex (qIndex)}
 						<button
-							class="question-button question-button-{(question.q || question.qUrl) && (question.a || question.aUrl)
+							class="question-button question-button-{(question.q || question.qUrl) &&
+							(question.a || question.aUrl)
 								? qIndex
 								: ''}"
 							class:filled={question.q}
@@ -406,6 +440,9 @@
 				autocomplete="off"
 				placeholder="Win {game.winIsVideo ? 'YT Video' : 'Image'} URL"
 				bind:value={game.winUrl}
+				onfocusout={() => {
+					autosave();
+				}}
 			/>
 			<button
 				class="url-button win"
@@ -413,6 +450,7 @@
 				aria-label="Toggle Media Type"
 				onclick={() => {
 					game.winIsVideo = !game.winIsVideo;
+					autosave();
 				}}
 				><iconify-icon
 					icon="material-symbols:{game.winIsVideo ? 'videocam' : 'imagesmode'}-rounded"
@@ -429,6 +467,9 @@
 				autocomplete="off"
 				placeholder="Tie {game.tieIsVideo ? 'YT Video' : 'Image'} URL"
 				bind:value={game.tieUrl}
+				onfocusout={() => {
+					autosave();
+				}}
 			/>
 			<button
 				class="url-button tie"
@@ -436,6 +477,7 @@
 				aria-label="Toggle Media Type"
 				onclick={() => {
 					game.tieIsVideo = !game.tieIsVideo;
+					autosave();
 				}}
 				><iconify-icon
 					icon="material-symbols:{game.tieIsVideo ? 'videocam' : 'imagesmode'}-rounded"
@@ -452,6 +494,9 @@
 				autocomplete="off"
 				placeholder="Loss {game.lossIsVideo ? 'YT Video' : 'Image'} URL"
 				bind:value={game.lossUrl}
+				onfocusout={() => {
+					autosave();
+				}}
 			/>
 			<button
 				class="url-button loss"
@@ -459,6 +504,7 @@
 				aria-label="Toggle Media Type"
 				onclick={() => {
 					game.lossIsVideo = !game.lossIsVideo;
+					autosave();
 				}}
 				><iconify-icon
 					icon="material-symbols:{game.lossIsVideo ? 'videocam' : 'imagesmode'}-rounded"
@@ -470,10 +516,9 @@
 	<div class="main-buttons">
 		<button
 			title="Save Game"
-			disabled={!game.name || game.columns.length === 0}
 			onclick={() => {
-				if (!game.name || game.columns.length === 0) {
-					alert('Please enter a game name and add at least one column.');
+				if (!game.name) {
+					alert('Please name the game.');
 					return;
 				}
 				downloadJson();
@@ -488,20 +533,28 @@
 			accept=".json"
 			bind:this={fileInput}
 			onchange={async (e) => {
-				if (await loadFile(e)) loadGame();
+				if (await loadFile(e, 'create')) loadGame(false);
 			}}
 		/>
-		<a
-			title="Main Menu"
-			href="/"
-			onclick={(e) => {
-				if (game.name || game.columns.length > 0) {
-					confirm('Are you sure you want to leave? All unsaved progress will be lost.')
-						? goto('/')
-						: e.preventDefault();
-				}
-			}}>Main Menu</a
+		<button
+			title="Clear Game"
+			onclick={() => {
+				if (!confirm('Are you sure you want to clear all data? This action cannot be undone.'))
+					return;
+				game = {
+					name: '',
+					columns: [categoryTemplate],
+					winUrl: '',
+					tieUrl: '',
+					lossUrl: '',
+					winIsVideo: false,
+					tieIsVideo: false,
+					lossIsVideo: false
+				};
+				localStorage.removeItem('create');
+			}}>Clear</button
 		>
+		<a title="Main Menu" href="/">Main Menu</a>
 	</div>
 </div>
 
@@ -524,7 +577,7 @@
 	.game-header {
 		display: flex;
 		flex-direction: row;
-		width: 33%;
+		width: 35%;
 	}
 
 	#name-input {
@@ -690,7 +743,7 @@
 	.images-header {
 		display: flex;
 		flex-direction: column;
-		width: 33%;
+		width: 35%;
 	}
 
 	.url-input {
@@ -730,7 +783,7 @@
 		justify-content: center;
 		align-items: center;
 		gap: 1rem;
-		width: 33%;
+		width: 35%;
 	}
 
 	.main-buttons button,
