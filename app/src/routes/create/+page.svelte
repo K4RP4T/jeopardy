@@ -3,62 +3,7 @@
 	import Modal from '$lib/components/Modal.svelte';
 	import loadFile from '$lib/utils/loadFile';
 	import valueToColor from '$lib/utils/valueToColor';
-
-	const categoryTemplate = {
-		category: '',
-		questions: [
-			{
-				solved: 0,
-				value: 200,
-				q: '',
-				a: '',
-				qUrl: '',
-				aUrl: '',
-				qIsVideo: false,
-				aIsVideo: false
-			},
-			{
-				solved: 0,
-				value: 400,
-				q: '',
-				a: '',
-				qUrl: '',
-				aUrl: '',
-				qIsVideo: false,
-				aIsVideo: false
-			},
-			{
-				solved: 0,
-				value: 600,
-				q: '',
-				a: '',
-				qUrl: '',
-				aUrl: '',
-				qIsVideo: false,
-				aIsVideo: false
-			},
-			{
-				solved: 0,
-				value: 800,
-				q: '',
-				a: '',
-				qUrl: '',
-				aUrl: '',
-				qIsVideo: false,
-				aIsVideo: false
-			},
-			{
-				solved: 0,
-				value: 1000,
-				q: '',
-				a: '',
-				qUrl: '',
-				aUrl: '',
-				qIsVideo: false,
-				aIsVideo: false
-			}
-		]
-	};
+	import categoryTemplate from '$lib/utils/categoryTemplate';
 
 	let game = $state<Game>({
 		name: '',
@@ -311,7 +256,7 @@
 </Modal>
 
 <div class="container">
-	<div class="game-header">
+	<header class="game-header">
 		<input
 			id="name-input"
 			class="game-input"
@@ -338,8 +283,8 @@
 				autosave();
 			}}><iconify-icon icon="material-symbols:add-2-rounded" width="1.5rem"></iconify-icon></button
 		>
-	</div>
-	<div class="game-grid" style="--columns: {game.columns.length}">
+	</header>
+	<main class="game-grid" style="--columns: {game.columns.length}">
 		{#each game.columns as column, cIndex (cIndex)}
 			<div class="game-column">
 				<div class="column-buttons">
@@ -429,8 +374,8 @@
 				</div>
 			</div>
 		{/each}
-	</div>
-	<div class="images-header">
+	</main>
+	<section class="images-header">
 		<div class="url-input-container">
 			<input
 				id="win-image-input"
@@ -512,8 +457,8 @@
 				></iconify-icon>
 			</button>
 		</div>
-	</div>
-	<div class="main-buttons">
+	</section>
+	<footer class="main-buttons">
 		<button
 			title="Save Game"
 			onclick={() => {
@@ -555,7 +500,7 @@
 			}}>Clear</button
 		>
 		<a title="Main Menu" href="/">Main Menu</a>
-	</div>
+	</footer>
 </div>
 
 <style>
@@ -577,7 +522,7 @@
 	.game-header {
 		display: flex;
 		flex-direction: row;
-		width: 35%;
+		width: 63rem;
 	}
 
 	#name-input {
@@ -683,6 +628,7 @@
 		transition:
 			color 0.3s,
 			background-color 0.3s,
+			box-shadow 0.3s,
 			scale 0.3s;
 	}
 
@@ -743,7 +689,7 @@
 	.images-header {
 		display: flex;
 		flex-direction: column;
-		width: 35%;
+		width: 63rem;
 	}
 
 	.url-input {
@@ -783,7 +729,7 @@
 		justify-content: center;
 		align-items: center;
 		gap: 1rem;
-		width: 35%;
+		width: 63rem;
 	}
 
 	.main-buttons button,
@@ -796,16 +742,18 @@
 		border: none;
 		border-radius: 0.5rem;
 		color: var(--text);
-		background-image: radial-gradient(var(--background-light), var(--background-dark));
+		background-color: var(--background-light);
+		box-shadow: inset 0 0 35px 0 var(--background-dark);
 		transition:
 			color 0.3s,
+			box-shadow 0.3s,
 			scale 0.3s;
 	}
 
 	.main-buttons button:hover,
 	.main-buttons a:hover {
 		color: var(--text-hover);
-		background-image: none;
+		box-shadow: none;
 		background-color: var(--background-light);
 		scale: 1.1;
 	}
@@ -815,7 +763,7 @@
 		cursor: not-allowed;
 		opacity: 0.5;
 		color: var(--text);
-		background-image: none;
+		box-shadow: none;
 		background-color: var(--background-dark);
 		scale: 1;
 	}
@@ -843,11 +791,13 @@
 	.question-button-0 {
 		color: var(--blue);
 		background-color: var(--blue-bg);
+		box-shadow: inset 0 0 50px -15px var(--blue);
 	}
 
 	.question-button-0:hover {
 		color: var(--blue-hover);
 		background-color: var(--blue-bg-hover);
+		box-shadow: none;
 	}
 
 	select.question-button-0 {
@@ -857,11 +807,13 @@
 	.question-button-1 {
 		color: var(--green);
 		background-color: var(--green-bg);
+		box-shadow: inset 0 0 50px -15px var(--green);
 	}
 
 	.question-button-1:hover {
 		color: var(--green-hover);
 		background-color: var(--green-bg-hover);
+		box-shadow: none;
 	}
 
 	select.question-button-1 {
@@ -871,11 +823,13 @@
 	.question-button-2 {
 		color: var(--yellow);
 		background-color: var(--yellow-bg);
+		box-shadow: inset 0 0 50px -15px var(--yellow);
 	}
 
 	.question-button-2:hover {
 		color: var(--yellow-hover);
 		background-color: var(--yellow-bg-hover);
+		box-shadow: none;
 	}
 
 	select.question-button-2 {
@@ -885,11 +839,13 @@
 	.question-button-3 {
 		color: var(--orange);
 		background-color: var(--orange-bg);
+		box-shadow: inset 0 0 50px -15px var(--orange);
 	}
 
 	.question-button-3:hover {
 		color: var(--orange-hover);
 		background-color: var(--orange-bg-hover);
+		box-shadow: none;
 	}
 
 	select.question-button-3 {
@@ -899,11 +855,13 @@
 	.question-button-4 {
 		color: var(--red);
 		background-color: var(--red-bg);
+		box-shadow: inset 0 0 50px -15px var(--red);
 	}
 
 	.question-button-4:hover {
 		color: var(--red-hover);
 		background-color: var(--red-bg-hover);
+		box-shadow: none;
 	}
 
 	select.question-button-4 {
@@ -915,6 +873,7 @@
 		padding: 0.5rem;
 		font-size: 1.5rem;
 		font-weight: 700;
+		box-shadow: none !important;
 		transition:
 			color 0.3s,
 			background-color 0.3s;

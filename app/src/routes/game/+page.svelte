@@ -142,16 +142,14 @@
 	--header-color-bg={`var(--${score < 0 ? 'loss-bg' : score > 0 ? 'win-bg' : 'background-dark'})`}
 >
 	{#snippet icon()}
-		<span>
-			<iconify-icon
-				icon="material-symbols:sentiment-{score < 0
-					? 'sad'
-					: score > 0
-						? 'excited'
-						: 'neutral'}-rounded"
-				width="2rem"
-			></iconify-icon>
-		</span>
+		<iconify-icon
+			icon="material-symbols:sentiment-{score < 0
+				? 'sad'
+				: score > 0
+					? 'excited'
+					: 'neutral'}-rounded"
+			width="2rem"
+		></iconify-icon>
 	{/snippet}
 	{#snippet header()}
 		<span>{game.name}</span>
@@ -306,8 +304,10 @@
 </Modal>
 
 <div class="container">
-	<h1>{game.name}</h1>
-	<div class="game-grid" style="--columns: {game.columns.length}">
+	<header>
+		<h1>{game.name}</h1>
+	</header>
+	<main class="game-grid" style="--columns: {game.columns.length}">
 		{#each game.columns as column, cIndex (cIndex)}
 			<div class="game-column">
 				<div class="category" title="Category">{column.category}</div>
@@ -356,13 +356,13 @@
 									qId: qIndex,
 									dailyDouble: cIndex === dailyDouble.cId && qIndex === dailyDouble.qId
 								};
-								
+
 								if (selectedQuestion.dailyDouble) {
 									selectedQuestion.value *= 2;
 									selectedQuestion.q = `Daily Double!\n\n${selectedQuestion.q}`;
 									playSound(dailyDoubleSFX);
 								}
-								
+
 								isQuestionModalHidden = false;
 							}}
 							>${dailyDouble.cId === cIndex && dailyDouble.qId === qIndex && question.solved !== 0
@@ -373,8 +373,8 @@
 				</div>
 			</div>
 		{/each}
-	</div>
-	<div class="score-buttons">
+	</main>
+	<section class="score-buttons">
 		<button
 			class="subtract-button"
 			title="Subtract 100"
@@ -394,8 +394,8 @@
 				autosave();
 			}}>+$100</button
 		>
-	</div>
-	<div class="main-buttons">
+	</section>
+	<footer class="main-buttons">
 		<button
 			class="main-button"
 			title="Restart Game"
@@ -421,7 +421,7 @@
 			}}>Restart</button
 		>
 		<a title="Main Menu" href="/">Main Menu</a>
-	</div>
+	</footer>
 </div>
 
 <style>
@@ -444,6 +444,7 @@
 		font-weight: 700;
 		font-size: 3rem;
 		margin: 0;
+		text-align: center;
 	}
 
 	.game-grid {
@@ -481,7 +482,8 @@
 		border: none;
 		border-radius: 0.5rem;
 		color: var(--text);
-		background-image: radial-gradient(var(--background-light), var(--background-dark));
+		background-color: var(--background-light);
+		box-shadow: inset 0 0 100px 10px var(--background-dark);
 		overflow: hidden;
 		overflow-wrap: anywhere;
 	}
@@ -502,6 +504,7 @@
 		transition:
 			color 0.3s,
 			background-color 0.3s,
+			box-shadow 0.3s,
 			scale 0.3s;
 	}
 
@@ -581,51 +584,61 @@
 	.question-button-0 {
 		color: var(--blue);
 		background-color: var(--blue-bg);
+		box-shadow: inset 0 0 50px -15px var(--blue);
 	}
 
 	.question-button-0:hover {
 		color: var(--blue-hover);
 		background-color: var(--blue-bg-hover);
+		box-shadow: none;
 	}
 
 	.question-button-1 {
 		color: var(--green);
 		background-color: var(--green-bg);
+		box-shadow: inset 0 0 50px -15px var(--green);
 	}
 
 	.question-button-1:hover {
 		color: var(--green-hover);
 		background-color: var(--green-bg-hover);
+		box-shadow: none;
 	}
 
 	.question-button-2 {
 		color: var(--yellow);
 		background-color: var(--yellow-bg);
+		box-shadow: inset 0 0 50px -15px var(--yellow);
 	}
 
 	.question-button-2:hover {
 		color: var(--yellow-hover);
 		background-color: var(--yellow-bg-hover);
+		box-shadow: none;
 	}
 
 	.question-button-3 {
 		color: var(--orange);
 		background-color: var(--orange-bg);
+		box-shadow: inset 0 0 50px -15px var(--orange);
 	}
 
 	.question-button-3:hover {
 		color: var(--orange-hover);
 		background-color: var(--orange-bg-hover);
+		box-shadow: none;
 	}
 
 	.question-button-4 {
 		color: var(--red);
 		background-color: var(--red-bg);
+		box-shadow: inset 0 0 50px -15px var(--red);
 	}
 
 	.question-button-4:hover {
 		color: var(--red-hover);
 		background-color: var(--red-bg-hover);
+		box-shadow: none;
 	}
 
 	.score-buttons {
@@ -635,7 +648,7 @@
 		align-items: center;
 		margin-top: 2rem;
 		gap: 1rem;
-		width: 25%;
+		width: 40rem;
 	}
 
 	.subtract-button,
@@ -672,7 +685,7 @@
 		justify-content: center;
 		align-items: center;
 		gap: 1rem;
-		width: 25%;
+		width: 40rem;
 	}
 
 	a,
@@ -685,16 +698,18 @@
 		border: none;
 		border-radius: 0.5rem;
 		color: var(--text);
-		background-image: radial-gradient(var(--background-light), var(--background-dark));
+		background-color: var(--background-light);
+		box-shadow: inset 0 0 35px 0 var(--background-dark);
 		transition:
 			color 0.3s,
+			box-shadow 0.3s,
 			scale 0.3s;
 	}
 
 	a:hover,
 	.main-button:hover {
 		color: var(--text-hover);
-		background-image: none;
+		box-shadow: none;
 		background-color: var(--background-light);
 		scale: 1.1;
 	}
