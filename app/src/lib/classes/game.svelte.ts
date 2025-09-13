@@ -21,4 +21,3 @@ export class Game {
 		this.lossIsVideo = $state<boolean>(false);
 	}
 }
-

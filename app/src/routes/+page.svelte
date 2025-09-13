@@ -64,28 +64,15 @@
 
 	a,
 	button {
-		text-decoration: none;
-		text-align: center;
 		font-size: 2.5rem;
-		font-weight: 500;
 		padding: 1rem 2rem;
-		border: none;
-		border-radius: 0.5rem;
-		color: var(--text);
 		background-color: var(--background-light);
 		box-shadow: inset 0 0 50px 10px var(--background-dark);
-		cursor: pointer;
-		transition:
-			color 0.3s,
-			box-shadow 0.3s,
-			scale 0.3s;
 	}
 
 	a:hover,
 	button:hover {
-		color: var(--text-hover);
 		box-shadow: none;
-		scale: 1.1;
 	}
 
 	#load-game-input {

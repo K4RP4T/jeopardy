@@ -1,7 +1,8 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { Game } from '$lib/classes/game.svelte';
-	import { SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
+	import { SelectedQuestionGame as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
+	import { DailyDouble } from '$lib/classes/dailyDouble.svelte';
 	import Modal from '$lib/components/Modal.svelte';
 	import playSound from '$lib/utils/playSound';
 	import valueToColor from '$lib/utils/valueToColor';
@@ -33,13 +34,7 @@
 	});
 	let isQuestionModalHidden = $state<boolean>(true);
 	let isScoreModalHidden = $state<boolean>(true);
-	let dailyDouble = $state<{
-		cId: number;
-		qId: number;
-	}>({
-		cId: -1,
-		qId: -1
-	});
+	let dailyDouble = $state<DailyDouble>({ cId: -1, qId: -1 });
 
 	const correctSFX = '/audio/correct.wav';
 	const wrongSFX = '/audio/wrong.wav';
@@ -316,7 +311,7 @@
 						<button
 							class="question-button question-button-{qIndex}"
 							style={(question.solved !== 0
-								? 'background-color: var(--background-dark); opacity: 0.5;'
+								? 'background-color: var(--background-dark); opacity: 0.5; box-shadow: none;'
 								: '') +
 								(question.solved === -1
 									? 'color: var(--loss);'
@@ -359,7 +354,7 @@
 
 								if (selectedQuestion.dailyDouble) {
 									selectedQuestion.value *= 2;
-									selectedQuestion.q = `Daily Double!\n\n${selectedQuestion.q}`;
+									selectedQuestion.q = `Daily Double!\n${selectedQuestion.q}`;
 									playSound(dailyDoubleSFX);
 								}
 
@@ -488,41 +483,6 @@
 		overflow-wrap: anywhere;
 	}
 
-	button {
-		display: flex;
-		flex-direction: row;
-		align-items: center;
-		justify-content: center;
-		font-size: 2rem;
-		font-weight: 500;
-		padding: 1rem;
-		border: none;
-		border-radius: 0.5rem;
-		color: var(--text);
-		background-color: var(--background-dark);
-		cursor: pointer;
-		transition:
-			color 0.3s,
-			background-color 0.3s,
-			box-shadow 0.3s,
-			scale 0.3s;
-	}
-
-	button:hover {
-		color: var(--text);
-		background-color: var(--background-light);
-		scale: 1.1;
-	}
-
-	button:disabled,
-	button:disabled:hover {
-		cursor: default;
-		opacity: 0.5;
-		color: var(--text);
-		background-color: var(--background-dark);
-		scale: 1;
-	}
-
 	.modal-button {
 		flex: 1;
 		border-radius: 0;
@@ -564,81 +524,6 @@
 	.modal-button.wrong:hover {
 		color: var(--loss-hover);
 		background-color: var(--loss-bg-hover);
-	}
-
-	.question-button {
-		display: inline-block;
-		text-align: center;
-		text-overflow: ellipsis;
-		overflow: hidden;
-		white-space: normal;
-		width: 100%;
-		font-weight: 700;
-		height: 5.5rem;
-	}
-
-	.question-button:hover {
-		scale: 1.05;
-	}
-
-	.question-button-0 {
-		color: var(--blue);
-		background-color: var(--blue-bg);
-		box-shadow: inset 0 0 50px -15px var(--blue);
-	}
-
-	.question-button-0:hover {
-		color: var(--blue-hover);
-		background-color: var(--blue-bg-hover);
-		box-shadow: none;
-	}
-
-	.question-button-1 {
-		color: var(--green);
-		background-color: var(--green-bg);
-		box-shadow: inset 0 0 50px -15px var(--green);
-	}
-
-	.question-button-1:hover {
-		color: var(--green-hover);
-		background-color: var(--green-bg-hover);
-		box-shadow: none;
-	}
-
-	.question-button-2 {
-		color: var(--yellow);
-		background-color: var(--yellow-bg);
-		box-shadow: inset 0 0 50px -15px var(--yellow);
-	}
-
-	.question-button-2:hover {
-		color: var(--yellow-hover);
-		background-color: var(--yellow-bg-hover);
-		box-shadow: none;
-	}
-
-	.question-button-3 {
-		color: var(--orange);
-		background-color: var(--orange-bg);
-		box-shadow: inset 0 0 50px -15px var(--orange);
-	}
-
-	.question-button-3:hover {
-		color: var(--orange-hover);
-		background-color: var(--orange-bg-hover);
-		box-shadow: none;
-	}
-
-	.question-button-4 {
-		color: var(--red);
-		background-color: var(--red-bg);
-		box-shadow: inset 0 0 50px -15px var(--red);
-	}
-
-	.question-button-4:hover {
-		color: var(--red-hover);
-		background-color: var(--red-bg-hover);
-		box-shadow: none;
 	}
 
 	.score-buttons {

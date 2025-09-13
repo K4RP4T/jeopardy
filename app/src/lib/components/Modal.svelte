@@ -16,7 +16,7 @@
 		header,
 		content,
 		footer,
-		isHidden = $bindable(true),
+		isHidden = $bindable<boolean>(true),
 		hide = () => (isHidden = true)
 	}: Props = $props();
 
