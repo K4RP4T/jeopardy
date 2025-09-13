@@ -22,7 +22,7 @@
 	});
 </script>
 
-<div class="container">
+<main class="container">
 	<img src={jeopardyLogo} alt="Jeopardy!" />
 	<div class="main-buttons">
 		<a title="Create Game" href="/create">Create</a>
@@ -40,7 +40,7 @@
 			<a title="Resume Game" href="/game">Resume</a>
 		{/if}
 	</div>
-</div>
+</main>
 
 <style>
 	.container {
@@ -72,18 +72,19 @@
 		border: none;
 		border-radius: 0.5rem;
 		color: var(--text);
-		background-image: radial-gradient(var(--background-light), var(--background-dark));
+		background-color: var(--background-light);
+		box-shadow: inset 0 0 50px 10px var(--background-dark);
 		cursor: pointer;
 		transition:
 			color 0.3s,
+			box-shadow 0.3s,
 			scale 0.3s;
 	}
 
 	a:hover,
 	button:hover {
 		color: var(--text-hover);
-		background-image: none;
-		background-color: var(--background-light);
+		box-shadow: none;
 		scale: 1.1;
 	}
 

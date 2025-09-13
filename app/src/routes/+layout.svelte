@@ -29,8 +29,8 @@
 
 <style>
 	:root {
-		--body-light: #245c94;
-		--body-dark: #011c50;
+		--body-light: #2866A4;
+		--body-dark: #012B79;
 		--text: #f5faff;
 		--text-hover: #cce6ff;
 		--background-light: #012979;
@@ -78,6 +78,7 @@
 
 	:global(*) {
 		font-family: 'Lora', serif;
+		box-sizing: border-box;
 	}
 
 	:global(body) {
