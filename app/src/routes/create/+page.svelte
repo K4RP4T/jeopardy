@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { Game } from '$lib/classes/game.svelte';
-	import { SelectedQuestionCreate as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
+	import { type Game } from '$lib/classes/game.svelte';
+	import { type SelectedQuestionCreate as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 	import Modal from '$lib/components/Modal.svelte';
-	import CreatePageHeader from '$lib/components/create-page/CreatePageHeader.svelte';
-	import CreatePageCategory from '$lib/components/create-page/CreatePageCategory.svelte';
-	import CreatePageURLInput from '$lib/components/create-page/CreatePageURLInput.svelte';
-	import CreatePageFooter from '$lib/components/create-page/CreatePageFooter.svelte';
-	import valueToColor from '$lib/utils/valueToColor';
-	import categoryTemplate from '$lib/utils/categoryTemplate';
 	import ModalSelect from '$lib/components/create-page/ModalSelect.svelte';
 	import ModalInput from '$lib/components/create-page/ModalInput.svelte';
+	import Header from '$lib/components/create-page/Header.svelte';
+	import Category from '$lib/components/create-page/Category.svelte';
+	import URLInput from '$lib/components/create-page/URLInput.svelte';
+	import Footer from '$lib/components/create-page/Footer.svelte';
+	import valueToColor from '$lib/utils/valueToColor';
+	import categoryTemplate from '$lib/utils/categoryTemplate';
 
 	let game = $state<Game>({
 		name: '',
@@ -72,14 +72,14 @@
 
 <div class="container">
 	<header class="game-header">
-		<CreatePageHeader bind:game />
+		<Header bind:game />
 	</header>
 	<main class="game-grid" style="--columns: {game.columns.length}">
 		{#each game.columns as _, cIndex (cIndex)}
-			<CreatePageCategory
+			<Category
 				bind:game
-				bind:column={game.columns[cIndex]}
-				index={cIndex}
+				column={game.columns[cIndex]}
+				{cIndex}
 				bind:selectedQuestion
 				bind:selectedId
 				bind:isQuestionModalHidden
@@ -87,12 +87,12 @@
 		{/each}
 	</main>
 	<section class="images-header">
-		<CreatePageURLInput bind:game type="win" />
-		<CreatePageURLInput bind:game type="tie" />
-		<CreatePageURLInput bind:game type="loss" />
+		<URLInput bind:game type="win" />
+		<URLInput bind:game type="tie" />
+		<URLInput bind:game type="loss" />
 	</section>
 	<footer class="footer-buttons">
-		<CreatePageFooter bind:game {fileInput} />
+		<Footer bind:game {fileInput} />
 	</footer>
 </div>
 

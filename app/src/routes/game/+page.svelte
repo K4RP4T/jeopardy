@@ -1,9 +1,12 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
-	import { Game } from '$lib/classes/game.svelte';
-	import { SelectedQuestionGame as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
-	import { DailyDouble } from '$lib/classes/dailyDouble.svelte';
+	import { type Game } from '$lib/classes/game.svelte';
+	import { type SelectedQuestionGame as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
+	import { type DailyDouble } from '$lib/classes/dailyDouble.svelte';
 	import Modal from '$lib/components/Modal.svelte';
+	import Category from '$lib/components/game-page/Category.svelte';
+	import Score from '$lib/components/game-page/Score.svelte';
+	import Footer from '$lib/components/game-page/Footer.svelte';
 	import playSound from '$lib/utils/playSound';
 	import valueToColor from '$lib/utils/valueToColor';
 
@@ -40,7 +43,6 @@
 	const wrongSFX = '/audio/wrong.wav';
 	const winSFX = '/audio/win.mp3';
 	const lossSFX = '/audio/loss.wav';
-	const dailyDoubleSFX = '/audio/dailydouble.mp3';
 
 	const embedUrl = (url: string): string => {
 		try {
@@ -303,122 +305,23 @@
 		<h1>{game.name}</h1>
 	</header>
 	<main class="game-grid" style="--columns: {game.columns.length}">
-		{#each game.columns as column, cIndex (cIndex)}
-			<div class="game-column">
-				<div class="category" title="Category">{column.category}</div>
-				<div class="question-list">
-					{#each column.questions as question, qIndex (qIndex)}
-						<button
-							class="question-button question-button-{qIndex}"
-							style={(question.solved !== 0
-								? 'background-color: var(--background-dark); opacity: 0.5;' +
-									(cIndex === dailyDouble.cId && qIndex === dailyDouble.qId
-										? 'box-shadow: inset 0 0 50px 5px var(--gold);'
-										: 'box-shadow: none;')
-								: '') +
-								(question.solved === -1
-									? 'color: var(--loss);'
-									: question.solved === 1
-										? 'color: var(--win);'
-										: '')}
-							title={question.value.toString()}
-							onclick={() => {
-								if (question.solved !== 0) {
-									let multiplier = 1;
-
-									if (cIndex === dailyDouble.cId && qIndex === dailyDouble.qId) {
-										multiplier = 2;
-									}
-
-									if (question.solved === 1) {
-										score -= question.value * multiplier;
-									} else {
-										score += question.value * multiplier;
-									}
-
-									question.solved = 0;
-									autosave();
-								}
-
-								selectedQuestion = {
-									category: column.category,
-									solved: question.solved,
-									value: question.value,
-									q: question.q,
-									a: question.a,
-									qUrl: question.qUrl,
-									aUrl: question.aUrl,
-									qIsVideo: question.qIsVideo,
-									aIsVideo: question.aIsVideo,
-									cId: cIndex,
-									qId: qIndex,
-									dailyDouble: cIndex === dailyDouble.cId && qIndex === dailyDouble.qId
-								};
-
-								if (selectedQuestion.dailyDouble) {
-									selectedQuestion.value *= 2;
-									selectedQuestion.q = `Daily Double!\n${selectedQuestion.q}`;
-									playSound(dailyDoubleSFX);
-								}
-
-								isQuestionModalHidden = false;
-							}}
-							>${dailyDouble.cId === cIndex && dailyDouble.qId === qIndex && question.solved !== 0
-								? question.value * 2
-								: question.value}</button
-						>
-					{/each}
-				</div>
-			</div>
+		{#each game.columns as _, cIndex (cIndex)}
+			<Category
+				{game}
+				column={game.columns[cIndex]}
+				{cIndex}
+				bind:score
+				bind:selectedQuestion
+				bind:isQuestionModalHidden
+				{dailyDouble}
+			/>
 		{/each}
 	</main>
 	<section class="score-buttons">
-		<button
-			class="subtract-button"
-			title="Subtract 100"
-			onclick={() => {
-				score -= 100;
-				autosave();
-			}}>-$100</button
-		>
-		<h1 title="Score" style="color: var(--{score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})">
-			{score < 0 ? score.toString()[0] + '$' + score.toString().slice(1) : '$' + score}
-		</h1>
-		<button
-			class="add-button"
-			title="Add 100"
-			onclick={() => {
-				score += 100;
-				autosave();
-			}}>+$100</button
-		>
+		<Score bind:score />
 	</section>
-	<footer class="main-buttons">
-		<button
-			class="main-button"
-			title="Restart Game"
-			onclick={() => {
-				if (confirm('Are you sure you want to restart the game?')) {
-					game.columns.forEach((column) => {
-						column.questions.forEach((question) => {
-							question.solved = 0;
-						});
-					});
-
-					score = 0;
-
-					dailyDouble = {
-						cId: Math.floor(Math.random() * game.columns.length),
-						qId: Math.floor(Math.random() * 5)
-					};
-
-					localStorage.setItem('game', JSON.stringify(game));
-					localStorage.setItem('score', '0');
-					localStorage.setItem('dailyDouble', JSON.stringify(dailyDouble));
-				}
-			}}>Restart</button
-		>
-		<a title="Main Menu" href="/">Main Menu</a>
+	<footer class="footer-buttons">
+		<Footer bind:game bind:score bind:dailyDouble />
 	</footer>
 </div>
 
@@ -453,39 +356,6 @@
 		width: 88%;
 	}
 
-	.game-column {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-		width: min(22%, calc(88% / var(--columns)));
-	}
-
-	.question-list {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-	}
-
-	.category {
-		display: flex;
-		flex-wrap: wrap;
-		flex-direction: row;
-		align-items: center;
-		justify-content: center;
-		text-align: center;
-		font-size: 2rem;
-		font-weight: 500;
-		padding: 0.25rem;
-		height: calc(2.5rem + 2.5rem * var(--columns));
-		border: none;
-		border-radius: 0.5rem;
-		color: var(--text);
-		background-color: var(--background-light);
-		box-shadow: inset 0 0 100px 10px var(--background-dark);
-		overflow: hidden;
-		overflow-wrap: anywhere;
-	}
-
 	.modal-button.correct {
 		color: var(--win);
 		background-color: var(--win-bg);
@@ -516,66 +386,7 @@
 		width: 40rem;
 	}
 
-	.subtract-button,
-	.add-button {
-		padding: 0.75rem 1.5rem;
-		font-weight: 700;
-		background-color: var(--background-dark);
-	}
-
-	.subtract-button {
-		color: var(--loss);
-	}
-
-	.subtract-button:hover {
-		color: var(--loss-hover);
-	}
-
-	.add-button {
-		color: var(--win);
-	}
-
-	.add-button:hover {
-		color: var(--win-hover);
-	}
-
-	.subtract-button:hover,
-	.add-button:hover {
-		background-color: var(--background-light);
-	}
-
-	.main-buttons {
-		display: flex;
-		flex-direction: row;
-		justify-content: center;
-		align-items: center;
-		gap: 1rem;
+	.footer-buttons {
 		width: 40rem;
-	}
-
-	a,
-	.main-button {
-		flex: 1;
-		text-decoration: none;
-		text-align: center;
-		font-size: 2rem;
-		padding: 0.75rem 1.5rem;
-		border: none;
-		border-radius: 0.5rem;
-		color: var(--text);
-		background-color: var(--background-light);
-		box-shadow: inset 0 0 35px 0 var(--background-dark);
-		transition:
-			color 0.3s,
-			box-shadow 0.3s,
-			scale 0.3s;
-	}
-
-	a:hover,
-	.main-button:hover {
-		color: var(--text-hover);
-		box-shadow: none;
-		background-color: var(--background-light);
-		scale: 1.1;
 	}
 </style>

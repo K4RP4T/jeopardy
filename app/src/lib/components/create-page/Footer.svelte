@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Game } from '$lib/classes/game.svelte';
+	import { type Game } from '$lib/classes/game.svelte';
 	import loadFile from '$lib/utils/loadFile';
 	import categoryTemplate from '$lib/utils/categoryTemplate';
 

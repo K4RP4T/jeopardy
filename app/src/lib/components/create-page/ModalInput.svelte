@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { Game } from '$lib/classes/game.svelte';
-	import { SelectedQuestionCreate as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
+	import { type Game } from '$lib/classes/game.svelte';
+	import { type SelectedQuestionCreate as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 
 	interface Props {
 		game: Game;

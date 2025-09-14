@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { Game } from '$lib/classes/game.svelte';
+	import { type Game } from '$lib/classes/game.svelte';
 	import categoryTemplate from '$lib/utils/categoryTemplate';
 
 	interface Props {
