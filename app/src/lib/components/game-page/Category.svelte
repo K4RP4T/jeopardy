@@ -94,12 +94,12 @@
 
 					// Use preloaded images if available
 					if (!selectedQuestion.qIsVideo && selectedQuestion.qUrl) {
-						const qImg = preloadedImages.get(selectedQuestion.qUrl);
-						selectedQuestion.qUrl = qImg ? qImg.src : selectedQuestion.qUrl;
+						const img = preloadedImages.get(selectedQuestion.qUrl);
+						selectedQuestion.qUrl = img ? img.src : selectedQuestion.qUrl;
 					}
 					if (!selectedQuestion.aIsVideo && selectedQuestion.aUrl) {
-						const aImg = preloadedImages.get(selectedQuestion.aUrl);
-						selectedQuestion.aUrl = aImg ? aImg.src : selectedQuestion.aUrl;
+						const img = preloadedImages.get(selectedQuestion.aUrl);
+						selectedQuestion.aUrl = img ? img.src : selectedQuestion.aUrl;
 					}
 
 					isQuestionModalHidden = false;

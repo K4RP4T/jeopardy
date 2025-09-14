@@ -43,6 +43,10 @@
 	}
 </script>
 
+<svelte:head>
+	<title>Jeopardy! - Creator</title>
+</svelte:head>
+
 <Modal
 	bind:isHidden={isQuestionModalHidden}
 	hide={hideQuestionModal}

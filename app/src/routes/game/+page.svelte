@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import { onMount } from 'svelte';
 	import { type Game } from '$lib/classes/game.svelte';
 	import { type SelectedQuestionGame as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 	import { type DailyDouble } from '$lib/classes/dailyDouble.svelte';
@@ -52,8 +53,26 @@
 		if (
 			game.columns.every((column) => column.questions.every((question) => question.solved !== 0))
 		) {
-			if (score > 0) playSound(winSFX);
-			if (score < 0) playSound(lossSFX);
+			if (score > 0) {
+				playSound(winSFX);
+				if (!game.winIsVideo && game.winUrl) {
+					const img = preloadedImages.get(game.winUrl);
+					game.winUrl = img ? img.src : game.winUrl;
+				}
+			} else if (score === 0) {
+				// TODO: Add tie sound effect
+				if (!game.tieIsVideo && game.tieUrl) {
+					const img = preloadedImages.get(game.tieUrl);
+					game.tieUrl = img ? img.src : game.tieUrl;
+				}
+			} else {
+				playSound(lossSFX);
+				if (!game.lossIsVideo && game.lossUrl) {
+					const img = preloadedImages.get(game.lossUrl);
+					game.lossUrl = img ? img.src : game.lossUrl;
+				}
+			}
+
 			isScoreModalHidden = false;
 		}
 	}
@@ -66,7 +85,7 @@
 		goto('/');
 	}
 
-	$effect.pre(() => {
+	onMount(async () => {
 		const gameData = localStorage.getItem('game');
 		const savedScore = localStorage.getItem('score');
 		const dailyDoubleData = localStorage.getItem('dailyDouble');
@@ -95,28 +114,42 @@
 		}
 
 		// Preload all images
+		function preloadImage(url: string): Promise<HTMLImageElement> {
+			return new Promise((resolve) => {
+				if (preloadedImages.has(url)) return resolve(preloadedImages.get(url)!);
+				const img = new Image();
+				img.src = url;
+				img.onload = () => resolve(img);
+				preloadedImages.set(url, img);
+			});
+		}
+
+		const allImages: Promise<HTMLImageElement>[] = [];
 		parsedGame.columns.forEach((column) =>
 			column.questions.forEach((question) => {
-				if (!question.qIsVideo && question.qUrl) {
-					const img = new Image();
-					img.src = question.qUrl;
-					preloadedImages.set(question.qUrl, img);
-				}
-				if (!question.aIsVideo && question.aUrl) {
-					const img = new Image();
-					img.src = question.aUrl;
-					preloadedImages.set(question.aUrl, img);
-				}
+				if (!question.qIsVideo && question.qUrl) allImages.push(preloadImage(question.qUrl));
+				if (!question.aIsVideo && question.aUrl) allImages.push(preloadImage(question.aUrl));
 			})
 		);
 
-		// TODO: preload result images
+		if (!parsedGame.winIsVideo && parsedGame.winUrl)
+			allImages.push(preloadImage(parsedGame.winUrl));
+		if (!parsedGame.tieIsVideo && parsedGame.tieUrl)
+			allImages.push(preloadImage(parsedGame.tieUrl));
+		if (!parsedGame.lossIsVideo && parsedGame.lossUrl)
+			allImages.push(preloadImage(parsedGame.lossUrl));
 
 		game = parsedGame;
 		score = parseInt(savedScore, 10);
 		dailyDouble = parsedDailyDouble;
+
+		await Promise.all(allImages);
 	});
 </script>
+
+<svelte:head>
+	<title>Jeopardy! - Game</title>
+</svelte:head>
 
 <!-- Score Modal -->
 <Modal

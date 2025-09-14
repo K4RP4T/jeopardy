@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { type Game } from '$lib/classes/game.svelte';
 	import loadFile from '$lib/utils/loadFile';
 	import categoryTemplate from '$lib/utils/categoryTemplate';
@@ -52,7 +53,7 @@
 		localStorage.removeItem('create');
 	}
 
-	$effect.pre(() => {
+	onMount(() => {
 		loadGame(true);
 	});
 </script>

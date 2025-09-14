@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import loadFile from '$lib/utils/loadFile';
 	import jeopardyLogo from '$lib/assets/jeopardy-logo.png';
@@ -14,13 +15,17 @@
 		fileInput.click();
 	}
 
-	$effect.pre(() => {
+	onMount(() => {
 		const gameData = localStorage.getItem('game');
 		if (gameData) {
 			isGameStarted = true;
 		}
 	});
 </script>
+
+<svelte:head>
+	<title>Jeopardy!</title>
+</svelte:head>
 
 <main class="container">
 	<img src={jeopardyLogo} alt="Jeopardy!" />
