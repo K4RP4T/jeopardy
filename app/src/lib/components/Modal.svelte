@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { fade, scale } from 'svelte/transition';
+	import { fade, scale, slide } from 'svelte/transition';
 	import { type Snippet } from 'svelte';
 
 	interface Props {
@@ -16,45 +16,52 @@
 		header,
 		content,
 		footer,
-		isHidden = $bindable(true),
+		isHidden = $bindable<boolean>(true),
 		hide = () => (isHidden = true)
 	}: Props = $props();
 
 	let isClickable = $state<boolean>(false);
 
-	function handleClick(e: MouseEvent) {
+	function handleMouseDown(e: MouseEvent) {
 		if (isClickable && !isHidden && !(e.target as HTMLElement).closest('.modal')) {
+			e.stopImmediatePropagation();
+			hide();
+		}
+	}
+
+	function handleKeyDown(e: KeyboardEvent) {
+		if (isClickable && !isHidden && e.key === 'Escape') {
 			e.stopImmediatePropagation();
 			hide();
 		}
 	}
 </script>
 
-<svelte:body onmousedown={handleClick} />
+<svelte:body onmousedown={handleMouseDown} onkeydown={handleKeyDown} />
 
 {#if !isHidden}
-	<section class="overlay" transition:fade={{ duration: 300 }}>
-		<div
-			class="modal"
-			transition:scale={{ duration: 300 }}
-			onintroend={() => (isClickable = true)}
-			onoutroend={() => (isClickable = false)}
-		>
-			<div class="modal-header">
-				<div class="modal-icon">{@render icon()}</div>
-				<div class="modal-caption">{@render header()}</div>
-				<button class="modal-cancel" title="Cancel" aria-label="Cancel" onclick={() => hide()}
-					><iconify-icon icon="material-symbols:close-rounded" width="2rem"></iconify-icon></button
-				>
-			</div>
-			<div class="modal-content">
-				{@render content()}
-			</div>
-			<div class="modal-footer">
-				{@render footer()}
-			</div>
+	<section class="overlay" transition:fade={{ duration: 300 }}></section>
+
+	<div
+		class="modal"
+		transition:scale={{ duration: 300 }}
+		onintroend={() => (isClickable = true)}
+		onoutroend={() => (isClickable = false)}
+	>
+		<div class="modal-header">
+			<div class="modal-icon">{@render icon()}</div>
+			<div class="modal-caption">{@render header()}</div>
+			<button class="modal-cancel" title="Cancel" aria-label="Cancel" onclick={() => hide()}
+				><iconify-icon icon="material-symbols:close-rounded" width="2rem"></iconify-icon></button
+			>
 		</div>
-	</section>
+		<div class="modal-content">
+			{@render content()}
+		</div>
+		<div class="modal-footer">
+			{@render footer()}
+		</div>
+	</div>
 {/if}
 
 <style>
@@ -73,8 +80,8 @@
 		right: 0;
 		width: 100%;
 		height: 100%;
-		background: var(--overlay-color-bg, rgba(0, 0, 0, 0.75));
-		backdrop-filter: blur(2px);
+		background: var(--overlay-color-bg, rgba(0, 0, 0, 0.5));
+		backdrop-filter: blur(4px);
 		z-index: 99;
 	}
 
@@ -88,9 +95,9 @@
 		transform: translate(-50%, -50%);
 		border: none;
 		border-radius: 0.5rem;
-		box-shadow: var(--modal-shadow, none);
+		box-shadow: var(--modal-shadow, 0 0 40px 0 var(--text-hover));
 		color: var(--text);
-		background-color: var(--modal-color-bg, var(--background-light));
+		background-color: var(--background-light);
 		min-height: 30vh;
 		max-height: 90vh;
 		height: fit-content;

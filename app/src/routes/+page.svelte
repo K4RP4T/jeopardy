@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import loadFile from '$lib/utils/loadFile';
 	import jeopardyLogo from '$lib/assets/jeopardy-logo.png';
@@ -14,7 +15,7 @@
 		fileInput.click();
 	}
 
-	$effect.pre(() => {
+	onMount(() => {
 		const gameData = localStorage.getItem('game');
 		if (gameData) {
 			isGameStarted = true;
@@ -22,7 +23,11 @@
 	});
 </script>
 
-<div class="container">
+<svelte:head>
+	<title>Jeopardy!</title>
+</svelte:head>
+
+<main class="container">
 	<img src={jeopardyLogo} alt="Jeopardy!" />
 	<div class="main-buttons">
 		<a title="Create Game" href="/create">Create</a>
@@ -40,7 +45,7 @@
 			<a title="Resume Game" href="/game">Resume</a>
 		{/if}
 	</div>
-</div>
+</main>
 
 <style>
 	.container {
@@ -64,27 +69,15 @@
 
 	a,
 	button {
-		text-decoration: none;
-		text-align: center;
 		font-size: 2.5rem;
-		font-weight: 500;
 		padding: 1rem 2rem;
-		border: none;
-		border-radius: 0.5rem;
-		color: var(--text);
-		background-image: radial-gradient(var(--background-light), var(--background-dark));
-		cursor: pointer;
-		transition:
-			color 0.3s,
-			scale 0.3s;
+		background-color: var(--background-light);
+		box-shadow: inset 0 0 50px 10px var(--background-dark);
 	}
 
 	a:hover,
 	button:hover {
-		color: var(--text-hover);
-		background-image: none;
-		background-color: var(--background-light);
-		scale: 1.1;
+		box-shadow: none;
 	}
 
 	#load-game-input {
