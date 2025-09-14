@@ -1,50 +1,50 @@
 /* global elements */
 :root {
-    --body-light: #2866A4;
-    --body-dark: #012B79;
-    --text: #f5faff;
-    --text-hover: #cce6ff;
-    --background-light: #012979;
-    --background-dark: #001d3d;
+    --body-light: #2D75C7;
+    --body-dark: #012A5E;
+    --text: #FFFFFF;
+    --text-hover: #A8D4FF;
+    --background-light: #0A2F6B;
+    --background-dark: #001427;
 
-    --blue: #008064;
-    --blue-hover: #009978;
-    --blue-bg: #ccfff4;
-    --blue-bg-hover: #e6fff9;
+    --blue: #007B63;
+    --blue-hover: #009374;
+    --blue-bg: #D6FFF4;
+    --blue-bg-hover: #EBFFF9;
 
-    --green: #428000;
-    --green-hover: #4f9900;
-    --green-bg: #e6ffcc;
-    --green-bg-hover: #f3ffe6;
+    --green: #3A7300;
+    --green-hover: #4A8C00;
+    --green-bg: #E2FFCC;
+    --green-bg-hover: #F2FFE6;
 
-    --yellow: #808000;
-    --yellow-hover: #999900;
-    --yellow-bg: #ffffcc;
-    --yellow-bg-hover: #ffffe6;
+    --yellow: #7A7A00;
+    --yellow-hover: #949400;
+    --yellow-bg: #FFFFCC;
+    --yellow-bg-hover: #FFFFE6;
 
-    --orange: #804200;
-    --orange-hover: #994f00;
-    --orange-bg: #ffe6cc;
-    --orange-bg-hover: #fff3e6;
+    --orange: #A65300;
+    --orange-hover: #BF6000;
+    --orange-bg: #FFE0CC;
+    --orange-bg-hover: #FFF0E6;
 
-    --red: #800000;
-    --red-hover: #990000;
-    --red-bg: #fccfcf;
-    --red-bg-hover: #fde7e7;
+    --red: #B00020;
+    --red-hover: #D00027;
+    --red-bg: #FFD6D6;
+    --red-bg-hover: #FFEAEA;
 
-    --win: #00cc00;
-    --win-hover: #00e600;
-    --win-bg: #ccffcc;
-    --win-bg-hover: #e6ffe6;
+    --win: #00B300;
+    --win-hover: #00CC00;
+    --win-bg: #D6FFD6;
+    --win-bg-hover: #EBFFEB;
 
-    --loss: #cc0000;
-    --loss-hover: #e60000;
-    --loss-bg: #ffcccc;
-    --loss-bg-hover: #ffe6e6;
+    --loss: #CC0000;
+    --loss-hover: #E00000;
+    --loss-bg: #FFD6D6;
+    --loss-bg-hover: #FFEAEA;
 
-    --gold: #caa52b;
-    --gold-bg: #f1e3bc;
-    --gold-overlay: #55451199;
+    --gold: #C8A030;
+    --gold-bg: #F5E6BF;
+    --gold-overlay: #66552299;
 }
 
 * {

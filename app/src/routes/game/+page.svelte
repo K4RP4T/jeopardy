@@ -204,9 +204,9 @@
 	hide={hideQuestionModal}
 	--header-color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value, selectedQuestion.dailyDouble) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
 	--header-color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value, selectedQuestion.dailyDouble) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
-	--modal-shadow={selectedQuestion.dailyDouble ? '0 0 5rem 1rem var(--gold)' : 'none'}
-	--modal-text={selectedQuestion.dailyDouble ? 'var(--gold)' : 'var(--text)'}
-	--overlay-color-bg={selectedQuestion.dailyDouble ? 'var(--gold-overlay)' : 'rgba(0, 0, 0, 0.75)'}
+	--modal-shadow={selectedQuestion.dailyDouble ? '0 0 80px 20px var(--gold)' : ''}
+	--modal-text={selectedQuestion.dailyDouble ? 'var(--gold)' : ''}
+	--overlay-color-bg={selectedQuestion.dailyDouble ? 'var(--gold-overlay)' : ''}
 >
 	{#snippet icon()}
 		<span>

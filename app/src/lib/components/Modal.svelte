@@ -73,8 +73,8 @@
 		right: 0;
 		width: 100%;
 		height: 100%;
-		background: var(--overlay-color-bg, rgba(0, 0, 0, 0.75));
-		backdrop-filter: blur(2px);
+		background: var(--overlay-color-bg, rgba(0, 0, 0, 0.5));
+		backdrop-filter: blur(4px);
 		z-index: 99;
 	}
 
@@ -88,7 +88,7 @@
 		transform: translate(-50%, -50%);
 		border: none;
 		border-radius: 0.5rem;
-		box-shadow: var(--modal-shadow, none);
+		box-shadow: var(--modal-shadow, 0 0 40px 0 var(--text-hover));
 		color: var(--text);
 		background-color: var(--modal-color-bg, var(--background-light));
 		min-height: 30vh;
