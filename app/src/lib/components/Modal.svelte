@@ -90,7 +90,7 @@
 		border-radius: 0.5rem;
 		box-shadow: var(--modal-shadow, 0 0 40px 0 var(--text-hover));
 		color: var(--text);
-		background-color: var(--modal-color-bg, var(--background-light));
+		background-color: var(--background-light);
 		min-height: 30vh;
 		max-height: 90vh;
 		height: fit-content;

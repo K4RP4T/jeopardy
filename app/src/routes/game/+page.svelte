@@ -311,7 +311,10 @@
 						<button
 							class="question-button question-button-{qIndex}"
 							style={(question.solved !== 0
-								? 'background-color: var(--background-dark); opacity: 0.5; box-shadow: none;'
+								? 'background-color: var(--background-dark); opacity: 0.5;' +
+									(cIndex === dailyDouble.cId && qIndex === dailyDouble.qId
+										? 'box-shadow: inset 0 0 50px 5px var(--gold);'
+										: 'box-shadow: none;')
 								: '') +
 								(question.solved === -1
 									? 'color: var(--loss);'
@@ -481,29 +484,6 @@
 		box-shadow: inset 0 0 100px 10px var(--background-dark);
 		overflow: hidden;
 		overflow-wrap: anywhere;
-	}
-
-	.modal-button {
-		flex: 1;
-		border-radius: 0;
-		padding: 1rem;
-		transition:
-			color 0.3s,
-			background-color 0.3s;
-	}
-
-	.modal-button:hover {
-		color: var(--text-hover);
-		background-color: var(--body-dark);
-		scale: 1;
-	}
-
-	.modal-button:first-child {
-		border-bottom-left-radius: 0.5rem;
-	}
-
-	.modal-button:last-child {
-		border-bottom-right-radius: 0.5rem;
 	}
 
 	.modal-button.correct {

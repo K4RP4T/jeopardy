@@ -159,7 +159,7 @@ button {
 a:hover,
 button:hover {
     color: var(--text-hover);
-    background-color: var(--background-light);
+    background-color: var(--body-dark);
     box-shadow: none;
     scale: 1.1;
 }
@@ -304,4 +304,28 @@ select.question-button-4 {
 .footer-buttons a:hover,
 .footer-buttons button:hover {
     box-shadow: none;
+}
+
+/* modal */
+.modal-button {
+    flex: 1;
+    border-radius: 0;
+    padding: 1rem;
+    transition:
+        color 0.3s,
+        background-color 0.3s;
+}
+
+.modal-button:hover {
+    color: var(--text-hover);
+    background-color: var(--body-dark);
+    scale: 1;
+}
+
+.modal-button:first-child {
+    border-bottom-left-radius: 0.5rem;
+}
+
+.modal-button:last-child {
+    border-bottom-right-radius: 0.5rem;
 }
