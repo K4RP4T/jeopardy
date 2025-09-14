@@ -1,9 +1,23 @@
-export class SelectedQuestion {
+export class SelectedQuestionCreate {
     category: string;
-    solved: number;
+    value: number;
+    cId: number;
+    qId: number;
+
+    constructor() {
+        this.category = $state<string>('');
+        this.value = $state<number>(0);
+        this.cId = $state<number>(-1);
+        this.qId = $state<number>(-1);
+    }
+}
+
+export class SelectedQuestionGame {
+    category: string;
     value: number;
     q: string;
     a: string;
+    solved: number;
     qUrl: string;
     aUrl: string;
     qIsVideo: boolean;
@@ -14,10 +28,10 @@ export class SelectedQuestion {
 
     constructor() {
         this.category = $state<string>('');
-        this.solved = $state<number>(0);
         this.value = $state<number>(0);
         this.q = $state<string>('');
         this.a = $state<string>('');
+        this.solved = $state<number>(0);
         this.qUrl = $state<string>('');
         this.aUrl = $state<string>('');
         this.qIsVideo = $state<boolean>(false);
