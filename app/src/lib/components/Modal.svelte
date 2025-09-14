@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { fade, scale } from 'svelte/transition';
+	import { fade, scale, slide } from 'svelte/transition';
 	import { type Snippet } from 'svelte';
 
 	interface Props {
@@ -22,39 +22,46 @@
 
 	let isClickable = $state<boolean>(false);
 
-	function handleClick(e: MouseEvent) {
+	function handleMouseDown(e: MouseEvent) {
 		if (isClickable && !isHidden && !(e.target as HTMLElement).closest('.modal')) {
+			e.stopImmediatePropagation();
+			hide();
+		}
+	}
+
+	function handleKeyDown(e: KeyboardEvent) {
+		if (isClickable && !isHidden && e.key === 'Escape') {
 			e.stopImmediatePropagation();
 			hide();
 		}
 	}
 </script>
 
-<svelte:body onmousedown={handleClick} />
+<svelte:body onmousedown={handleMouseDown} onkeydown={handleKeyDown} />
 
 {#if !isHidden}
-	<section class="overlay" transition:fade={{ duration: 300 }}>
-		<div
-			class="modal"
-			transition:scale={{ duration: 300 }}
-			onintroend={() => (isClickable = true)}
-			onoutroend={() => (isClickable = false)}
-		>
-			<div class="modal-header">
-				<div class="modal-icon">{@render icon()}</div>
-				<div class="modal-caption">{@render header()}</div>
-				<button class="modal-cancel" title="Cancel" aria-label="Cancel" onclick={() => hide()}
-					><iconify-icon icon="material-symbols:close-rounded" width="2rem"></iconify-icon></button
-				>
-			</div>
-			<div class="modal-content">
-				{@render content()}
-			</div>
-			<div class="modal-footer">
-				{@render footer()}
-			</div>
+	<section class="overlay" transition:fade={{ duration: 300 }}></section>
+
+	<div
+		class="modal"
+		transition:scale={{ duration: 300 }}
+		onintroend={() => (isClickable = true)}
+		onoutroend={() => (isClickable = false)}
+	>
+		<div class="modal-header">
+			<div class="modal-icon">{@render icon()}</div>
+			<div class="modal-caption">{@render header()}</div>
+			<button class="modal-cancel" title="Cancel" aria-label="Cancel" onclick={() => hide()}
+				><iconify-icon icon="material-symbols:close-rounded" width="2rem"></iconify-icon></button
+			>
 		</div>
-	</section>
+		<div class="modal-content">
+			{@render content()}
+		</div>
+		<div class="modal-footer">
+			{@render footer()}
+		</div>
+	</div>
 {/if}
 
 <style>

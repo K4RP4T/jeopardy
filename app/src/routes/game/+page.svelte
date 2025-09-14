@@ -4,6 +4,9 @@
 	import { type SelectedQuestionGame as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 	import { type DailyDouble } from '$lib/classes/dailyDouble.svelte';
 	import Modal from '$lib/components/Modal.svelte';
+	import ModalResult from '$lib/components/game-page/ModalResult.svelte';
+	import ModalQuestion from '$lib/components/game-page/ModalQuestion.svelte';
+	import ModalButtons from '$lib/components/game-page/ModalButtons.svelte';
 	import Category from '$lib/components/game-page/Category.svelte';
 	import Score from '$lib/components/game-page/Score.svelte';
 	import Footer from '$lib/components/game-page/Footer.svelte';
@@ -39,42 +42,12 @@
 	let isScoreModalHidden = $state<boolean>(true);
 	let dailyDouble = $state<DailyDouble>({ cId: -1, qId: -1 });
 
-	const correctSFX = '/audio/correct.wav';
-	const wrongSFX = '/audio/wrong.wav';
+	const preloadedImages: Map<string, HTMLImageElement> = new Map();
 	const winSFX = '/audio/win.mp3';
 	const lossSFX = '/audio/loss.wav';
 
-	const embedUrl = (url: string): string => {
-		try {
-			const urlObj = new URL(url);
-			if (urlObj.hostname === 'www.youtube.com' || urlObj.hostname === 'youtu.be') {
-				return (
-					'https://www.youtube.com/embed/' +
-					(urlObj.searchParams.get('v') || urlObj.pathname.split('/').pop() || '')
-				);
-			}
-		} catch {
-			return '';
-		}
-		return '';
-	};
-
 	function hideQuestionModal() {
 		isQuestionModalHidden = true;
-		selectedQuestion = {
-			category: '',
-			solved: 0,
-			value: 0,
-			q: '',
-			a: '',
-			qUrl: '',
-			aUrl: '',
-			qIsVideo: false,
-			aIsVideo: false,
-			cId: 0,
-			qId: 0,
-			dailyDouble: false
-		};
 
 		if (
 			game.columns.every((column) => column.questions.every((question) => question.solved !== 0))
@@ -91,11 +64,6 @@
 		localStorage.removeItem('score');
 		localStorage.removeItem('dailyDouble');
 		goto('/');
-	}
-
-	function autosave() {
-		localStorage.setItem('game', JSON.stringify(game));
-		localStorage.setItem('score', score.toString());
 	}
 
 	$effect.pre(() => {
@@ -126,12 +94,31 @@
 			return;
 		}
 
+		// Preload all images
+		parsedGame.columns.forEach((column) =>
+			column.questions.forEach((question) => {
+				if (!question.qIsVideo && question.qUrl) {
+					const img = new Image();
+					img.src = question.qUrl;
+					preloadedImages.set(question.qUrl, img);
+				}
+				if (!question.aIsVideo && question.aUrl) {
+					const img = new Image();
+					img.src = question.aUrl;
+					preloadedImages.set(question.aUrl, img);
+				}
+			})
+		);
+
+		// TODO: preload result images
+
 		game = parsedGame;
 		score = parseInt(savedScore, 10);
 		dailyDouble = parsedDailyDouble;
 	});
 </script>
 
+<!-- Score Modal -->
 <Modal
 	bind:isHidden={isScoreModalHidden}
 	hide={() => endGame()}
@@ -152,55 +139,14 @@
 		<span>{game.name}</span>
 	{/snippet}
 	{#snippet content()}
-		<span style="font-weight: 700; color: var(--{score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})"
-			>{score < 0 ? 'YOU LOSE!' : score > 0 ? 'YOU WIN!' : 'TIE...?'}</span
-		>
-		<span style="font-weight: 700; color: var(--{score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})"
-			>{score < 0 ? score.toString()[0] + '$' + score.toString().slice(1) : '$' + score}</span
-		>
-		{#if score > 0 && game.winUrl}
-			{#if game.winIsVideo && embedUrl(game.winUrl)}
-				<iframe
-					title="Win"
-					src={embedUrl(game.winUrl) + '?autoplay=1'}
-					allowfullscreen
-					allow="autoplay"
-					style="width: 54rem; aspect-ratio: 16/9; border: none;"
-				></iframe>
-			{:else}
-				<img src={game.winUrl} alt="Win" style="max-width: 100%; max-height: 65vh;" />
-			{/if}
-		{:else if score == 0 && game.tieUrl}
-			{#if game.tieIsVideo && embedUrl(game.tieUrl)}
-				<iframe
-					title="Tie"
-					src={embedUrl(game.tieUrl) + '?autoplay=1'}
-					allowfullscreen
-					allow="autoplay"
-					style="width: 54rem; aspect-ratio: 16/9; border: none;"
-				></iframe>
-			{:else}
-				<img src={game.tieUrl} alt="Tie" style="max-width: 100%; max-height: 65vh;" />
-			{/if}
-		{:else if score < 0 && game.lossUrl}
-			{#if game.lossIsVideo && embedUrl(game.lossUrl)}
-				<iframe
-					title="Loss"
-					src={embedUrl(game.lossUrl) + '?autoplay=1'}
-					allowfullscreen
-					allow="autoplay"
-					style="width: 54rem; aspect-ratio: 16/9; border: none;"
-				></iframe>
-			{:else}
-				<img src={game.lossUrl} alt="Loss" style="max-width: 100%; max-height: 65vh;" />
-			{/if}
-		{/if}
+		<ModalResult {game} {score} />
 	{/snippet}
 	{#snippet footer()}
 		<button class="modal-button" title="Main Menu" onclick={() => endGame()}>Main Menu</button>
 	{/snippet}
 </Modal>
 
+<!-- Question Modal -->
 <Modal
 	bind:isHidden={isQuestionModalHidden}
 	hide={hideQuestionModal}
@@ -220,83 +166,10 @@
 		<span>{selectedQuestion.category}</span>
 	{/snippet}
 	{#snippet content()}
-		{#if selectedQuestion.solved === 0}
-			<span>{selectedQuestion.q}</span>
-			{#if selectedQuestion.qUrl}
-				{#if selectedQuestion.qIsVideo && embedUrl(selectedQuestion.qUrl)}
-					<iframe
-						title="Visualization of the question"
-						src={embedUrl(selectedQuestion.qUrl) + '?autoplay=1'}
-						allowfullscreen
-						allow="autoplay"
-						style="width: 54rem; aspect-ratio: 16/9; border: none;"
-					></iframe>
-				{:else}
-					<img
-						src={selectedQuestion.qUrl}
-						alt="Visualization of the question"
-						style="max-width: 100%; max-height: 65vh;"
-					/>
-				{/if}
-			{/if}
-		{:else}
-			<span>{selectedQuestion.a}</span>
-			{#if selectedQuestion.aUrl}
-				{#if selectedQuestion.aIsVideo && embedUrl(selectedQuestion.aUrl)}
-					<iframe
-						title="Visualization of the answer"
-						src={embedUrl(selectedQuestion.aUrl) + '?autoplay=1'}
-						allowfullscreen
-						allow="autoplay"
-						style="width: 54rem; aspect-ratio: 16/9; border: none;"
-					></iframe>
-				{:else}
-					<img
-						src={selectedQuestion.aUrl}
-						alt="Visualization of the answer"
-						style="max-width: 100%; max-height: 65vh;"
-					/>
-				{/if}
-			{/if}
-		{/if}
+		<ModalQuestion {selectedQuestion} />
 	{/snippet}
 	{#snippet footer()}
-		{#if selectedQuestion.solved === 0}
-			<button
-				class="modal-button correct"
-				title="Correct!"
-				disabled={selectedQuestion.solved !== 0}
-				onclick={() => {
-					if (selectedQuestion.solved !== 0) return;
-					playSound(correctSFX);
-					game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].solved = 1;
-					selectedQuestion.solved = 1;
-					score += selectedQuestion.value;
-					autosave();
-				}}>Correct!</button
-			>
-			<button
-				class="modal-button wrong"
-				title="Wrong!"
-				disabled={selectedQuestion.solved !== 0}
-				onclick={() => {
-					if (selectedQuestion.solved !== 0) return;
-					playSound(wrongSFX);
-					game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].solved = -1;
-					selectedQuestion.solved = -1;
-					score -= selectedQuestion.value;
-					autosave();
-				}}>Wrong!</button
-			>
-		{:else}
-			<button
-				class="modal-button"
-				title="Continue"
-				onclick={() => {
-					hideQuestionModal();
-				}}>Continue</button
-			>
-		{/if}
+		<ModalButtons bind:game bind:score bind:selectedQuestion {hideQuestionModal} />
 	{/snippet}
 </Modal>
 
@@ -314,6 +187,7 @@
 				bind:selectedQuestion
 				bind:isQuestionModalHidden
 				{dailyDouble}
+				{preloadedImages}
 			/>
 		{/each}
 	</main>
@@ -354,26 +228,6 @@
 		justify-content: center;
 		gap: 1rem;
 		width: 88%;
-	}
-
-	.modal-button.correct {
-		color: var(--win);
-		background-color: var(--win-bg);
-	}
-
-	.modal-button.correct:hover {
-		color: var(--win-hover);
-		background-color: var(--win-bg-hover);
-	}
-
-	.modal-button.wrong {
-		color: var(--loss);
-		background-color: var(--loss-bg);
-	}
-
-	.modal-button.wrong:hover {
-		color: var(--loss-hover);
-		background-color: var(--loss-bg-hover);
 	}
 
 	.score-buttons {

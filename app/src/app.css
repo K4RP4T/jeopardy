@@ -42,9 +42,9 @@
     --loss-bg: #FFD6D6;
     --loss-bg-hover: #FFEAEA;
 
-    --gold: #C8A030;
-    --gold-bg: #F5E6BF;
-    --gold-overlay: #66552299;
+    --gold: #D4A017;
+    --gold-bg: #F6EBD1;
+    --gold-overlay: rgba(102, 85, 34, 0.5);
 }
 
 * {

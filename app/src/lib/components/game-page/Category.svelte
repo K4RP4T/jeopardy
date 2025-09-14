@@ -13,6 +13,7 @@
 		selectedQuestion: SelectedQuestion;
 		isQuestionModalHidden: boolean;
 		dailyDouble: DailyDouble;
+		preloadedImages: Map<string, HTMLImageElement>;
 	}
 
 	let {
@@ -22,7 +23,8 @@
 		score = $bindable<number>(),
 		selectedQuestion = $bindable<SelectedQuestion>(),
 		isQuestionModalHidden = $bindable<boolean>(),
-		dailyDouble
+		dailyDouble,
+		preloadedImages
 	}: Props = $props();
 
 	const dailyDoubleSFX = '/audio/dailydouble.mp3';
@@ -88,6 +90,16 @@
 						selectedQuestion.value *= 2;
 						selectedQuestion.q = `Daily Double!\n${selectedQuestion.q}`;
 						playSound(dailyDoubleSFX);
+					}
+
+					// Use preloaded images if available
+					if (!selectedQuestion.qIsVideo && selectedQuestion.qUrl) {
+						const qImg = preloadedImages.get(selectedQuestion.qUrl);
+						selectedQuestion.qUrl = qImg ? qImg.src : selectedQuestion.qUrl;
+					}
+					if (!selectedQuestion.aIsVideo && selectedQuestion.aUrl) {
+						const aImg = preloadedImages.get(selectedQuestion.aUrl);
+						selectedQuestion.aUrl = aImg ? aImg.src : selectedQuestion.aUrl;
 					}
 
 					isQuestionModalHidden = false;
