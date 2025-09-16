@@ -44,11 +44,11 @@ export default function loadFile(e: Event, source: 'root' | 'create'): Promise<b
                         qId: Math.floor(Math.random() * 5)
                     }
 
-                    localStorage.setItem('game', JSON.stringify(game));
+                    localStorage.setItem('game', JSON.stringify(game.get()));
                     localStorage.setItem('score', '0');
                     localStorage.setItem('dailyDouble', JSON.stringify(dailyDouble));
                 } else if (source === 'create') {
-                    localStorage.setItem('create', JSON.stringify(game));
+                    localStorage.setItem('create', JSON.stringify(game.get()));
                 }
 
                 return resolve(true);

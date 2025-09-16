@@ -30,7 +30,7 @@
 	const dailyDoubleSFX = '/audio/dailydouble.mp3';
 
 	function autosave() {
-		localStorage.setItem('game', JSON.stringify(game));
+		localStorage.setItem('game', JSON.stringify(game.get()));
 		localStorage.setItem('score', score.toString());
 	}
 </script>

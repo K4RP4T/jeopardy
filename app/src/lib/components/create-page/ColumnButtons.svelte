@@ -6,10 +6,10 @@
 		index: number;
 	}
 
-	let { game = $bindable<Game>(), index }: Props = $props();
+	let { game, index }: Props = $props();
 
 	function autosave() {
-		localStorage.setItem('create', JSON.stringify(game));
+		localStorage.setItem('create', JSON.stringify(game.get()));
 	}
 </script>
 
@@ -24,7 +24,10 @@
 				alert('You cannot move the first column left.');
 				return;
 			}
-			game.columns.splice(index - 1, 2, game.columns[index], game.columns[index - 1]);
+			[game.columns[index - 1], game.columns[index]] = [
+				game.columns[index],
+				game.columns[index - 1]
+			];
 			autosave();
 		}}
 		><iconify-icon icon="material-symbols:arrow-left-alt-rounded" width="1.5rem"></iconify-icon>
@@ -39,7 +42,7 @@
 				alert('You cannot have less than one column.');
 				return;
 			}
-			game.columns.splice(index, 1);
+			game.columns = game.columns.filter((_, i) => i !== index);
 			autosave();
 		}}
 		><iconify-icon icon="material-symbols:close-rounded" width="1.5rem"></iconify-icon>
@@ -54,7 +57,10 @@
 				alert('You cannot move the last column right.');
 				return;
 			}
-			game.columns.splice(index, 2, game.columns[index + 1], game.columns[index]);
+			[game.columns[index], game.columns[index + 1]] = [
+				game.columns[index + 1],
+				game.columns[index]
+			];
 			autosave();
 		}}
 		><iconify-icon icon="material-symbols:arrow-right-alt-rounded" width="1.5rem"></iconify-icon>

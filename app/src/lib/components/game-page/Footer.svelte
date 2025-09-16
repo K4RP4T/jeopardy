@@ -9,7 +9,7 @@
 	}
 
 	let {
-		game = $bindable<Game>(),
+		game,
 		score = $bindable<number>(),
 		dailyDouble = $bindable<{ cId: number; qId: number }>()
 	}: Props = $props();
@@ -32,7 +32,7 @@
 				qId: Math.floor(Math.random() * 5)
 			};
 
-			localStorage.setItem('game', JSON.stringify(game));
+			localStorage.setItem('game', JSON.stringify(game.get()));
 			localStorage.setItem('score', '0');
 			localStorage.setItem('dailyDouble', JSON.stringify(dailyDouble));
 		}

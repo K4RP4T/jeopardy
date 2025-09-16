@@ -10,13 +10,13 @@
 	}
 
 	let {
-		game = $bindable<Game>(),
+		game,
 		selectedQuestion = $bindable<SelectedQuestion>(),
 		selectedId = $bindable<number>()
 	}: Props = $props();
 
 	function autosave() {
-		localStorage.setItem('create', JSON.stringify(game));
+		localStorage.setItem('create', JSON.stringify(game.get()));
 	}
 </script>
 

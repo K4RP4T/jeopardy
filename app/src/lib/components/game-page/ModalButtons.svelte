@@ -11,7 +11,7 @@
 	}
 
 	let {
-		game = $bindable<Game>(),
+		game,
 		score = $bindable<number>(),
 		selectedQuestion = $bindable<SelectedQuestion>(),
 		hideQuestionModal
@@ -21,7 +21,7 @@
 	const wrongSFX = '/audio/wrong.wav';
 
 	function autosave() {
-		localStorage.setItem('game', JSON.stringify(game));
+		localStorage.setItem('game', JSON.stringify(game.get()));
 		localStorage.setItem('score', score.toString());
 	}
 </script>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { type Game } from '$lib/classes/game.svelte';
+	import { Game } from '$lib/classes/game.svelte';
 	import { type SelectedQuestionCreate as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 	import Modal from '$lib/components/Modal.svelte';
 	import ModalSelect from '$lib/components/create-page/ModalSelect.svelte';
@@ -9,19 +9,8 @@
 	import URLInput from '$lib/components/create-page/URLInput.svelte';
 	import Footer from '$lib/components/create-page/Footer.svelte';
 	import valueToColor from '$lib/utils/valueToColor';
-	import categoryTemplate from '$lib/utils/categoryTemplate';
 
-	let game = $state<Game>({
-		name: '',
-		columns: [categoryTemplate],
-		winUrl: '',
-		tieUrl: '',
-		lossUrl: '',
-		winIsVideo: false,
-		tieIsVideo: false,
-		lossIsVideo: false
-	});
-
+	const game = $state<Game>(new Game());
 	let selectedQuestion = $state<SelectedQuestion>({
 		category: '',
 		value: 0,
@@ -54,14 +43,14 @@
 	--header-color-bg={`var(--${valueToColor(selectedQuestion.value, false)}-bg)`}
 >
 	{#snippet icon()}
-		<ModalSelect bind:game bind:selectedQuestion bind:selectedId />
+		<ModalSelect {game} bind:selectedQuestion bind:selectedId />
 	{/snippet}
 	{#snippet header()}
 		<span>{selectedQuestion.category}</span>
 	{/snippet}
 	{#snippet content()}
-		<ModalInput bind:game bind:selectedQuestion type="question" />
-		<ModalInput bind:game bind:selectedQuestion type="answer" />
+		<ModalInput {game} bind:selectedQuestion type="question" />
+		<ModalInput {game} bind:selectedQuestion type="answer" />
 	{/snippet}
 	{#snippet footer()}
 		<button
@@ -76,13 +65,13 @@
 
 <div class="container">
 	<header class="game-header">
-		<Header bind:game />
+		<Header {game} />
 	</header>
 	<main class="game-grid" style="--columns: {game.columns.length}">
 		{#each game.columns as _, cIndex (cIndex)}
 			<Category
-				bind:game
-				column={game.columns[cIndex]}
+				{game}
+				bind:column={game.columns[cIndex]}
 				{cIndex}
 				bind:selectedQuestion
 				bind:selectedId
@@ -91,12 +80,12 @@
 		{/each}
 	</main>
 	<section class="images-header">
-		<URLInput bind:game type="win" />
-		<URLInput bind:game type="tie" />
-		<URLInput bind:game type="loss" />
+		<URLInput {game} type="win" />
+		<URLInput {game} type="tie" />
+		<URLInput {game} type="loss" />
 	</section>
 	<footer class="footer-buttons">
-		<Footer bind:game {fileInput} />
+		<Footer {game} {fileInput} />
 	</footer>
 </div>
 

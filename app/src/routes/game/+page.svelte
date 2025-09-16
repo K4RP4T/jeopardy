@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
-	import { type Game } from '$lib/classes/game.svelte';
+	import { Game } from '$lib/classes/game.svelte';
 	import { type SelectedQuestionGame as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 	import { type DailyDouble } from '$lib/classes/dailyDouble.svelte';
 	import Modal from '$lib/components/Modal.svelte';
@@ -14,16 +14,7 @@
 	import playSound from '$lib/utils/playSound';
 	import valueToColor from '$lib/utils/valueToColor';
 
-	let game = $state<Game>({
-		name: '',
-		columns: [],
-		winUrl: '',
-		tieUrl: '',
-		lossUrl: '',
-		winIsVideo: false,
-		tieIsVideo: false,
-		lossIsVideo: false
-	});
+	const game = new Game();
 	let score = $state<number>(0);
 	let selectedQuestion = $state<SelectedQuestion>({
 		category: '',
@@ -139,7 +130,7 @@
 		if (!parsedGame.lossIsVideo && parsedGame.lossUrl)
 			allImages.push(preloadImage(parsedGame.lossUrl));
 
-		game = parsedGame;
+		game.set(parsedGame);
 		score = parseInt(savedScore, 10);
 		dailyDouble = parsedDailyDouble;
 
@@ -202,7 +193,7 @@
 		<ModalQuestion {selectedQuestion} />
 	{/snippet}
 	{#snippet footer()}
-		<ModalButtons bind:game bind:score bind:selectedQuestion {hideQuestionModal} />
+		<ModalButtons {game} bind:score bind:selectedQuestion {hideQuestionModal} />
 	{/snippet}
 </Modal>
 
@@ -228,7 +219,7 @@
 		<Score bind:score />
 	</section>
 	<footer class="footer-buttons">
-		<Footer bind:game bind:score bind:dailyDouble />
+		<Footer {game} bind:score bind:dailyDouble />
 	</footer>
 </div>
 

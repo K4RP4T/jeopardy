@@ -14,8 +14,8 @@
 	}
 
 	let {
-		game = $bindable<Game>(),
-		column,
+		game,
+		column = $bindable<Category>(),
 		cIndex,
 		selectedQuestion = $bindable<SelectedQuestion>(),
 		selectedId = $bindable<number>(),
@@ -23,12 +23,12 @@
 	}: Props = $props();
 
 	function autosave() {
-		localStorage.setItem('create', JSON.stringify(game));
+		localStorage.setItem('create', JSON.stringify(game.get()));
 	}
 </script>
 
 <div class="game-column">
-	<ColumnButtons bind:game index={cIndex} />
+	<ColumnButtons {game} index={cIndex} />
 	<div class="column-header">
 		<textarea
 			id="category-input-{cIndex}"

@@ -1,15 +1,14 @@
 <script lang="ts">
 	import { type Game } from '$lib/classes/game.svelte';
-	import categoryTemplate from '$lib/utils/categoryTemplate';
 
 	interface Props {
 		game: Game;
 	}
 
-	let { game = $bindable<Game>() }: Props = $props();
+	let { game }: Props = $props();
 
 	function autosave() {
-		localStorage.setItem('create', JSON.stringify(game));
+		localStorage.setItem('create', JSON.stringify(game.get()));
 	}
 </script>
 
@@ -35,7 +34,7 @@
 			alert('You can only have up to 8 columns.');
 			return;
 		}
-		game.columns.push(categoryTemplate);
+		game.addColumn();
 		autosave();
 	}}><iconify-icon icon="material-symbols:add-2-rounded" width="1.5rem"></iconify-icon></button
 >
