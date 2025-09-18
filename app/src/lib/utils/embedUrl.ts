@@ -7,7 +7,8 @@ const embedUrl = (url: string): string => {
                 (urlObj.searchParams.get('v') || urlObj.pathname.split('/').pop() || '')
             );
         }
-    } catch {
+    } catch (error) {
+        console.error(error);
         return '';
     }
     return '';

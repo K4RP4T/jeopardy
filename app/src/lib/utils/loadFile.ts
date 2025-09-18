@@ -1,4 +1,4 @@
-import { type Game } from '$lib/classes/game.svelte';
+import { Game } from '$lib/classes/game.svelte';
 
 export default function loadFile(e: Event, source: 'root' | 'create'): Promise<boolean> {
     return new Promise((resolve) => {
@@ -23,7 +23,8 @@ export default function loadFile(e: Event, source: 'root' | 'create'): Promise<b
                 return resolve(false);
             }
             try {
-                const game: Game = JSON.parse(contents);
+                const game: Game = new Game();
+                game.set(JSON.parse(contents));
                 if (!game || !game.name || !Array.isArray(game.columns)) {
                     alert('Invalid JSON format. Please ensure the JSON file is correct.');
                     return resolve(false);
@@ -53,6 +54,7 @@ export default function loadFile(e: Event, source: 'root' | 'create'): Promise<b
 
                 return resolve(true);
             } catch (error) {
+                console.error(error);
                 alert('Error parsing JSON file. Please ensure it is a valid JSON.');
                 return resolve(false);
             }

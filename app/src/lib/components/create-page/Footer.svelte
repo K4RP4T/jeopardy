@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { type Game } from '$lib/classes/game.svelte';
+	import { Game } from '$lib/classes/game.svelte';
 	import loadFile from '$lib/utils/loadFile';
 
 	interface Props {
@@ -25,7 +25,8 @@
 			return;
 		}
 
-		const parsedGame: Game = JSON.parse(gameData);
+		const parsedGame: Game = new Game();
+		parsedGame.set(JSON.parse(gameData));
 		if (!parsedGame || !Array.isArray(parsedGame.columns)) {
 			if (!onLoad) alert('Invalid JSON format. Please ensure the JSON file is correct.');
 			return;
@@ -35,7 +36,9 @@
 	}
 
 	function downloadJson() {
-		const blob = new Blob([JSON.stringify(game.get())], { type: 'application/json;charset=utf-8;' });
+		const blob = new Blob([JSON.stringify(game.get())], {
+			type: 'application/json;charset=utf-8;'
+		});
 
 		const element = document.createElement('a');
 		element.href = URL.createObjectURL(blob);

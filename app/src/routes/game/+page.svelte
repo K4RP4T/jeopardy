@@ -86,7 +86,8 @@
 			return;
 		}
 
-		const parsedGame: Game = JSON.parse(gameData);
+		const parsedGame: Game = new Game();
+		parsedGame.set(JSON.parse(gameData));
 		if (!parsedGame || !parsedGame.name || !Array.isArray(parsedGame.columns)) {
 			alert('Invalid game JSON format. Please ensure the JSON file is correct.');
 			goto('/');

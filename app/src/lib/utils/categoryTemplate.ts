@@ -1,57 +1,9 @@
-const categoryTemplate = {
+import { type CategoryData } from "$lib/classes/category.svelte";
+import questionTemplate from "$lib/utils/questionTemplate";
+
+const categoryTemplate: CategoryData = {
     category: '',
-    questions: [
-        {
-            solved: 0,
-            value: 200,
-            q: '',
-            a: '',
-            qUrl: '',
-            aUrl: '',
-            qIsVideo: false,
-            aIsVideo: false
-        },
-        {
-            solved: 0,
-            value: 400,
-            q: '',
-            a: '',
-            qUrl: '',
-            aUrl: '',
-            qIsVideo: false,
-            aIsVideo: false
-        },
-        {
-            solved: 0,
-            value: 600,
-            q: '',
-            a: '',
-            qUrl: '',
-            aUrl: '',
-            qIsVideo: false,
-            aIsVideo: false
-        },
-        {
-            solved: 0,
-            value: 800,
-            q: '',
-            a: '',
-            qUrl: '',
-            aUrl: '',
-            qIsVideo: false,
-            aIsVideo: false
-        },
-        {
-            solved: 0,
-            value: 1000,
-            q: '',
-            a: '',
-            qUrl: '',
-            aUrl: '',
-            qIsVideo: false,
-            aIsVideo: false
-        }
-    ]
+    questions: Array.from([200, 400, 600, 800, 1000]).map(value => questionTemplate(value))
 };
 
 export default categoryTemplate;

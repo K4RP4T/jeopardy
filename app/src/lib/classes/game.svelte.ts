@@ -1,5 +1,20 @@
-import { Category } from './category.svelte';
+import { type Category, type CategoryData } from './category.svelte';
 import categoryTemplate from '$lib/utils/categoryTemplate';
+import questionTemplate from '$lib/utils/questionTemplate';
+
+export const MIN_COLUMNS = 1;
+export const MAX_COLUMNS = 8;
+
+export interface GameData {
+	name: string;
+	columns: Category[];
+	winUrl: string;
+	tieUrl: string;
+	lossUrl: string;
+	winIsVideo: boolean;
+	tieIsVideo: boolean;
+	lossIsVideo: boolean;
+}
 
 export class Game {
 	name: string;
@@ -22,7 +37,7 @@ export class Game {
 		this.lossIsVideo = $state<boolean>(false);
 	}
 
-	reset() {
+	reset(): void {
 		this.name = '';
 		this.columns = [categoryTemplate];
 		this.winUrl = '';
@@ -33,7 +48,7 @@ export class Game {
 		this.lossIsVideo = false;
 	}
 
-	set({ name, columns, winUrl, tieUrl, lossUrl, winIsVideo, tieIsVideo, lossIsVideo }: Game) {
+	set({ name, columns, winUrl, tieUrl, lossUrl, winIsVideo, tieIsVideo, lossIsVideo }: GameData): void {
 		this.name = name;
 		this.columns = columns;
 		this.winUrl = winUrl;
@@ -44,7 +59,7 @@ export class Game {
 		this.lossIsVideo = lossIsVideo;
 	}
 
-	get() {
+	get(): GameData {
 		return {
 			name: this.name,
 			columns: this.columns,
@@ -57,7 +72,66 @@ export class Game {
 		}
 	}
 
-	addColumn() {
+	addColumn(): boolean {
+		if (this.columns.length >= MAX_COLUMNS) return false;
+
 		this.columns.push(categoryTemplate);
+
+		return true;
+	}
+
+	moveColumn(index: number, shift: number): boolean {
+		const columnsLength = this.columns.length;
+		if (columnsLength <= MIN_COLUMNS) return false;
+
+		const target: number = ((index + shift % columnsLength) + columnsLength) % columnsLength;
+
+		const temp = this.columns[target];
+		this.columns[target] = this.columns[index];
+		this.columns[index] = temp;
+
+		return true;
+	}
+
+	deleteColumn(index: number): boolean {
+		if (this.columns.length <= MIN_COLUMNS) return false;
+
+		this.columns = this.columns.filter((_, i) => i !== index);
+
+		return true;
+	}
+
+	resetColumn(index: number): void {
+		this.columns[index].category = '';
+		this.columns[index].questions = Array.from([200, 400, 600, 800, 1000]).map(value => questionTemplate(value));
+	}
+
+	setColumn(index: number, { category, questions }: CategoryData): void {
+		this.columns[index].category = category;
+		this.columns[index].questions = questions;
+	}
+
+	getColumn(index: number): CategoryData {
+		return {
+			category: this.columns[index].category,
+			questions: this.columns[index].questions
+		};
+	}
+
+	moveQuestion(columnIndex: number, questionIndex: number, targetIndex: number): number {
+		const current = this.columns[columnIndex].questions[questionIndex];
+		const target = this.columns[columnIndex].questions[targetIndex];
+
+		this.columns[columnIndex].questions[questionIndex] = {
+			...target,
+			value: current.value
+		};
+
+		this.columns[columnIndex].questions[targetIndex] = {
+			...current,
+			value: target.value
+		};
+
+		return target.value;
 	}
 }
