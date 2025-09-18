@@ -17,7 +17,7 @@
 		game,
 		column = $bindable<Category>(),
 		cIndex,
-		selectedQuestion = $bindable<SelectedQuestion>(),
+		selectedQuestion,
 		selectedId = $bindable<number>(),
 		isQuestionModalHidden = $bindable<boolean>()
 	}: Props = $props();
@@ -53,12 +53,12 @@
 				class:filled={question.q}
 				title={question.value.toString()}
 				onclick={() => {
-					selectedQuestion = {
+					selectedQuestion.set({
 						category: column.category,
 						value: question.value,
 						cId: cIndex,
 						qId: qIndex
-					};
+					});
 					selectedId = qIndex;
 					isQuestionModalHidden = false;
 				}}>{question.q ? question.q : '$' + question.value}</button

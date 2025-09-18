@@ -11,7 +11,7 @@
 
 	let {
 		game,
-		selectedQuestion = $bindable<SelectedQuestion>(),
+		selectedQuestion,
 		selectedId = $bindable<number>()
 	}: Props = $props();
 

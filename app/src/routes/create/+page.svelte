@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { Game } from '$lib/classes/game.svelte';
-	import { type SelectedQuestionCreate as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
+	import { SelectedQuestionCreate as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 	import Modal from '$lib/components/Modal.svelte';
 	import ModalSelect from '$lib/components/create-page/ModalSelect.svelte';
 	import ModalInput from '$lib/components/create-page/ModalInput.svelte';
@@ -10,25 +10,15 @@
 	import Footer from '$lib/components/create-page/Footer.svelte';
 	import valueToColor from '$lib/utils/valueToColor';
 
-	const game = $state<Game>(new Game());
-	let selectedQuestion = $state<SelectedQuestion>({
-		category: '',
-		value: 0,
-		cId: 0,
-		qId: 0
-	});
+	const game = new Game();
+	const selectedQuestion = new SelectedQuestion();
 	let selectedId = $state<number>(-1);
 	let isQuestionModalHidden = $state<boolean>(true);
 	let fileInput = $state<HTMLInputElement | null>(null);
 
 	function hideQuestionModal() {
 		isQuestionModalHidden = true;
-		selectedQuestion = {
-			category: '',
-			value: 0,
-			cId: 0,
-			qId: 0
-		};
+		selectedQuestion.reset();
 	}
 </script>
 
@@ -43,14 +33,14 @@
 	--header-color-bg={`var(--${valueToColor(selectedQuestion.value, false)}-bg)`}
 >
 	{#snippet icon()}
-		<ModalSelect {game} bind:selectedQuestion bind:selectedId />
+		<ModalSelect {game} {selectedQuestion} bind:selectedId />
 	{/snippet}
 	{#snippet header()}
 		<span>{selectedQuestion.category}</span>
 	{/snippet}
 	{#snippet content()}
-		<ModalInput {game} bind:selectedQuestion type="question" />
-		<ModalInput {game} bind:selectedQuestion type="answer" />
+		<ModalInput {game} {selectedQuestion} type="question" />
+		<ModalInput {game} {selectedQuestion} type="answer" />
 	{/snippet}
 	{#snippet footer()}
 		<button
@@ -73,7 +63,7 @@
 				{game}
 				bind:column={game.columns[cIndex]}
 				{cIndex}
-				bind:selectedQuestion
+				{selectedQuestion}
 				bind:selectedId
 				bind:isQuestionModalHidden
 			/>

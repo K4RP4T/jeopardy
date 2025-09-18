@@ -1,6 +1,7 @@
 import { type Category, type CategoryData } from './category.svelte';
 import categoryTemplate from '$lib/utils/categoryTemplate';
 import questionTemplate from '$lib/utils/questionTemplate';
+import questionValues from '$lib/utils/questionValues';
 
 export const MIN_COLUMNS = 1;
 export const MAX_COLUMNS = 8;
@@ -103,7 +104,7 @@ export class Game {
 
 	resetColumn(index: number): void {
 		this.columns[index].category = '';
-		this.columns[index].questions = Array.from([200, 400, 600, 800, 1000]).map(value => questionTemplate(value));
+		this.columns[index].questions = questionValues.map(q => questionTemplate(q.value));
 	}
 
 	setColumn(index: number, { category, questions }: CategoryData): void {

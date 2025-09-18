@@ -32,7 +32,7 @@
 			return;
 		}
 
-		game.set(parsedGame);
+		game.set(parsedGame.get());
 	}
 
 	function downloadJson() {

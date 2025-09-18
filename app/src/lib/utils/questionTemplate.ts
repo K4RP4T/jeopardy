@@ -1,6 +1,6 @@
 import { type QuestionData } from "$lib/classes/question.svelte";
 
-const questionTemplate: (value: number) => QuestionData = (value: number) => ({
+const questionTemplate = (value: number): QuestionData => ({
     solved: 0,
     value,
     q: '',

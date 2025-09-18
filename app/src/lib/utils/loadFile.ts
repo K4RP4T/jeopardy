@@ -1,4 +1,5 @@
 import { Game } from '$lib/classes/game.svelte';
+import { DailyDouble } from '$lib/classes/dailyDouble.svelte';
 
 export default function loadFile(e: Event, source: 'root' | 'create'): Promise<boolean> {
     return new Promise((resolve) => {
@@ -40,14 +41,15 @@ export default function loadFile(e: Event, source: 'root' | 'create'): Promise<b
                 }
 
                 if (source === 'root') {
-                    const dailyDouble = {
+                    const dailyDouble = new DailyDouble();
+                    dailyDouble.set({
                         cId: Math.floor(Math.random() * game.columns.length),
                         qId: Math.floor(Math.random() * 5)
-                    }
+                    });
 
                     localStorage.setItem('game', JSON.stringify(game.get()));
                     localStorage.setItem('score', '0');
-                    localStorage.setItem('dailyDouble', JSON.stringify(dailyDouble));
+                    localStorage.setItem('dailyDouble', JSON.stringify(dailyDouble.get()));
                 } else if (source === 'create') {
                     localStorage.setItem('create', JSON.stringify(game.get()));
                 }

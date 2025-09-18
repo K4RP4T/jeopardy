@@ -5,15 +5,15 @@
 
 	interface Props {
 		game: Game;
-		score: number;
 		selectedQuestion: SelectedQuestion;
+		score: number;
 		hideQuestionModal: () => void;
 	}
 
 	let {
 		game,
+		selectedQuestion,
 		score = $bindable<number>(),
-		selectedQuestion = $bindable<SelectedQuestion>(),
 		hideQuestionModal
 	}: Props = $props();
 

@@ -1,9 +1,10 @@
 import { type CategoryData } from "$lib/classes/category.svelte";
 import questionTemplate from "$lib/utils/questionTemplate";
+import questionValues from "./questionValues";
 
 const categoryTemplate: CategoryData = {
     category: '',
-    questions: Array.from([200, 400, 600, 800, 1000]).map(value => questionTemplate(value))
+    questions: questionValues.map(q => questionTemplate(q.value))
 };
 
 export default categoryTemplate;

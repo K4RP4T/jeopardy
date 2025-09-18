@@ -4,15 +4,11 @@
 
 	interface Props {
 		game: Game;
-		score: number;
 		dailyDouble: DailyDouble;
+		score: number;
 	}
 
-	let {
-		game,
-		score = $bindable<number>(),
-		dailyDouble = $bindable<{ cId: number; qId: number }>()
-	}: Props = $props();
+	let { game, dailyDouble, score = $bindable<number>() }: Props = $props();
 </script>
 
 <button
@@ -27,14 +23,14 @@
 
 			score = 0;
 
-			dailyDouble = {
+			dailyDouble.set({
 				cId: Math.floor(Math.random() * game.columns.length),
 				qId: Math.floor(Math.random() * 5)
-			};
+			});
 
 			localStorage.setItem('game', JSON.stringify(game.get()));
 			localStorage.setItem('score', '0');
-			localStorage.setItem('dailyDouble', JSON.stringify(dailyDouble));
+			localStorage.setItem('dailyDouble', JSON.stringify(dailyDouble.get()));
 		}
 	}}>Restart</button
 >

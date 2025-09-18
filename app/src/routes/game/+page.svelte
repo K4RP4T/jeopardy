@@ -2,8 +2,8 @@
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { Game } from '$lib/classes/game.svelte';
-	import { type SelectedQuestionGame as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
-	import { type DailyDouble } from '$lib/classes/dailyDouble.svelte';
+	import { SelectedQuestionGame as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
+	import { DailyDouble } from '$lib/classes/dailyDouble.svelte';
 	import Modal from '$lib/components/Modal.svelte';
 	import ModalResult from '$lib/components/game-page/ModalResult.svelte';
 	import ModalQuestion from '$lib/components/game-page/ModalQuestion.svelte';
@@ -15,24 +15,11 @@
 	import valueToColor from '$lib/utils/valueToColor';
 
 	const game = new Game();
+	const selectedQuestion = new SelectedQuestion();
+	const dailyDouble = new DailyDouble();
 	let score = $state<number>(0);
-	let selectedQuestion = $state<SelectedQuestion>({
-		category: '',
-		solved: 0,
-		value: 0,
-		q: '',
-		a: '',
-		qUrl: '',
-		aUrl: '',
-		qIsVideo: false,
-		aIsVideo: false,
-		cId: 0,
-		qId: 0,
-		dailyDouble: false
-	});
 	let isQuestionModalHidden = $state<boolean>(true);
 	let isScoreModalHidden = $state<boolean>(true);
-	let dailyDouble = $state<DailyDouble>({ cId: -1, qId: -1 });
 
 	const preloadedImages: Map<string, HTMLImageElement> = new Map();
 	const winSFX = '/audio/win.mp3';
@@ -94,7 +81,8 @@
 			return;
 		}
 
-		const parsedDailyDouble = JSON.parse(dailyDoubleData);
+		const parsedDailyDouble: DailyDouble = new DailyDouble();
+		parsedDailyDouble.set(JSON.parse(dailyDoubleData));
 		if (
 			!parsedDailyDouble ||
 			typeof parsedDailyDouble.cId !== 'number' ||
@@ -131,9 +119,9 @@
 		if (!parsedGame.lossIsVideo && parsedGame.lossUrl)
 			allImages.push(preloadImage(parsedGame.lossUrl));
 
-		game.set(parsedGame);
+		game.set(parsedGame.get());
 		score = parseInt(savedScore, 10);
-		dailyDouble = parsedDailyDouble;
+		dailyDouble.set(parsedDailyDouble.get());
 
 		await Promise.all(allImages);
 	});
@@ -194,7 +182,7 @@
 		<ModalQuestion {selectedQuestion} />
 	{/snippet}
 	{#snippet footer()}
-		<ModalButtons {game} bind:score bind:selectedQuestion {hideQuestionModal} />
+		<ModalButtons {game} {selectedQuestion} bind:score {hideQuestionModal} />
 	{/snippet}
 </Modal>
 
@@ -208,10 +196,10 @@
 				{game}
 				column={game.columns[cIndex]}
 				{cIndex}
-				bind:score
-				bind:selectedQuestion
-				bind:isQuestionModalHidden
+				{selectedQuestion}
 				{dailyDouble}
+				bind:score
+				bind:isQuestionModalHidden
 				{preloadedImages}
 			/>
 		{/each}
@@ -220,7 +208,7 @@
 		<Score bind:score />
 	</section>
 	<footer class="footer-buttons">
-		<Footer {game} bind:score bind:dailyDouble />
+		<Footer {game} {dailyDouble} bind:score />
 	</footer>
 </div>
 

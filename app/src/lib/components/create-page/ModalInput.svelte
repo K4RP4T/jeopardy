@@ -10,7 +10,7 @@
 
 	let {
 		game,
-		selectedQuestion = $bindable<SelectedQuestion>(),
+		selectedQuestion,
 		type
 	}: Props = $props();
 
