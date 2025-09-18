@@ -9,10 +9,10 @@
 		game: Game;
 		column: Category;
 		cIndex: number;
-		score: number;
 		selectedQuestion: SelectedQuestion;
-		isQuestionModalHidden: boolean;
 		dailyDouble: DailyDouble;
+		score: number;
+		isQuestionModalHidden: boolean;
 		preloadedImages: Map<string, HTMLImageElement>;
 	}
 
@@ -20,17 +20,17 @@
 		game,
 		column,
 		cIndex,
-		score = $bindable<number>(),
-		selectedQuestion = $bindable<SelectedQuestion>(),
-		isQuestionModalHidden = $bindable<boolean>(),
+		selectedQuestion,
 		dailyDouble,
+		score = $bindable<number>(),
+		isQuestionModalHidden = $bindable<boolean>(),
 		preloadedImages
 	}: Props = $props();
 
 	const dailyDoubleSFX = '/audio/dailydouble.mp3';
 
 	function autosave() {
-		localStorage.setItem('game', JSON.stringify(game));
+		localStorage.setItem('game', JSON.stringify(game.get()));
 		localStorage.setItem('score', score.toString());
 	}
 </script>
@@ -71,7 +71,7 @@
 						autosave();
 					}
 
-					selectedQuestion = {
+					selectedQuestion.set({
 						category: column.category,
 						solved: question.solved,
 						value: question.value,
@@ -84,7 +84,7 @@
 						cId: cIndex,
 						qId: qIndex,
 						dailyDouble: cIndex === dailyDouble.cId && qIndex === dailyDouble.qId
-					};
+					});
 
 					if (selectedQuestion.dailyDouble) {
 						selectedQuestion.value *= 2;

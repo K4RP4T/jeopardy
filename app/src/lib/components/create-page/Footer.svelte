@@ -1,15 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { type Game } from '$lib/classes/game.svelte';
+	import { Game } from '$lib/classes/game.svelte';
 	import loadFile from '$lib/utils/loadFile';
-	import categoryTemplate from '$lib/utils/categoryTemplate';
 
 	interface Props {
 		game: Game;
 		fileInput: HTMLInputElement | null;
 	}
 
-	let { game = $bindable<Game>(), fileInput }: Props = $props();
+	let { game, fileInput }: Props = $props();
 
 	function selectFile() {
 		if (!fileInput) {
@@ -26,17 +25,20 @@
 			return;
 		}
 
-		const parsedGame: Game = JSON.parse(gameData);
+		const parsedGame: Game = new Game();
+		parsedGame.set(JSON.parse(gameData));
 		if (!parsedGame || !Array.isArray(parsedGame.columns)) {
 			if (!onLoad) alert('Invalid JSON format. Please ensure the JSON file is correct.');
 			return;
 		}
 
-		game = parsedGame;
+		game.set(parsedGame.get());
 	}
 
 	function downloadJson() {
-		const blob = new Blob([JSON.stringify(game)], { type: 'application/json;charset=utf-8;' });
+		const blob = new Blob([JSON.stringify(game.get())], {
+			type: 'application/json;charset=utf-8;'
+		});
 
 		const element = document.createElement('a');
 		element.href = URL.createObjectURL(blob);
@@ -84,16 +86,7 @@
 	title="Clear Game"
 	onclick={() => {
 		if (!confirm('Are you sure you want to clear all data? This action cannot be undone.')) return;
-		game = {
-			name: '',
-			columns: [categoryTemplate],
-			winUrl: '',
-			tieUrl: '',
-			lossUrl: '',
-			winIsVideo: false,
-			tieIsVideo: false,
-			lossIsVideo: false
-		};
+		game.reset();
 		localStorage.removeItem('create');
 	}}>Clear</button
 >

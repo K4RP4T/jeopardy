@@ -1,4 +1,4 @@
-const questionValues = [
+const questionValues: { id: number; value: number }[] = [
     { id: 0, value: 200 },
     { id: 1, value: 400 },
     { id: 2, value: 600 },

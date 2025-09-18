@@ -5,15 +5,15 @@
 
 	interface Props {
 		game: Game;
-		score: number;
 		selectedQuestion: SelectedQuestion;
+		score: number;
 		hideQuestionModal: () => void;
 	}
 
 	let {
-		game = $bindable<Game>(),
+		game,
+		selectedQuestion,
 		score = $bindable<number>(),
-		selectedQuestion = $bindable<SelectedQuestion>(),
 		hideQuestionModal
 	}: Props = $props();
 
@@ -21,7 +21,7 @@
 	const wrongSFX = '/audio/wrong.wav';
 
 	function autosave() {
-		localStorage.setItem('game', JSON.stringify(game));
+		localStorage.setItem('game', JSON.stringify(game.get()));
 		localStorage.setItem('score', score.toString());
 	}
 </script>
