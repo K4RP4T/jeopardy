@@ -10,13 +10,13 @@
 	}
 
 	let {
-		game = $bindable<Game>(),
-		selectedQuestion = $bindable<SelectedQuestion>(),
+		game,
+		selectedQuestion,
 		selectedId = $bindable<number>()
 	}: Props = $props();
 
 	function autosave() {
-		localStorage.setItem('create', JSON.stringify(game));
+		localStorage.setItem('create', JSON.stringify(game.get()));
 	}
 </script>
 
@@ -25,18 +25,11 @@
 	class="question-button-{selectedId}"
 	bind:value={selectedId}
 	onchange={() => {
-		const current = game.columns[selectedQuestion.cId].questions[selectedQuestion.qId];
-		const target = game.columns[selectedQuestion.cId].questions[selectedId];
-		game.columns[selectedQuestion.cId].questions[selectedQuestion.qId] = {
-			...target,
-			value: current.value
-		};
-		game.columns[selectedQuestion.cId].questions[selectedId] = {
-			...current,
-			value: target.value
-		};
-
-		selectedQuestion.value = target.value;
+		selectedQuestion.value = game.moveQuestion(
+			selectedQuestion.cId,
+			selectedQuestion.qId,
+			selectedId
+		);
 		selectedQuestion.qId = selectedId;
 
 		autosave();

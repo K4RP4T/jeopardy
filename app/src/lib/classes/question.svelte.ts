@@ -1,3 +1,14 @@
+export interface QuestionData {
+    solved: number;
+    value: number;
+    q: string;
+    a: string;
+    qUrl: string;
+    aUrl: string;
+    qIsVideo: boolean;
+    aIsVideo: boolean;
+}
+
 export class Question {
     solved: number;
     value: number;

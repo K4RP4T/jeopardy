@@ -1,15 +1,14 @@
 <script lang="ts">
-	import { type Game } from '$lib/classes/game.svelte';
-	import categoryTemplate from '$lib/utils/categoryTemplate';
+	import { type Game, MAX_COLUMNS } from '$lib/classes/game.svelte';
 
 	interface Props {
 		game: Game;
 	}
 
-	let { game = $bindable<Game>() }: Props = $props();
+	let { game }: Props = $props();
 
 	function autosave() {
-		localStorage.setItem('create', JSON.stringify(game));
+		localStorage.setItem('create', JSON.stringify(game.get()));
 	}
 </script>
 
@@ -29,13 +28,12 @@
 	class="add-column-button"
 	title="Add Column"
 	aria-label="Add Column"
-	disabled={game.columns.length >= 8}
+	disabled={game.columns.length >= MAX_COLUMNS}
 	onclick={() => {
-		if (game.columns.length >= 8) {
-			alert('You can only have up to 8 columns.');
+		if (!game.addColumn()) {
+			alert(`You can only have up to ${MAX_COLUMNS} columns.`);
 			return;
 		}
-		game.columns.push(categoryTemplate);
 		autosave();
 	}}><iconify-icon icon="material-symbols:add-2-rounded" width="1.5rem"></iconify-icon></button
 >

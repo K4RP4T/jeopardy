@@ -6,10 +6,10 @@
 		type: 'win' | 'tie' | 'loss';
 	}
 
-	let { game = $bindable<Game>(), type }: Props = $props();
+	let { game, type }: Props = $props();
 
 	function autosave() {
-		localStorage.setItem('create', JSON.stringify(game));
+		localStorage.setItem('create', JSON.stringify(game.get()));
 	}
 </script>
 

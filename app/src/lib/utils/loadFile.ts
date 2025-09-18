@@ -1,4 +1,5 @@
-import { type Game } from '$lib/classes/game.svelte';
+import { Game } from '$lib/classes/game.svelte';
+import { DailyDouble } from '$lib/classes/dailyDouble.svelte';
 
 export default function loadFile(e: Event, source: 'root' | 'create'): Promise<boolean> {
     return new Promise((resolve) => {
@@ -23,7 +24,8 @@ export default function loadFile(e: Event, source: 'root' | 'create'): Promise<b
                 return resolve(false);
             }
             try {
-                const game: Game = JSON.parse(contents);
+                const game: Game = new Game();
+                game.set(JSON.parse(contents));
                 if (!game || !game.name || !Array.isArray(game.columns)) {
                     alert('Invalid JSON format. Please ensure the JSON file is correct.');
                     return resolve(false);
@@ -39,20 +41,22 @@ export default function loadFile(e: Event, source: 'root' | 'create'): Promise<b
                 }
 
                 if (source === 'root') {
-                    const dailyDouble = {
+                    const dailyDouble = new DailyDouble();
+                    dailyDouble.set({
                         cId: Math.floor(Math.random() * game.columns.length),
                         qId: Math.floor(Math.random() * 5)
-                    }
+                    });
 
-                    localStorage.setItem('game', JSON.stringify(game));
+                    localStorage.setItem('game', JSON.stringify(game.get()));
                     localStorage.setItem('score', '0');
-                    localStorage.setItem('dailyDouble', JSON.stringify(dailyDouble));
+                    localStorage.setItem('dailyDouble', JSON.stringify(dailyDouble.get()));
                 } else if (source === 'create') {
-                    localStorage.setItem('create', JSON.stringify(game));
+                    localStorage.setItem('create', JSON.stringify(game.get()));
                 }
 
                 return resolve(true);
             } catch (error) {
+                console.error(error);
                 alert('Error parsing JSON file. Please ensure it is a valid JSON.');
                 return resolve(false);
             }
