@@ -186,7 +186,7 @@ button:focus {
     text-align: center;
     text-overflow: ellipsis;
     overflow: hidden;
-    white-space: normal;
+    white-space: pre-line;
     width: 100%;
     font-weight: 700;
     height: 5.5rem;
