@@ -38,7 +38,7 @@
 	}}><iconify-icon icon="material-symbols:add-2-rounded" width="1.5rem"></iconify-icon></button
 >
 
-<style>
+<style lang="scss">
 	#name-input {
 		flex: 1;
 	}

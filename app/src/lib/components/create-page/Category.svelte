@@ -46,7 +46,7 @@
 	<div class="question-list">
 		{#each column.questions as question, qIndex (qIndex)}
 			<button
-				class="question-button question-button-{(question.q || question.qUrl) &&
+				class="question-button question-button--{(question.q || question.qUrl) &&
 				(question.a || question.aUrl)
 					? qIndex
 					: ''}"
@@ -67,7 +67,7 @@
 	</div>
 </div>
 
-<style>
+<style lang="scss">
 	.game-column {
 		display: flex;
 		flex-direction: column;

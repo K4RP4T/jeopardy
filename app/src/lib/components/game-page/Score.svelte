@@ -30,32 +30,31 @@
 	}}>+$100</button
 >
 
-<style>
+<style lang="scss">
+	.subtract-button {
+		color: var(--loss);
+
+		&:hover {
+			color: var(--loss-hover);
+		}
+	}
+
+	.add-button {
+		color: var(--win);
+
+		&:hover {
+			color: var(--win-hover);
+		}
+	}
+
 	.subtract-button,
 	.add-button {
 		padding: 0.75rem 1.5rem;
 		font-weight: 700;
 		background-color: var(--background-dark);
-	}
 
-	.subtract-button {
-		color: var(--loss);
-	}
-
-	.subtract-button:hover {
-		color: var(--loss-hover);
-	}
-
-	.add-button {
-		color: var(--win);
-	}
-
-	.add-button:hover {
-		color: var(--win-hover);
-	}
-
-	.subtract-button:hover,
-	.add-button:hover {
-		background-color: var(--background-light);
+		&:hover {
+			background-color: var(--background-light);
+		}
 	}
 </style>

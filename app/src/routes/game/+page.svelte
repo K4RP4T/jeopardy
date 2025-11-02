@@ -212,7 +212,7 @@
 	</footer>
 </div>
 
-<style>
+<style lang="scss">
 	iconify-icon {
 		width: 2rem;
 		height: 2rem;

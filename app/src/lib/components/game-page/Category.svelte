@@ -40,7 +40,7 @@
 	<div class="question-list">
 		{#each column.questions as question, qIndex (qIndex)}
 			<button
-				class="question-button question-button-{qIndex}"
+				class="question-button question-button--{qIndex}"
 				style={(question.solved !== 0
 					? 'background-color: var(--background-dark); opacity: 0.5;' +
 						(cIndex === dailyDouble.cId && qIndex === dailyDouble.qId
@@ -112,7 +112,7 @@
 	</div>
 </div>
 
-<style>
+<style lang="scss">
 	.game-column {
 		display: flex;
 		flex-direction: column;

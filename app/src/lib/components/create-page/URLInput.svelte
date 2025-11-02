@@ -95,17 +95,19 @@
 	{/if}
 </div>
 
-<style>
-	.url-button.win {
-		border-radius: 0 0.5rem 0 0;
-	}
+<style lang="scss">
+	.url-button {
+		&.win {
+			border-radius: 0 0.5rem 0 0;
+		}
 
-	.url-button.tie {
-		border-radius: 0;
-	}
+		&.tie {
+			border-radius: 0;
+		}
 
-	.url-button.loss {
-		border-radius: 0 0 0.5rem 0;
+		&.loss {
+			border-radius: 0 0 0.5rem 0;
+		}
 	}
 
 	#win-image-input {

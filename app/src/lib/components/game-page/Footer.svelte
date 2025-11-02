@@ -36,7 +36,7 @@
 >
 <a title="Main Menu" href="/">Main Menu</a>
 
-<style>
+<style lang="scss">
 	a,
 	button {
 		font-size: 2rem;

@@ -10,12 +10,7 @@
 		hideQuestionModal: () => void;
 	}
 
-	let {
-		game,
-		selectedQuestion,
-		score = $bindable<number>(),
-		hideQuestionModal
-	}: Props = $props();
+	let { game, selectedQuestion, score = $bindable<number>(), hideQuestionModal }: Props = $props();
 
 	const correctSFX = '/audio/correct.wav';
 	const wrongSFX = '/audio/wrong.wav';
@@ -63,24 +58,26 @@
 	>
 {/if}
 
-<style>
-	.modal-button.correct {
-		color: var(--win);
-		background-color: var(--win-bg);
-	}
+<style lang="scss">
+	.modal-button {
+		&.correct {
+			color: var(--win);
+			background-color: var(--win-bg);
 
-	.modal-button.correct:hover {
-		color: var(--win-hover);
-		background-color: var(--win-bg-hover);
-	}
+			&:hover {
+				color: var(--win-hover);
+				background-color: var(--win-bg-hover);
+			}
+		}
 
-	.modal-button.wrong {
-		color: var(--loss);
-		background-color: var(--loss-bg);
-	}
+		&.wrong {
+			color: var(--loss);
+			background-color: var(--loss-bg);
 
-	.modal-button.wrong:hover {
-		color: var(--loss-hover);
-		background-color: var(--loss-bg-hover);
+			&:hover {
+				color: var(--loss-hover);
+				background-color: var(--loss-bg-hover);
+			}
+		}
 	}
 </style>

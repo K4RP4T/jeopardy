@@ -58,30 +58,30 @@
 	</button>
 </div>
 
-<style>
+<style lang="scss">
 	.column-buttons {
 		display: flex;
 		flex-direction: row;
 		justify-content: center;
 		align-items: center;
-	}
 
-	.column-buttons button {
-		flex: 1;
-		font-size: 1.5rem;
-		padding: 0.5rem;
-		border-radius: 0;
-	}
+		button {
+			flex: 1;
+			font-size: 1.5rem;
+			padding: 0.5rem;
+			border-radius: 0;
 
-	.column-buttons button:hover {
-		z-index: 1;
-	}
+			&:hover {
+				z-index: 1;
+			}
 
-	.column-buttons button:first-child {
-		border-radius: 0.5rem 0 0 0.5rem;
-	}
+			&:first-child {
+				border-radius: 0.5rem 0 0 0.5rem;
+			}
 
-	.column-buttons button:last-child {
-		border-radius: 0 0.5rem 0.5rem 0;
+			&:last-child {
+				border-radius: 0 0.5rem 0.5rem 0;
+			}
+		}
 	}
 </style>

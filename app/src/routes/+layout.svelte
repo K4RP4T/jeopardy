@@ -28,7 +28,7 @@
 	{@render children?.()}
 </div>
 
-<style>
+<style lang="scss">
 	.layout {
 		display: flex;
 		flex-direction: column;

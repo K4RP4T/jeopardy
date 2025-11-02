@@ -22,7 +22,7 @@
 
 <select
 	id="question-value-select"
-	class="question-button-{selectedId}"
+	class="question-button--{selectedId}"
 	bind:value={selectedId}
 	onchange={() => {
 		selectedQuestion.value = game.moveQuestion(
@@ -36,11 +36,11 @@
 	}}
 >
 	{#each questionValues as option}
-		<option class="question-button-{option.id}" value={option.id}>${option.value}</option>
+		<option class="question-button--{option.id}" value={option.id}>${option.value}</option>
 	{/each}
 </select>
 
-<style>
+<style lang="scss">
 	select {
 		border-radius: 0.5rem;
 		padding: 0.5rem;

@@ -8,11 +8,7 @@
 		type: 'question' | 'answer';
 	}
 
-	let {
-		game,
-		selectedQuestion,
-		type
-	}: Props = $props();
+	let { game, selectedQuestion, type }: Props = $props();
 
 	function autosave() {
 		localStorage.setItem('create', JSON.stringify(game.get()));
@@ -121,7 +117,7 @@
 	</div>
 {/if}
 
-<style>
+<style lang="scss">
 	.question,
 	.answer {
 		display: flex;
@@ -129,6 +125,10 @@
 		width: 100%;
 		border-radius: 0.5rem;
 		background-color: var(--background-dark);
+
+		.url-button {
+			border-radius: 0 0 0.5rem 0;
+		}
 	}
 
 	.question-input,
@@ -140,10 +140,5 @@
 	#question-image-input,
 	#answer-image-input {
 		border-radius: 0 0 0 0.5rem;
-	}
-
-	.question .url-button,
-	.answer .url-button {
-		border-radius: 0 0 0.5rem 0;
 	}
 </style>

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { fade, scale, slide } from 'svelte/transition';
+	import { fade, scale } from 'svelte/transition';
 	import { type Snippet } from 'svelte';
 
 	interface Props {
@@ -64,7 +64,7 @@
 	</div>
 {/if}
 
-<style>
+<style lang="scss">
 	iconify-icon {
 		height: 2rem;
 		width: 2rem;
@@ -105,10 +105,10 @@
 		max-width: 90vw;
 		width: fit-content;
 		z-index: 100;
-	}
 
-	.modal div {
-		display: flex;
+		div {
+			display: flex;
+		}
 	}
 
 	.modal-icon {
@@ -176,10 +176,10 @@
 		transition:
 			color 0.3s,
 			scale 0.3s;
-	}
 
-	.modal-cancel:hover {
-		color: var(--background-dark, var(--text-hover));
-		scale: 1.1;
+		&:hover {
+			color: var(--background-dark, var(--text-hover));
+			scale: 1.1;
+		}
 	}
 </style>

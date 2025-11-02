@@ -92,7 +92,7 @@
 >
 <a title="Main Menu" href="/">Main Menu</a>
 
-<style>
+<style lang="scss">
 	#load-game-input {
 		display: none;
 	}

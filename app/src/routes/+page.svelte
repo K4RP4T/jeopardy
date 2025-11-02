@@ -3,6 +3,7 @@
 	import { goto } from '$app/navigation';
 	import loadFile from '$lib/utils/loadFile';
 	import jeopardyLogo from '$lib/assets/jeopardy-logo.png';
+	import Button from '$lib/components/Button.svelte';
 
 	let fileInput = $state<HTMLInputElement | null>(null);
 	let isGameStarted = $state<boolean>(false);
@@ -47,7 +48,7 @@
 	</div>
 </main>
 
-<style>
+<style lang="scss">
 	.container {
 		display: flex;
 		flex-direction: column;
@@ -65,19 +66,18 @@
 		justify-content: center;
 		align-items: stretch;
 		gap: 2rem;
-	}
 
-	a,
-	button {
-		font-size: 2.5rem;
-		padding: 1rem 2rem;
-		background-color: var(--background-light);
-		box-shadow: inset 0 0 50px 10px var(--background-dark);
-	}
+		a,
+		button {
+			font-size: 2.5rem;
+			padding: 1rem 2rem;
+			background-color: var(--background-light);
+			box-shadow: inset 0 0 50px 10px var(--background-dark);
 
-	a:hover,
-	button:hover {
-		box-shadow: none;
+			&:hover {
+				box-shadow: none;
+			}
+		}
 	}
 
 	#load-game-input {
