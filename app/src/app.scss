@@ -1,35 +1,6 @@
-/* imports */
 @use 'lib/styles/variables.scss';
 @use 'lib/styles/button.scss';
 @use 'lib/styles/modal.scss';
 @use 'lib/styles/main.scss';
 @use 'lib/styles/create-page.scss';
 @use 'lib/styles/game-page.scss';
-
-* {
-    font-family: 'Lora', serif;
-    box-sizing: border-box;
-}
-
-::-webkit-scrollbar {
-    width: 0.5rem;
-}
-
-::-webkit-scrollbar-track {
-    background-color: var(--background-light);
-    border-radius: 0;
-}
-
-::-webkit-scrollbar-corner {
-    background-color: var(--background-light);
-    border-radius: 0;
-}
-
-::-webkit-scrollbar-thumb {
-    background-color: var(--text);
-    border-radius: 0;
-
-    &:hover {
-        background-color: var(--text-hover);
-    }
-}

@@ -1,47 +1,93 @@
+$body-light: #2D75C7;
+$body-dark: #012A5E;
+$text: #FFFFFF;
+$text-hover: #A8D4FF;
+$background-light: #0A2F6B;
+$background-dark: #001427;
+
+$blue: #007B63;
+$blue-hover: #009374;
+$blue-bg: #D6FFF4;
+$blue-bg-hover: #EBFFF9;
+
+$green: #3A7300;
+$green-hover: #4A8C00;
+$green-bg: #E2FFCC;
+$green-bg-hover: #F2FFE6;
+
+$yellow: #7A7A00;
+$yellow-hover: #949400;
+$yellow-bg: #FFFFCC;
+$yellow-bg-hover: #FFFFE6;
+
+$orange: #A65300;
+$orange-hover: #BF6000;
+$orange-bg: #FFE0CC;
+$orange-bg-hover: #FFF0E6;
+
+$red: #B00020;
+$red-hover: #D00027;
+$red-bg: #FFD6D6;
+$red-bg-hover: #FFEAEA;
+
+$win: #00B300;
+$win-hover: #00CC00;
+$win-bg: #D6FFD6;
+$win-bg-hover: #EBFFEB;
+
+$loss: #CC0000;
+$loss-hover: #E00000;
+$loss-bg: #FFD6D6;
+$loss-bg-hover: #FFEAEA;
+
+$gold: #D4A017;
+$gold-bg: #F6EBD1;
+$gold-overlay: rgba(#665522, 0.5);
+
 :root {
-    --body-light: #2D75C7;
-    --body-dark: #012A5E;
-    --text: #FFFFFF;
-    --text-hover: #A8D4FF;
-    --background-light: #0A2F6B;
-    --background-dark: #001427;
+    --body-light: #{$body-light};
+    --body-dark: #{$body-dark};
+    --text: #{$text};
+    --text-hover: #{$text-hover};
+    --background-light: #{$background-light};
+    --background-dark: #{$background-dark};
 
-    --blue: #007B63;
-    --blue-hover: #009374;
-    --blue-bg: #D6FFF4;
-    --blue-bg-hover: #EBFFF9;
+    --blue: #{$blue};
+    --blue-hover: #{$blue-hover};
+    --blue-bg: #{$blue-bg};
+    --blue-bg-hover: #{$blue-bg-hover};
 
-    --green: #3A7300;
-    --green-hover: #4A8C00;
-    --green-bg: #E2FFCC;
-    --green-bg-hover: #F2FFE6;
+    --green: #{$green};
+    --green-hover: #{$green-hover};
+    --green-bg: #{$green-bg};
+    --green-bg-hover: #{$green-bg-hover};
 
-    --yellow: #7A7A00;
-    --yellow-hover: #949400;
-    --yellow-bg: #FFFFCC;
-    --yellow-bg-hover: #FFFFE6;
+    --yellow: #{$yellow};
+    --yellow-hover: #{$yellow-hover};
+    --yellow-bg: #{$yellow-bg};
+    --yellow-bg-hover: #{$yellow-bg-hover};
 
-    --orange: #A65300;
-    --orange-hover: #BF6000;
-    --orange-bg: #FFE0CC;
-    --orange-bg-hover: #FFF0E6;
+    --orange: #{$orange};
+    --orange-hover: #{$orange-hover};
+    --orange-bg: #{$orange-bg};
+    --orange-bg-hover: #{$orange-bg-hover};
 
-    --red: #B00020;
-    --red-hover: #D00027;
-    --red-bg: #FFD6D6;
-    --red-bg-hover: #FFEAEA;
+    --red: #{$red};
+    --red-hover: #{$red-hover};
+    --red-bg: #{$red-bg};
+    --red-bg-hover: #{$red-bg-hover};
 
-    --win: #00B300;
-    --win-hover: #00CC00;
-    --win-bg: #D6FFD6;
-    --win-bg-hover: #EBFFEB;
+    --win: #{$win};
+    --win-hover: #{$win-hover};
+    --win-bg: #{$win-bg};
+    --win-bg-hover: #{$win-bg-hover};
 
-    --loss: #CC0000;
-    --loss-hover: #E00000;
-    --loss-bg: #FFD6D6;
-    --loss-bg-hover: #FFEAEA;
+    --loss: #{$loss};
+    --loss-hover: #{$loss-hover};
+    --loss-bg: #{$loss-bg};
+    --loss-bg-hover: #{$loss-bg-hover};
 
-    --gold: #D4A017;
-    --gold-bg: #F6EBD1;
-    --gold-overlay: rgba(102, 85, 34, 0.5);
+    --gold: #{$gold};
+    --gold-bg: #{$gold-bg};
+    --gold-overlay: #{$gold-overlay};
 }

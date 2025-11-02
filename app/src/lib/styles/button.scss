@@ -1,8 +1,12 @@
+@use 'variables.scss' as *;
+
 .btn {
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: center;
+    position: relative;
+    overflow: hidden;
     text-decoration: none;
     font-size: 2rem;
     font-weight: 500;
@@ -10,29 +14,51 @@
     border: none;
     border-radius: 0.5rem;
     color: var(--text);
-    background-color: var(--background-dark);
+    background: linear-gradient(150deg, var(--background-light), var(--background-dark));
     cursor: pointer;
-    transition:
-        color 0.3s,
-        background-color 0.3s,
-        box-shadow 0.3s,
-        scale 0.3s;
+    transition: all 0.3s ease-in-out;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -200%;
+        width: 200%;
+        height: 100%;
+        background:
+            linear-gradient(120deg,
+                transparent,
+                rgba($text, 0.2),
+                transparent);
+        transition: left 0.3s ease-in-out;
+    }
 
     &:hover {
-        color: var(--text-hover);
         background-color: var(--body-dark);
-        box-shadow: none;
-        scale: 1.1;
+        box-shadow: 0 0 10px 0 var(--text-hover);
+        scale: 1.02;
+        transform: translateY(-2px);
+
+        &::before {
+            left: 0%;
+        }
     }
 
     &:disabled,
-    &:disabled:hover {
+    &:disabled:hover,
+    &.disabled,
+    &.disabled:hover {
         cursor: not-allowed;
         opacity: 0.5;
-        color: var(--text);
-        box-shadow: none;
+        background: none;
         background-color: var(--background-dark);
+        box-shadow: none;
         scale: 1;
+        transform: none;
+
+        &::before {
+            left: -200%;
+        }
     }
 
     &:focus {
