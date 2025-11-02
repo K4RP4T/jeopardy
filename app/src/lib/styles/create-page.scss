@@ -1,0 +1,113 @@
+.create-page {
+    &.container {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 2rem;
+        width: 100%;
+        padding: 2rem 0;
+
+        .game-header {
+            display: flex;
+            flex-direction: row;
+            width: 63rem;
+
+            #name-input {
+                flex: 1;
+            }
+
+            .add-column-button {
+                font-size: 1.5rem;
+                border-radius: 0 0.5rem 0.5rem 0;
+                padding: 0.5rem;
+            }
+        }
+
+        .game-grid {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            gap: 1rem;
+            width: 88%;
+
+            .game-column {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                width: min(22%, calc(88% / var(--columns)));
+
+                .column-buttons {
+                    display: flex;
+                    flex-direction: row;
+                    justify-content: center;
+                    align-items: center;
+
+                    .btn {
+                        flex: 1;
+                        font-size: 1.5rem;
+                        padding: 0.5rem;
+                        border-radius: 0;
+
+                        &:hover {
+                            z-index: 1;
+                        }
+
+                        &:first-child {
+                            border-radius: 0.5rem 0 0 0.5rem;
+                        }
+
+                        &:last-child {
+                            border-radius: 0 0.5rem 0.5rem 0;
+                        }
+                    }
+                }
+
+                .column-header {
+                    display: flex;
+                    flex-direction: row;
+                    height: 8.75rem;
+
+                    .category-input {
+                        flex: 1;
+                        border-radius: 0.5rem;
+                    }
+                }
+
+                .question-list {
+                    display: flex;
+                    flex-direction: column;
+                    gap: 1rem;
+                }
+            }
+        }
+
+        .images-header {
+            display: flex;
+            flex-direction: column;
+            width: 63rem;
+
+            .url-button {
+                &.win {
+                    border-radius: 0 0.5rem 0 0;
+                }
+
+                &.tie {
+                    border-radius: 0;
+                }
+
+                &.loss {
+                    border-radius: 0 0 0.5rem 0;
+                }
+            }
+
+            #win-image-input {
+                border-radius: 0.5rem 0 0 0;
+            }
+
+            #loss-image-input {
+                border-radius: 0 0 0 0.5rem;
+            }
+        }
+    }
+}

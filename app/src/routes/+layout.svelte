@@ -27,13 +27,3 @@
 <div class="layout">
 	{@render children?.()}
 </div>
-
-<style lang="scss">
-	.layout {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		min-height: calc(100vh - 1rem);
-	}
-</style>

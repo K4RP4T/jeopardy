@@ -9,6 +9,7 @@
 	import URLInput from '$lib/components/create-page/URLInput.svelte';
 	import Footer from '$lib/components/create-page/Footer.svelte';
 	import valueToColor from '$lib/utils/valueToColor';
+	import Button from '$lib/components/Button.svelte';
 
 	const game = new Game();
 	const selectedQuestion = new SelectedQuestion();
@@ -29,6 +30,7 @@
 <Modal
 	bind:isHidden={isQuestionModalHidden}
 	hide={hideQuestionModal}
+	className="create-page-modal"
 	--header-color={`var(--${valueToColor(selectedQuestion.value, false)})`}
 	--header-color-bg={`var(--${valueToColor(selectedQuestion.value, false)}-bg)`}
 >
@@ -43,17 +45,13 @@
 		<ModalInput {game} {selectedQuestion} type="answer" />
 	{/snippet}
 	{#snippet footer()}
-		<button
-			class="modal-button"
-			title="Done"
-			onclick={() => {
-				hideQuestionModal();
-			}}>Done</button
-		>
+		<Button type="button" className="modal-button" title="Done" onclick={hideQuestionModal}>
+			{#snippet content()}Done{/snippet}
+		</Button>
 	{/snippet}
 </Modal>
 
-<div class="container">
+<div class="create-page container">
 	<header class="game-header">
 		<Header {game} />
 	</header>
@@ -78,35 +76,3 @@
 		<Footer {game} {fileInput} />
 	</footer>
 </div>
-
-<style lang="scss">
-	.container {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		gap: 2rem;
-		width: 100%;
-		padding: 2rem 0;
-	}
-
-	.game-header {
-		display: flex;
-		flex-direction: row;
-		width: 63rem;
-	}
-
-	.game-grid {
-		display: flex;
-		flex-direction: row;
-		justify-content: center;
-		gap: 1rem;
-		width: 88%;
-	}
-
-	.images-header {
-		display: flex;
-		flex-direction: column;
-		width: 63rem;
-	}
-</style>

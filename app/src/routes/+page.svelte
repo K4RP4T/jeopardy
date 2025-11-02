@@ -31,56 +31,26 @@
 <main class="container">
 	<img src={jeopardyLogo} alt="Jeopardy!" />
 	<div class="main-buttons">
-		<a title="Create Game" href="/create">Create</a>
-		<button title="Play Game" onclick={() => selectFile()}>Play</button>
-		<input
-			id="load-game-input"
-			type="file"
-			accept=".json"
-			bind:this={fileInput}
-			onchange={async (e) => {
-				if (await loadFile(e, 'root')) goto('/game');
-			}}
-		/>
+		<Button type="link" title="Create Game" href="/create">
+			{#snippet content()}Create{/snippet}
+		</Button>
+		<Button type="button" title="Play Game" onclick={selectFile}>
+			{#snippet content()}Play{/snippet}
+		</Button>
 		{#if isGameStarted}
-			<a title="Resume Game" href="/game">Resume</a>
+			<Button type="link" title="Resume Game" href="/game">
+				{#snippet content()}Resume{/snippet}
+			</Button>
 		{/if}
 	</div>
 </main>
 
-<style lang="scss">
-	.container {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: stretch;
-	}
-
-	img {
-		margin-bottom: 4rem;
-	}
-
-	.main-buttons {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: stretch;
-		gap: 2rem;
-
-		a,
-		button {
-			font-size: 2.5rem;
-			padding: 1rem 2rem;
-			background-color: var(--background-light);
-			box-shadow: inset 0 0 50px 10px var(--background-dark);
-
-			&:hover {
-				box-shadow: none;
-			}
-		}
-	}
-
-	#load-game-input {
-		display: none;
-	}
-</style>
+<input
+	id="load-game-input"
+	type="file"
+	accept=".json"
+	bind:this={fileInput}
+	onchange={async (e) => {
+		if (await loadFile(e, 'root')) goto('/game');
+	}}
+/>

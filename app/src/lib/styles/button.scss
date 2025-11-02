@@ -1,0 +1,41 @@
+.btn {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 2rem;
+    font-weight: 500;
+    padding: 1rem;
+    border: none;
+    border-radius: 0.5rem;
+    color: var(--text);
+    background-color: var(--background-dark);
+    cursor: pointer;
+    transition:
+        color 0.3s,
+        background-color 0.3s,
+        box-shadow 0.3s,
+        scale 0.3s;
+
+    &:hover {
+        color: var(--text-hover);
+        background-color: var(--body-dark);
+        box-shadow: none;
+        scale: 1.1;
+    }
+
+    &:disabled,
+    &:disabled:hover {
+        cursor: not-allowed;
+        opacity: 0.5;
+        color: var(--text);
+        box-shadow: none;
+        background-color: var(--background-dark);
+        scale: 1;
+    }
+
+    &:focus {
+        z-index: 1;
+    }
+}

@@ -9,11 +9,7 @@
 		selectedId: number;
 	}
 
-	let {
-		game,
-		selectedQuestion,
-		selectedId = $bindable<number>()
-	}: Props = $props();
+	let { game, selectedQuestion, selectedId = $bindable<number>() }: Props = $props();
 
 	function autosave() {
 		localStorage.setItem('create', JSON.stringify(game.get()));
@@ -39,21 +35,3 @@
 		<option class="question-button--{option.id}" value={option.id}>${option.value}</option>
 	{/each}
 </select>
-
-<style lang="scss">
-	select {
-		border-radius: 0.5rem;
-		padding: 0.5rem;
-		font-size: 1.5rem;
-		font-weight: 700;
-		box-shadow: none !important;
-		transition:
-			color 0.3s,
-			background-color 0.3s;
-	}
-
-	option {
-		font-size: 1.5rem;
-		font-weight: 700;
-	}
-</style>
