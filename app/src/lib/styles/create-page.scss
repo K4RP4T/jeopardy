@@ -23,6 +23,9 @@
                 font-size: 1.5rem;
                 border-radius: 0 0.5rem 0.5rem 0;
                 padding: 0.5rem;
+                background: var(--background-dark);
+                scale: 1;
+                transform: none;
             }
         }
 
@@ -44,16 +47,19 @@
                     flex-direction: row;
                     justify-content: center;
                     align-items: center;
+                    border-radius: 0.5rem;
+                    background: linear-gradient(150deg, var(--background-light), var(--background-dark));
+                    box-shadow: inset 0 0 5px 1px var(--background-dark);
 
                     .btn {
                         flex: 1;
                         font-size: 1.5rem;
                         padding: 0.5rem;
                         border-radius: 0;
-
-                        &:hover {
-                            z-index: 1;
-                        }
+                        background: transparent;
+                        box-shadow: none;
+                        scale: 1;
+                        transform: none;
 
                         &:first-child {
                             border-radius: 0.5rem 0 0 0.5rem;
@@ -61,6 +67,11 @@
 
                         &:last-child {
                             border-radius: 0 0.5rem 0.5rem 0;
+                        }
+
+                        &:hover,
+                        &:focus {
+                            box-shadow: 0 0 10px 0 var(--text-hover);
                         }
                     }
                 }

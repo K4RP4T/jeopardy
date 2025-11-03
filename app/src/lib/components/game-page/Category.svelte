@@ -97,7 +97,7 @@
 				type="button"
 				className="question-button question-button--{qIndex}"
 				style={(question.solved !== 0
-					? 'background-color: var(--background-dark); opacity: 0.5;' +
+					? 'background: var(--background-dark); opacity: 0.5;' +
 						(cIndex === dailyDouble.cId && qIndex === dailyDouble.qId
 							? 'box-shadow: inset 0 0 50px 5px var(--gold);'
 							: 'box-shadow: none;')

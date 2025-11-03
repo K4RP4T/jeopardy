@@ -27,7 +27,7 @@
     border-radius: 0.5rem;
     box-shadow: var(--modal-shadow, 0 0 40px 0 var(--text-hover));
     color: var(--text);
-    background-color: var(--background-light);
+    background: var(--background-light);
     min-height: 30vh;
     max-height: 90vh;
     height: fit-content;
@@ -45,7 +45,7 @@
         align-items: center;
         justify-content: space-between;
         gap: 1rem;
-        background-color: var(--header-color-bg, var(--background-dark));
+        background: var(--header-color-bg, var(--background-dark));
         border: none;
         border-radius: 0.5rem 0.5rem 0 0;
         padding: 1rem;
@@ -58,7 +58,7 @@
             text-align: center;
             font-weight: 700;
             color: var(--header-color, var(--text));
-            transition: color 0.3s;
+            transition: all 0.3s ease-in-out;
         }
 
         .modal-caption {
@@ -68,27 +68,22 @@
             text-align: center;
             font-weight: 500;
             color: var(--header-color, var(--text));
-            transition: color 0.3s;
+            transition: all 0.3s ease-in-out;
         }
 
         .modal-cancel {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            justify-content: center;
             padding: 0.5rem;
-            border: none;
-            border-radius: 0.5rem;
             color: var(--header-color, var(--text));
-            background-color: transparent;
-            cursor: pointer;
-            transition:
-                color 0.3s,
-                scale 0.3s;
+            background: transparent;
+            box-shadow: none;
+            transform: none;
+
+            &::before {
+                display: none;
+            }
 
             &:hover {
                 color: var(--background-dark, var(--text-hover));
-                scale: 1.1;
             }
         }
     }
@@ -115,14 +110,11 @@
             flex: 1;
             border-radius: 0;
             padding: 1rem;
-            transition:
-                color 0.3s,
-                background-color 0.3s;
+            scale: 1;
+            transform: none;
 
             &:hover {
                 color: var(--text-hover);
-                background-color: var(--body-dark);
-                scale: 1;
             }
 
             &:first-child {
@@ -143,22 +135,22 @@
             flex-direction: column;
             width: 100%;
             border-radius: 0.5rem;
-            background-color: var(--background-dark);
+            background: var(--background-dark);
+
+            .question-input,
+            .answer-input {
+                border-radius: 0.5rem 0.5rem 0 0;
+                height: 8rem;
+            }
+
+            .url-input {
+                border-radius: 0 0 0 0.5rem;
+                font-size: 1rem;
+            }
 
             .url-button {
                 border-radius: 0 0 0.5rem 0;
             }
-        }
-
-        .question-input,
-        .answer-input {
-            border-radius: 0.5rem 0.5rem 0 0;
-            height: 8rem;
-        }
-
-        #question-image-input,
-        #answer-image-input {
-            border-radius: 0 0 0 0.5rem;
         }
 
         select {
@@ -167,9 +159,7 @@
             font-size: 1.5rem;
             font-weight: 700;
             box-shadow: none !important;
-            transition:
-                color 0.3s,
-                background-color 0.3s;
+            transition: all 0.3s ease-in-out;
         }
 
         option {
@@ -182,21 +172,39 @@
         .modal-button {
             &.correct {
                 color: var(--win);
-                background-color: var(--win-bg);
+                background: var(--win-bg);
+                box-shadow: inset 0 0 5px 1px var(--win);
+
+                &::before {
+                    background:
+                        linear-gradient(120deg,
+                            transparent,
+                            rgba($win, 0.2),
+                            transparent);
+                }
 
                 &:hover {
                     color: var(--win-hover);
-                    background-color: var(--win-bg-hover);
+                    box-shadow: 0 0 10px 0 var(--win-hover);
                 }
             }
 
             &.wrong {
                 color: var(--loss);
-                background-color: var(--loss-bg);
+                background: var(--loss-bg);
+                box-shadow: inset 0 0 5px 1px var(--loss);
+
+                &::before {
+                    background:
+                        linear-gradient(120deg,
+                            transparent,
+                            rgba($loss, 0.2),
+                            transparent);
+                }
 
                 &:hover {
                     color: var(--loss-hover);
-                    background-color: var(--loss-bg-hover);
+                    box-shadow: 0 0 10px 0 var(--loss-hover);
                 }
             }
         }

@@ -53,6 +53,7 @@
   border-radius: 0.5rem;
   color: var(--text);
   background: linear-gradient(150deg, var(--background-light), var(--background-dark));
+  box-shadow: inset 0 0 5px 1px var(--background-dark);
   cursor: pointer;
   transition: all 0.3s ease-in-out;
 }
@@ -66,29 +67,27 @@
   background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.2), transparent);
   transition: left 0.3s ease-in-out;
 }
-.btn:hover {
-  background-color: var(--body-dark);
+.btn:hover, .btn:focus {
+  background: var(--body-dark);
   box-shadow: 0 0 10px 0 var(--text-hover);
+  z-index: 1;
   scale: 1.02;
   transform: translateY(-2px);
 }
-.btn:hover::before {
+.btn:hover::before, .btn:focus::before {
   left: 0%;
 }
-.btn:disabled, .btn:disabled:hover, .btn.disabled, .btn.disabled:hover {
+.btn:disabled, .btn:disabled:hover, .btn:disabled:focus, .btn.disabled, .btn.disabled:hover, .btn.disabled:focus {
   cursor: not-allowed;
   opacity: 0.5;
   background: none;
-  background-color: var(--background-dark);
+  background: var(--background-dark);
   box-shadow: none;
   scale: 1;
   transform: none;
 }
-.btn:disabled::before, .btn:disabled:hover::before, .btn.disabled::before, .btn.disabled:hover::before {
+.btn:disabled::before, .btn:disabled:hover::before, .btn:disabled:focus::before, .btn.disabled::before, .btn.disabled:hover::before, .btn.disabled:focus::before {
   left: -200%;
-}
-.btn:focus {
-  z-index: 1;
 }
 
 .overlay {
@@ -118,7 +117,7 @@
   border-radius: 0.5rem;
   box-shadow: var(--modal-shadow, 0 0 40px 0 var(--text-hover));
   color: var(--text);
-  background-color: var(--background-light);
+  background: var(--background-light);
   min-height: 30vh;
   max-height: 90vh;
   height: fit-content;
@@ -135,7 +134,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  background-color: var(--header-color-bg, var(--background-dark));
+  background: var(--header-color-bg, var(--background-dark));
   border: none;
   border-radius: 0.5rem 0.5rem 0 0;
   padding: 1rem;
@@ -148,7 +147,7 @@
   text-align: center;
   font-weight: 700;
   color: var(--header-color, var(--text));
-  transition: color 0.3s;
+  transition: all 0.3s ease-in-out;
 }
 .modal .modal-header .modal-caption {
   flex: 1;
@@ -157,24 +156,20 @@
   text-align: center;
   font-weight: 500;
   color: var(--header-color, var(--text));
-  transition: color 0.3s;
+  transition: all 0.3s ease-in-out;
 }
 .modal .modal-header .modal-cancel {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  justify-content: center;
   padding: 0.5rem;
-  border: none;
-  border-radius: 0.5rem;
   color: var(--header-color, var(--text));
-  background-color: transparent;
-  cursor: pointer;
-  transition: color 0.3s, scale 0.3s;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+.modal .modal-header .modal-cancel::before {
+  display: none;
 }
 .modal .modal-header .modal-cancel:hover {
   color: var(--background-dark, var(--text-hover));
-  scale: 1.1;
 }
 .modal .modal-content {
   flex-direction: column;
@@ -197,12 +192,11 @@
   flex: 1;
   border-radius: 0;
   padding: 1rem;
-  transition: color 0.3s, background-color 0.3s;
+  scale: 1;
+  transform: none;
 }
 .modal .modal-footer .modal-button:hover {
   color: var(--text-hover);
-  background-color: var(--body-dark);
-  scale: 1;
 }
 .modal .modal-footer .modal-button:first-child {
   border-bottom-left-radius: 0.5rem;
@@ -216,20 +210,23 @@
   flex-direction: column;
   width: 100%;
   border-radius: 0.5rem;
-  background-color: var(--background-dark);
+  background: var(--background-dark);
+}
+.modal.create-page-modal .question .question-input,
+.modal.create-page-modal .question .answer-input,
+.modal.create-page-modal .answer .question-input,
+.modal.create-page-modal .answer .answer-input {
+  border-radius: 0.5rem 0.5rem 0 0;
+  height: 8rem;
+}
+.modal.create-page-modal .question .url-input,
+.modal.create-page-modal .answer .url-input {
+  border-radius: 0 0 0 0.5rem;
+  font-size: 1rem;
 }
 .modal.create-page-modal .question .url-button,
 .modal.create-page-modal .answer .url-button {
   border-radius: 0 0 0.5rem 0;
-}
-.modal.create-page-modal .question-input,
-.modal.create-page-modal .answer-input {
-  border-radius: 0.5rem 0.5rem 0 0;
-  height: 8rem;
-}
-.modal.create-page-modal #question-image-input,
-.modal.create-page-modal #answer-image-input {
-  border-radius: 0 0 0 0.5rem;
 }
 .modal.create-page-modal select {
   border-radius: 0.5rem;
@@ -237,7 +234,7 @@
   font-size: 1.5rem;
   font-weight: 700;
   box-shadow: none !important;
-  transition: color 0.3s, background-color 0.3s;
+  transition: all 0.3s ease-in-out;
 }
 .modal.create-page-modal option {
   font-size: 1.5rem;
@@ -245,19 +242,27 @@
 }
 .modal.game-page-modal .modal-button.correct {
   color: var(--win);
-  background-color: var(--win-bg);
+  background: var(--win-bg);
+  box-shadow: inset 0 0 5px 1px var(--win);
+}
+.modal.game-page-modal .modal-button.correct::before {
+  background: linear-gradient(120deg, transparent, rgba(0, 179, 0, 0.2), transparent);
 }
 .modal.game-page-modal .modal-button.correct:hover {
   color: var(--win-hover);
-  background-color: var(--win-bg-hover);
+  box-shadow: 0 0 10px 0 var(--win-hover);
 }
 .modal.game-page-modal .modal-button.wrong {
   color: var(--loss);
-  background-color: var(--loss-bg);
+  background: var(--loss-bg);
+  box-shadow: inset 0 0 5px 1px var(--loss);
+}
+.modal.game-page-modal .modal-button.wrong::before {
+  background: linear-gradient(120deg, transparent, rgba(204, 0, 0, 0.2), transparent);
 }
 .modal.game-page-modal .modal-button.wrong:hover {
   color: var(--loss-hover);
-  background-color: var(--loss-bg-hover);
+  box-shadow: 0 0 10px 0 var(--loss-hover);
 }
 
 body {
@@ -296,7 +301,6 @@ body .layout main.container .main-buttons {
 body .layout main.container .main-buttons .btn {
   font-size: 2.5rem;
   padding: 1rem 2rem;
-  background-color: var(--background-light);
 }
 body .layout .footer-buttons {
   display: flex;
@@ -310,7 +314,6 @@ body .layout .footer-buttons .btn {
   flex: 1;
   font-size: 1.5rem;
   padding: 0.75rem 1.5rem;
-  background-color: var(--background-light);
 }
 body .layout .game-input {
   font-size: 1.5rem;
@@ -318,10 +321,11 @@ body .layout .game-input {
   border: none;
   border-radius: 0.5rem 0 0 0.5rem;
   color: var(--text);
-  background-color: var(--background-dark);
+  background: var(--background-dark);
   resize: none;
 }
 body .layout .game-input:focus {
+  box-shadow: 0 0 10px 0 var(--text-hover);
   z-index: 1;
 }
 body .layout .url-input-container {
@@ -329,14 +333,18 @@ body .layout .url-input-container {
   flex-direction: row;
   align-items: stretch;
 }
-body .layout .url-input {
+body .layout .url-input-container .url-input {
   flex: 1;
   border-radius: 0;
+  font-size: 1rem;
 }
-body .layout .url-button {
+body .layout .url-input-container .url-button {
   font-size: 1.5rem;
   border-radius: 0 0.5rem 0.5rem 0;
   padding: 0.5rem;
+  background: var(--background-dark);
+  scale: 1;
+  transform: none;
 }
 body .layout .question-button {
   display: inline-block;
@@ -348,62 +356,69 @@ body .layout .question-button {
   font-weight: 700;
   height: 5.5rem;
 }
-body .layout .question-button:hover {
-  scale: 1.05;
-}
 body .layout .question-button.filled {
   font-size: 1rem;
   padding: 0.25rem;
 }
 body .layout .question-button--0 {
   color: var(--blue);
-  background-color: var(--blue-bg);
-  box-shadow: inset 0 0 50px -15px var(--blue);
+  background: linear-gradient(150deg, var(--blue-bg-hover), var(--blue-bg));
+  box-shadow: inset 0 0 5px 1px var(--blue);
+}
+body .layout .question-button--0::before {
+  background: linear-gradient(120deg, transparent, rgba(0, 123, 99, 0.2), transparent);
 }
 body .layout .question-button--0:hover {
   color: var(--blue-hover);
-  background-color: var(--blue-bg-hover);
-  box-shadow: none;
+  box-shadow: 0 0 10px 0 var(--blue-hover);
 }
 body .layout .question-button--1 {
   color: var(--green);
-  background-color: var(--green-bg);
-  box-shadow: inset 0 0 50px -15px var(--green);
+  background: linear-gradient(150deg, var(--green-bg-hover), var(--green-bg));
+  box-shadow: inset 0 0 5px 1px var(--green);
+}
+body .layout .question-button--1::before {
+  background: linear-gradient(120deg, transparent, rgba(58, 115, 0, 0.2), transparent);
 }
 body .layout .question-button--1:hover {
   color: var(--green-hover);
-  background-color: var(--green-bg-hover);
-  box-shadow: none;
+  box-shadow: 0 0 10px 0 var(--green-hover);
 }
 body .layout .question-button--2 {
   color: var(--yellow);
-  background-color: var(--yellow-bg);
-  box-shadow: inset 0 0 50px -15px var(--yellow);
+  background: linear-gradient(150deg, var(--yellow-bg-hover), var(--yellow-bg));
+  box-shadow: inset 0 0 5px 1px var(--yellow);
+}
+body .layout .question-button--2::before {
+  background: linear-gradient(120deg, transparent, rgba(122, 122, 0, 0.2), transparent);
 }
 body .layout .question-button--2:hover {
   color: var(--yellow-hover);
-  background-color: var(--yellow-bg-hover);
-  box-shadow: none;
+  box-shadow: 0 0 10px 0 var(--yellow-hover);
 }
 body .layout .question-button--3 {
   color: var(--orange);
-  background-color: var(--orange-bg);
-  box-shadow: inset 0 0 50px -15px var(--orange);
+  background: linear-gradient(150deg, var(--orange-bg-hover), var(--orange-bg));
+  box-shadow: inset 0 0 5px 1px var(--orange);
+}
+body .layout .question-button--3::before {
+  background: linear-gradient(120deg, transparent, rgba(166, 83, 0, 0.2), transparent);
 }
 body .layout .question-button--3:hover {
   color: var(--orange-hover);
-  background-color: var(--orange-bg-hover);
-  box-shadow: none;
+  box-shadow: 0 0 10px 0 var(--orange-hover);
 }
 body .layout .question-button--4 {
   color: var(--red);
-  background-color: var(--red-bg);
-  box-shadow: inset 0 0 50px -15px var(--red);
+  background: linear-gradient(150deg, var(--red-bg-hover), var(--red-bg));
+  box-shadow: inset 0 0 5px 1px var(--red);
+}
+body .layout .question-button--4::before {
+  background: linear-gradient(120deg, transparent, rgba(176, 0, 32, 0.2), transparent);
 }
 body .layout .question-button--4:hover {
   color: var(--red-hover);
-  background-color: var(--red-bg-hover);
-  box-shadow: none;
+  box-shadow: 0 0 10px 0 var(--red-hover);
 }
 body .layout select {
   background: url("data:image/svg+xml,<svg height='10px' width='10px' viewBox='0 0 16 16' fill='%23000000' xmlns='http://www.w3.org/2000/svg'><path d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/></svg>") no-repeat;
@@ -442,21 +457,21 @@ body #load-game-input {
 }
 
 ::-webkit-scrollbar-track {
-  background-color: var(--background-light);
+  background: var(--background-light);
   border-radius: 0;
 }
 
 ::-webkit-scrollbar-corner {
-  background-color: var(--background-light);
+  background: var(--background-light);
   border-radius: 0;
 }
 
 ::-webkit-scrollbar-thumb {
-  background-color: var(--text);
+  background: var(--text);
   border-radius: 0;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background-color: var(--text-hover);
+  background: var(--text-hover);
 }
 
 .create-page.container {
@@ -480,6 +495,9 @@ body #load-game-input {
   font-size: 1.5rem;
   border-radius: 0 0.5rem 0.5rem 0;
   padding: 0.5rem;
+  background: var(--background-dark);
+  scale: 1;
+  transform: none;
 }
 .create-page.container .game-grid {
   display: flex;
@@ -499,21 +517,28 @@ body #load-game-input {
   flex-direction: row;
   justify-content: center;
   align-items: center;
+  border-radius: 0.5rem;
+  background: linear-gradient(150deg, var(--background-light), var(--background-dark));
+  box-shadow: inset 0 0 5px 1px var(--background-dark);
 }
 .create-page.container .game-grid .game-column .column-buttons .btn {
   flex: 1;
   font-size: 1.5rem;
   padding: 0.5rem;
   border-radius: 0;
-}
-.create-page.container .game-grid .game-column .column-buttons .btn:hover {
-  z-index: 1;
+  background: transparent;
+  box-shadow: none;
+  scale: 1;
+  transform: none;
 }
 .create-page.container .game-grid .game-column .column-buttons .btn:first-child {
   border-radius: 0.5rem 0 0 0.5rem;
 }
 .create-page.container .game-grid .game-column .column-buttons .btn:last-child {
   border-radius: 0 0.5rem 0.5rem 0;
+}
+.create-page.container .game-grid .game-column .column-buttons .btn:hover, .create-page.container .game-grid .game-column .column-buttons .btn:focus {
+  box-shadow: 0 0 10px 0 var(--text-hover);
 }
 .create-page.container .game-grid .game-column .column-header {
   display: flex;
@@ -597,8 +622,8 @@ body #load-game-input {
   border: none;
   border-radius: 0.5rem;
   color: var(--text);
-  background-color: var(--background-light);
-  box-shadow: inset 0 0 100px 10px var(--background-dark);
+  background: linear-gradient(150deg, var(--background-light), var(--background-dark));
+  box-shadow: inset 0 0 5px 1px var(--background-dark);
   overflow: hidden;
   overflow-wrap: anywhere;
 }
@@ -627,11 +652,6 @@ body #load-game-input {
 .game-page.container .score-buttons .add-button {
   padding: 0.75rem 1.5rem;
   font-weight: 700;
-  background-color: var(--background-dark);
-}
-.game-page.container .score-buttons .subtract-button:hover,
-.game-page.container .score-buttons .add-button:hover {
-  background-color: var(--background-light);
 }
 .game-page.container .footer-buttons {
   width: 40rem;

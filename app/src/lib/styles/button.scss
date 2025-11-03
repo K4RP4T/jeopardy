@@ -15,6 +15,7 @@
     border-radius: 0.5rem;
     color: var(--text);
     background: linear-gradient(150deg, var(--background-light), var(--background-dark));
+    box-shadow: inset 0 0 5px 1px var(--background-dark);
     cursor: pointer;
     transition: all 0.3s ease-in-out;
 
@@ -33,9 +34,11 @@
         transition: left 0.3s ease-in-out;
     }
 
-    &:hover {
-        background-color: var(--body-dark);
+    &:hover,
+    &:focus {
+        background: var(--body-dark);
         box-shadow: 0 0 10px 0 var(--text-hover);
+        z-index: 1;
         scale: 1.02;
         transform: translateY(-2px);
 
@@ -46,12 +49,14 @@
 
     &:disabled,
     &:disabled:hover,
+    &:disabled:focus,
     &.disabled,
-    &.disabled:hover {
+    &.disabled:hover,
+    &.disabled:focus {
         cursor: not-allowed;
         opacity: 0.5;
         background: none;
-        background-color: var(--background-dark);
+        background: var(--background-dark);
         box-shadow: none;
         scale: 1;
         transform: none;
@@ -59,9 +64,5 @@
         &::before {
             left: -200%;
         }
-    }
-
-    &:focus {
-        z-index: 1;
     }
 }
