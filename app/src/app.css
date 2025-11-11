@@ -133,19 +133,19 @@
   justify-content: space-between;
   gap: 1rem;
   background: var(--header-color-bg, var(--background-dark));
+  color: var(--header-color, var(--text));
   border: none;
   border-radius: 0.5rem 0.5rem 0 0;
   padding: 1rem;
   overflow: hidden;
   overflow-wrap: anywhere;
+  transition: all 0.3s ease-in-out;
 }
 .modal .modal-header .modal-icon {
   align-items: center;
   justify-content: center;
   text-align: center;
   font-weight: 700;
-  color: var(--header-color, var(--text));
-  transition: all 0.3s ease-in-out;
 }
 .modal .modal-header .modal-caption {
   flex: 1;
@@ -153,13 +153,11 @@
   justify-content: center;
   text-align: center;
   font-weight: 500;
-  color: var(--header-color, var(--text));
-  transition: all 0.3s ease-in-out;
 }
 .modal .modal-header .modal-cancel {
   padding: 0.5rem;
-  color: var(--header-color, var(--text));
   background: transparent;
+  color: inherit;
   box-shadow: none;
   transform: none;
 }
@@ -273,6 +271,51 @@
 }
 .modal.game-page-modal .modal-button.wrong:hover {
   color: var(--loss-hover);
+}
+.modal.rainbow .modal-header {
+  animation: rainbow 5s linear;
+  animation-iteration-count: infinite;
+}
+.modal.rainbow .modal-header .modal-cancel {
+  transition: scale 0.3s ease-in-out;
+}
+.modal.rainbow .modal-header .modal-cancel:hover {
+  color: inherit;
+  scale: 1.2;
+}
+@keyframes rainbow {
+  0% {
+    color: #d4a017;
+    background: #f6ebd1;
+  }
+  14% {
+    color: rgb(101.775, 212, 23);
+    background: rgb(225.2416666667, 246, 209);
+  }
+  28% {
+    color: rgb(23, 212, 106.45);
+    background: rgb(209, 246, 224.5166666667);
+  }
+  43% {
+    color: rgb(23, 155.325, 212);
+    background: rgb(209, 235.725, 246);
+  }
+  57% {
+    color: rgb(52.9, 23, 212);
+    background: rgb(214.0333333333, 209, 246);
+  }
+  71% {
+    color: rgb(212, 23, 208.875);
+    background: rgb(245.7916666667, 209, 246);
+  }
+  86% {
+    color: rgb(212, 23, 46.65);
+    background: rgb(246, 209, 214.45);
+  }
+  100% {
+    color: #d4a017;
+    background: #f6ebd1;
+  }
 }
 
 body {

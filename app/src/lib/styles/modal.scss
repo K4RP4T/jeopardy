@@ -46,19 +46,19 @@
         justify-content: space-between;
         gap: 1rem;
         background: var(--header-color-bg, var(--background-dark));
+        color: var(--header-color, var(--text));
         border: none;
         border-radius: 0.5rem 0.5rem 0 0;
         padding: 1rem;
         overflow: hidden;
         overflow-wrap: anywhere;
+        transition: all 0.3s ease-in-out;
 
         .modal-icon {
             align-items: center;
             justify-content: center;
             text-align: center;
             font-weight: 700;
-            color: var(--header-color, var(--text));
-            transition: all 0.3s ease-in-out;
         }
 
         .modal-caption {
@@ -67,14 +67,12 @@
             justify-content: center;
             text-align: center;
             font-weight: 500;
-            color: var(--header-color, var(--text));
-            transition: all 0.3s ease-in-out;
         }
 
         .modal-cancel {
             padding: 0.5rem;
-            color: var(--header-color, var(--text));
             background: transparent;
+            color: inherit;
             box-shadow: none;
             transform: none;
 
@@ -173,13 +171,13 @@
             &.question-button--4 {
                 border: 2px solid var(--red);
             }
-            
+
             select {
                 font-size: 1.5rem;
                 font-weight: 700;
                 box-shadow: none !important;
                 transition: all 0.3s ease-in-out;
-                
+
                 option {
                     font-size: 1.5rem;
                     font-weight: 700;
@@ -225,6 +223,64 @@
                     color: var(--loss-hover);
                 }
             }
+        }
+    }
+
+    &.rainbow {
+        .modal-header {
+            animation: rainbow 5s linear;
+            animation-iteration-count: infinite;
+
+            .modal-cancel {
+                transition: scale 0.3s ease-in-out;
+
+                &:hover {
+                    color: inherit;
+                    scale: 1.2;
+                }
+            }
+        }
+    }
+
+    @keyframes rainbow {
+        0% {
+            color: adjust-hue(#D4A017, 0deg);
+            background: adjust-hue(#F6EBD1, 0deg);
+        }
+
+        14% {
+            color: adjust-hue(#D4A017, 51.5deg);
+            background: adjust-hue(#F6EBD1, 51.5deg);
+        }
+
+        28% {
+            color: adjust-hue(#D4A017, 103deg);
+            background: adjust-hue(#F6EBD1, 103deg);
+        }
+
+        43% {
+            color: adjust-hue(#D4A017, 154.5deg);
+            background: adjust-hue(#F6EBD1, 154.5deg);
+        }
+
+        57% {
+            color: adjust-hue(#D4A017, 206deg);
+            background: adjust-hue(#F6EBD1, 206deg);
+        }
+
+        71% {
+            color: adjust-hue(#D4A017, 257.5deg);
+            background: adjust-hue(#F6EBD1, 257.5deg);
+        }
+
+        86% {
+            color: adjust-hue(#D4A017, 309deg);
+            background: adjust-hue(#F6EBD1, 309deg);
+        }
+
+        100% {
+            color: adjust-hue(#D4A017, 360deg);
+            background: adjust-hue(#F6EBD1, 360deg);
         }
     }
 }
