@@ -170,7 +170,7 @@
 	className="game-page-modal"
 	--header-color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value, selectedQuestion.dailyDouble) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
 	--header-color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value, selectedQuestion.dailyDouble) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
-	--modal-shadow={selectedQuestion.dailyDouble ? '0 0 80px 20px var(--gold)' : ''}
+	--modal-shadow={selectedQuestion.dailyDouble ? 'drop-shadow(0 0 30px var(--gold))' : ''}
 	--modal-text={selectedQuestion.dailyDouble ? 'var(--gold)' : ''}
 	--overlay-color-bg={selectedQuestion.dailyDouble ? 'var(--gold-overlay)' : ''}
 >

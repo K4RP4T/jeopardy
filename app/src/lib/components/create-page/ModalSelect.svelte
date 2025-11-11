@@ -16,22 +16,25 @@
 	}
 </script>
 
-<select
-	id="question-value-select"
-	class="question-button--{selectedId}"
-	bind:value={selectedId}
-	onchange={() => {
-		selectedQuestion.value = game.moveQuestion(
-			selectedQuestion.cId,
-			selectedQuestion.qId,
-			selectedId
-		);
-		selectedQuestion.qId = selectedId;
+<div class="select-wrapper question-button--{selectedId}">
+	<select
+		id="question-value-select"
+		class="question-button--{selectedId}"
+		bind:value={selectedId}
+		onchange={() => {
+			selectedQuestion.value = game.moveQuestion(
+				selectedQuestion.cId,
+				selectedQuestion.qId,
+				selectedId
+			);
+			selectedQuestion.qId = selectedId;
 
-		autosave();
-	}}
->
-	{#each questionValues as option}
-		<option class="question-button--{option.id}" value={option.id}>${option.value}</option>
-	{/each}
-</select>
+			autosave();
+		}}
+	>
+		{#each questionValues as option}
+			<option class="question-button--{option.id}" value={option.id}>${option.value}</option>
+		{/each}
+	</select>
+	<iconify-icon icon="material-symbols:arrow-drop-down-rounded"></iconify-icon>
+</div>

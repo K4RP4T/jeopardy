@@ -25,7 +25,7 @@
     transform: translate(-50%, -50%);
     border: none;
     border-radius: 0.5rem;
-    box-shadow: var(--modal-shadow, 0 0 40px 0 var(--text-hover));
+    filter: var(--modal-shadow, drop-shadow(0px 0px 30px var(--text-hover)));
     color: var(--text);
     background: var(--background-light);
     min-height: 30vh;
@@ -153,27 +153,48 @@
             }
         }
 
-        select {
-            border-radius: 0.5rem;
-            padding: 0.5rem;
-            font-size: 1.5rem;
-            font-weight: 700;
-            box-shadow: none !important;
-            transition: all 0.3s ease-in-out;
-        }
+        .select-wrapper {
+            &.question-button--0 {
+                border: 2px solid var(--blue);
+            }
 
-        option {
-            font-size: 1.5rem;
-            font-weight: 700;
+            &.question-button--1 {
+                border: 2px solid var(--green);
+            }
+
+            &.question-button--2 {
+                border: 2px solid var(--yellow);
+            }
+
+            &.question-button--3 {
+                border: 2px solid var(--orange);
+            }
+
+            &.question-button--4 {
+                border: 2px solid var(--red);
+            }
+            
+            select {
+                font-size: 1.5rem;
+                font-weight: 700;
+                box-shadow: none !important;
+                transition: all 0.3s ease-in-out;
+                
+                option {
+                    font-size: 1.5rem;
+                    font-weight: 700;
+                }
+            }
         }
     }
 
     &.game-page-modal {
         .modal-button {
+            box-shadow: none;
+
             &.correct {
                 color: var(--win);
                 background: var(--win-bg);
-                box-shadow: inset 0 0 5px 1px var(--win);
 
                 &::before {
                     background:
@@ -185,14 +206,12 @@
 
                 &:hover {
                     color: var(--win-hover);
-                    box-shadow: 0 0 10px 0 var(--win-hover);
                 }
             }
 
             &.wrong {
                 color: var(--loss);
                 background: var(--loss-bg);
-                box-shadow: inset 0 0 5px 1px var(--loss);
 
                 &::before {
                     background:
@@ -204,7 +223,6 @@
 
                 &:hover {
                     color: var(--loss-hover);
-                    box-shadow: 0 0 10px 0 var(--loss-hover);
                 }
             }
         }

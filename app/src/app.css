@@ -68,7 +68,6 @@
   transition: left 0.3s ease-in-out;
 }
 .btn:hover, .btn:focus {
-  background: var(--body-dark);
   box-shadow: 0 0 10px 0 var(--text-hover);
   z-index: 1;
   scale: 1.02;
@@ -78,16 +77,15 @@
   left: 0%;
 }
 .btn:disabled, .btn:disabled:hover, .btn:disabled:focus, .btn.disabled, .btn.disabled:hover, .btn.disabled:focus {
-  cursor: not-allowed;
-  opacity: 0.5;
-  background: none;
-  background: var(--background-dark);
-  box-shadow: none;
-  scale: 1;
-  transform: none;
+  cursor: not-allowed !important;
+  opacity: 0.5 !important;
+  background: var(--background-dark) !important;
+  box-shadow: none !important;
+  scale: 1 !important;
+  transform: none !important;
 }
 .btn:disabled::before, .btn:disabled:hover::before, .btn:disabled:focus::before, .btn.disabled::before, .btn.disabled:hover::before, .btn.disabled:focus::before {
-  left: -200%;
+  left: -200% !important;
 }
 
 .overlay {
@@ -115,7 +113,7 @@
   transform: translate(-50%, -50%);
   border: none;
   border-radius: 0.5rem;
-  box-shadow: var(--modal-shadow, 0 0 40px 0 var(--text-hover));
+  filter: var(--modal-shadow, drop-shadow(0px 0px 30px var(--text-hover)));
   color: var(--text);
   background: var(--background-light);
   min-height: 30vh;
@@ -228,41 +226,53 @@
 .modal.create-page-modal .answer .url-button {
   border-radius: 0 0 0.5rem 0;
 }
-.modal.create-page-modal select {
-  border-radius: 0.5rem;
-  padding: 0.5rem;
+.modal.create-page-modal .select-wrapper.question-button--0 {
+  border: 2px solid var(--blue);
+}
+.modal.create-page-modal .select-wrapper.question-button--1 {
+  border: 2px solid var(--green);
+}
+.modal.create-page-modal .select-wrapper.question-button--2 {
+  border: 2px solid var(--yellow);
+}
+.modal.create-page-modal .select-wrapper.question-button--3 {
+  border: 2px solid var(--orange);
+}
+.modal.create-page-modal .select-wrapper.question-button--4 {
+  border: 2px solid var(--red);
+}
+.modal.create-page-modal .select-wrapper select {
   font-size: 1.5rem;
   font-weight: 700;
   box-shadow: none !important;
   transition: all 0.3s ease-in-out;
 }
-.modal.create-page-modal option {
+.modal.create-page-modal .select-wrapper select option {
   font-size: 1.5rem;
   font-weight: 700;
+}
+.modal.game-page-modal .modal-button {
+  box-shadow: none;
 }
 .modal.game-page-modal .modal-button.correct {
   color: var(--win);
   background: var(--win-bg);
-  box-shadow: inset 0 0 5px 1px var(--win);
 }
 .modal.game-page-modal .modal-button.correct::before {
   background: linear-gradient(120deg, transparent, rgba(0, 179, 0, 0.2), transparent);
 }
 .modal.game-page-modal .modal-button.correct:hover {
   color: var(--win-hover);
-  box-shadow: 0 0 10px 0 var(--win-hover);
 }
 .modal.game-page-modal .modal-button.wrong {
   color: var(--loss);
   background: var(--loss-bg);
-  box-shadow: inset 0 0 5px 1px var(--loss);
 }
 .modal.game-page-modal .modal-button.wrong::before {
   background: linear-gradient(120deg, transparent, rgba(204, 0, 0, 0.2), transparent);
 }
 .modal.game-page-modal .modal-button.wrong:hover {
   color: var(--loss-hover);
-  box-shadow: 0 0 10px 0 var(--loss-hover);
 }
 
 body {
@@ -420,28 +430,45 @@ body .layout .question-button--4:hover {
   color: var(--red-hover);
   box-shadow: 0 0 10px 0 var(--red-hover);
 }
-body .layout select {
-  background: url("data:image/svg+xml,<svg height='10px' width='10px' viewBox='0 0 16 16' fill='%23000000' xmlns='http://www.w3.org/2000/svg'><path d='M7.247 11.14 2.451 5.658C1.885 5.013 2.345 4 3.204 4h9.592a1 1 0 0 1 .753 1.659l-4.796 5.48a1 1 0 0 1-1.506 0z'/></svg>") no-repeat;
-  background-position: calc(100% - 0.75rem) center !important;
-  -moz-appearance: none !important;
-  -webkit-appearance: none !important;
-  appearance: none !important;
-  padding-right: 2rem !important;
+body .layout .select-wrapper {
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: 0.5rem;
+  background: transparent;
+  box-shadow: none;
 }
-body .layout select.question-button--0 {
-  border: 2px solid var(--blue);
+body .layout .select-wrapper select {
+  border: none;
+  background: transparent;
+  -moz-appearance: none;
+  -webkit-appearance: none;
+  appearance: none;
+  padding: 0.5rem;
+  padding-right: 1.5rem;
+  margin-right: -1.5rem;
 }
-body .layout select.question-button--1 {
-  border: 2px solid var(--green);
+body .layout .select-wrapper select option.question-button--0 {
+  background: var(--blue-bg);
 }
-body .layout select.question-button--2 {
-  border: 2px solid var(--yellow);
+body .layout .select-wrapper select option.question-button--1 {
+  background: var(--green-bg);
 }
-body .layout select.question-button--3 {
-  border: 2px solid var(--orange);
+body .layout .select-wrapper select option.question-button--2 {
+  background: var(--yellow-bg);
 }
-body .layout select.question-button--4 {
-  border: 2px solid var(--red);
+body .layout .select-wrapper select option.question-button--3 {
+  background: var(--orange-bg);
+}
+body .layout .select-wrapper select option.question-button--4 {
+  background: var(--red-bg);
+}
+body .layout .select-wrapper select + iconify-icon {
+  transform: rotate(0deg);
+  pointer-events: none;
+  transition: all 0.3s ease-in-out;
+}
+body .layout .select-wrapper select:open + iconify-icon {
+  transform: rotate(-180deg);
 }
 body #load-game-input {
   display: none;

@@ -36,7 +36,6 @@
 
     &:hover,
     &:focus {
-        background: var(--body-dark);
         box-shadow: 0 0 10px 0 var(--text-hover);
         z-index: 1;
         scale: 1.02;
@@ -53,16 +52,15 @@
     &.disabled,
     &.disabled:hover,
     &.disabled:focus {
-        cursor: not-allowed;
-        opacity: 0.5;
-        background: none;
-        background: var(--background-dark);
-        box-shadow: none;
-        scale: 1;
-        transform: none;
+        cursor: not-allowed !important;
+        opacity: 0.5 !important;
+        background: var(--background-dark) !important;
+        box-shadow: none !important;
+        scale: 1 !important;
+        transform: none !important;
 
         &::before {
-            left: -200%;
+            left: -200% !important;
         }
     }
 }
