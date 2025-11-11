@@ -40,9 +40,9 @@ $loss-hover: #E00000;
 $loss-bg: #FFD6D6;
 $loss-bg-hover: #FFEAEA;
 
-$gold: #D4A017;
-$gold-bg: #F6EBD1;
-$gold-overlay: rgba(#665522, 0.5);
+$dd: #D4A017;
+$dd-bg: #F6EBD1;
+$dd-overlay: rgba(#665522, 0.5);
 
 :root {
     --body-light: #{$body-light};
@@ -87,7 +87,7 @@ $gold-overlay: rgba(#665522, 0.5);
     --loss-bg: #{$loss-bg};
     --loss-bg-hover: #{$loss-bg-hover};
 
-    --gold: #{$gold};
-    --gold-bg: #{$gold-bg};
-    --gold-overlay: #{$gold-overlay};
+    --dd: #{$dd};
+    --dd-bg: #{$dd-bg};
+    --dd-overlay: #{$dd-overlay};
 }

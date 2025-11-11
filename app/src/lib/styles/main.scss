@@ -1,4 +1,5 @@
 @use 'variables.scss' as *;
+@use 'mixins.scss' as *;
 
 body {
     margin: 0;
@@ -104,9 +105,29 @@ body {
             font-weight: 700;
             height: 5.5rem;
 
-            &.filled {
+            &--filled {
                 font-size: 1rem;
                 padding: 0.25rem;
+            }
+
+            &--solved {
+                opacity: 0.33;
+
+                &.win {
+                    color: var(--win) !important;
+                }
+
+                &.loss {
+                    color: var(--loss) !important;
+                }
+
+                &.rainbow {
+                    @include rainbow-background($dd-bg);
+                    @include rainbow-shadow($dd);
+
+                    animation: rainbow-background 5s linear, rainbow-shadow 5s linear;
+                    animation-iteration-count: infinite;
+                }
             }
 
             &--0 {
@@ -122,7 +143,8 @@ body {
                             transparent);
                 }
 
-                &:hover {
+                &:hover,
+                &:focus {
                     color: var(--blue-hover);
                     box-shadow: 0 0 10px 0 var(--blue-hover);
                 }
@@ -141,7 +163,8 @@ body {
                             transparent);
                 }
 
-                &:hover {
+                &:hover,
+                &:focus {
                     color: var(--green-hover);
                     box-shadow: 0 0 10px 0 var(--green-hover);
                 }
@@ -160,7 +183,8 @@ body {
                             transparent);
                 }
 
-                &:hover {
+                &:hover,
+                &:focus {
                     color: var(--yellow-hover);
                     box-shadow: 0 0 10px 0 var(--yellow-hover);
                 }
@@ -179,7 +203,8 @@ body {
                             transparent);
                 }
 
-                &:hover {
+                &:hover,
+                &:focus {
                     color: var(--orange-hover);
                     box-shadow: 0 0 10px 0 var(--orange-hover);
                 }
@@ -198,7 +223,8 @@ body {
                             transparent);
                 }
 
-                &:hover {
+                &:hover,
+                &:focus {
                     color: var(--red-hover);
                     box-shadow: 0 0 10px 0 var(--red-hover);
                 }
@@ -221,6 +247,7 @@ body {
                 padding: 0.5rem;
                 padding-right: 1.5rem;
                 margin-right: -1.5rem;
+                cursor: pointer;
 
                 option {
                     &.question-button--0 {

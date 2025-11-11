@@ -70,7 +70,8 @@
             .subtract-button {
                 color: var(--loss);
 
-                &:hover {
+                &:hover,
+                &:focus {
                     color: var(--loss-hover);
                 }
             }
@@ -78,7 +79,8 @@
             .add-button {
                 color: var(--win);
 
-                &:hover {
+                &:hover,
+                &:focus {
                     color: var(--win-hover);
                 }
             }

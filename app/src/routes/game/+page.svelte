@@ -168,11 +168,8 @@
 	bind:isHidden={isQuestionModalHidden}
 	hide={hideQuestionModal}
 	className="game-page-modal {selectedQuestion.dailyDouble ? 'rainbow' : ''}"
-	--header-color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value, selectedQuestion.dailyDouble) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
-	--header-color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value, selectedQuestion.dailyDouble) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
-	--modal-shadow={selectedQuestion.dailyDouble ? 'drop-shadow(0 0 30px var(--gold))' : ''}
-	--modal-text={selectedQuestion.dailyDouble ? 'var(--gold)' : ''}
-	--overlay-color-bg={selectedQuestion.dailyDouble ? 'var(--gold-overlay)' : ''}
+	--header-color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
+	--header-color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
 >
 	{#snippet icon()}
 		<span>

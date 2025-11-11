@@ -31,8 +31,8 @@
 	bind:isHidden={isQuestionModalHidden}
 	hide={hideQuestionModal}
 	className="create-page-modal"
-	--header-color={`var(--${valueToColor(selectedQuestion.value, false)})`}
-	--header-color-bg={`var(--${valueToColor(selectedQuestion.value, false)}-bg)`}
+	--header-color={`var(--${valueToColor(selectedQuestion.value)})`}
+	--header-color-bg={`var(--${valueToColor(selectedQuestion.value)}-bg)`}
 >
 	{#snippet icon()}
 		<ModalSelect {game} {selectedQuestion} bind:selectedId />

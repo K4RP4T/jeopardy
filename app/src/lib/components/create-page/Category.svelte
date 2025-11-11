@@ -55,7 +55,7 @@
 				className="
 					question-button
 					question-button--{(question.q || question.qUrl) && (question.a || question.aUrl) ? qIndex : ''}
-					{question.q ? 'filled' : ''}
+					{question.q ? 'question-button--filled' : ''}
 				"
 				title={question.value.toString()}
 				onclick={() => {

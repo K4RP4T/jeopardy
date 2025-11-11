@@ -71,7 +71,6 @@
 
 		if (selectedQuestion.dailyDouble) {
 			selectedQuestion.value *= 2;
-			selectedQuestion.q = `Daily Double!\n${selectedQuestion.q}`;
 			playSound(dailyDoubleSFX);
 		}
 
@@ -95,18 +94,11 @@
 		{#each column.questions as question, qIndex (qIndex)}
 			<Button
 				type="button"
-				className="question-button question-button--{qIndex}"
-				style={(question.solved !== 0
-					? 'background: var(--background-dark); opacity: 0.5;' +
-						(cIndex === dailyDouble.cId && qIndex === dailyDouble.qId
-							? 'box-shadow: inset 0 0 50px 5px var(--gold);'
-							: 'box-shadow: none;')
-					: '') +
-					(question.solved === -1
-						? 'color: var(--loss);'
-						: question.solved === 1
-							? 'color: var(--win);'
-							: '')}
+				className="question-button question-button--{qIndex}
+				{question.solved !== 0 ? 'question-button--solved' : ''}
+				{question.solved === 1 ? 'win' : ''}
+				{question.solved === -1 ? 'loss' : ''}
+				{cIndex === dailyDouble.cId && qIndex === dailyDouble.qId ? 'rainbow' : ''}"
 				title={question.value.toString()}
 				onclick={() => {
 					loadQuestion(question, qIndex);

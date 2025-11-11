@@ -33,9 +33,9 @@
   --loss-hover: #E00000;
   --loss-bg: #FFD6D6;
   --loss-bg-hover: #FFEAEA;
-  --gold: #D4A017;
-  --gold-bg: #F6EBD1;
-  --gold-overlay: rgba(102, 85, 34, 0.5);
+  --dd: #D4A017;
+  --dd-bg: #F6EBD1;
+  --dd-overlay: rgba(102, 85, 34, 0.5);
 }
 
 .btn {
@@ -111,17 +111,17 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  border: none;
+  border: 2px solid var(--header-color, var(--text));
   border-radius: 0.5rem;
   filter: var(--modal-shadow, drop-shadow(0px 0px 30px var(--text-hover)));
   color: var(--text);
-  background: var(--background-light);
   min-height: 30vh;
   max-height: 90vh;
   height: fit-content;
   min-width: 30vw;
   max-width: 90vw;
   width: fit-content;
+  overflow: hidden;
   z-index: 100;
 }
 .modal div {
@@ -134,8 +134,6 @@
   gap: 1rem;
   background: var(--header-color-bg, var(--background-dark));
   color: var(--header-color, var(--text));
-  border: none;
-  border-radius: 0.5rem 0.5rem 0 0;
   padding: 1rem;
   overflow: hidden;
   overflow-wrap: anywhere;
@@ -164,18 +162,20 @@
 .modal .modal-header .modal-cancel::before {
   display: none;
 }
-.modal .modal-header .modal-cancel:hover {
+.modal .modal-header .modal-cancel:hover, .modal .modal-header .modal-cancel:focus {
   color: var(--background-dark, var(--text-hover));
 }
 .modal .modal-content {
+  flex: 1;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   text-align: center;
   height: 100%;
   padding: 1rem;
   gap: 1rem;
-  color: var(--modal-text, --text);
+  background: var(--background-light);
+  border-block: 2px solid var(--header-color, var(--text));
   overflow: auto;
   overflow-wrap: anywhere;
   white-space: break-spaces;
@@ -191,14 +191,9 @@
   scale: 1;
   transform: none;
 }
-.modal .modal-footer .modal-button:hover {
+.modal .modal-footer .modal-button:hover, .modal .modal-footer .modal-button:focus {
   color: var(--text-hover);
-}
-.modal .modal-footer .modal-button:first-child {
-  border-bottom-left-radius: 0.5rem;
-}
-.modal .modal-footer .modal-button:last-child {
-  border-bottom-right-radius: 0.5rem;
+  box-shadow: none;
 }
 .modal.create-page-modal .question,
 .modal.create-page-modal .answer {
@@ -249,73 +244,176 @@
   font-size: 1.5rem;
   font-weight: 700;
 }
-.modal.game-page-modal .modal-button {
-  box-shadow: none;
-}
 .modal.game-page-modal .modal-button.correct {
   color: var(--win);
   background: var(--win-bg);
+  box-shadow: none;
 }
 .modal.game-page-modal .modal-button.correct::before {
   background: linear-gradient(120deg, transparent, rgba(0, 179, 0, 0.2), transparent);
 }
-.modal.game-page-modal .modal-button.correct:hover {
+.modal.game-page-modal .modal-button.correct:hover, .modal.game-page-modal .modal-button.correct:focus {
   color: var(--win-hover);
 }
 .modal.game-page-modal .modal-button.wrong {
   color: var(--loss);
   background: var(--loss-bg);
+  box-shadow: none;
 }
 .modal.game-page-modal .modal-button.wrong::before {
   background: linear-gradient(120deg, transparent, rgba(204, 0, 0, 0.2), transparent);
 }
-.modal.game-page-modal .modal-button.wrong:hover {
+.modal.game-page-modal .modal-button.wrong:hover, .modal.game-page-modal .modal-button.wrong:focus {
   color: var(--loss-hover);
 }
+@keyframes rainbow-border {
+  0% {
+    border-color: #d4a017;
+  }
+  14% {
+    border-color: rgb(101.775, 212, 23);
+  }
+  28% {
+    border-color: rgb(23, 212, 106.45);
+  }
+  43% {
+    border-color: rgb(23, 155.325, 212);
+  }
+  57% {
+    border-color: rgb(52.9, 23, 212);
+  }
+  71% {
+    border-color: rgb(212, 23, 208.875);
+  }
+  86% {
+    border-color: rgb(212, 23, 46.65);
+  }
+  100% {
+    border-color: #d4a017;
+  }
+}
+@keyframes rainbow-filter {
+  0% {
+    filter: drop-shadow(0px 0px 75px #d4a017);
+  }
+  14% {
+    filter: drop-shadow(0px 0px 75px rgb(101.775, 212, 23));
+  }
+  28% {
+    filter: drop-shadow(0px 0px 75px rgb(23, 212, 106.45));
+  }
+  43% {
+    filter: drop-shadow(0px 0px 75px rgb(23, 155.325, 212));
+  }
+  57% {
+    filter: drop-shadow(0px 0px 75px rgb(52.9, 23, 212));
+  }
+  71% {
+    filter: drop-shadow(0px 0px 75px rgb(212, 23, 208.875));
+  }
+  86% {
+    filter: drop-shadow(0px 0px 75px rgb(212, 23, 46.65));
+  }
+  100% {
+    filter: drop-shadow(0px 0px 75px #d4a017);
+  }
+}
+.modal.rainbow {
+  animation: rainbow-border 5s linear, rainbow-filter 5s linear;
+  animation-iteration-count: infinite;
+}
+@keyframes rainbow-color {
+  0% {
+    color: #d4a017;
+  }
+  14% {
+    color: rgb(101.775, 212, 23);
+  }
+  28% {
+    color: rgb(23, 212, 106.45);
+  }
+  43% {
+    color: rgb(23, 155.325, 212);
+  }
+  57% {
+    color: rgb(52.9, 23, 212);
+  }
+  71% {
+    color: rgb(212, 23, 208.875);
+  }
+  86% {
+    color: rgb(212, 23, 46.65);
+  }
+  100% {
+    color: #d4a017;
+  }
+}
+@keyframes rainbow-background {
+  0% {
+    background: #f6ebd1;
+  }
+  14% {
+    background: rgb(225.2416666667, 246, 209);
+  }
+  28% {
+    background: rgb(209, 246, 224.5166666667);
+  }
+  43% {
+    background: rgb(209, 235.725, 246);
+  }
+  57% {
+    background: rgb(214.0333333333, 209, 246);
+  }
+  71% {
+    background: rgb(245.7916666667, 209, 246);
+  }
+  86% {
+    background: rgb(246, 209, 214.45);
+  }
+  100% {
+    background: #f6ebd1;
+  }
+}
 .modal.rainbow .modal-header {
-  animation: rainbow 5s linear;
+  animation: rainbow-color 5s linear, rainbow-background 5s linear;
   animation-iteration-count: infinite;
 }
 .modal.rainbow .modal-header .modal-cancel {
   transition: scale 0.3s ease-in-out;
 }
-.modal.rainbow .modal-header .modal-cancel:hover {
+.modal.rainbow .modal-header .modal-cancel:hover, .modal.rainbow .modal-header .modal-cancel:focus {
   color: inherit;
   scale: 1.2;
 }
-@keyframes rainbow {
+@keyframes rainbow-border {
   0% {
-    color: #d4a017;
-    background: #f6ebd1;
+    border-color: #d4a017;
   }
   14% {
-    color: rgb(101.775, 212, 23);
-    background: rgb(225.2416666667, 246, 209);
+    border-color: rgb(101.775, 212, 23);
   }
   28% {
-    color: rgb(23, 212, 106.45);
-    background: rgb(209, 246, 224.5166666667);
+    border-color: rgb(23, 212, 106.45);
   }
   43% {
-    color: rgb(23, 155.325, 212);
-    background: rgb(209, 235.725, 246);
+    border-color: rgb(23, 155.325, 212);
   }
   57% {
-    color: rgb(52.9, 23, 212);
-    background: rgb(214.0333333333, 209, 246);
+    border-color: rgb(52.9, 23, 212);
   }
   71% {
-    color: rgb(212, 23, 208.875);
-    background: rgb(245.7916666667, 209, 246);
+    border-color: rgb(212, 23, 208.875);
   }
   86% {
-    color: rgb(212, 23, 46.65);
-    background: rgb(246, 209, 214.45);
+    border-color: rgb(212, 23, 46.65);
   }
   100% {
-    color: #d4a017;
-    background: #f6ebd1;
+    border-color: #d4a017;
   }
+}
+.modal.rainbow .modal-content {
+  animation: rainbow-border 5s linear;
+  animation-iteration-count: infinite;
 }
 
 body {
@@ -409,9 +507,74 @@ body .layout .question-button {
   font-weight: 700;
   height: 5.5rem;
 }
-body .layout .question-button.filled {
+body .layout .question-button--filled {
   font-size: 1rem;
   padding: 0.25rem;
+}
+body .layout .question-button--solved {
+  opacity: 0.33;
+}
+body .layout .question-button--solved.win {
+  color: var(--win) !important;
+}
+body .layout .question-button--solved.loss {
+  color: var(--loss) !important;
+}
+@keyframes rainbow-background {
+  0% {
+    background: #f6ebd1;
+  }
+  14% {
+    background: rgb(225.2416666667, 246, 209);
+  }
+  28% {
+    background: rgb(209, 246, 224.5166666667);
+  }
+  43% {
+    background: rgb(209, 235.725, 246);
+  }
+  57% {
+    background: rgb(214.0333333333, 209, 246);
+  }
+  71% {
+    background: rgb(245.7916666667, 209, 246);
+  }
+  86% {
+    background: rgb(246, 209, 214.45);
+  }
+  100% {
+    background: #f6ebd1;
+  }
+}
+@keyframes rainbow-shadow {
+  0% {
+    box-shadow: inset 0 0 20px 0 #d4a017;
+  }
+  14% {
+    box-shadow: inset 0 0 20px 0 rgb(101.775, 212, 23);
+  }
+  28% {
+    box-shadow: inset 0 0 20px 0 rgb(23, 212, 106.45);
+  }
+  43% {
+    box-shadow: inset 0 0 20px 0 rgb(23, 155.325, 212);
+  }
+  57% {
+    box-shadow: inset 0 0 20px 0 rgb(52.9, 23, 212);
+  }
+  71% {
+    box-shadow: inset 0 0 20px 0 rgb(212, 23, 208.875);
+  }
+  86% {
+    box-shadow: inset 0 0 20px 0 rgb(212, 23, 46.65);
+  }
+  100% {
+    box-shadow: inset 0 0 20px 0 #d4a017;
+  }
+}
+body .layout .question-button--solved.rainbow {
+  animation: rainbow-background 5s linear, rainbow-shadow 5s linear;
+  animation-iteration-count: infinite;
 }
 body .layout .question-button--0 {
   color: var(--blue);
@@ -421,7 +584,7 @@ body .layout .question-button--0 {
 body .layout .question-button--0::before {
   background: linear-gradient(120deg, transparent, rgba(0, 123, 99, 0.2), transparent);
 }
-body .layout .question-button--0:hover {
+body .layout .question-button--0:hover, body .layout .question-button--0:focus {
   color: var(--blue-hover);
   box-shadow: 0 0 10px 0 var(--blue-hover);
 }
@@ -433,7 +596,7 @@ body .layout .question-button--1 {
 body .layout .question-button--1::before {
   background: linear-gradient(120deg, transparent, rgba(58, 115, 0, 0.2), transparent);
 }
-body .layout .question-button--1:hover {
+body .layout .question-button--1:hover, body .layout .question-button--1:focus {
   color: var(--green-hover);
   box-shadow: 0 0 10px 0 var(--green-hover);
 }
@@ -445,7 +608,7 @@ body .layout .question-button--2 {
 body .layout .question-button--2::before {
   background: linear-gradient(120deg, transparent, rgba(122, 122, 0, 0.2), transparent);
 }
-body .layout .question-button--2:hover {
+body .layout .question-button--2:hover, body .layout .question-button--2:focus {
   color: var(--yellow-hover);
   box-shadow: 0 0 10px 0 var(--yellow-hover);
 }
@@ -457,7 +620,7 @@ body .layout .question-button--3 {
 body .layout .question-button--3::before {
   background: linear-gradient(120deg, transparent, rgba(166, 83, 0, 0.2), transparent);
 }
-body .layout .question-button--3:hover {
+body .layout .question-button--3:hover, body .layout .question-button--3:focus {
   color: var(--orange-hover);
   box-shadow: 0 0 10px 0 var(--orange-hover);
 }
@@ -469,7 +632,7 @@ body .layout .question-button--4 {
 body .layout .question-button--4::before {
   background: linear-gradient(120deg, transparent, rgba(176, 0, 32, 0.2), transparent);
 }
-body .layout .question-button--4:hover {
+body .layout .question-button--4:hover, body .layout .question-button--4:focus {
   color: var(--red-hover);
   box-shadow: 0 0 10px 0 var(--red-hover);
 }
@@ -489,6 +652,7 @@ body .layout .select-wrapper select {
   padding: 0.5rem;
   padding-right: 1.5rem;
   margin-right: -1.5rem;
+  cursor: pointer;
 }
 body .layout .select-wrapper select option.question-button--0 {
   background: var(--blue-bg);
@@ -709,13 +873,13 @@ body #load-game-input {
 .game-page.container .score-buttons .subtract-button {
   color: var(--loss);
 }
-.game-page.container .score-buttons .subtract-button:hover {
+.game-page.container .score-buttons .subtract-button:hover, .game-page.container .score-buttons .subtract-button:focus {
   color: var(--loss-hover);
 }
 .game-page.container .score-buttons .add-button {
   color: var(--win);
 }
-.game-page.container .score-buttons .add-button:hover {
+.game-page.container .score-buttons .add-button:hover, .game-page.container .score-buttons .add-button:focus {
   color: var(--win-hover);
 }
 .game-page.container .score-buttons .subtract-button,
