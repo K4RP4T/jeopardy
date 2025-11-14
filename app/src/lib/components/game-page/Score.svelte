@@ -1,4 +1,6 @@
 <script lang="ts">
+	import Button from '../Button.svelte';
+
 	interface Props {
 		score: number;
 	}
@@ -10,52 +12,32 @@
 	}
 </script>
 
-<button
-	class="subtract-button"
+<Button
+	type="button"
+	className="subtract-button"
 	title="Subtract 100"
 	onclick={() => {
 		score -= 100;
 		autosave();
-	}}>-$100</button
+	}}
 >
+	{#snippet content()}
+		-$100
+	{/snippet}
+</Button>
 <h1 title="Score" style="color: var(--{score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})">
 	{score < 0 ? score.toString()[0] + '$' + score.toString().slice(1) : '$' + score}
 </h1>
-<button
-	class="add-button"
+<Button
+	type="button"
+	className="add-button"
 	title="Add 100"
 	onclick={() => {
 		score += 100;
 		autosave();
-	}}>+$100</button
+	}}
 >
-
-<style>
-	.subtract-button,
-	.add-button {
-		padding: 0.75rem 1.5rem;
-		font-weight: 700;
-		background-color: var(--background-dark);
-	}
-
-	.subtract-button {
-		color: var(--loss);
-	}
-
-	.subtract-button:hover {
-		color: var(--loss-hover);
-	}
-
-	.add-button {
-		color: var(--win);
-	}
-
-	.add-button:hover {
-		color: var(--win-hover);
-	}
-
-	.subtract-button:hover,
-	.add-button:hover {
-		background-color: var(--background-light);
-	}
-</style>
+	{#snippet content()}
+		+$100
+	{/snippet}
+</Button>

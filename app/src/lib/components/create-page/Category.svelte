@@ -3,6 +3,7 @@
 	import { type Category } from '$lib/classes/category.svelte';
 	import { type SelectedQuestionCreate as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 	import ColumnButtons from './ColumnButtons.svelte';
+	import Button from '../Button.svelte';
 
 	interface Props {
 		game: Game;
@@ -25,6 +26,12 @@
 	function autosave() {
 		localStorage.setItem('create', JSON.stringify(game.get()));
 	}
+
+	function selectQuestion(category: string, value: number, cId: number, qId: number) {
+		selectedQuestion.set({ category, value, cId, qId });
+		selectedId = qId;
+		isQuestionModalHidden = false;
+	}
 </script>
 
 <div class="game-column">
@@ -38,57 +45,27 @@
 			maxlength="60"
 			placeholder="Category"
 			bind:value={column.category}
-			onfocusout={() => {
-				autosave();
-			}}
+			onfocusout={autosave}
 		></textarea>
 	</div>
 	<div class="question-list">
 		{#each column.questions as question, qIndex (qIndex)}
-			<button
-				class="question-button question-button-{(question.q || question.qUrl) &&
-				(question.a || question.aUrl)
-					? qIndex
-					: ''}"
-				class:filled={question.q}
+			<Button
+				type="button"
+				className="
+					question-button
+					question-button--{(question.q || question.qUrl) && (question.a || question.aUrl) ? qIndex : ''}
+					{question.q ? 'question-button--filled' : ''}
+				"
 				title={question.value.toString()}
 				onclick={() => {
-					selectedQuestion.set({
-						category: column.category,
-						value: question.value,
-						cId: cIndex,
-						qId: qIndex
-					});
-					selectedId = qIndex;
-					isQuestionModalHidden = false;
-				}}>{question.q ? question.q : '$' + question.value}</button
+					selectQuestion(column.category, question.value, cIndex, qIndex);
+				}}
 			>
+				{#snippet content()}
+					{question.q ? question.q : '$' + question.value}
+				{/snippet}
+			</Button>
 		{/each}
 	</div>
 </div>
-
-<style>
-	.game-column {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-		width: min(22%, calc(88% / var(--columns)));
-	}
-
-	.column-header {
-		display: flex;
-		flex-direction: row;
-		height: 8.75rem;
-	}
-
-	.category-input {
-		flex: 1;
-		border-radius: 0.5rem;
-	}
-
-	.question-list {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-	}
-</style>

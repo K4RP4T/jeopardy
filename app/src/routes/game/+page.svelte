@@ -13,6 +13,7 @@
 	import Footer from '$lib/components/game-page/Footer.svelte';
 	import playSound from '$lib/utils/playSound';
 	import valueToColor from '$lib/utils/valueToColor';
+	import Button from '$lib/components/Button.svelte';
 
 	const game = new Game();
 	const selectedQuestion = new SelectedQuestion();
@@ -134,7 +135,8 @@
 <!-- Score Modal -->
 <Modal
 	bind:isHidden={isScoreModalHidden}
-	hide={() => endGame()}
+	hide={endGame}
+	className="game-page-modal"
 	--header-color={`var(--${score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})`}
 	--header-color-bg={`var(--${score < 0 ? 'loss-bg' : score > 0 ? 'win-bg' : 'background-dark'})`}
 >
@@ -155,7 +157,9 @@
 		<ModalResult {game} {score} />
 	{/snippet}
 	{#snippet footer()}
-		<button class="modal-button" title="Main Menu" onclick={() => endGame()}>Main Menu</button>
+		<Button type="button" className="modal-button" title="Main Menu" onclick={endGame}>
+			{#snippet content()}Main Menu{/snippet}
+		</Button>
 	{/snippet}
 </Modal>
 
@@ -163,11 +167,9 @@
 <Modal
 	bind:isHidden={isQuestionModalHidden}
 	hide={hideQuestionModal}
-	--header-color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value, selectedQuestion.dailyDouble) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
-	--header-color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value, selectedQuestion.dailyDouble) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
-	--modal-shadow={selectedQuestion.dailyDouble ? '0 0 80px 20px var(--gold)' : ''}
-	--modal-text={selectedQuestion.dailyDouble ? 'var(--gold)' : ''}
-	--overlay-color-bg={selectedQuestion.dailyDouble ? 'var(--gold-overlay)' : ''}
+	className="game-page-modal {selectedQuestion.dailyDouble ? 'rainbow' : ''}"
+	--header-color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
+	--header-color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
 >
 	{#snippet icon()}
 		<span>
@@ -186,7 +188,7 @@
 	{/snippet}
 </Modal>
 
-<div class="container">
+<div class="game-page container">
 	<header>
 		<h1>{game.name}</h1>
 	</header>
@@ -211,49 +213,3 @@
 		<Footer {game} {dailyDouble} bind:score />
 	</footer>
 </div>
-
-<style>
-	iconify-icon {
-		width: 2rem;
-		height: 2rem;
-	}
-
-	.container {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		gap: 2rem;
-		width: 100%;
-		padding: 2rem 0;
-	}
-
-	h1 {
-		font-weight: 700;
-		font-size: 3rem;
-		margin: 0;
-		text-align: center;
-	}
-
-	.game-grid {
-		display: flex;
-		flex-direction: row;
-		justify-content: center;
-		gap: 1rem;
-		width: 88%;
-	}
-
-	.score-buttons {
-		display: flex;
-		flex-direction: row;
-		justify-content: space-between;
-		align-items: center;
-		margin-top: 2rem;
-		gap: 1rem;
-		width: 40rem;
-	}
-
-	.footer-buttons {
-		width: 40rem;
-	}
-</style>

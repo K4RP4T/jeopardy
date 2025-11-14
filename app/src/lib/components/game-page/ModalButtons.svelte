@@ -2,6 +2,7 @@
 	import { type Game } from '$lib/classes/game.svelte';
 	import { type SelectedQuestionGame as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 	import playSound from '$lib/utils/playSound';
+	import Button from '../Button.svelte';
 
 	interface Props {
 		game: Game;
@@ -10,12 +11,7 @@
 		hideQuestionModal: () => void;
 	}
 
-	let {
-		game,
-		selectedQuestion,
-		score = $bindable<number>(),
-		hideQuestionModal
-	}: Props = $props();
+	let { game, selectedQuestion, score = $bindable<number>(), hideQuestionModal }: Props = $props();
 
 	const correctSFX = '/audio/correct.wav';
 	const wrongSFX = '/audio/wrong.wav';
@@ -27,8 +23,9 @@
 </script>
 
 {#if selectedQuestion.solved === 0}
-	<button
-		class="modal-button correct"
+	<Button
+		type="button"
+		className="modal-button correct"
 		title="Correct!"
 		disabled={selectedQuestion.solved !== 0}
 		onclick={() => {
@@ -38,10 +35,15 @@
 			selectedQuestion.solved = 1;
 			score += selectedQuestion.value;
 			autosave();
-		}}>Correct!</button
+		}}
 	>
-	<button
-		class="modal-button wrong"
+		{#snippet content()}
+			Correct!
+		{/snippet}
+	</Button>
+	<Button
+		type="button"
+		className="modal-button wrong"
 		title="Wrong!"
 		disabled={selectedQuestion.solved !== 0}
 		onclick={() => {
@@ -51,36 +53,16 @@
 			selectedQuestion.solved = -1;
 			score -= selectedQuestion.value;
 			autosave();
-		}}>Wrong!</button
+		}}
 	>
+		{#snippet content()}
+			Wrong!
+		{/snippet}
+	</Button>
 {:else}
-	<button
-		class="modal-button"
-		title="Continue"
-		onclick={() => {
-			hideQuestionModal();
-		}}>Continue</button
-	>
+	<Button type="button" className="modal-button" title="Continue" onclick={hideQuestionModal}>
+		{#snippet content()}
+			Continue
+		{/snippet}
+	</Button>
 {/if}
-
-<style>
-	.modal-button.correct {
-		color: var(--win);
-		background-color: var(--win-bg);
-	}
-
-	.modal-button.correct:hover {
-		color: var(--win-hover);
-		background-color: var(--win-bg-hover);
-	}
-
-	.modal-button.wrong {
-		color: var(--loss);
-		background-color: var(--loss-bg);
-	}
-
-	.modal-button.wrong:hover {
-		color: var(--loss-hover);
-		background-color: var(--loss-bg-hover);
-	}
-</style>

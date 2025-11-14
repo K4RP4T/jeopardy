@@ -1,9 +1,6 @@
 import questionValues from "./questionValues";
 
-const valueToColor = (value: number, dailyDouble: boolean): string => {
-    if (dailyDouble) {
-        return 'gold';
-    }
+const valueToColor = (value: number): string => {
     switch (value) {
         case questionValues[0].value:
             return 'blue';

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { type Game } from '$lib/classes/game.svelte';
 	import { type DailyDouble } from '$lib/classes/dailyDouble.svelte';
+	import Button from '../Button.svelte';
 
 	interface Props {
 		game: Game;
@@ -9,11 +10,8 @@
 	}
 
 	let { game, dailyDouble, score = $bindable<number>() }: Props = $props();
-</script>
 
-<button
-	title="Restart Game"
-	onclick={() => {
+	function restartGame() {
 		if (confirm('Are you sure you want to restart the game?')) {
 			game.columns.forEach((column) => {
 				column.questions.forEach((question) => {
@@ -32,13 +30,12 @@
 			localStorage.setItem('score', '0');
 			localStorage.setItem('dailyDouble', JSON.stringify(dailyDouble.get()));
 		}
-	}}>Restart</button
->
-<a title="Main Menu" href="/">Main Menu</a>
-
-<style>
-	a,
-	button {
-		font-size: 2rem;
 	}
-</style>
+</script>
+
+<Button type="button" className="game-page" title="Restart Game" onclick={restartGame}>
+	{#snippet content()}Restart{/snippet}
+</Button>
+<Button type="link" className="game-page" title="Main Menu" href="/">
+	{#snippet content()}Main Menu{/snippet}
+</Button>
