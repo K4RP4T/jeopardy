@@ -71,8 +71,9 @@
 			{/each}
 		</aside>
 		<main class="create-page__main">
-			{#each selectedCategory.questions as _, qIndex}
+			{#each selectedCategory.questions as question, qIndex}
 				<div class="question-answer-pair" transition:blur={{ duration: 300 }}>
+					<div class="question-value question-value--{qIndex}">${question.value}</div>
 					<Input {game} cId={selectedId} qId={qIndex} type="question" />
 					<Input {game} cId={selectedId} qId={qIndex} type="answer" />
 				</div>

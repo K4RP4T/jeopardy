@@ -19,7 +19,7 @@
 {#if type === 'question'}
 	<div class="question">
 		<textarea
-			id="question-input-{cId}-{qId}"
+			id="question-input-{qId}"
 			class="game-input question-input"
 			title="Question"
 			autocomplete="off"
@@ -29,7 +29,7 @@
 		></textarea>
 		<div class="url-input-container">
 			<input
-				id="question-media-input-{cId}-{qId}"
+				id="question-media-input-{qId}"
 				class="game-input url-input"
 				title="Question {game.categories[cId].questions[qId].qIsVideo ? 'YT Video' : 'Image'} URL"
 				type="text"
@@ -64,7 +64,7 @@
 {:else if type === 'answer'}
 	<div class="answer">
 		<textarea
-			id="answer-input-{cId}-{qId}"
+			id="answer-input-{qId}"
 			class="game-input answer-input"
 			title="Answer"
 			autocomplete="off"
@@ -74,7 +74,7 @@
 		></textarea>
 		<div class="url-input-container">
 			<input
-				id="answer-media-input-{cId}-{qId}"
+				id="answer-media-input-{qId}"
 				class="game-input url-input"
 				title="Answer {game.categories[cId].questions[qId].aIsVideo ? 'YT Video' : 'Image'} URL"
 				type="text"

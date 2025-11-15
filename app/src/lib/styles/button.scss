@@ -48,7 +48,7 @@
     &:active,
     &.active {
         background: linear-gradient(150deg, var(--background-dark), var(--background-light));
-        box-shadow: 0 0 20px 0 var(--text-hover);
+        box-shadow: 0 0 15px 0 var(--text);
         z-index: 1;
         scale: 0.98;
         transform: translateY(0px);

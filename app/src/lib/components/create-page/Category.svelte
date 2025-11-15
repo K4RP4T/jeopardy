@@ -42,12 +42,15 @@
 <CategoryControls {game} index={cIndex} bind:selectedId {selectedCategory} />
 <textarea
 	id="category-input-{cIndex}"
-	class="game-input category-input"
+	class="game-input category-input {selectedId === cIndex ? 'active' : ''}"
 	title="Category"
 	autocomplete="off"
 	maxlength="60"
 	placeholder="Category"
 	bind:value={category.title}
+	onfocusin={() => {
+		if (selectedId !== cIndex) selectCategory();
+	}}
 	onfocusout={autosave}
 ></textarea>
 <Button
