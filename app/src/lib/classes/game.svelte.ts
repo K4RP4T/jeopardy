@@ -81,9 +81,9 @@ export class Game {
 		return true;
 	}
 
-	moveCategory(index: number, shift: number): boolean {
+	moveCategory(index: number, shift: number): { success: boolean, newIndex: number } {
 		const categoriesLength = this.categories.length;
-		if (categoriesLength <= MIN_CATEGORIES) return false;
+		if (categoriesLength <= MIN_CATEGORIES) return { success: false, newIndex: -1 };
 
 		const target: number = ((index + shift % categoriesLength) + categoriesLength) % categoriesLength;
 
@@ -91,7 +91,7 @@ export class Game {
 		this.categories[target] = this.categories[index];
 		this.categories[index] = temp;
 
-		return true;
+		return { success: true, newIndex: target };
 	}
 
 	deleteCategory(index: number): boolean {

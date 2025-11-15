@@ -26,6 +26,7 @@
         display: flex;
         flex-direction: row;
         gap: 1rem;
+        width: 100%;
 
         .add-btn {
             flex: 1;
@@ -40,6 +41,7 @@
     &__header {
         display: flex;
         flex-direction: row;
+        gap: 1rem;
         width: 100%;
 
         .game-input {
@@ -97,8 +99,7 @@
                         border-radius: 0 0 0.5rem 0.5rem;
                     }
 
-                    &:hover,
-                    &:focus {
+                    &:hover {
                         box-shadow: 0 0 10px 0 var(--text-hover);
                     }
                 }
@@ -128,31 +129,38 @@
 
     &__main {
         display: flex;
-        flex-direction: row;
+        flex-direction: column;
         gap: 1rem;
         width: 100%;
 
-        .game-category {
+        .question-answer-pair {
             display: flex;
-            flex-direction: column;
+            flex-direction: row;
             gap: 1rem;
-            width: 25%;
+            flex: 1;
 
-            .category-header {
-                display: flex;
-                flex-direction: row;
-                height: 8.75rem;
-
-                .category-input {
-                    flex: 1;
-                    border-radius: 0.5rem;
-                }
-            }
-
-            .question-list {
+            .question,
+            .answer {
                 display: flex;
                 flex-direction: column;
-                gap: 1rem;
+                flex: 1;
+                border-radius: 0.5rem;
+                background: var(--background-dark);
+
+                .question-input,
+                .answer-input {
+                    border-radius: 0.5rem 0.5rem 0 0;
+                    flex: 1;
+                }
+
+                .url-input {
+                    border-radius: 0 0 0 0.5rem;
+                    font-size: 1rem;
+                }
+
+                .url-button {
+                    border-radius: 0 0 0.5rem 0;
+                }
             }
         }
     }

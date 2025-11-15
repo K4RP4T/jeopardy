@@ -79,8 +79,7 @@
                 display: none;
             }
 
-            &:hover,
-            &:focus {
+            &:hover {
                 color: var(--background-dark, var(--text-hover));
             }
         }
@@ -113,8 +112,7 @@
             scale: 1;
             transform: none;
 
-            &:hover,
-            &:focus {
+            &:hover {
                 color: var(--text-hover);
                 box-shadow: none;
             }
@@ -122,31 +120,6 @@
     }
 
     &.create-page-modal {
-
-        .question,
-        .answer {
-            display: flex;
-            flex-direction: column;
-            width: 100%;
-            border-radius: 0.5rem;
-            background: var(--background-dark);
-
-            .question-input,
-            .answer-input {
-                border-radius: 0.5rem 0.5rem 0 0;
-                height: 8rem;
-            }
-
-            .url-input {
-                border-radius: 0 0 0 0.5rem;
-                font-size: 1rem;
-            }
-
-            .url-button {
-                border-radius: 0 0 0.5rem 0;
-            }
-        }
-
         .select-wrapper {
             &.question-button--0 {
                 border: 2px solid var(--blue);
@@ -197,8 +170,7 @@
                             transparent);
                 }
 
-                &:hover,
-                &:focus {
+                &:hover {
                     color: var(--win-hover);
                 }
             }
@@ -216,8 +188,7 @@
                             transparent);
                 }
 
-                &:hover,
-                &:focus {
+                &:hover {
                     color: var(--loss-hover);
                 }
             }
@@ -241,8 +212,7 @@
             .modal-cancel {
                 transition: scale 0.3s ease-in-out;
 
-                &:hover,
-                &:focus {
+                &:hover {
                     color: inherit;
                     scale: 1.2;
                 }

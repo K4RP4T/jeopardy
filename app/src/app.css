@@ -67,16 +67,26 @@
   background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.2), transparent);
   transition: left 0.3s ease-in-out;
 }
-.btn:hover, .btn:focus {
+.btn:hover {
   box-shadow: 0 0 10px 0 var(--text-hover);
   z-index: 1;
   scale: 1.02;
   transform: translateY(-2px);
 }
-.btn:hover::before, .btn:focus::before {
+.btn:hover::before {
   left: 0%;
 }
-.btn:disabled, .btn:disabled:hover, .btn:disabled:focus, .btn.disabled, .btn.disabled:hover, .btn.disabled:focus {
+.btn:active, .btn.active {
+  background: linear-gradient(150deg, var(--background-dark), var(--background-light));
+  box-shadow: 0 0 20px 0 var(--text-hover);
+  z-index: 1;
+  scale: 0.98;
+  transform: translateY(0px);
+}
+.btn:active::before, .btn.active::before {
+  left: 0%;
+}
+.btn:disabled, .btn:disabled:hover, .btn:disabled:active, .btn:disabled.active, .btn.disabled, .btn.disabled:hover, .btn.disabled:active, .btn.disabled.active {
   cursor: not-allowed !important;
   opacity: 0.5 !important;
   background: var(--background-dark) !important;
@@ -84,7 +94,7 @@
   scale: 1 !important;
   transform: none !important;
 }
-.btn:disabled::before, .btn:disabled:hover::before, .btn:disabled:focus::before, .btn.disabled::before, .btn.disabled:hover::before, .btn.disabled:focus::before {
+.btn:disabled::before, .btn:disabled:hover::before, .btn:disabled:active::before, .btn:disabled.active::before, .btn.disabled::before, .btn.disabled:hover::before, .btn.disabled:active::before, .btn.disabled.active::before {
   left: -200% !important;
 }
 
@@ -162,7 +172,7 @@
 .modal .modal-header .modal-cancel::before {
   display: none;
 }
-.modal .modal-header .modal-cancel:hover, .modal .modal-header .modal-cancel:focus {
+.modal .modal-header .modal-cancel:hover {
   color: var(--background-dark, var(--text-hover));
 }
 .modal .modal-content {
@@ -191,33 +201,9 @@
   scale: 1;
   transform: none;
 }
-.modal .modal-footer .modal-button:hover, .modal .modal-footer .modal-button:focus {
+.modal .modal-footer .modal-button:hover {
   color: var(--text-hover);
   box-shadow: none;
-}
-.modal.create-page-modal .question,
-.modal.create-page-modal .answer {
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  border-radius: 0.5rem;
-  background: var(--background-dark);
-}
-.modal.create-page-modal .question .question-input,
-.modal.create-page-modal .question .answer-input,
-.modal.create-page-modal .answer .question-input,
-.modal.create-page-modal .answer .answer-input {
-  border-radius: 0.5rem 0.5rem 0 0;
-  height: 8rem;
-}
-.modal.create-page-modal .question .url-input,
-.modal.create-page-modal .answer .url-input {
-  border-radius: 0 0 0 0.5rem;
-  font-size: 1rem;
-}
-.modal.create-page-modal .question .url-button,
-.modal.create-page-modal .answer .url-button {
-  border-radius: 0 0 0.5rem 0;
 }
 .modal.create-page-modal .select-wrapper.question-button--0 {
   border: 2px solid var(--blue);
@@ -252,7 +238,7 @@
 .modal.game-page-modal .modal-button.correct::before {
   background: linear-gradient(120deg, transparent, rgba(0, 179, 0, 0.2), transparent);
 }
-.modal.game-page-modal .modal-button.correct:hover, .modal.game-page-modal .modal-button.correct:focus {
+.modal.game-page-modal .modal-button.correct:hover {
   color: var(--win-hover);
 }
 .modal.game-page-modal .modal-button.wrong {
@@ -263,7 +249,7 @@
 .modal.game-page-modal .modal-button.wrong::before {
   background: linear-gradient(120deg, transparent, rgba(204, 0, 0, 0.2), transparent);
 }
-.modal.game-page-modal .modal-button.wrong:hover, .modal.game-page-modal .modal-button.wrong:focus {
+.modal.game-page-modal .modal-button.wrong:hover {
   color: var(--loss-hover);
 }
 @keyframes rainbow-border {
@@ -381,7 +367,7 @@
 .modal.rainbow .modal-header .modal-cancel {
   transition: scale 0.3s ease-in-out;
 }
-.modal.rainbow .modal-header .modal-cancel:hover, .modal.rainbow .modal-header .modal-cancel:focus {
+.modal.rainbow .modal-header .modal-cancel:hover {
   color: inherit;
   scale: 1.2;
 }
@@ -584,7 +570,7 @@ body .layout .question-button--0 {
 body .layout .question-button--0::before {
   background: linear-gradient(120deg, transparent, rgba(0, 123, 99, 0.2), transparent);
 }
-body .layout .question-button--0:hover, body .layout .question-button--0:focus {
+body .layout .question-button--0:hover {
   color: var(--blue-hover);
   box-shadow: 0 0 10px 0 var(--blue-hover);
 }
@@ -596,7 +582,7 @@ body .layout .question-button--1 {
 body .layout .question-button--1::before {
   background: linear-gradient(120deg, transparent, rgba(58, 115, 0, 0.2), transparent);
 }
-body .layout .question-button--1:hover, body .layout .question-button--1:focus {
+body .layout .question-button--1:hover {
   color: var(--green-hover);
   box-shadow: 0 0 10px 0 var(--green-hover);
 }
@@ -608,7 +594,7 @@ body .layout .question-button--2 {
 body .layout .question-button--2::before {
   background: linear-gradient(120deg, transparent, rgba(122, 122, 0, 0.2), transparent);
 }
-body .layout .question-button--2:hover, body .layout .question-button--2:focus {
+body .layout .question-button--2:hover {
   color: var(--yellow-hover);
   box-shadow: 0 0 10px 0 var(--yellow-hover);
 }
@@ -620,7 +606,7 @@ body .layout .question-button--3 {
 body .layout .question-button--3::before {
   background: linear-gradient(120deg, transparent, rgba(166, 83, 0, 0.2), transparent);
 }
-body .layout .question-button--3:hover, body .layout .question-button--3:focus {
+body .layout .question-button--3:hover {
   color: var(--orange-hover);
   box-shadow: 0 0 10px 0 var(--orange-hover);
 }
@@ -632,7 +618,7 @@ body .layout .question-button--4 {
 body .layout .question-button--4::before {
   background: linear-gradient(120deg, transparent, rgba(176, 0, 32, 0.2), transparent);
 }
-body .layout .question-button--4:hover, body .layout .question-button--4:focus {
+body .layout .question-button--4:hover {
   color: var(--red-hover);
   box-shadow: 0 0 10px 0 var(--red-hover);
 }
@@ -733,6 +719,7 @@ body #load-game-input {
   display: flex;
   flex-direction: row;
   gap: 1rem;
+  width: 100%;
 }
 .create-page__buttons .add-btn {
   flex: 1;
@@ -744,6 +731,7 @@ body #load-game-input {
 .create-page__header {
   display: flex;
   flex-direction: row;
+  gap: 1rem;
   width: 100%;
 }
 .create-page__header .game-input {
@@ -795,7 +783,7 @@ body #load-game-input {
 .create-page__categories .category-container .category-controls .btn:last-child {
   border-radius: 0 0 0.5rem 0.5rem;
 }
-.create-page__categories .category-container .category-controls .btn:hover, .create-page__categories .category-container .category-controls .btn:focus {
+.create-page__categories .category-container .category-controls .btn:hover {
   box-shadow: 0 0 10px 0 var(--text-hover);
 }
 .create-page__categories .category-container .category-controls .category-delete-btn iconify-icon {
@@ -814,29 +802,39 @@ body #load-game-input {
 }
 .create-page__main {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
   gap: 1rem;
   width: 100%;
 }
-.create-page__main .game-category {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-  width: 25%;
-}
-.create-page__main .game-category .category-header {
+.create-page__main .question-answer-pair {
   display: flex;
   flex-direction: row;
-  height: 8.75rem;
-}
-.create-page__main .game-category .category-header .category-input {
+  gap: 1rem;
   flex: 1;
-  border-radius: 0.5rem;
 }
-.create-page__main .game-category .question-list {
+.create-page__main .question-answer-pair .question,
+.create-page__main .question-answer-pair .answer {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  flex: 1;
+  border-radius: 0.5rem;
+  background: var(--background-dark);
+}
+.create-page__main .question-answer-pair .question .question-input,
+.create-page__main .question-answer-pair .question .answer-input,
+.create-page__main .question-answer-pair .answer .question-input,
+.create-page__main .question-answer-pair .answer .answer-input {
+  border-radius: 0.5rem 0.5rem 0 0;
+  flex: 1;
+}
+.create-page__main .question-answer-pair .question .url-input,
+.create-page__main .question-answer-pair .answer .url-input {
+  border-radius: 0 0 0 0.5rem;
+  font-size: 1rem;
+}
+.create-page__main .question-answer-pair .question .url-button,
+.create-page__main .question-answer-pair .answer .url-button {
+  border-radius: 0 0 0.5rem 0;
 }
 
 .game-page.container {
@@ -903,13 +901,13 @@ body #load-game-input {
 .game-page.container .score-buttons .subtract-button {
   color: var(--loss);
 }
-.game-page.container .score-buttons .subtract-button:hover, .game-page.container .score-buttons .subtract-button:focus {
+.game-page.container .score-buttons .subtract-button:hover {
   color: var(--loss-hover);
 }
 .game-page.container .score-buttons .add-button {
   color: var(--win);
 }
-.game-page.container .score-buttons .add-button:hover, .game-page.container .score-buttons .add-button:focus {
+.game-page.container .score-buttons .add-button:hover {
   color: var(--win-hover);
 }
 .game-page.container .score-buttons .subtract-button,

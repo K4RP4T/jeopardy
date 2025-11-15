@@ -1,23 +1,35 @@
 <script lang="ts">
 	import { type Game, MIN_CATEGORIES } from '$lib/classes/game.svelte';
+	import { type SelectedCategory } from '$lib/classes/selectedCategory.svelte';
 	import Button from '../Button.svelte';
 
 	interface Props {
 		game: Game;
 		index: number;
+		selectedId: number;
+		selectedCategory: SelectedCategory;
 	}
 
-	let { game, index }: Props = $props();
+	let { game, index, selectedId = $bindable<number>(), selectedCategory }: Props = $props();
 
 	function autosave() {
 		localStorage.setItem('create', JSON.stringify(game.get()));
 	}
 
 	function moveCategory(direction: number) {
-		if (!game.moveCategory(index, direction)) {
+		const result = game.moveCategory(index, direction);
+
+		if (result.success === false) {
 			alert('You cannot move the category.');
 			return;
 		}
+
+		if (selectedId === index) {
+			selectedId = result.newIndex;
+		} else if (selectedId === result.newIndex) {
+			selectedId = index;
+		}
+
 		autosave();
 	}
 
@@ -26,6 +38,17 @@
 			alert(`You cannot have less than ${MIN_CATEGORIES} categories.`);
 			return;
 		}
+
+		if (selectedId === index) {
+			selectedId = -1;
+		} else if (selectedId > index) {
+			selectedId -= 1;
+		}
+
+		if (selectedId === -1) {
+			selectedCategory.reset();
+		}
+
 		autosave();
 	}
 </script>
