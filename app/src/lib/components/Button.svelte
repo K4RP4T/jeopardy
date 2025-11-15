@@ -17,11 +17,11 @@
 </script>
 
 {#if type === 'button'}
-	<button {id} class={'btn ' + className} {style} {title} aria-label={title} {disabled} {onclick}>
+	<button {id} class={'btn ' + (className ?? '')} {style} {title} aria-label={title} {disabled} {onclick}>
 		{@render content()}
 	</button>
 {:else if type === 'link'}
-	<a {id} class={'btn ' + className} {style} {title} aria-label={title} {href} {onclick}>
+	<a {id} class={'btn ' + (className ?? '')} {style} {title} aria-label={title} {href} {onclick}>
 		{@render content()}
 	</a>
 {/if}

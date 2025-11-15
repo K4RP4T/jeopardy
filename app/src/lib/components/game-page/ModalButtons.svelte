@@ -31,7 +31,7 @@
 		onclick={() => {
 			if (selectedQuestion.solved !== 0) return;
 			playSound(correctSFX);
-			game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].solved = 1;
+			game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = 1;
 			selectedQuestion.solved = 1;
 			score += selectedQuestion.value;
 			autosave();
@@ -49,7 +49,7 @@
 		onclick={() => {
 			if (selectedQuestion.solved !== 0) return;
 			playSound(wrongSFX);
-			game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].solved = -1;
+			game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = -1;
 			selectedQuestion.solved = -1;
 			score -= selectedQuestion.value;
 			autosave();

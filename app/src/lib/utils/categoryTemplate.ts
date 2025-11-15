@@ -3,7 +3,7 @@ import questionTemplate from "$lib/utils/questionTemplate";
 import questionValues from "./questionValues";
 
 const categoryTemplate: CategoryData = {
-    category: '',
+    title: '',
     questions: questionValues.map(q => questionTemplate(q.value))
 };
 

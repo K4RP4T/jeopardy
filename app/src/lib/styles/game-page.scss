@@ -24,11 +24,11 @@
             gap: 1rem;
             width: 88%;
 
-            .game-column {
+            .game-category {
                 display: flex;
                 flex-direction: column;
                 gap: 1rem;
-                width: min(22%, calc(88% / var(--columns)));
+                width: min(22%, calc(88% / var(--categories)));
             }
 
             .question-list {
@@ -47,7 +47,7 @@
                 font-size: 2rem;
                 font-weight: 500;
                 padding: 0.25rem;
-                height: calc(2.5rem + 2.5rem * var(--columns));
+                height: calc(2.5rem + 2.5rem * var(--categories));
                 border: none;
                 border-radius: 0.5rem;
                 color: var(--text);

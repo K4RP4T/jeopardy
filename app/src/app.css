@@ -470,7 +470,7 @@ body .layout .game-input {
   font-size: 1.5rem;
   padding: 0.5rem;
   border: none;
-  border-radius: 0.5rem 0 0 0.5rem;
+  border-radius: 0.5rem;
   color: var(--text);
   background: var(--background-dark);
   resize: none;
@@ -708,105 +708,115 @@ body #load-game-input {
   background: var(--text-hover);
 }
 
-.create-page.container {
+.create-page {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  width: 100%;
+  padding: 4rem;
+  margin: auto;
+}
+.create-page__grid {
+  display: grid;
+  grid-template-columns: 1fr 3fr;
   gap: 2rem;
   width: 100%;
-  padding: 2rem 0;
 }
-.create-page.container .game-header {
+.create-page__buttons {
   display: flex;
   flex-direction: row;
-  width: 63rem;
+  gap: 1rem;
 }
-.create-page.container .game-header #name-input {
+.create-page__buttons .add-btn {
   flex: 1;
 }
-.create-page.container .game-header .add-column-button {
-  font-size: 1.5rem;
-  border-radius: 0 0.5rem 0.5rem 0;
-  padding: 0.5rem;
-  background: var(--background-dark);
-  scale: 1;
-  transform: none;
+.create-page__buttons .add-btn iconify-icon {
+  stroke: var(--text);
+  stroke-width: 2px;
 }
-.create-page.container .game-grid {
+.create-page__header {
   display: flex;
   flex-direction: row;
-  justify-content: center;
-  gap: 1rem;
-  width: 88%;
+  width: 100%;
 }
-.create-page.container .game-grid .game-column {
+.create-page__header .game-input {
+  flex: 1;
+}
+.create-page__categories {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  width: min(22%, 88% / var(--columns));
+  width: 100%;
 }
-.create-page.container .game-grid .game-column .column-buttons {
+.create-page__categories .category-container {
   display: flex;
   flex-direction: row;
+  gap: 1rem;
+  height: 10rem;
+}
+.create-page__categories .category-container .category-controls {
+  display: flex;
+  flex-direction: column;
   justify-content: center;
   align-items: center;
   border-radius: 0.5rem;
   background: linear-gradient(150deg, var(--background-light), var(--background-dark));
   box-shadow: inset 0 0 5px 1px var(--background-dark);
 }
-.create-page.container .game-grid .game-column .column-buttons .btn {
+.create-page__categories .category-container .category-controls .btn {
   flex: 1;
-  font-size: 1.5rem;
-  padding: 0.5rem;
   border-radius: 0;
   background: transparent;
   box-shadow: none;
   scale: 1;
   transform: none;
 }
-.create-page.container .game-grid .game-column .column-buttons .btn:first-child {
-  border-radius: 0.5rem 0 0 0.5rem;
+.create-page__categories .category-container .category-controls .btn:first-child {
+  border-radius: 0.5rem 0.5rem 0 0;
 }
-.create-page.container .game-grid .game-column .column-buttons .btn:last-child {
-  border-radius: 0 0.5rem 0.5rem 0;
+.create-page__categories .category-container .category-controls .btn:last-child {
+  border-radius: 0 0 0.5rem 0.5rem;
 }
-.create-page.container .game-grid .game-column .column-buttons .btn:hover, .create-page.container .game-grid .game-column .column-buttons .btn:focus {
+.create-page__categories .category-container .category-controls .btn:hover, .create-page__categories .category-container .category-controls .btn:focus {
   box-shadow: 0 0 10px 0 var(--text-hover);
 }
-.create-page.container .game-grid .game-column .column-header {
+.create-page__categories .category-container .category-controls .category-delete-btn iconify-icon {
+  stroke: var(--text);
+  stroke-width: 1px;
+}
+.create-page__categories .category-container .category-input {
+  flex: 1;
+}
+.create-page__categories .category-container .category-btn iconify-icon {
+  stroke: var(--text);
+  stroke-width: 1px;
+}
+.create-page__main {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  width: 100%;
+}
+.create-page__main .game-category {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 25%;
+}
+.create-page__main .game-category .category-header {
   display: flex;
   flex-direction: row;
   height: 8.75rem;
 }
-.create-page.container .game-grid .game-column .column-header .category-input {
+.create-page__main .game-category .category-header .category-input {
   flex: 1;
   border-radius: 0.5rem;
 }
-.create-page.container .game-grid .game-column .question-list {
+.create-page__main .game-category .question-list {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-}
-.create-page.container .images-header {
-  display: flex;
-  flex-direction: column;
-  width: 63rem;
-}
-.create-page.container .images-header .url-button.win {
-  border-radius: 0 0.5rem 0 0;
-}
-.create-page.container .images-header .url-button.tie {
-  border-radius: 0;
-}
-.create-page.container .images-header .url-button.loss {
-  border-radius: 0 0 0.5rem 0;
-}
-.create-page.container .images-header #win-image-input {
-  border-radius: 0.5rem 0 0 0;
-}
-.create-page.container .images-header #loss-image-input {
-  border-radius: 0 0 0 0.5rem;
 }
 
 .game-page.container {
@@ -831,11 +841,11 @@ body #load-game-input {
   gap: 1rem;
   width: 88%;
 }
-.game-page.container .game-grid .game-column {
+.game-page.container .game-grid .game-category {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  width: min(22%, 88% / var(--columns));
+  width: min(22%, 88% / var(--categories));
 }
 .game-page.container .game-grid .question-list {
   display: flex;
@@ -852,7 +862,7 @@ body #load-game-input {
   font-size: 2rem;
   font-weight: 500;
   padding: 0.25rem;
-  height: calc(2.5rem + 2.5rem * var(--columns));
+  height: calc(2.5rem + 2.5rem * var(--categories));
   border: none;
   border-radius: 0.5rem;
   color: var(--text);

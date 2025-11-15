@@ -36,7 +36,7 @@
 
 		const parsedGame: Game = new Game();
 		parsedGame.set(JSON.parse(gameData));
-		if (!parsedGame || !Array.isArray(parsedGame.columns)) {
+		if (!parsedGame || !Array.isArray(parsedGame.categories)) {
 			if (!onLoad) alert('Invalid JSON format. Please ensure the JSON file is correct.');
 			return;
 		}

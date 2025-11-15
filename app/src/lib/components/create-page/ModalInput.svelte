@@ -24,23 +24,23 @@
 			title="Question"
 			autocomplete="off"
 			placeholder="Question"
-			bind:value={game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].q}
+			bind:value={game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].q}
 			onfocusout={autosave}
 		></textarea>
 		<div class="url-input-container">
 			<input
 				id="question-image-input"
 				class="game-input url-input"
-				title="Question {game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].qIsVideo
+				title="Question {game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].qIsVideo
 					? 'YT Video'
 					: 'Image'} URL"
 				type="text"
 				autocomplete="off"
-				placeholder="Question {game.columns[selectedQuestion.cId].questions[selectedQuestion.qId]
+				placeholder="Question {game.categories[selectedQuestion.cId].questions[selectedQuestion.qId]
 					.qIsVideo
 					? 'YT Video'
 					: 'Image'} URL"
-				bind:value={game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].qUrl}
+				bind:value={game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].qUrl}
 				onfocusout={autosave}
 			/>
 			<Button
@@ -48,14 +48,14 @@
 				className="url-button"
 				title="Toggle Media Type"
 				onclick={() => {
-					game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].qIsVideo =
-						!game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].qIsVideo;
+					game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].qIsVideo =
+						!game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].qIsVideo;
 					autosave();
 				}}
 			>
 				{#snippet content()}
 					<iconify-icon
-						icon="material-symbols:{game.columns[selectedQuestion.cId].questions[
+						icon="material-symbols:{game.categories[selectedQuestion.cId].questions[
 							selectedQuestion.qId
 						].qIsVideo
 							? 'videocam'
@@ -74,23 +74,23 @@
 			title="Answer"
 			autocomplete="off"
 			placeholder="Answer"
-			bind:value={game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].a}
+			bind:value={game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].a}
 			onfocusout={autosave}
 		></textarea>
 		<div class="url-input-container">
 			<input
 				id="answer-image-input"
 				class="game-input url-input"
-				title="Answer {game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].aIsVideo
+				title="Answer {game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].aIsVideo
 					? 'YT Video'
 					: 'Image'} URL"
 				type="text"
 				autocomplete="off"
-				placeholder="Answer {game.columns[selectedQuestion.cId].questions[selectedQuestion.qId]
+				placeholder="Answer {game.categories[selectedQuestion.cId].questions[selectedQuestion.qId]
 					.aIsVideo
 					? 'YT Video'
 					: 'Image'} URL"
-				bind:value={game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].aUrl}
+				bind:value={game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].aUrl}
 				onfocusout={autosave}
 			/>
 			<Button
@@ -98,14 +98,14 @@
 				className="url-button"
 				title="Toggle Media Type"
 				onclick={() => {
-					game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].aIsVideo =
-						!game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].aIsVideo;
+					game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].aIsVideo =
+						!game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].aIsVideo;
 					autosave();
 				}}
 			>
 				{#snippet content()}
 					<iconify-icon
-						icon="material-symbols:{game.columns[selectedQuestion.cId].questions[
+						icon="material-symbols:{game.categories[selectedQuestion.cId].questions[
 							selectedQuestion.qId
 						].aIsVideo
 							? 'videocam'

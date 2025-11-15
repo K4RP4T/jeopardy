@@ -30,7 +30,7 @@
 		isQuestionModalHidden = true;
 
 		if (
-			game.columns.every((column) => column.questions.every((question) => question.solved !== 0))
+			game.categories.every((category) => category.questions.every((question) => question.solved !== 0))
 		) {
 			if (score > 0) {
 				playSound(winSFX);
@@ -76,7 +76,7 @@
 
 		const parsedGame: Game = new Game();
 		parsedGame.set(JSON.parse(gameData));
-		if (!parsedGame || !parsedGame.name || !Array.isArray(parsedGame.columns)) {
+		if (!parsedGame || !parsedGame.name || !Array.isArray(parsedGame.categories)) {
 			alert('Invalid game JSON format. Please ensure the JSON file is correct.');
 			goto('/');
 			return;
@@ -106,8 +106,8 @@
 		}
 
 		const allImages: Promise<HTMLImageElement>[] = [];
-		parsedGame.columns.forEach((column) =>
-			column.questions.forEach((question) => {
+		parsedGame.categories.forEach((category) =>
+			category.questions.forEach((question) => {
 				if (!question.qIsVideo && question.qUrl) allImages.push(preloadImage(question.qUrl));
 				if (!question.aIsVideo && question.aUrl) allImages.push(preloadImage(question.aUrl));
 			})
@@ -192,11 +192,11 @@
 	<header>
 		<h1>{game.name}</h1>
 	</header>
-	<main class="game-grid" style="--columns: {game.columns.length}">
-		{#each game.columns as _, cIndex (cIndex)}
+	<main class="game-grid" style="--categories: {game.categories.length}">
+		{#each game.categories as _, cIndex (cIndex)}
 			<Category
 				{game}
-				column={game.columns[cIndex]}
+				category={game.categories[cIndex]}
 				{cIndex}
 				{selectedQuestion}
 				{dailyDouble}

@@ -2,12 +2,12 @@
 	import { type Game } from '$lib/classes/game.svelte';
 	import { type Category } from '$lib/classes/category.svelte';
 	import { type SelectedQuestionCreate as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
-	import ColumnButtons from './ColumnButtons.svelte';
+	import CategoryControls from './CategoryControls.svelte';
 	import Button from '../Button.svelte';
 
 	interface Props {
 		game: Game;
-		column: Category;
+		category: Category;
 		cIndex: number;
 		selectedQuestion: SelectedQuestion;
 		selectedId: number;
@@ -16,7 +16,7 @@
 
 	let {
 		game,
-		column = $bindable<Category>(),
+		category = $bindable<Category>(),
 		cIndex,
 		selectedQuestion,
 		selectedId = $bindable<number>(),
@@ -34,22 +34,31 @@
 	}
 </script>
 
-<div class="game-column">
-	<ColumnButtons {game} index={cIndex} />
-	<div class="column-header">
-		<textarea
-			id="category-input-{cIndex}"
-			class="game-input category-input"
-			title="Category"
-			autocomplete="off"
-			maxlength="60"
-			placeholder="Category"
-			bind:value={column.category}
-			onfocusout={autosave}
-		></textarea>
-	</div>
-	<div class="question-list">
-		{#each column.questions as question, qIndex (qIndex)}
+<div class="category-container">
+	<CategoryControls {game} index={cIndex} />
+	<textarea
+		id="category-input-{cIndex}"
+		class="game-input category-input"
+		title="Category"
+		autocomplete="off"
+		maxlength="60"
+		placeholder="Category"
+		bind:value={category.title}
+		onfocusout={autosave}
+	></textarea>
+	<Button
+		type="button"
+		className="category-btn"
+		title="View Category"
+		onclick={() => {}}
+	>
+		{#snippet content()}
+			<iconify-icon icon="material-symbols:arrow-forward-ios-rounded" width="1.5rem"></iconify-icon>
+		{/snippet}
+	</Button>
+</div>
+<!-- <div class="question-list">
+		{#each category.questions as question, qIndex (qIndex)}
 			<Button
 				type="button"
 				className="
@@ -59,7 +68,7 @@
 				"
 				title={question.value.toString()}
 				onclick={() => {
-					selectQuestion(column.category, question.value, cIndex, qIndex);
+					selectQuestion(category.title, question.value, cIndex, qIndex);
 				}}
 			>
 				{#snippet content()}
@@ -67,5 +76,5 @@
 				{/snippet}
 			</Button>
 		{/each}
-	</div>
-</div>
+	</div> -->
+

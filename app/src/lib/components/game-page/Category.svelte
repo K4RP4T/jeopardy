@@ -9,7 +9,7 @@
 
 	interface Props {
 		game: Game;
-		column: Category;
+		category: Category;
 		cIndex: number;
 		selectedQuestion: SelectedQuestion;
 		dailyDouble: DailyDouble;
@@ -20,7 +20,7 @@
 
 	let {
 		game,
-		column,
+		category,
 		cIndex,
 		selectedQuestion,
 		dailyDouble,
@@ -55,7 +55,7 @@
 		}
 
 		selectedQuestion.set({
-			category: column.category,
+			category: category.title,
 			solved: question.solved,
 			value: question.value,
 			q: question.q,
@@ -88,10 +88,10 @@
 	}
 </script>
 
-<div class="game-column">
-	<div class="category" title="Category">{column.category}</div>
+<div class="game-category">
+	<div class="category" title="Category">{category.title}</div>
 	<div class="question-list">
-		{#each column.questions as question, qIndex (qIndex)}
+		{#each category.questions as question, qIndex (qIndex)}
 			<Button
 				type="button"
 				className="question-button question-button--{qIndex}

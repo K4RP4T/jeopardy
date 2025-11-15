@@ -3,12 +3,12 @@ import categoryTemplate from '$lib/utils/categoryTemplate';
 import questionTemplate from '$lib/utils/questionTemplate';
 import questionValues from '$lib/utils/questionValues';
 
-export const MIN_COLUMNS = 1;
-export const MAX_COLUMNS = 8;
+export const MIN_CATEGORIES = 0;
+export const MAX_CATEGORIES = 8;
 
 export interface GameData {
 	name: string;
-	columns: Category[];
+	categories: Category[];
 	winUrl: string;
 	tieUrl: string;
 	lossUrl: string;
@@ -19,7 +19,7 @@ export interface GameData {
 
 export class Game {
 	name: string;
-	columns: Category[];
+	categories: Category[];
 	winUrl: string;
 	tieUrl: string;
 	lossUrl: string;
@@ -29,7 +29,7 @@ export class Game {
 
 	constructor() {
 		this.name = $state<string>('');
-		this.columns = $state<Category[]>([categoryTemplate]);
+		this.categories = $state<Category[]>([categoryTemplate]);
 		this.winUrl = $state<string>('');
 		this.tieUrl = $state<string>('');
 		this.lossUrl = $state<string>('');
@@ -40,7 +40,7 @@ export class Game {
 
 	reset(): void {
 		this.name = '';
-		this.columns = [categoryTemplate];
+		this.categories = [categoryTemplate];
 		this.winUrl = '';
 		this.tieUrl = '';
 		this.lossUrl = '';
@@ -49,9 +49,9 @@ export class Game {
 		this.lossIsVideo = false;
 	}
 
-	set({ name, columns, winUrl, tieUrl, lossUrl, winIsVideo, tieIsVideo, lossIsVideo }: GameData): void {
+	set({ name, categories, winUrl, tieUrl, lossUrl, winIsVideo, tieIsVideo, lossIsVideo }: GameData): void {
 		this.name = name;
-		this.columns = columns;
+		this.categories = categories;
 		this.winUrl = winUrl;
 		this.tieUrl = tieUrl;
 		this.lossUrl = lossUrl;
@@ -63,7 +63,7 @@ export class Game {
 	get(): GameData {
 		return {
 			name: this.name,
-			columns: this.columns,
+			categories: this.categories,
 			winUrl: this.winUrl,
 			tieUrl: this.tieUrl,
 			lossUrl: this.lossUrl,
@@ -73,62 +73,62 @@ export class Game {
 		}
 	}
 
-	addColumn(): boolean {
-		if (this.columns.length >= MAX_COLUMNS) return false;
+	addCategory(): boolean {
+		if (this.categories.length >= MAX_CATEGORIES) return false;
 
-		this.columns.push(categoryTemplate);
-
-		return true;
-	}
-
-	moveColumn(index: number, shift: number): boolean {
-		const columnsLength = this.columns.length;
-		if (columnsLength <= MIN_COLUMNS) return false;
-
-		const target: number = ((index + shift % columnsLength) + columnsLength) % columnsLength;
-
-		const temp = this.columns[target];
-		this.columns[target] = this.columns[index];
-		this.columns[index] = temp;
+		this.categories.push(categoryTemplate);
 
 		return true;
 	}
 
-	deleteColumn(index: number): boolean {
-		if (this.columns.length <= MIN_COLUMNS) return false;
+	moveCategory(index: number, shift: number): boolean {
+		const categoriesLength = this.categories.length;
+		if (categoriesLength <= MIN_CATEGORIES) return false;
 
-		this.columns = this.columns.filter((_, i) => i !== index);
+		const target: number = ((index + shift % categoriesLength) + categoriesLength) % categoriesLength;
+
+		const temp = this.categories[target];
+		this.categories[target] = this.categories[index];
+		this.categories[index] = temp;
 
 		return true;
 	}
 
-	resetColumn(index: number): void {
-		this.columns[index].category = '';
-		this.columns[index].questions = questionValues.map(q => questionTemplate(q.value));
+	deleteCategory(index: number): boolean {
+		if (this.categories.length <= MIN_CATEGORIES) return false;
+
+		this.categories = this.categories.filter((_, i) => i !== index);
+
+		return true;
 	}
 
-	setColumn(index: number, { category, questions }: CategoryData): void {
-		this.columns[index].category = category;
-		this.columns[index].questions = questions;
+	resetCategory(index: number): void {
+		this.categories[index].title = '';
+		this.categories[index].questions = questionValues.map(q => questionTemplate(q.value));
 	}
 
-	getColumn(index: number): CategoryData {
+	setCategory(index: number, { title, questions }: CategoryData): void {
+		this.categories[index].title = title;
+		this.categories[index].questions = questions;
+	}
+
+	getCategory(index: number): CategoryData {
 		return {
-			category: this.columns[index].category,
-			questions: this.columns[index].questions
+			title: this.categories[index].title,
+			questions: this.categories[index].questions
 		};
 	}
 
-	moveQuestion(columnIndex: number, questionIndex: number, targetIndex: number): number {
-		const current = this.columns[columnIndex].questions[questionIndex];
-		const target = this.columns[columnIndex].questions[targetIndex];
+	moveQuestion(categoryIndex: number, questionIndex: number, targetIndex: number): number {
+		const current = this.categories[categoryIndex].questions[questionIndex];
+		const target = this.categories[categoryIndex].questions[targetIndex];
 
-		this.columns[columnIndex].questions[questionIndex] = {
+		this.categories[categoryIndex].questions[questionIndex] = {
 			...target,
 			value: current.value
 		};
 
-		this.columns[columnIndex].questions[targetIndex] = {
+		this.categories[categoryIndex].questions[targetIndex] = {
 			...current,
 			value: target.value
 		};

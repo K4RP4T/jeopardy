@@ -3,16 +3,16 @@ import questionTemplate from '$lib/utils/questionTemplate';
 import questionValues from '$lib/utils/questionValues';
 
 export interface CategoryData {
-    category: string;
+    title: string;
     questions: Question[];
 }
 
 export class Category {
-    category: string;
+    title: string;
     questions: Question[];
 
     constructor() {
-        this.category = $state<string>('');
+        this.title = $state<string>('');
         this.questions = $state<Question[]>(
             questionValues.map(q => questionTemplate(q.value))
         );

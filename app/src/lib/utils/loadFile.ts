@@ -26,15 +26,15 @@ export default function loadFile(e: Event, source: 'root' | 'create'): Promise<b
             try {
                 const game: Game = new Game();
                 game.set(JSON.parse(contents));
-                if (!game || !game.name || !Array.isArray(game.columns)) {
+                if (!game || !game.name || !Array.isArray(game.categories)) {
                     alert('Invalid JSON format. Please ensure the JSON file is correct.');
                     return resolve(false);
                 }
 
                 // convert old question values to new ones
-                if (game.columns[0]?.questions[0]?.value === 100) {
-                    game.columns.forEach((column) => {
-                        column.questions.forEach((question) => {
+                if (game.categories[0]?.questions[0]?.value === 100) {
+                    game.categories.forEach((category) => {
+                        category.questions.forEach((question) => {
                             question.value *= 2;
                         });
                     });
@@ -43,7 +43,7 @@ export default function loadFile(e: Event, source: 'root' | 'create'): Promise<b
                 if (source === 'root') {
                     const dailyDouble = new DailyDouble();
                     dailyDouble.set({
-                        cId: Math.floor(Math.random() * game.columns.length),
+                        cId: Math.floor(Math.random() * game.categories.length),
                         qId: Math.floor(Math.random() * 5)
                     });
 

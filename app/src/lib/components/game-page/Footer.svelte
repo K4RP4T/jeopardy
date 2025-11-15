@@ -13,8 +13,8 @@
 
 	function restartGame() {
 		if (confirm('Are you sure you want to restart the game?')) {
-			game.columns.forEach((column) => {
-				column.questions.forEach((question) => {
+			game.categories.forEach((category) => {
+				category.questions.forEach((question) => {
 					question.solved = 0;
 				});
 			});
@@ -22,7 +22,7 @@
 			score = 0;
 
 			dailyDouble.set({
-				cId: Math.floor(Math.random() * game.columns.length),
+				cId: Math.floor(Math.random() * game.categories.length),
 				qId: Math.floor(Math.random() * 5)
 			});
 
