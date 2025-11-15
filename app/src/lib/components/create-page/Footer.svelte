@@ -3,6 +3,7 @@
 	import { Game } from '$lib/classes/game.svelte';
 	import loadFile from '$lib/utils/loadFile';
 	import Button from '../Button.svelte';
+	import downloadJson from '$lib/utils/downloadJson';
 
 	interface Props {
 		game: Game;
@@ -24,7 +25,8 @@
 			alert('Please name the game.');
 			return;
 		}
-		downloadJson();
+		downloadJson(game);
+		localStorage.removeItem('create');
 	}
 
 	function loadGame(onLoad: boolean) {
@@ -47,26 +49,6 @@
 	function clearGame() {
 		if (!confirm('Are you sure you want to clear all data? This action cannot be undone.')) return;
 		game.reset();
-		localStorage.removeItem('create');
-	}
-
-	function downloadJson() {
-		const blob = new Blob([JSON.stringify(game.get())], {
-			type: 'application/json;charset=utf-8;'
-		});
-
-		const element = document.createElement('a');
-		element.href = URL.createObjectURL(blob);
-		element.setAttribute('download', game.name ? `${game.name}.json` : 'jeopardy.json');
-
-		element.style.display = 'none';
-		document.body.appendChild(element);
-
-		element.click();
-
-		document.body.removeChild(element);
-		URL.revokeObjectURL(element.href);
-
 		localStorage.removeItem('create');
 	}
 

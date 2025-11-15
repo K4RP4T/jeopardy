@@ -18,14 +18,19 @@ export default function loadFile(e: Event, source: 'root' | 'create'): Promise<b
         const reader = new FileReader();
 
         reader.onload = (e) => {
-            const contents = e.target?.result;
+            let contents = e.target?.result;
             if (typeof contents !== 'string') {
                 alert('Error reading file. Please ensure it is a valid JSON file.');
                 return resolve(false);
             }
+
+            // convert old format to new format
+            contents = contents.replaceAll('"columns":', '"categories":').replaceAll('"category":', '"title":');
+
             try {
                 const game: Game = new Game();
                 game.set(JSON.parse(contents));
+
                 if (!game || !game.name || !Array.isArray(game.categories)) {
                     alert('Invalid JSON format. Please ensure the JSON file is correct.');
                     return resolve(false);
