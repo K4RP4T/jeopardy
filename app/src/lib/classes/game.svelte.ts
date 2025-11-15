@@ -29,7 +29,7 @@ export class Game {
 
 	constructor() {
 		this.name = $state<string>('');
-		this.categories = $state<Category[]>([categoryTemplate]);
+		this.categories = $state<Category[]>([]);
 		this.winUrl = $state<string>('');
 		this.tieUrl = $state<string>('');
 		this.lossUrl = $state<string>('');
@@ -40,7 +40,7 @@ export class Game {
 
 	reset(): void {
 		this.name = '';
-		this.categories = [categoryTemplate];
+		this.categories = [];
 		this.winUrl = '';
 		this.tieUrl = '';
 		this.lossUrl = '';
