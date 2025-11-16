@@ -119,20 +119,27 @@ export class Game {
 		};
 	}
 
-	moveQuestion(categoryIndex: number, questionIndex: number, targetIndex: number): number {
-		const current = this.categories[categoryIndex].questions[questionIndex];
-		const target = this.categories[categoryIndex].questions[targetIndex];
+	moveQuestion(categoryIndex: number, questionIndex: number, shift: number): void {
+		const questionsLength = this.categories[categoryIndex].questions.length;
 
-		this.categories[categoryIndex].questions[questionIndex] = {
-			...target,
-			value: current.value
-		};
+		const target: number = ((questionIndex + shift % questionsLength) + questionsLength) % questionsLength;
 
-		this.categories[categoryIndex].questions[targetIndex] = {
-			...current,
-			value: target.value
-		};
+		const temp = this.categories[categoryIndex].questions[target];
+		this.categories[categoryIndex].questions[target] = this.categories[categoryIndex].questions[questionIndex];
+		this.categories[categoryIndex].questions[questionIndex] = temp;
 
-		return target.value;
+		const tempValue = this.categories[categoryIndex].questions[target].value;
+		this.categories[categoryIndex].questions[target].value = this.categories[categoryIndex].questions[questionIndex].value;
+		this.categories[categoryIndex].questions[questionIndex].value = tempValue;
+	}
+
+	resetQuestion(categoryIndex: number, questionIndex: number): void {
+		this.categories[categoryIndex].questions[questionIndex].solved = 0;
+		this.categories[categoryIndex].questions[questionIndex].q = '';
+		this.categories[categoryIndex].questions[questionIndex].a = '';
+		this.categories[categoryIndex].questions[questionIndex].qUrl = '';
+		this.categories[categoryIndex].questions[questionIndex].aUrl = '';
+		this.categories[categoryIndex].questions[questionIndex].qIsVideo = false;
+		this.categories[categoryIndex].questions[questionIndex].aIsVideo = false;
 	}
 }

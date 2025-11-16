@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { type SelectedQuestionGame as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
+	import { type SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 	import embedUrl from '$lib/utils/embedUrl';
 
 	interface Props {

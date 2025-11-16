@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { type Game } from '$lib/classes/game.svelte';
-	import { type SelectedQuestionGame as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
+	import { type SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 	import playSound from '$lib/utils/playSound';
 	import Button from '../Button.svelte';
 

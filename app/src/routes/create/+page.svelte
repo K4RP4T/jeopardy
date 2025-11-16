@@ -1,17 +1,14 @@
 <script lang="ts">
 	import { Game, MAX_CATEGORIES } from '$lib/classes/game.svelte';
-	import { SelectedCategory } from '$lib/classes/selectedCategory.svelte';
 	import Header from '$lib/components/create-page/Header.svelte';
 	import Category from '$lib/components/create-page/Category.svelte';
-	import URLInput from '$lib/components/create-page/URLInput.svelte';
-	import Footer from '$lib/components/create-page/Footer.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import Input from '$lib/components/create-page/Input.svelte';
 	import { blur } from 'svelte/transition';
 	import { flip } from 'svelte/animate';
+	import QuestionControls from '$lib/components/create-page/QuestionControls.svelte';
 
 	const game = new Game();
-	const selectedCategory = new SelectedCategory();
 	let selectedId = $state<number>(-1);
 	let isQuestionModalHidden = $state<boolean>(true);
 	let fileInput = $state<HTMLInputElement | null>(null);
@@ -63,7 +60,6 @@
 						{game}
 						bind:category={game.categories[cIndex]}
 						{cIndex}
-						{selectedCategory}
 						bind:selectedId
 						bind:isQuestionModalHidden
 					/>
@@ -71,13 +67,24 @@
 			{/each}
 		</aside>
 		<main class="create-page__main">
-			{#each selectedCategory.questions as question, qIndex}
-				<div class="question-answer-pair" transition:blur={{ duration: 300 }}>
-					<div class="question-value question-value--{qIndex}">${question.value}</div>
-					<Input {game} cId={selectedId} qId={qIndex} type="question" />
-					<Input {game} cId={selectedId} qId={qIndex} type="answer" />
+			{#if selectedId !== -1}
+				<div class="question-container" transition:blur={{ duration: 300 }}>
+					<div class="question-values">
+						{#each game.categories[selectedId].questions as question, qIndex (question)}
+							<div class="question-value question-value--{qIndex}">${question.value}</div>
+						{/each}
+					</div>
+					<div class="question-inputs">
+						{#each game.categories[selectedId].questions as question, qIndex (question)}
+							<div class="question-answer-pair" animate:flip={{ duration: 300 }}>
+								<Input {game} cId={selectedId} qId={qIndex} type="question" />
+								<Input {game} cId={selectedId} qId={qIndex} type="answer" />
+								<QuestionControls {game} cId={selectedId} qId={qIndex} />
+							</div>
+						{/each}
+					</div>
 				</div>
-			{/each}
+			{/if}
 		</main>
 		<!-- <section class="images-header">
 			<URLInput {game} type="win" />

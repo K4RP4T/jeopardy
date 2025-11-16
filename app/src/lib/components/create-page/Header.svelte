@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { type Game, MAX_CATEGORIES } from '$lib/classes/game.svelte';
+	import { type Game } from '$lib/classes/game.svelte';
 
 	interface Props {
 		game: Game;

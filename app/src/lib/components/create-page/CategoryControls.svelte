@@ -1,16 +1,14 @@
 <script lang="ts">
 	import { type Game, MIN_CATEGORIES } from '$lib/classes/game.svelte';
-	import { type SelectedCategory } from '$lib/classes/selectedCategory.svelte';
 	import Button from '../Button.svelte';
 
 	interface Props {
 		game: Game;
 		index: number;
 		selectedId: number;
-		selectedCategory: SelectedCategory;
 	}
 
-	let { game, index, selectedId = $bindable<number>(), selectedCategory }: Props = $props();
+	let { game, index, selectedId = $bindable<number>() }: Props = $props();
 
 	function autosave() {
 		localStorage.setItem('create', JSON.stringify(game.get()));
@@ -45,18 +43,14 @@
 			selectedId -= 1;
 		}
 
-		if (selectedId === -1) {
-			selectedCategory.reset();
-		}
-
 		autosave();
 	}
 </script>
 
-<div class="category-controls">
+<div class="controls">
 	<Button
 		type="button"
-		className="category-up-btn"
+		className="up-btn"
 		title="Move Category Up"
 		disabled={game.categories.length <= MIN_CATEGORIES}
 		onclick={() => {
@@ -69,7 +63,7 @@
 	</Button>
 	<Button
 		type="button"
-		className="category-delete-btn"
+		className="delete-btn"
 		title="Delete Category"
 		disabled={game.categories.length <= MIN_CATEGORIES}
 		onclick={deleteCategory}
@@ -80,7 +74,7 @@
 	</Button>
 	<Button
 		type="button"
-		className="category-down-btn"
+		className="down-btn"
 		title="Move Category Down"
 		disabled={game.categories.length <= MIN_CATEGORIES}
 		onclick={() => {

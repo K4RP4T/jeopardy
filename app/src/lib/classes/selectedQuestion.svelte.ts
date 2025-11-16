@@ -1,48 +1,4 @@
-export interface SelectedQuestionCreateData {
-    category: string;
-    value: number;
-    cId: number;
-    qId: number;
-}
-
-export class SelectedQuestionCreate {
-    category: string;
-    value: number;
-    cId: number;
-    qId: number;
-
-    constructor() {
-        this.category = $state<string>('');
-        this.value = $state<number>(0);
-        this.cId = $state<number>(-1);
-        this.qId = $state<number>(-1);
-    }
-
-    reset(): void {
-        this.category = '';
-        this.value = 0;
-        this.cId = -1;
-        this.qId = -1;
-    }
-
-    set({ category, value, cId, qId }: SelectedQuestionCreateData): void {
-        this.category = category;
-        this.value = value;
-        this.cId = cId;
-        this.qId = qId;
-    }
-
-    get(): SelectedQuestionCreateData {
-        return {
-            category: this.category,
-            value: this.value,
-            cId: this.cId,
-            qId: this.qId
-        };
-    }
-}
-
-export interface SelectedQuestionGameData {
+export interface SelectedQuestionData {
     category: string;
     value: number;
     q: string;
@@ -57,7 +13,7 @@ export interface SelectedQuestionGameData {
     dailyDouble: boolean;
 }
 
-export class SelectedQuestionGame {
+export class SelectedQuestion {
     category: string;
     value: number;
     q: string;
@@ -101,7 +57,7 @@ export class SelectedQuestionGame {
         this.dailyDouble = false;
     }
 
-    set({ category, value, q, a, solved, qUrl, aUrl, qIsVideo, aIsVideo, cId, qId, dailyDouble }: SelectedQuestionGameData): void {
+    set({ category, value, q, a, solved, qUrl, aUrl, qIsVideo, aIsVideo, cId, qId, dailyDouble }: SelectedQuestionData): void {
         this.category = category;
         this.value = value;
         this.q = q;
@@ -116,7 +72,7 @@ export class SelectedQuestionGame {
         this.dailyDouble = dailyDouble;
     }
 
-    get(): SelectedQuestionGameData {
+    get(): SelectedQuestionData {
         return {
             category: this.category,
             value: this.value,
