@@ -32,6 +32,13 @@
         max-height: calc(var(--row-height) / 3 + 0.5rem);
         width: 100%;
 
+        .back-btn {
+            iconify-icon {
+                stroke: var(--text);
+                stroke-width: 1px;
+            }
+        }
+
         .add-btn {
             flex: 1;
 
@@ -89,9 +96,6 @@
             }
 
             .category-btn {
-                min-width: 3.5rem;
-                max-width: 3.5rem;
-
                 iconify-icon {
                     stroke: var(--text);
                     stroke-width: 1px;
@@ -200,7 +204,7 @@
                             .url-input {
                                 border-radius: 0 0 0 0.5rem;
                             }
-    
+
                             .url-button {
                                 border-radius: 0 0 0.5rem 0;
                             }
@@ -242,41 +246,11 @@
             &:hover {
                 box-shadow: 0 0 10px 0 var(--text-hover);
             }
-        }
 
-        .delete-btn {
             iconify-icon {
                 stroke: var(--text);
                 stroke-width: 1px;
             }
         }
     }
-
-    // .images-header {
-    //     display: flex;
-    //     flex-direction: column;
-    //     width: 100%;
-
-    //     .url-button {
-    //         &.win {
-    //             border-radius: 0 0.5rem 0 0;
-    //         }
-
-    //         &.tie {
-    //             border-radius: 0;
-    //         }
-
-    //         &.loss {
-    //             border-radius: 0 0 0.5rem 0;
-    //         }
-    //     }
-
-    //     #win-image-input {
-    //         border-radius: 0.5rem 0 0 0;
-    //     }
-
-    //     #loss-image-input {
-    //         border-radius: 0 0 0 0.5rem;
-    //     }
-    // }
 }

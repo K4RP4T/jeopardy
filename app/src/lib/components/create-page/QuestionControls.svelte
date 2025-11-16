@@ -29,15 +29,11 @@
 		}}
 	>
 		{#snippet content()}
-			<iconify-icon icon="material-symbols:arrow-forward-ios-rounded" rotate="3" width="1.5rem"></iconify-icon>
+			<iconify-icon icon="material-symbols:arrow-forward-ios-rounded" rotate="3" width="1.5rem"
+			></iconify-icon>
 		{/snippet}
 	</Button>
-	<Button
-		type="button"
-		className="delete-btn"
-		title="Clear Question"
-		onclick={deleteQuestion}
-	>
+	<Button type="button" className="delete-btn" title="Clear Question" onclick={deleteQuestion}>
 		{#snippet content()}
 			<iconify-icon icon="material-symbols:close-rounded" width="1.5rem"></iconify-icon>
 		{/snippet}
@@ -51,7 +47,8 @@
 		}}
 	>
 		{#snippet content()}
-			<iconify-icon icon="material-symbols:arrow-forward-ios-rounded" rotate="1" width="1.5rem"></iconify-icon>
+			<iconify-icon icon="material-symbols:arrow-forward-ios-rounded" rotate="1" width="1.5rem"
+			></iconify-icon>
 		{/snippet}
 	</Button>
 </div>

@@ -30,7 +30,9 @@
 		isQuestionModalHidden = true;
 
 		if (
-			game.categories.every((category) => category.questions.every((question) => question.solved !== 0))
+			game.categories.every((category) =>
+				category.questions.every((question) => question.solved !== 0)
+			)
 		) {
 			if (score > 0) {
 				playSound(winSFX);

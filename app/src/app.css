@@ -728,6 +728,10 @@ body #load-game-input {
   max-height: calc(var(--row-height) / 3 + 0.5rem);
   width: 100%;
 }
+.create-page__buttons .back-btn iconify-icon {
+  stroke: var(--text);
+  stroke-width: 1px;
+}
 .create-page__buttons .add-btn {
   flex: 1;
 }
@@ -774,10 +778,6 @@ body #load-game-input {
 }
 .create-page__categories .category-container .category-input.active {
   box-shadow: 0 0 15px 0 var(--text);
-}
-.create-page__categories .category-container .category-btn {
-  min-width: 3.5rem;
-  max-width: 3.5rem;
 }
 .create-page__categories .category-container .category-btn iconify-icon {
   stroke: var(--text);
@@ -911,7 +911,7 @@ body #load-game-input {
 .create-page .controls .btn:hover {
   box-shadow: 0 0 10px 0 var(--text-hover);
 }
-.create-page .controls .delete-btn iconify-icon {
+.create-page .controls .btn iconify-icon {
   stroke: var(--text);
   stroke-width: 1px;
 }
@@ -956,8 +956,8 @@ body #load-game-input {
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: 2rem;
-  font-weight: 500;
+  font-size: 1.5rem;
+  font-weight: 400;
   padding: 0.25rem;
   height: calc(2.5rem + 2.5rem * var(--categories));
   border: none;
@@ -965,6 +965,8 @@ body #load-game-input {
   color: var(--text);
   background: linear-gradient(150deg, var(--background-light), var(--background-dark));
   box-shadow: inset 0 0 5px 1px var(--background-dark);
+  white-space: pre-line;
+  text-overflow: ellipsis;
   overflow: hidden;
   overflow-wrap: anywhere;
 }

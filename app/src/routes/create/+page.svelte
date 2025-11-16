@@ -78,7 +78,6 @@
 	$effect(() => {
 		localStorage.setItem('create', JSON.stringify(game.get()));
 	});
-
 </script>
 
 <svelte:head>
@@ -89,14 +88,13 @@
 	{#if isPageLoaded}
 		<div class="create-page__grid" in:blur={{ duration: 300 }}>
 			<aside class="create-page__buttons">
-				<Button
-					type="button"
-					className="settings-btn small-btn"
-					title="Open Settings"
-					onclick={() => {}}
-				>
+				<Button type="link" className="back-btn small-btn" title="Go Back" href="/">
 					{#snippet content()}
-						<iconify-icon icon="material-symbols:settings-rounded" width="1.5rem"></iconify-icon>
+						<iconify-icon
+							icon="material-symbols:arrow-forward-ios-rounded"
+							rotate="2"
+							width="1.5rem"
+						></iconify-icon>
 					{/snippet}
 				</Button>
 				<Button
@@ -110,9 +108,14 @@
 						<iconify-icon icon="material-symbols:add-2-rounded" width="1.5rem"></iconify-icon>
 					{/snippet}
 				</Button>
-				<Button type="button" className="save-btn small-btn" title="Save Game" onclick={saveGame}>
+				<Button
+					type="button"
+					className="settings-btn small-btn"
+					title="Open Settings"
+					onclick={() => {}}
+				>
 					{#snippet content()}
-						<iconify-icon icon="material-symbols:save-rounded" width="1.5rem"></iconify-icon>
+						<iconify-icon icon="material-symbols:settings-rounded" width="1.5rem"></iconify-icon>
 					{/snippet}
 				</Button>
 			</aside>
@@ -131,10 +134,9 @@
 					placeholder="Game Name"
 					bind:value={game.name}
 				/>
-				<Button type="button" className="clear-btn small-btn" title="Clear Game" onclick={clearGame}>
+				<Button type="button" className="save-btn small-btn" title="Save Game" onclick={saveGame}>
 					{#snippet content()}
-						<iconify-icon icon="material-symbols:delete-forever-rounded" width="1.5rem"
-						></iconify-icon>
+						<iconify-icon icon="material-symbols:save-rounded" width="1.5rem"></iconify-icon>
 					{/snippet}
 				</Button>
 			</header>

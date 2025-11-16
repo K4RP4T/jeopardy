@@ -294,13 +294,13 @@ body {
                     }
                 }
 
-                + iconify-icon {
+                +iconify-icon {
                     transform: rotate(0deg);
                     pointer-events: none;
                     transition: all 0.3s ease-in-out;
                 }
 
-                &:open + iconify-icon {
+                &:open+iconify-icon {
                     transform: rotate(-180deg);
                 }
             }

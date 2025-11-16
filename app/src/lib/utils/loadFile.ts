@@ -24,7 +24,7 @@ export default function loadFile(e: Event, source: 'root' | 'create'): Promise<b
                 return resolve(false);
             }
 
-            // convert old format to new format
+            // Convert old format to new format
             contents = contents.replaceAll('"columns":', '"categories":').replaceAll('"category":', '"title":');
 
             try {
@@ -36,7 +36,7 @@ export default function loadFile(e: Event, source: 'root' | 'create'): Promise<b
                     return resolve(false);
                 }
 
-                // convert old question values to new ones
+                // Convert old question values to new ones
                 if (game.categories[0]?.questions[0]?.value === 100) {
                     game.categories.forEach((category) => {
                         category.questions.forEach((question) => {

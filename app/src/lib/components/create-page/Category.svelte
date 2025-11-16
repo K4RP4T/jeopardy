@@ -43,7 +43,7 @@
 ></textarea>
 <Button
 	type="button"
-	className="category-btn {selectedId === cIndex ? 'active' : ''}"
+	className="category-btn small-btn {selectedId === cIndex ? 'active' : ''}"
 	title="View Category"
 	onclick={selectCategory}
 >

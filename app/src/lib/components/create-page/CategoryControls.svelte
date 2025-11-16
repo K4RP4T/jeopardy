@@ -50,7 +50,8 @@
 		}}
 	>
 		{#snippet content()}
-			<iconify-icon icon="material-symbols:arrow-forward-ios-rounded" rotate="3" width="1.5rem"></iconify-icon>
+			<iconify-icon icon="material-symbols:arrow-forward-ios-rounded" rotate="3" width="1.5rem"
+			></iconify-icon>
 		{/snippet}
 	</Button>
 	<Button
@@ -74,7 +75,8 @@
 		}}
 	>
 		{#snippet content()}
-			<iconify-icon icon="material-symbols:arrow-forward-ios-rounded" rotate="1" width="1.5rem"></iconify-icon>
+			<iconify-icon icon="material-symbols:arrow-forward-ios-rounded" rotate="1" width="1.5rem"
+			></iconify-icon>
 		{/snippet}
 	</Button>
 </div>
