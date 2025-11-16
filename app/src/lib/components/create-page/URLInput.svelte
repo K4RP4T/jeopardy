@@ -8,10 +8,6 @@
 	}
 
 	let { game, type }: Props = $props();
-
-	function autosave() {
-		localStorage.setItem('create', JSON.stringify(game.get()));
-	}
 </script>
 
 <div class="url-input-container">
@@ -24,7 +20,6 @@
 			autocomplete="off"
 			placeholder="Win {game.winIsVideo ? 'YT Video' : 'Image'} URL"
 			bind:value={game.winUrl}
-			onfocusout={autosave}
 		/>
 		<Button
 			type="button"
@@ -32,7 +27,6 @@
 			title="Toggle Media Type"
 			onclick={() => {
 				game.winIsVideo = !game.winIsVideo;
-				autosave();
 			}}
 		>
 			{#snippet content()}
@@ -51,7 +45,6 @@
 			autocomplete="off"
 			placeholder="Tie {game.tieIsVideo ? 'YT Video' : 'Image'} URL"
 			bind:value={game.tieUrl}
-			onfocusout={autosave}
 		/>
 		<Button
 			type="button"
@@ -59,7 +52,6 @@
 			title="Toggle Media Type"
 			onclick={() => {
 				game.tieIsVideo = !game.tieIsVideo;
-				autosave();
 			}}
 		>
 			{#snippet content()}
@@ -78,7 +70,6 @@
 			autocomplete="off"
 			placeholder="Loss {game.lossIsVideo ? 'YT Video' : 'Image'} URL"
 			bind:value={game.lossUrl}
-			onfocusout={autosave}
 		/>
 		<Button
 			type="button"
@@ -86,7 +77,6 @@
 			title="Toggle Media Type"
 			onclick={() => {
 				game.lossIsVideo = !game.lossIsVideo;
-				autosave();
 			}}
 		>
 			{#snippet content()}

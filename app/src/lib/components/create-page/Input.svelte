@@ -10,10 +10,6 @@
 	}
 
 	let { game, cId, qId, type }: Props = $props();
-
-	function autosave() {
-		localStorage.setItem('create', JSON.stringify(game.get()));
-	}
 </script>
 
 {#if type === 'question'}
@@ -25,7 +21,6 @@
 			autocomplete="off"
 			placeholder="Question"
 			bind:value={game.categories[cId].questions[qId].q}
-			onfocusout={autosave}
 		></textarea>
 		<div class="url-input-container">
 			<input
@@ -38,7 +33,6 @@
 					? 'YT Video'
 					: 'Image'} URL"
 				bind:value={game.categories[cId].questions[qId].qUrl}
-				onfocusout={autosave}
 			/>
 			<Button
 				type="button"
@@ -47,7 +41,6 @@
 				onclick={() => {
 					game.categories[cId].questions[qId].qIsVideo =
 						!game.categories[cId].questions[qId].qIsVideo;
-					autosave();
 				}}
 			>
 				{#snippet content()}
@@ -70,7 +63,6 @@
 			autocomplete="off"
 			placeholder="Answer"
 			bind:value={game.categories[cId].questions[qId].a}
-			onfocusout={autosave}
 		></textarea>
 		<div class="url-input-container">
 			<input
@@ -83,7 +75,6 @@
 					? 'YT Video'
 					: 'Image'} URL"
 				bind:value={game.categories[cId].questions[qId].aUrl}
-				onfocusout={autosave}
 			/>
 			<Button
 				type="button"
@@ -92,7 +83,6 @@
 				onclick={() => {
 					game.categories[cId].questions[qId].aIsVideo =
 						!game.categories[cId].questions[qId].aIsVideo;
-					autosave();
 				}}
 			>
 				{#snippet content()}

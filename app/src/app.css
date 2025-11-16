@@ -57,6 +57,10 @@
   cursor: pointer;
   transition: all 0.3s ease-in-out;
 }
+.btn.small-btn {
+  min-width: 3.5rem;
+  max-width: 3.5rem;
+}
 .btn::before {
   content: "";
   position: absolute;
@@ -438,13 +442,14 @@ body {
   font-size: 1.25rem;
   color: var(--text);
   background-image: radial-gradient(circle, var(--body-light), var(--body-dark));
+  overflow: hidden;
 }
 body .layout {
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  min-height: calc(100vh - 1rem);
+  min-height: 100vh;
 }
 body .layout main.container {
   display: flex;
@@ -729,10 +734,6 @@ body #load-game-input {
 .create-page__buttons .add-btn iconify-icon {
   stroke: var(--text);
   stroke-width: 2px;
-}
-.create-page__buttons .settings-btn {
-  min-width: 3.5rem;
-  max-width: 3.5rem;
 }
 .create-page__header {
   display: flex;

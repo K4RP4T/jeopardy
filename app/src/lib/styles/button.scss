@@ -19,6 +19,11 @@
     cursor: pointer;
     transition: all 0.3s ease-in-out;
 
+    &.small-btn {
+        min-width: 3.5rem;
+        max-width: 3.5rem;
+    }
+
     &::before {
         content: '';
         position: absolute;

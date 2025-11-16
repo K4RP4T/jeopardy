@@ -10,18 +10,12 @@
 
 	let { game, cId, qId }: Props = $props();
 
-	function autosave() {
-		localStorage.setItem('create', JSON.stringify(game.get()));
-	}
-
 	function moveQuestion(direction: number) {
 		game.moveQuestion(cId, qId, direction);
-		autosave();
 	}
 
 	function deleteQuestion() {
 		game.resetQuestion(cId, qId);
-		autosave();
 	}
 </script>
 

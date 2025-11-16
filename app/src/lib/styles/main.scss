@@ -38,13 +38,14 @@ body {
     font-size: 1.25rem;
     color: var(--text);
     background-image: radial-gradient(circle, var(--body-light), var(--body-dark));
+    overflow: hidden;
 
     .layout {
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        min-height: calc(100vh - 1rem);
+        min-height: 100vh;
 
         main {
             &.container {

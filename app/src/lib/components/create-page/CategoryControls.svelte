@@ -10,10 +10,6 @@
 
 	let { game, index, selectedId = $bindable<number>() }: Props = $props();
 
-	function autosave() {
-		localStorage.setItem('create', JSON.stringify(game.get()));
-	}
-
 	function moveCategory(direction: number) {
 		const result = game.moveCategory(index, direction);
 
@@ -27,8 +23,6 @@
 		} else if (selectedId === result.newIndex) {
 			selectedId = index;
 		}
-
-		autosave();
 	}
 
 	function deleteCategory() {
@@ -42,8 +36,6 @@
 		} else if (selectedId > index) {
 			selectedId -= 1;
 		}
-
-		autosave();
 	}
 </script>
 

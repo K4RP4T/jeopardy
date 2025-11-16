@@ -9,20 +9,14 @@
 		category: Category;
 		cIndex: number;
 		selectedId: number;
-		isQuestionModalHidden: boolean;
 	}
 
 	let {
 		game,
 		category = $bindable<Category>(),
 		cIndex,
-		selectedId = $bindable<number>(),
-		isQuestionModalHidden = $bindable<boolean>()
+		selectedId = $bindable<number>()
 	}: Props = $props();
-
-	function autosave() {
-		localStorage.setItem('create', JSON.stringify(game.get()));
-	}
 
 	function selectCategory() {
 		if (selectedId === cIndex) {
@@ -46,7 +40,6 @@
 	onfocusin={() => {
 		if (selectedId !== cIndex) selectCategory();
 	}}
-	onfocusout={autosave}
 ></textarea>
 <Button
 	type="button"
