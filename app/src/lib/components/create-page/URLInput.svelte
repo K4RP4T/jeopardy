@@ -23,7 +23,7 @@
 		/>
 		<Button
 			type="button"
-			className="url-button win"
+			className="url-btn win"
 			title="Toggle Media Type"
 			onclick={() => {
 				game.winIsVideo = !game.winIsVideo;
@@ -48,7 +48,7 @@
 		/>
 		<Button
 			type="button"
-			className="url-button tie"
+			className="url-btn tie"
 			title="Toggle Media Type"
 			onclick={() => {
 				game.tieIsVideo = !game.tieIsVideo;
@@ -73,7 +73,7 @@
 		/>
 		<Button
 			type="button"
-			className="url-button loss"
+			className="url-btn loss"
 			title="Toggle Media Type"
 			onclick={() => {
 				game.lossIsVideo = !game.lossIsVideo;

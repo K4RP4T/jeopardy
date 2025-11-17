@@ -38,7 +38,7 @@ body {
     font-size: 1.25rem;
     color: var(--text);
     background-image: radial-gradient(circle, var(--body-light), var(--body-dark));
-    overflow: hidden;
+    overflow-x: hidden;
 
     .layout {
         display: flex;
@@ -114,7 +114,7 @@ body {
                 font-size: 0.875rem;
             }
 
-            .url-button {
+            .url-btn {
                 border-radius: 0 0.5rem 0.5rem 0;
                 padding: 0.5rem;
                 background: var(--background-dark);

@@ -159,7 +159,7 @@
 		<ModalResult {game} {score} />
 	{/snippet}
 	{#snippet footer()}
-		<Button type="button" className="modal-button" title="Main Menu" onclick={endGame}>
+		<Button type="button" className="modal-btn" title="Main Menu" onclick={endGame}>
 			{#snippet content()}Main Menu{/snippet}
 		</Button>
 	{/snippet}

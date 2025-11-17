@@ -25,7 +25,7 @@
 {#if selectedQuestion.solved === 0}
 	<Button
 		type="button"
-		className="modal-button correct"
+		className="modal-btn correct"
 		title="Correct!"
 		disabled={selectedQuestion.solved !== 0}
 		onclick={() => {
@@ -43,7 +43,7 @@
 	</Button>
 	<Button
 		type="button"
-		className="modal-button wrong"
+		className="modal-btn wrong"
 		title="Wrong!"
 		disabled={selectedQuestion.solved !== 0}
 		onclick={() => {
@@ -60,7 +60,7 @@
 		{/snippet}
 	</Button>
 {:else}
-	<Button type="button" className="modal-button" title="Continue" onclick={hideQuestionModal}>
+	<Button type="button" className="modal-btn" title="Continue" onclick={hideQuestionModal}>
 		{#snippet content()}
 			Continue
 		{/snippet}

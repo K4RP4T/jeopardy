@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { fade, scale } from 'svelte/transition';
+	import { blur } from 'svelte/transition';
 	import { type Snippet } from 'svelte';
 	import Button from './Button.svelte';
 
@@ -43,11 +43,11 @@
 <svelte:body onmousedown={handleMouseDown} onkeydown={handleKeyDown} />
 
 {#if !isHidden}
-	<section class="overlay" transition:fade={{ duration: 300 }}></section>
+	<section class="overlay" transition:blur={{ duration: 300 }}></section>
 
 	<div
-		class={'modal ' + className}
-		transition:scale={{ duration: 300 }}
+		class={'modal ' + (className ?? '')}
+		transition:blur={{ duration: 300 }}
 		onintroend={() => (isClickable = true)}
 		onoutroend={() => (isClickable = false)}
 	>

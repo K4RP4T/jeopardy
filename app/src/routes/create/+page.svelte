@@ -7,12 +7,15 @@
 	import Button from '$lib/components/Button.svelte';
 	import Input from '$lib/components/create-page/Input.svelte';
 	import QuestionControls from '$lib/components/create-page/QuestionControls.svelte';
+	import Modal from '$lib/components/Modal.svelte';
+	import URLInput from '$lib/components/create-page/URLInput.svelte';
 	import downloadJson from '$lib/utils/downloadJson';
 	import loadFile from '$lib/utils/loadFile';
 
 	const game = new Game();
 	let selectedId = $state<number>(-1);
 	let fileInput = $state<HTMLInputElement | null>(null);
+	let isModalHidden = $state<boolean>(true);
 	let isPageLoaded = $state<boolean>(false);
 
 	function addCategory() {
@@ -64,10 +67,17 @@
 	}
 
 	function clearGame() {
+		toggleModal();
+
 		if (!confirm('Are you sure you want to clear all data? This action cannot be undone.')) return;
+
 		selectedId = -1;
 		game.reset();
 		localStorage.removeItem('create');
+	}
+
+	function toggleModal() {
+		isModalHidden = !isModalHidden;
 	}
 
 	onMount(() => {
@@ -85,6 +95,45 @@
 </svelte:head>
 
 <div class="create-page">
+	<Modal bind:isHidden={isModalHidden} hide={toggleModal}>
+		{#snippet icon()}
+			<iconify-icon icon="material-symbols:settings-rounded" width="1.5rem"></iconify-icon>
+		{/snippet}
+		{#snippet header()}
+			<span>Game Settings</span>
+		{/snippet}
+		{#snippet content()}
+			<div class="buttons-container">
+				<Button type="button" className="clear-btn" title="Clear Game" onclick={clearGame}>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:delete-forever-rounded" width="1.5rem"
+						></iconify-icon>
+					{/snippet}
+				</Button>
+				<Button type="button" className="load-btn small-btn" title="Load Game" onclick={selectFile}>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:upload-2-rounded" width="1.5rem"></iconify-icon>
+					{/snippet}
+				</Button>
+				<Button type="button" className="save-btn small-btn" title="Save Game" onclick={saveGame}>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:save-rounded" width="1.5rem"></iconify-icon>
+					{/snippet}
+				</Button>
+			</div>
+			<div class="media-container">
+				<URLInput {game} type="win" />
+				<URLInput {game} type="tie" />
+				<URLInput {game} type="loss" />
+			</div>
+		{/snippet}
+		{#snippet footer()}
+			<Button type="button" className="modal-btn" title="Apply" onclick={toggleModal}>
+				{#snippet content()}Apply{/snippet}
+			</Button>
+		{/snippet}
+	</Modal>
+
 	{#if isPageLoaded}
 		<div class="create-page__grid" in:blur={{ duration: 300 }}>
 			<aside class="create-page__buttons">
@@ -112,7 +161,7 @@
 					type="button"
 					className="settings-btn small-btn"
 					title="Open Settings"
-					onclick={() => {}}
+					onclick={toggleModal}
 				>
 					{#snippet content()}
 						<iconify-icon icon="material-symbols:settings-rounded" width="1.5rem"></iconify-icon>
@@ -130,7 +179,7 @@
 					class="game-input"
 					title="Game Name"
 					autocomplete="off"
-					maxlength="60"
+					maxlength="50"
 					placeholder="Game Name"
 					bind:value={game.name}
 				/>

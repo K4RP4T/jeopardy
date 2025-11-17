@@ -34,7 +34,7 @@
 	class="game-input category-input {selectedId === cIndex ? 'active' : ''}"
 	title="Category"
 	autocomplete="off"
-	maxlength="60"
+	maxlength="50"
 	placeholder="Category"
 	bind:value={category.title}
 	onfocusin={() => {

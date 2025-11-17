@@ -129,11 +129,11 @@
   border-radius: 0.5rem;
   filter: var(--modal-shadow, drop-shadow(0px 0px 30px var(--text-hover)));
   color: var(--text);
-  min-height: 30vh;
-  max-height: 90vh;
+  min-height: 232px;
+  max-height: 696px;
   height: fit-content;
-  min-width: 30vw;
-  max-width: 90vw;
+  min-width: 426px;
+  max-width: 1280px;
   width: fit-content;
   overflow: hidden;
   z-index: 100;
@@ -158,6 +158,9 @@
   justify-content: center;
   text-align: center;
   font-weight: 700;
+  padding: 0.5rem;
+  min-width: 3rem;
+  min-height: 3rem;
 }
 .modal .modal-header .modal-caption {
   flex: 1;
@@ -198,62 +201,38 @@
   flex-direction: row;
   justify-content: center;
 }
-.modal .modal-footer .modal-button {
+.modal .modal-footer .modal-btn {
   flex: 1;
+  font-size: 1.5rem;
   border-radius: 0;
-  padding: 1rem;
   scale: 1;
   transform: none;
 }
-.modal .modal-footer .modal-button:hover {
-  color: var(--text-hover);
+.modal .modal-footer .modal-btn:hover {
   box-shadow: none;
+  scale: 1;
+  transform: none;
 }
-.modal.create-page-modal .select-wrapper.question-button--0 {
-  border: 2px solid var(--blue);
-}
-.modal.create-page-modal .select-wrapper.question-button--1 {
-  border: 2px solid var(--green);
-}
-.modal.create-page-modal .select-wrapper.question-button--2 {
-  border: 2px solid var(--yellow);
-}
-.modal.create-page-modal .select-wrapper.question-button--3 {
-  border: 2px solid var(--orange);
-}
-.modal.create-page-modal .select-wrapper.question-button--4 {
-  border: 2px solid var(--red);
-}
-.modal.create-page-modal .select-wrapper select {
-  font-size: 1.5rem;
-  font-weight: 700;
-  box-shadow: none !important;
-  transition: all 0.3s ease-in-out;
-}
-.modal.create-page-modal .select-wrapper select option {
-  font-size: 1.5rem;
-  font-weight: 700;
-}
-.modal.game-page-modal .modal-button.correct {
+.modal.game-page-modal .modal-btn.correct {
   color: var(--win);
   background: var(--win-bg);
   box-shadow: none;
 }
-.modal.game-page-modal .modal-button.correct::before {
+.modal.game-page-modal .modal-btn.correct::before {
   background: linear-gradient(120deg, transparent, rgba(0, 179, 0, 0.2), transparent);
 }
-.modal.game-page-modal .modal-button.correct:hover {
+.modal.game-page-modal .modal-btn.correct:hover {
   color: var(--win-hover);
 }
-.modal.game-page-modal .modal-button.wrong {
+.modal.game-page-modal .modal-btn.wrong {
   color: var(--loss);
   background: var(--loss-bg);
   box-shadow: none;
 }
-.modal.game-page-modal .modal-button.wrong::before {
+.modal.game-page-modal .modal-btn.wrong::before {
   background: linear-gradient(120deg, transparent, rgba(204, 0, 0, 0.2), transparent);
 }
-.modal.game-page-modal .modal-button.wrong:hover {
+.modal.game-page-modal .modal-btn.wrong:hover {
   color: var(--loss-hover);
 }
 @keyframes rainbow-border {
@@ -442,7 +421,7 @@ body {
   font-size: 1.25rem;
   color: var(--text);
   background-image: radial-gradient(circle, var(--body-light), var(--body-dark));
-  overflow: hidden;
+  overflow-x: hidden;
 }
 body .layout {
   display: flex;
@@ -507,7 +486,7 @@ body .layout .url-input-container .url-input {
   border-radius: 0;
   font-size: 0.875rem;
 }
-body .layout .url-input-container .url-button {
+body .layout .url-input-container .url-btn {
   border-radius: 0 0.5rem 0.5rem 0;
   padding: 0.5rem;
   background: var(--background-dark);
@@ -702,7 +681,7 @@ body #load-game-input {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  height: 928px;
+  height: 100%;
   min-height: 928px;
   max-height: 928px;
   width: 100%;
@@ -879,8 +858,8 @@ body #load-game-input {
 .create-page__main .question-container .question-inputs .question-answer-pair .answer .url-input-container .url-input {
   border-radius: 0 0 0 0.5rem;
 }
-.create-page__main .question-container .question-inputs .question-answer-pair .question .url-input-container .url-button,
-.create-page__main .question-container .question-inputs .question-answer-pair .answer .url-input-container .url-button {
+.create-page__main .question-container .question-inputs .question-answer-pair .question .url-input-container .url-btn,
+.create-page__main .question-container .question-inputs .question-answer-pair .answer .url-input-container .url-btn {
   border-radius: 0 0 0.5rem 0;
 }
 .create-page .controls {
@@ -914,6 +893,27 @@ body #load-game-input {
 .create-page .controls .btn iconify-icon {
   stroke: var(--text);
   stroke-width: 1px;
+}
+.create-page .modal .modal-header .modal-cancel:hover {
+  color: var(--text-hover);
+}
+.create-page .modal .modal-content .buttons-container {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  width: 100%;
+}
+.create-page .modal .modal-content .media-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+.create-page .modal .modal-content .media-container .url-input-container .url-input {
+  border-radius: 0.5rem 0 0 0.5rem;
+}
+.create-page .modal .modal-content .media-container .url-input-container .url-btn {
+  border-radius: 0 0.5rem 0.5rem 0;
 }
 
 .game-page.container {

@@ -36,7 +36,7 @@
 			/>
 			<Button
 				type="button"
-				className="url-button"
+				className="url-btn"
 				title="Toggle Media Type"
 				onclick={() => {
 					game.categories[cId].questions[qId].qIsVideo =
@@ -78,7 +78,7 @@
 			/>
 			<Button
 				type="button"
-				className="url-button"
+				className="url-btn"
 				title="Toggle Media Type"
 				onclick={() => {
 					game.categories[cId].questions[qId].aIsVideo =
