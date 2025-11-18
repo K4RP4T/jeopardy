@@ -9,6 +9,9 @@ export const MAX_CATEGORIES = 8;
 export interface GameData {
 	name: string;
 	categories: Category[];
+	win: string;
+	tie: string;
+	loss: string;
 	winUrl: string;
 	tieUrl: string;
 	lossUrl: string;
@@ -20,6 +23,9 @@ export interface GameData {
 export class Game {
 	name: string;
 	categories: Category[];
+	win: string;
+	tie: string;
+	loss: string;
 	winUrl: string;
 	tieUrl: string;
 	lossUrl: string;
@@ -30,6 +36,9 @@ export class Game {
 	constructor() {
 		this.name = $state<string>('');
 		this.categories = $state<Category[]>([]);
+		this.win = $state<string>('');
+		this.tie = $state<string>('');
+		this.loss = $state<string>('');
 		this.winUrl = $state<string>('');
 		this.tieUrl = $state<string>('');
 		this.lossUrl = $state<string>('');
@@ -41,6 +50,9 @@ export class Game {
 	reset(): void {
 		this.name = '';
 		this.categories = [];
+		this.win = '';
+		this.tie = '';
+		this.loss = '';
 		this.winUrl = '';
 		this.tieUrl = '';
 		this.lossUrl = '';
@@ -49,9 +61,12 @@ export class Game {
 		this.lossIsVideo = false;
 	}
 
-	set({ name, categories, winUrl, tieUrl, lossUrl, winIsVideo, tieIsVideo, lossIsVideo }: GameData): void {
+	set({ name, categories, win, tie, loss, winUrl, tieUrl, lossUrl, winIsVideo, tieIsVideo, lossIsVideo }: GameData): void {
 		this.name = name;
 		this.categories = categories;
+		this.win = win;
+		this.tie = tie;
+		this.loss = loss;
 		this.winUrl = winUrl;
 		this.tieUrl = tieUrl;
 		this.lossUrl = lossUrl;
@@ -64,6 +79,9 @@ export class Game {
 		return {
 			name: this.name,
 			categories: this.categories,
+			win: this.win,
+			tie: this.tie,
+			loss: this.loss,
 			winUrl: this.winUrl,
 			tieUrl: this.tieUrl,
 			lossUrl: this.lossUrl,

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { blur } from 'svelte/transition';
 	import { flip } from 'svelte/animate';
 	import { Game, MAX_CATEGORIES } from '$lib/classes/game.svelte';
@@ -15,6 +15,7 @@
 	const game = new Game();
 	let selectedId = $state<number>(-1);
 	let fileInput = $state<HTMLInputElement | null>(null);
+	let categoriesContainer = $state<HTMLElement | null>(null);
 	let isModalHidden = $state<boolean>(true);
 	let isPageLoaded = $state<boolean>(false);
 
@@ -23,6 +24,27 @@
 			alert(`You can only have up to ${MAX_CATEGORIES} categories.`);
 			return;
 		}
+
+		tick().then(() => {
+			if (!categoriesContainer) return;
+
+			const categoryInput: HTMLTextAreaElement | null = categoriesContainer.querySelector(
+				`#category-input-${game.categories.length - 1}`
+			);
+
+			if (!categoryInput) return;
+
+			categoryInput.click();
+
+			requestAnimationFrame(() => {
+				if (!categoriesContainer) return;
+				
+				categoriesContainer.scrollTo({
+					top: categoriesContainer.scrollHeight,
+					behavior: 'smooth'
+				});
+			});
+		});
 	}
 
 	function selectFile() {
@@ -189,14 +211,20 @@
 					{/snippet}
 				</Button>
 			</header>
-			<aside class="create-page__categories">
+			<aside class="create-page__categories" bind:this={categoriesContainer}>
 				{#each game.categories as category, cIndex (category)}
 					<div
 						class="category-container"
 						transition:blur={{ duration: 300 }}
 						animate:flip={{ duration: 300 }}
 					>
-						<Category {game} bind:category={game.categories[cIndex]} {cIndex} bind:selectedId />
+						<Category
+							{game}
+							bind:category={game.categories[cIndex]}
+							{cIndex}
+							bind:selectedId
+							{categoriesContainer}
+						/>
 					</div>
 				{/each}
 			</aside>

@@ -4,7 +4,7 @@
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    height: 100%;
+    height: 928px;
     min-height: 928px;
     max-height: 928px;
     width: 100%;
@@ -171,9 +171,9 @@
             }
 
             .question-inputs {
+                flex: 1;
                 display: flex;
                 flex-direction: column;
-                flex: 1;
                 gap: 1rem;
 
                 .question-answer-pair {
@@ -182,37 +182,34 @@
                     gap: 1rem;
                     min-height: var(--row-height);
                     max-height: var(--row-height);
-
-                    .question,
-                    .answer {
-                        display: flex;
-                        flex-direction: column;
-                        flex: 1;
-                        border-radius: 0.5rem;
-                        background: var(--background-dark);
-
-                        .question-input,
-                        .answer-input {
-                            border-radius: 0.5rem 0.5rem 0 0;
-                            flex: 1;
-                        }
-
-                        .url-input-container {
-                            min-height: 2.5rem;
-                            max-height: 2.5rem;
-
-                            .url-input {
-                                border-radius: 0 0 0 0.5rem;
-                            }
-
-                            .url-btn {
-                                border-radius: 0 0 0.5rem 0;
-                            }
-                        }
-                    }
                 }
             }
+        }
+    }
 
+    .input-area {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        border-radius: 0.5rem;
+        background: var(--background-dark);
+
+        .text-input {
+            flex: 1;
+            border-radius: 0.5rem 0.5rem 0 0;
+        }
+
+        .url-input-container {
+            min-height: 2.5rem;
+            max-height: 2.5rem;
+
+            .url-input {
+                border-radius: 0 0 0 0.5rem;
+            }
+
+            .url-btn {
+                border-radius: 0 0 0.5rem 0;
+            }
         }
     }
 
@@ -273,18 +270,12 @@
 
             .media-container {
                 display: flex;
-                flex-direction: column;
+                flex-direction: row;
                 gap: 1rem;
                 width: 100%;
 
-                .url-input-container {
-                    .url-input {
-                        border-radius: 0.5rem 0 0 0.5rem;
-                    }
-
-                    .url-btn {
-                        border-radius: 0 0.5rem 0.5rem 0;
-                    }
+                .input-area {
+                    width: 404px;
                 }
             }
         }

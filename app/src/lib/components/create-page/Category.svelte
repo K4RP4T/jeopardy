@@ -9,13 +9,15 @@
 		category: Category;
 		cIndex: number;
 		selectedId: number;
+		categoriesContainer: HTMLElement;
 	}
 
 	let {
 		game,
 		category = $bindable<Category>(),
 		cIndex,
-		selectedId = $bindable<number>()
+		selectedId = $bindable<number>(),
+		categoriesContainer
 	}: Props = $props();
 
 	function selectCategory() {
@@ -25,6 +27,11 @@
 		}
 
 		selectedId = cIndex;
+
+		const prev = categoriesContainer.scrollTop;
+		requestAnimationFrame(() => {
+			categoriesContainer.scrollTop = prev;
+		});
 	}
 </script>
 
@@ -37,7 +44,7 @@
 	maxlength="50"
 	placeholder="Category"
 	bind:value={category.title}
-	onfocusin={() => {
+	onclick={() => {
 		if (selectedId !== cIndex) selectCategory();
 	}}
 ></textarea>

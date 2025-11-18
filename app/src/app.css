@@ -138,10 +138,8 @@
   overflow: hidden;
   z-index: 100;
 }
-.modal div {
-  display: flex;
-}
 .modal .modal-header {
+  display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
@@ -154,6 +152,7 @@
   transition: all 0.3s ease-in-out;
 }
 .modal .modal-header .modal-icon {
+  display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
@@ -164,6 +163,7 @@
 }
 .modal .modal-header .modal-caption {
   flex: 1;
+  display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
@@ -184,6 +184,7 @@
 }
 .modal .modal-content {
   flex: 1;
+  display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
@@ -198,6 +199,7 @@
   white-space: break-spaces;
 }
 .modal .modal-footer {
+  display: flex;
   flex-direction: row;
   justify-content: center;
 }
@@ -681,7 +683,7 @@ body #load-game-input {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  height: 100%;
+  height: 928px;
   min-height: 928px;
   max-height: 928px;
   width: 100%;
@@ -822,9 +824,9 @@ body #load-game-input {
   box-shadow: inset 0 0 5px 1px var(--red);
 }
 .create-page__main .question-container .question-inputs {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  flex: 1;
   gap: 1rem;
 }
 .create-page__main .question-container .question-inputs .question-answer-pair {
@@ -834,32 +836,25 @@ body #load-game-input {
   min-height: var(--row-height);
   max-height: var(--row-height);
 }
-.create-page__main .question-container .question-inputs .question-answer-pair .question,
-.create-page__main .question-container .question-inputs .question-answer-pair .answer {
+.create-page .input-area {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  flex: 1;
   border-radius: 0.5rem;
   background: var(--background-dark);
 }
-.create-page__main .question-container .question-inputs .question-answer-pair .question .question-input,
-.create-page__main .question-container .question-inputs .question-answer-pair .question .answer-input,
-.create-page__main .question-container .question-inputs .question-answer-pair .answer .question-input,
-.create-page__main .question-container .question-inputs .question-answer-pair .answer .answer-input {
-  border-radius: 0.5rem 0.5rem 0 0;
+.create-page .input-area .text-input {
   flex: 1;
+  border-radius: 0.5rem 0.5rem 0 0;
 }
-.create-page__main .question-container .question-inputs .question-answer-pair .question .url-input-container,
-.create-page__main .question-container .question-inputs .question-answer-pair .answer .url-input-container {
+.create-page .input-area .url-input-container {
   min-height: 2.5rem;
   max-height: 2.5rem;
 }
-.create-page__main .question-container .question-inputs .question-answer-pair .question .url-input-container .url-input,
-.create-page__main .question-container .question-inputs .question-answer-pair .answer .url-input-container .url-input {
+.create-page .input-area .url-input-container .url-input {
   border-radius: 0 0 0 0.5rem;
 }
-.create-page__main .question-container .question-inputs .question-answer-pair .question .url-input-container .url-btn,
-.create-page__main .question-container .question-inputs .question-answer-pair .answer .url-input-container .url-btn {
+.create-page .input-area .url-input-container .url-btn {
   border-radius: 0 0 0.5rem 0;
 }
 .create-page .controls {
@@ -905,15 +900,12 @@ body #load-game-input {
 }
 .create-page .modal .modal-content .media-container {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   gap: 1rem;
   width: 100%;
 }
-.create-page .modal .modal-content .media-container .url-input-container .url-input {
-  border-radius: 0.5rem 0 0 0.5rem;
-}
-.create-page .modal .modal-content .media-container .url-input-container .url-btn {
-  border-radius: 0 0.5rem 0.5rem 0;
+.create-page .modal .modal-content .media-container .input-area {
+  width: 404px;
 }
 
 .game-page.container {

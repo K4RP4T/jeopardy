@@ -12,11 +12,11 @@
 	let { game, cId, qId, type }: Props = $props();
 </script>
 
-{#if type === 'question'}
-	<div class="question">
+<div class="input-area">
+	{#if type === 'question'}
 		<textarea
 			id="question-input-{cId}-{qId}"
-			class="game-input question-input"
+			class="game-input text-input"
 			title="Question"
 			autocomplete="off"
 			placeholder="Question"
@@ -53,12 +53,10 @@
 				{/snippet}
 			</Button>
 		</div>
-	</div>
-{:else if type === 'answer'}
-	<div class="answer">
+	{:else if type === 'answer'}
 		<textarea
 			id="answer-input-{cId}-{qId}"
-			class="game-input answer-input"
+			class="game-input text-input"
 			title="Answer"
 			autocomplete="off"
 			placeholder="Answer"
@@ -95,5 +93,5 @@
 				{/snippet}
 			</Button>
 		</div>
-	</div>
-{/if}
+	{/if}
+</div>
