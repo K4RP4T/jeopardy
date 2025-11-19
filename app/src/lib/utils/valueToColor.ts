@@ -1,4 +1,4 @@
-import questionValues from "./questionValues";
+import questionValues from "../templates/questionValues";
 
 const valueToColor = (value: number): string => {
     switch (value) {

@@ -1,6 +1,6 @@
 import { Question } from './question.svelte'
-import questionTemplate from '$lib/utils/questionTemplate';
-import questionValues from '$lib/utils/questionValues';
+import questionTemplate from '$lib/templates/questionTemplate';
+import questionValues from '$lib/templates/questionValues';
 
 export interface CategoryData {
     title: string;

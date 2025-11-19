@@ -1,7 +1,9 @@
 import { type Category, type CategoryData } from './category.svelte';
-import categoryTemplate from '$lib/utils/categoryTemplate';
-import questionTemplate from '$lib/utils/questionTemplate';
-import questionValues from '$lib/utils/questionValues';
+import { Result } from './result.svelte';
+import categoryTemplate from '$lib/templates/categoryTemplate';
+import questionTemplate from '$lib/templates/questionTemplate';
+import questionValues from '$lib/templates/questionValues';
+import resultTemplate from '$lib/templates/resultTemplate';
 
 export const MIN_CATEGORIES = 0;
 export const MAX_CATEGORIES = 8;
@@ -9,85 +11,37 @@ export const MAX_CATEGORIES = 8;
 export interface GameData {
 	name: string;
 	categories: Category[];
-	win: string;
-	tie: string;
-	loss: string;
-	winUrl: string;
-	tieUrl: string;
-	lossUrl: string;
-	winIsVideo: boolean;
-	tieIsVideo: boolean;
-	lossIsVideo: boolean;
+	result: Result;
 }
 
 export class Game {
 	name: string;
 	categories: Category[];
-	win: string;
-	tie: string;
-	loss: string;
-	winUrl: string;
-	tieUrl: string;
-	lossUrl: string;
-	winIsVideo: boolean;
-	tieIsVideo: boolean;
-	lossIsVideo: boolean;
+	result: Result;
 
 	constructor() {
 		this.name = $state<string>('');
 		this.categories = $state<Category[]>([]);
-		this.win = $state<string>('');
-		this.tie = $state<string>('');
-		this.loss = $state<string>('');
-		this.winUrl = $state<string>('');
-		this.tieUrl = $state<string>('');
-		this.lossUrl = $state<string>('');
-		this.winIsVideo = $state<boolean>(false);
-		this.tieIsVideo = $state<boolean>(false);
-		this.lossIsVideo = $state<boolean>(false);
+		this.result = $state<Result>(resultTemplate);
 	}
 
 	reset(): void {
 		this.name = '';
 		this.categories = [];
-		this.win = '';
-		this.tie = '';
-		this.loss = '';
-		this.winUrl = '';
-		this.tieUrl = '';
-		this.lossUrl = '';
-		this.winIsVideo = false;
-		this.tieIsVideo = false;
-		this.lossIsVideo = false;
+		this.result = resultTemplate;
 	}
 
-	set({ name, categories, win, tie, loss, winUrl, tieUrl, lossUrl, winIsVideo, tieIsVideo, lossIsVideo }: GameData): void {
+	set({ name, categories, result }: GameData): void {
 		this.name = name;
 		this.categories = categories;
-		this.win = win;
-		this.tie = tie;
-		this.loss = loss;
-		this.winUrl = winUrl;
-		this.tieUrl = tieUrl;
-		this.lossUrl = lossUrl;
-		this.winIsVideo = winIsVideo;
-		this.tieIsVideo = tieIsVideo;
-		this.lossIsVideo = lossIsVideo;
+		this.result = result;
 	}
 
 	get(): GameData {
 		return {
 			name: this.name,
 			categories: this.categories,
-			win: this.win,
-			tie: this.tie,
-			loss: this.loss,
-			winUrl: this.winUrl,
-			tieUrl: this.tieUrl,
-			lossUrl: this.lossUrl,
-			winIsVideo: this.winIsVideo,
-			tieIsVideo: this.tieIsVideo,
-			lossIsVideo: this.lossIsVideo
+			result: this.result
 		}
 	}
 
@@ -137,27 +91,31 @@ export class Game {
 		};
 	}
 
-	moveQuestion(categoryIndex: number, questionIndex: number, shift: number): void {
-		const questionsLength = this.categories[categoryIndex].questions.length;
+	moveQuestion(cIndex: number, qIndex: number, shift: number): void {
+		const questionsLength = this.categories[cIndex].questions.length;
 
-		const target: number = ((questionIndex + shift % questionsLength) + questionsLength) % questionsLength;
+		const target: number = ((qIndex + shift % questionsLength) + questionsLength) % questionsLength;
 
-		const temp = this.categories[categoryIndex].questions[target];
-		this.categories[categoryIndex].questions[target] = this.categories[categoryIndex].questions[questionIndex];
-		this.categories[categoryIndex].questions[questionIndex] = temp;
+		const temp = this.categories[cIndex].questions[target];
+		this.categories[cIndex].questions[target] = this.categories[cIndex].questions[qIndex];
+		this.categories[cIndex].questions[qIndex] = temp;
 
-		const tempValue = this.categories[categoryIndex].questions[target].value;
-		this.categories[categoryIndex].questions[target].value = this.categories[categoryIndex].questions[questionIndex].value;
-		this.categories[categoryIndex].questions[questionIndex].value = tempValue;
+		const tempValue = this.categories[cIndex].questions[target].value;
+		this.categories[cIndex].questions[target].value = this.categories[cIndex].questions[qIndex].value;
+		this.categories[cIndex].questions[qIndex].value = tempValue;
 	}
 
-	resetQuestion(categoryIndex: number, questionIndex: number): void {
-		this.categories[categoryIndex].questions[questionIndex].solved = 0;
-		this.categories[categoryIndex].questions[questionIndex].q = '';
-		this.categories[categoryIndex].questions[questionIndex].a = '';
-		this.categories[categoryIndex].questions[questionIndex].qUrl = '';
-		this.categories[categoryIndex].questions[questionIndex].aUrl = '';
-		this.categories[categoryIndex].questions[questionIndex].qIsVideo = false;
-		this.categories[categoryIndex].questions[questionIndex].aIsVideo = false;
+	resetQuestion(cIndex: number, qIndex: number): void {
+		this.categories[cIndex].questions[qIndex].solved = 0;
+		this.categories[cIndex].questions[qIndex].q = '';
+		this.categories[cIndex].questions[qIndex].qUrl = '';
+		this.categories[cIndex].questions[qIndex].qMute = false;
+		this.categories[cIndex].questions[qIndex].qLoop = false;
+		this.categories[cIndex].questions[qIndex].qIsVideo = false;
+		this.categories[cIndex].questions[qIndex].a = '';
+		this.categories[cIndex].questions[qIndex].aUrl = '';
+		this.categories[cIndex].questions[qIndex].aMute = false;
+		this.categories[cIndex].questions[qIndex].aLoop = false;
+		this.categories[cIndex].questions[qIndex].aIsVideo = false;
 	}
 }

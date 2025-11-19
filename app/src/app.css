@@ -855,6 +855,9 @@ body #load-game-input {
   border-radius: 0 0 0 0.5rem;
 }
 .create-page .input-area .url-input-container .url-btn {
+  border-radius: 0;
+}
+.create-page .input-area .url-input-container .url-btn:last-child {
   border-radius: 0 0 0.5rem 0;
 }
 .create-page .controls {

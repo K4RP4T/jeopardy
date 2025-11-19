@@ -36,21 +36,21 @@
 		) {
 			if (score > 0) {
 				playSound(winSFX);
-				if (!game.winIsVideo && game.winUrl) {
-					const img = preloadedImages.get(game.winUrl);
-					game.winUrl = img ? img.src : game.winUrl;
+				if (!game.result.winIsVideo && game.result.winUrl) {
+					const img = preloadedImages.get(game.result.winUrl);
+					game.result.winUrl = img ? img.src : game.result.winUrl;
 				}
 			} else if (score === 0) {
 				// TODO: Add tie sound effect
-				if (!game.tieIsVideo && game.tieUrl) {
-					const img = preloadedImages.get(game.tieUrl);
-					game.tieUrl = img ? img.src : game.tieUrl;
+				if (!game.result.tieIsVideo && game.result.tieUrl) {
+					const img = preloadedImages.get(game.result.tieUrl);
+					game.result.tieUrl = img ? img.src : game.result.tieUrl;
 				}
 			} else {
 				playSound(lossSFX);
-				if (!game.lossIsVideo && game.lossUrl) {
-					const img = preloadedImages.get(game.lossUrl);
-					game.lossUrl = img ? img.src : game.lossUrl;
+				if (!game.result.lossIsVideo && game.result.lossUrl) {
+					const img = preloadedImages.get(game.result.lossUrl);
+					game.result.lossUrl = img ? img.src : game.result.lossUrl;
 				}
 			}
 
@@ -115,12 +115,12 @@
 			})
 		);
 
-		if (!parsedGame.winIsVideo && parsedGame.winUrl)
-			allImages.push(preloadImage(parsedGame.winUrl));
-		if (!parsedGame.tieIsVideo && parsedGame.tieUrl)
-			allImages.push(preloadImage(parsedGame.tieUrl));
-		if (!parsedGame.lossIsVideo && parsedGame.lossUrl)
-			allImages.push(preloadImage(parsedGame.lossUrl));
+		if (!parsedGame.result.winIsVideo && parsedGame.result.winUrl)
+			allImages.push(preloadImage(parsedGame.result.winUrl));
+		if (!parsedGame.result.tieIsVideo && parsedGame.result.tieUrl)
+			allImages.push(preloadImage(parsedGame.result.tieUrl));
+		if (!parsedGame.result.lossIsVideo && parsedGame.result.lossUrl)
+			allImages.push(preloadImage(parsedGame.result.lossUrl));
 
 		game.set(parsedGame.get());
 		score = parseInt(savedScore, 10);

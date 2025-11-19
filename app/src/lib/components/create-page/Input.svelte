@@ -34,6 +34,42 @@
 					: 'Image'} URL"
 				bind:value={game.categories[cId].questions[qId].qUrl}
 			/>
+			{#if game.categories[cId].questions[qId].qIsVideo}
+				<Button
+					type="button"
+					className="url-btn"
+					title={game.categories[cId].questions[qId].qMute ? 'Muted' : 'Unmuted'}
+					onclick={() => {
+						game.categories[cId].questions[qId].qMute = !game.categories[cId].questions[qId].qMute;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon
+							icon="material-symbols:{game.categories[cId].questions[qId].qMute
+								? 'volume-off'
+								: 'volume-up'}-rounded"
+							width="1.5rem"
+						></iconify-icon>
+					{/snippet}
+				</Button>
+				<Button
+					type="button"
+					className="url-btn"
+					title={game.categories[cId].questions[qId].qLoop ? 'Looping' : 'Not Looping'}
+					onclick={() => {
+						game.categories[cId].questions[qId].qLoop = !game.categories[cId].questions[qId].qLoop;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon
+							icon="material-symbols:{game.categories[cId].questions[qId].qLoop
+								? 'repeat-on'
+								: 'repeat'}-rounded"
+							width="1.5rem"
+						></iconify-icon>
+					{/snippet}
+				</Button>
+			{/if}
 			<Button
 				type="button"
 				className="url-btn"
@@ -46,7 +82,7 @@
 				{#snippet content()}
 					<iconify-icon
 						icon="material-symbols:{game.categories[cId].questions[qId].qIsVideo
-							? 'videocam'
+							? 'smart-display'
 							: 'imagesmode'}-rounded"
 						width="1.5rem"
 					></iconify-icon>
@@ -74,6 +110,42 @@
 					: 'Image'} URL"
 				bind:value={game.categories[cId].questions[qId].aUrl}
 			/>
+			{#if game.categories[cId].questions[qId].aIsVideo}
+				<Button
+					type="button"
+					className="url-btn"
+					title={game.categories[cId].questions[qId].aMute ? 'Muted' : 'Unmuted'}
+					onclick={() => {
+						game.categories[cId].questions[qId].aMute = !game.categories[cId].questions[qId].aMute;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon
+							icon="material-symbols:{game.categories[cId].questions[qId].aMute
+								? 'volume-off'
+								: 'volume-up'}-rounded"
+							width="1.5rem"
+						></iconify-icon>
+					{/snippet}
+				</Button>
+				<Button
+					type="button"
+					className="url-btn"
+					title={game.categories[cId].questions[qId].aLoop ? 'Looping' : 'Not Looping'}
+					onclick={() => {
+						game.categories[cId].questions[qId].aLoop = !game.categories[cId].questions[qId].aLoop;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon
+							icon="material-symbols:{game.categories[cId].questions[qId].aLoop
+								? 'repeat-on'
+								: 'repeat'}-rounded"
+							width="1.5rem"
+						></iconify-icon>
+					{/snippet}
+				</Button>
+			{/if}
 			<Button
 				type="button"
 				className="url-btn"
@@ -86,7 +158,7 @@
 				{#snippet content()}
 					<iconify-icon
 						icon="material-symbols:{game.categories[cId].questions[qId].aIsVideo
-							? 'videocam'
+							? 'smart-display'
 							: 'imagesmode'}-rounded"
 						width="1.5rem"
 					></iconify-icon>
