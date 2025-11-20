@@ -144,9 +144,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
+  padding: 1rem;
+  font-size: 1.25rem;
   background: var(--header-color-bg, var(--background-dark));
   color: var(--header-color, var(--text));
-  padding: 1rem;
   overflow: hidden;
   overflow-wrap: anywhere;
   transition: all 0.3s ease-in-out;
@@ -189,9 +190,10 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  height: 100%;
-  padding: 1rem;
   gap: 1rem;
+  padding: 1rem;
+  height: 100%;
+  font-size: 1.25rem;
   background: var(--background-light);
   border-block: 2px solid var(--header-color, var(--text));
   overflow: auto;
@@ -420,7 +422,7 @@ body {
   font-optical-sizing: auto;
   font-weight: 400;
   font-style: normal;
-  font-size: 1.25rem;
+  font-size: 1rem;
   color: var(--text);
   background-image: radial-gradient(circle, var(--body-light), var(--body-dark));
   overflow-x: hidden;
@@ -466,7 +468,7 @@ body .layout .footer-buttons .btn {
   padding: 0.75rem 1.5rem;
 }
 body .layout .game-input {
-  font-size: 1.25rem;
+  font-size: 1rem;
   padding: 0.5rem;
   border: none;
   border-radius: 0.5rem;
@@ -486,7 +488,7 @@ body .layout .url-input-container {
 body .layout .url-input-container .url-input {
   flex: 1;
   border-radius: 0;
-  font-size: 0.875rem;
+  font-size: 0.75rem;
 }
 body .layout .url-input-container .url-btn {
   border-radius: 0 0.5rem 0.5rem 0;
@@ -728,8 +730,9 @@ body #load-game-input {
   max-height: calc(var(--row-height) / 3 + 0.5rem);
   width: 100%;
 }
-.create-page__header .game-input {
+.create-page__header #name-input {
   flex: 1;
+  font-size: 1.25rem;
 }
 .create-page__categories {
   display: flex;
@@ -846,6 +849,7 @@ body #load-game-input {
 .create-page .input-area .text-input {
   flex: 1;
   border-radius: 0.5rem 0.5rem 0 0;
+  padding-bottom: 0;
 }
 .create-page .input-area .url-input-container {
   min-height: 2.5rem;
@@ -905,6 +909,8 @@ body #load-game-input {
   display: flex;
   flex-direction: row;
   gap: 1rem;
+  min-height: var(--row-height);
+  max-height: var(--row-height);
   width: 100%;
 }
 .create-page .modal .modal-content .media-container .input-area {
