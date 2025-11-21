@@ -20,6 +20,8 @@
     transition: all 0.3s ease-in-out;
 
     &.small-btn {
+        min-height: 3.5rem;
+        max-height: 3.5rem;
         min-width: 3.5rem;
         max-width: 3.5rem;
     }

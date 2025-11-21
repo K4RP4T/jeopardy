@@ -51,19 +51,19 @@
 		onintroend={() => (isClickable = true)}
 		onoutroend={() => (isClickable = false)}
 	>
-		<div class="modal-header">
-			<div class="modal-icon">{@render icon()}</div>
-			<div class="modal-caption">{@render header()}</div>
-			<Button type="button" className="modal-cancel" title="Cancel" onclick={hide}>
+		<div class="modal__header">
+			<div class="modal__icon">{@render icon()}</div>
+			<div class="modal__caption">{@render header()}</div>
+			<Button type="button" className="modal__cancel" title="Cancel" onclick={hide}>
 				{#snippet content()}
 					<iconify-icon icon="material-symbols:close-rounded" width="2rem"></iconify-icon>
 				{/snippet}
 			</Button>
 		</div>
-		<div class="modal-content">
+		<div class="modal__content">
 			{@render content()}
 		</div>
-		<div class="modal-footer">
+		<div class="modal__footer">
 			{@render footer()}
 		</div>
 	</div>

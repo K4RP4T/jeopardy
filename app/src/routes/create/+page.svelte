@@ -38,7 +38,7 @@
 
 			requestAnimationFrame(() => {
 				if (!categoriesContainer) return;
-				
+
 				categoriesContainer.scrollTo({
 					top: categoriesContainer.scrollHeight,
 					behavior: 'smooth'
@@ -125,32 +125,44 @@
 			<span>Game Settings</span>
 		{/snippet}
 		{#snippet content()}
-			<div class="buttons-container">
-				<Button type="button" className="clear-btn" title="Clear Game" onclick={clearGame}>
-					{#snippet content()}
-						<iconify-icon icon="material-symbols:delete-forever-rounded" width="1.5rem"
-						></iconify-icon>
-					{/snippet}
-				</Button>
-				<Button type="button" className="load-btn small-btn" title="Load Game" onclick={selectFile}>
-					{#snippet content()}
-						<iconify-icon icon="material-symbols:upload-2-rounded" width="1.5rem"></iconify-icon>
-					{/snippet}
-				</Button>
-				<Button type="button" className="save-btn small-btn" title="Save Game" onclick={saveGame}>
-					{#snippet content()}
-						<iconify-icon icon="material-symbols:save-rounded" width="1.5rem"></iconify-icon>
-					{/snippet}
-				</Button>
-			</div>
-			<div class="media-container">
-				<URLInput {game} type="win" />
-				<URLInput {game} type="tie" />
-				<URLInput {game} type="loss" />
+			<div class="settings">
+				<div class="settings__left">
+					<Button
+						type="button"
+						className="clear-btn small-btn"
+						title="Clear Game"
+						onclick={clearGame}
+					>
+						{#snippet content()}
+							<iconify-icon icon="material-symbols:delete-forever-rounded" width="1.5rem"
+							></iconify-icon>
+						{/snippet}
+					</Button>
+					<Button
+						type="button"
+						className="load-btn small-btn"
+						title="Load Game"
+						onclick={selectFile}
+					>
+						{#snippet content()}
+							<iconify-icon icon="material-symbols:upload-2-rounded" width="1.5rem"></iconify-icon>
+						{/snippet}
+					</Button>
+					<Button type="button" className="save-btn small-btn" title="Save Game" onclick={saveGame}>
+						{#snippet content()}
+							<iconify-icon icon="material-symbols:save-rounded" width="1.5rem"></iconify-icon>
+						{/snippet}
+					</Button>
+				</div>
+				<div class="settings__right">
+					<URLInput {game} type="win" />
+					<URLInput {game} type="tie" />
+					<URLInput {game} type="loss" />
+				</div>
 			</div>
 		{/snippet}
 		{#snippet footer()}
-			<Button type="button" className="modal-btn" title="Apply" onclick={toggleModal}>
+			<Button type="button" className="modal__btn" title="Apply" onclick={toggleModal}>
 				{#snippet content()}Apply{/snippet}
 			</Button>
 		{/snippet}

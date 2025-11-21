@@ -28,16 +28,16 @@
     border-radius: 0.5rem;
     filter: var(--modal-shadow, drop-shadow(0px 0px 30px var(--text-hover)));
     color: var(--text);
-    min-height: 232px;
-    max-height: 696px;
+    min-height: 288px;
+    max-height: 720px;
     height: fit-content;
-    min-width: 426px;
+    min-width: 512px;
     max-width: 1280px;
     width: fit-content;
     overflow: hidden;
     z-index: 100;
-    
-    .modal-header {
+
+    &__header {
         display: flex;
         flex-direction: row;
         align-items: center;
@@ -50,50 +50,50 @@
         overflow: hidden;
         overflow-wrap: anywhere;
         transition: all 0.3s ease-in-out;
+    }
 
-        .modal-icon {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            font-weight: 700;
-            padding: 0.5rem;
-            min-width: 3rem;
-            min-height: 3rem;
+    &__icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-weight: 700;
+        padding: 0.5rem;
+        min-width: 3rem;
+        min-height: 3rem;
+    }
+
+    &__caption {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-weight: 500;
+    }
+
+    &__cancel {
+        padding: 0.5rem;
+        background: transparent;
+        color: inherit;
+        box-shadow: none;
+        transform: none;
+
+        &::before {
+            display: none;
         }
 
-        .modal-caption {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            font-weight: 500;
-        }
-
-        .modal-cancel {
-            padding: 0.5rem;
-            background: transparent;
-            color: inherit;
-            box-shadow: none;
-            transform: none;
-
-            &::before {
-                display: none;
-            }
-
-            &:hover {
-                color: var(--background-dark, var(--text-hover));
-            }
+        &:hover {
+            color: var(--background-dark, var(--text-hover));
         }
     }
 
-    .modal-content {
+    &__content {
         flex: 1;
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: center;
+        justify-content: flex-start;
         text-align: center;
         gap: 1rem;
         padding: 1rem;
@@ -101,68 +101,65 @@
         font-size: 1.25rem;
         background: var(--background-light);
         border-block: 2px solid var(--header-color, var(--text));
-        overflow: auto;
+        overflow-x: hidden;
+        overflow-y: auto;
         overflow-wrap: anywhere;
         white-space: break-spaces;
     }
 
-    .modal-footer {
+    &__text {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding-block: 1rem;
+    }
+
+    &__video {
+        flex: 0 1 auto;
         display: flex;
-        flex-direction: row;
         justify-content: center;
+        height: 100%;
+        width: 100%;
 
-        .modal-btn {
-            flex: 1;
-            font-size: 1.5rem;
-            border-radius: 0;
-            scale: 1;
-            transform: none;
-
-            &:hover {
-                box-shadow: none;
-                scale: 1;
-                transform: none;
-            }
+        iframe {
+            aspect-ratio: 16/9;
+            border: none;
         }
     }
 
-    &.game-page-modal {
-        .modal-btn {
-            &.correct {
-                color: var(--win);
-                background: var(--win-bg);
-                box-shadow: none;
+    &__image {
+        flex: 0 1 auto;
+        display: flex;
+        justify-content: center;
+        min-height: 0;
+        height: 100%;
+        width: 100%;
 
-                &::before {
-                    background:
-                        linear-gradient(120deg,
-                            transparent,
-                            rgba($win, 0.2),
-                            transparent);
-                }
+        img {
+            flex-shrink: 1;
+            max-width: 100%;
+            max-height: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+    }
 
-                &:hover {
-                    color: var(--win-hover);
-                }
-            }
+    &__footer {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+    }
 
-            &.wrong {
-                color: var(--loss);
-                background: var(--loss-bg);
-                box-shadow: none;
+    &__btn {
+        flex: 1;
+        font-size: 1.5rem;
+        border-radius: 0;
+        scale: 1;
+        transform: none;
 
-                &::before {
-                    background:
-                        linear-gradient(120deg,
-                            transparent,
-                            rgba($loss, 0.2),
-                            transparent);
-                }
-
-                &:hover {
-                    color: var(--loss-hover);
-                }
-            }
+        &:hover {
+            box-shadow: none;
+            scale: 1;
+            transform: none;
         }
     }
 
@@ -173,14 +170,17 @@
         animation: rainbow-border 5s linear, rainbow-filter 5s linear;
         animation-iteration-count: infinite;
 
-        .modal-header {
-            @include rainbow-color($dd);
-            @include rainbow-background($dd-bg);
+        .modal {
+            &__header {
+                @include rainbow-color($dd);
+                @include rainbow-background($dd-bg);
 
-            animation: rainbow-color 5s linear, rainbow-background 5s linear;
-            animation-iteration-count: infinite;
+                animation: rainbow-color 5s linear, rainbow-background 5s linear;
+                animation-iteration-count: infinite;
 
-            .modal-cancel {
+            }
+
+            &__cancel {
                 transition: scale 0.3s ease-in-out;
 
                 &:hover {
@@ -188,13 +188,13 @@
                     scale: 1.2;
                 }
             }
-        }
 
-        .modal-content {
-            @include rainbow-border($dd);
+            &__content {
+                @include rainbow-border($dd);
 
-            animation: rainbow-border 5s linear;
-            animation-iteration-count: infinite;
+                animation: rainbow-border 5s linear;
+                animation-iteration-count: infinite;
+            }
         }
     }
 }

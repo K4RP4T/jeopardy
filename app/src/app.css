@@ -58,6 +58,8 @@
   transition: all 0.3s ease-in-out;
 }
 .btn.small-btn {
+  min-height: 3.5rem;
+  max-height: 3.5rem;
   min-width: 3.5rem;
   max-width: 3.5rem;
 }
@@ -129,16 +131,16 @@
   border-radius: 0.5rem;
   filter: var(--modal-shadow, drop-shadow(0px 0px 30px var(--text-hover)));
   color: var(--text);
-  min-height: 232px;
-  max-height: 696px;
+  min-height: 288px;
+  max-height: 720px;
   height: fit-content;
-  min-width: 426px;
+  min-width: 512px;
   max-width: 1280px;
   width: fit-content;
   overflow: hidden;
   z-index: 100;
 }
-.modal .modal-header {
+.modal__header {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -152,7 +154,7 @@
   overflow-wrap: anywhere;
   transition: all 0.3s ease-in-out;
 }
-.modal .modal-header .modal-icon {
+.modal__icon {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -162,7 +164,7 @@
   min-width: 3rem;
   min-height: 3rem;
 }
-.modal .modal-header .modal-caption {
+.modal__caption {
   flex: 1;
   display: flex;
   align-items: center;
@@ -170,25 +172,25 @@
   text-align: center;
   font-weight: 500;
 }
-.modal .modal-header .modal-cancel {
+.modal__cancel {
   padding: 0.5rem;
   background: transparent;
   color: inherit;
   box-shadow: none;
   transform: none;
 }
-.modal .modal-header .modal-cancel::before {
+.modal__cancel::before {
   display: none;
 }
-.modal .modal-header .modal-cancel:hover {
+.modal__cancel:hover {
   color: var(--background-dark, var(--text-hover));
 }
-.modal .modal-content {
+.modal__content {
   flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   text-align: center;
   gap: 1rem;
   padding: 1rem;
@@ -196,48 +198,58 @@
   font-size: 1.25rem;
   background: var(--background-light);
   border-block: 2px solid var(--header-color, var(--text));
-  overflow: auto;
+  overflow-x: hidden;
+  overflow-y: auto;
   overflow-wrap: anywhere;
   white-space: break-spaces;
 }
-.modal .modal-footer {
+.modal__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-block: 1rem;
+}
+.modal__video {
+  flex: 0 1 auto;
+  display: flex;
+  justify-content: center;
+  height: 100%;
+  width: 100%;
+}
+.modal__video iframe {
+  aspect-ratio: 16/9;
+  border: none;
+}
+.modal__image {
+  flex: 0 1 auto;
+  display: flex;
+  justify-content: center;
+  min-height: 0;
+  height: 100%;
+  width: 100%;
+}
+.modal__image img {
+  flex-shrink: 1;
+  max-width: 100%;
+  max-height: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.modal__footer {
   display: flex;
   flex-direction: row;
   justify-content: center;
 }
-.modal .modal-footer .modal-btn {
+.modal__btn {
   flex: 1;
   font-size: 1.5rem;
   border-radius: 0;
   scale: 1;
   transform: none;
 }
-.modal .modal-footer .modal-btn:hover {
+.modal__btn:hover {
   box-shadow: none;
   scale: 1;
   transform: none;
-}
-.modal.game-page-modal .modal-btn.correct {
-  color: var(--win);
-  background: var(--win-bg);
-  box-shadow: none;
-}
-.modal.game-page-modal .modal-btn.correct::before {
-  background: linear-gradient(120deg, transparent, rgba(0, 179, 0, 0.2), transparent);
-}
-.modal.game-page-modal .modal-btn.correct:hover {
-  color: var(--win-hover);
-}
-.modal.game-page-modal .modal-btn.wrong {
-  color: var(--loss);
-  background: var(--loss-bg);
-  box-shadow: none;
-}
-.modal.game-page-modal .modal-btn.wrong::before {
-  background: linear-gradient(120deg, transparent, rgba(204, 0, 0, 0.2), transparent);
-}
-.modal.game-page-modal .modal-btn.wrong:hover {
-  color: var(--loss-hover);
 }
 @keyframes rainbow-border {
   0% {
@@ -347,14 +359,14 @@
     background: #f6ebd1;
   }
 }
-.modal.rainbow .modal-header {
+.modal.rainbow .modal__header {
   animation: rainbow-color 5s linear, rainbow-background 5s linear;
   animation-iteration-count: infinite;
 }
-.modal.rainbow .modal-header .modal-cancel {
+.modal.rainbow .modal__cancel {
   transition: scale 0.3s ease-in-out;
 }
-.modal.rainbow .modal-header .modal-cancel:hover {
+.modal.rainbow .modal__cancel:hover {
   color: inherit;
   scale: 1.2;
 }
@@ -384,7 +396,7 @@
     border-color: #d4a017;
   }
 }
-.modal.rainbow .modal-content {
+.modal.rainbow .modal__content {
   animation: rainbow-border 5s linear;
   animation-iteration-count: infinite;
 }
@@ -763,6 +775,10 @@ body #load-game-input {
 .create-page__categories .category-container .category-input.active {
   box-shadow: 0 0 15px 0 var(--text);
 }
+.create-page__categories .category-container .category-btn {
+  height: 100%;
+  max-height: 100%;
+}
 .create-page__categories .category-container .category-btn iconify-icon {
   stroke: var(--text);
   stroke-width: 1px;
@@ -896,25 +912,31 @@ body #load-game-input {
   stroke: var(--text);
   stroke-width: 1px;
 }
-.create-page .modal .modal-header .modal-cancel:hover {
+.create-page .modal__cancel:hover {
   color: var(--text-hover);
 }
-.create-page .modal .modal-content .buttons-container {
+.create-page .modal__content .settings {
   display: flex;
   flex-direction: row;
   gap: 1rem;
   width: 100%;
 }
-.create-page .modal .modal-content .media-container {
+.create-page .modal__content .settings__left {
   display: flex;
   flex-direction: row;
   gap: 1rem;
+  width: 100%;
+}
+.create-page .modal__content .settings__right {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+}
+.create-page .modal__content .settings__right .input-area {
   min-height: var(--row-height);
   max-height: var(--row-height);
-  width: 100%;
-}
-.create-page .modal .modal-content .media-container .input-area {
-  width: 404px;
+  min-width: 305px;
 }
 
 .game-page.container {
@@ -1002,6 +1024,28 @@ body #load-game-input {
 }
 .game-page.container .footer-buttons .btn {
   font-size: 2rem;
+}
+.game-page .modal__btn.correct {
+  color: var(--win);
+  background: var(--win-bg);
+  box-shadow: none;
+}
+.game-page .modal__btn.correct::before {
+  background: linear-gradient(120deg, transparent, rgba(0, 179, 0, 0.2), transparent);
+}
+.game-page .modal__btn.correct:hover {
+  color: var(--win-hover);
+}
+.game-page .modal__btn.wrong {
+  color: var(--loss);
+  background: var(--loss-bg);
+  box-shadow: none;
+}
+.game-page .modal__btn.wrong::before {
+  background: linear-gradient(120deg, transparent, rgba(204, 0, 0, 0.2), transparent);
+}
+.game-page .modal__btn.wrong:hover {
+  color: var(--loss-hover);
 }
 
 /*# sourceMappingURL=app.css.map */

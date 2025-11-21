@@ -134,63 +134,62 @@
 	<title>Jeopardy! - Game</title>
 </svelte:head>
 
-<!-- Score Modal -->
-<Modal
-	bind:isHidden={isScoreModalHidden}
-	hide={endGame}
-	className="game-page-modal"
-	--header-color={`var(--${score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})`}
-	--header-color-bg={`var(--${score < 0 ? 'loss-bg' : score > 0 ? 'win-bg' : 'background-dark'})`}
->
-	{#snippet icon()}
-		<iconify-icon
-			icon="material-symbols:sentiment-{score < 0
-				? 'sad'
-				: score > 0
-					? 'excited'
-					: 'neutral'}-rounded"
-			width="2rem"
-		></iconify-icon>
-	{/snippet}
-	{#snippet header()}
-		<span>{game.name}</span>
-	{/snippet}
-	{#snippet content()}
-		<ModalResult {game} {score} />
-	{/snippet}
-	{#snippet footer()}
-		<Button type="button" className="modal-btn" title="Main Menu" onclick={endGame}>
-			{#snippet content()}Main Menu{/snippet}
-		</Button>
-	{/snippet}
-</Modal>
-
-<!-- Question Modal -->
-<Modal
-	bind:isHidden={isQuestionModalHidden}
-	hide={hideQuestionModal}
-	className="game-page-modal {selectedQuestion.dailyDouble ? 'rainbow' : ''}"
-	--header-color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
-	--header-color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
->
-	{#snippet icon()}
-		<span>
-			{selectedQuestion.solved === -1 ? '-' : selectedQuestion.solved === 1 ? '+' : ''}
-			${selectedQuestion.value}
-		</span>
-	{/snippet}
-	{#snippet header()}
-		<span>{selectedQuestion.category}</span>
-	{/snippet}
-	{#snippet content()}
-		<ModalQuestion {selectedQuestion} />
-	{/snippet}
-	{#snippet footer()}
-		<ModalButtons {game} {selectedQuestion} bind:score {hideQuestionModal} />
-	{/snippet}
-</Modal>
-
 <div class="game-page container">
+	<!-- Score Modal -->
+	<Modal
+		bind:isHidden={isScoreModalHidden}
+		hide={endGame}
+		--header-color={`var(--${score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})`}
+		--header-color-bg={`var(--${score < 0 ? 'loss-bg' : score > 0 ? 'win-bg' : 'background-dark'})`}
+	>
+		{#snippet icon()}
+			<iconify-icon
+				icon="material-symbols:sentiment-{score < 0
+					? 'sad'
+					: score > 0
+						? 'excited'
+						: 'neutral'}-rounded"
+				width="2rem"
+			></iconify-icon>
+		{/snippet}
+		{#snippet header()}
+			<span>{game.name}</span>
+		{/snippet}
+		{#snippet content()}
+			<ModalResult {game} {score} />
+		{/snippet}
+		{#snippet footer()}
+			<Button type="button" className="modal__btn" title="Main Menu" onclick={endGame}>
+				{#snippet content()}Main Menu{/snippet}
+			</Button>
+		{/snippet}
+	</Modal>
+	
+	<!-- Question Modal -->
+	<Modal
+		bind:isHidden={isQuestionModalHidden}
+		hide={hideQuestionModal}
+		className={selectedQuestion.dailyDouble ? 'rainbow' : ''}
+		--header-color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
+		--header-color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
+	>
+		{#snippet icon()}
+			<span>
+				{selectedQuestion.solved === -1 ? '-' : selectedQuestion.solved === 1 ? '+' : ''}
+				${selectedQuestion.value}
+			</span>
+		{/snippet}
+		{#snippet header()}
+			<span>{selectedQuestion.category}</span>
+		{/snippet}
+		{#snippet content()}
+			<ModalQuestion {selectedQuestion} />
+		{/snippet}
+		{#snippet footer()}
+			<ModalButtons {game} {selectedQuestion} bind:score {hideQuestionModal} />
+		{/snippet}
+	</Modal>
+
 	<header>
 		<h1>{game.name}</h1>
 	</header>

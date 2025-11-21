@@ -100,4 +100,44 @@
             }
         }
     }
+
+    .modal {
+        &__btn {
+            &.correct {
+                color: var(--win);
+                background: var(--win-bg);
+                box-shadow: none;
+
+                &::before {
+                    background:
+                        linear-gradient(120deg,
+                            transparent,
+                            rgba($win, 0.2),
+                            transparent);
+                }
+
+                &:hover {
+                    color: var(--win-hover);
+                }
+            }
+
+            &.wrong {
+                color: var(--loss);
+                background: var(--loss-bg);
+                box-shadow: none;
+
+                &::before {
+                    background:
+                        linear-gradient(120deg,
+                            transparent,
+                            rgba($loss, 0.2),
+                            transparent);
+                }
+
+                &:hover {
+                    color: var(--loss-hover);
+                }
+            }
+        }
+    }
 }
