@@ -261,12 +261,6 @@
     }
 
     .modal {
-        &__cancel {
-            &:hover {
-                color: var(--text-hover);
-            }
-        }
-
         &__content {
             .settings {
                 display: flex;

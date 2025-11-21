@@ -53,18 +53,21 @@
     }
 
     &__icon {
+        flex: 1;
         display: flex;
         align-items: center;
-        justify-content: center;
+        justify-content: flex-start;
         text-align: center;
         font-weight: 700;
         padding: 0.5rem;
         min-width: 3rem;
         min-height: 3rem;
+        overflow: visible;
+        overflow-wrap: normal;
     }
 
     &__caption {
-        flex: 1;
+        flex: 11;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -73,18 +76,20 @@
     }
 
     &__cancel {
+        flex: 1;
         padding: 0.5rem;
-        background: transparent;
-        color: inherit;
-        box-shadow: none;
-        transform: none;
+        background: transparent !important;
+        color: inherit !important;
+        box-shadow: none !important;
+        transform: none !important;
+        transition: scale 0.3s ease-in-out;
 
         &::before {
             display: none;
         }
 
         &:hover {
-            color: var(--background-dark, var(--text-hover));
+            scale: 1.2;
         }
     }
 
@@ -111,6 +116,28 @@
         flex: 1 1 auto;
         min-width: 0;
         padding-block: 1rem;
+
+        &.win,
+        &.tie,
+        &.loss {
+            font-weight: 700;
+
+            &:last-child {
+                font-size: 2.5rem;
+            }
+        }
+
+        &.win {
+            color: var(--win);
+        }
+
+        &.tie {
+            color: var(--text);
+        }
+
+        &.loss {
+            color: var(--loss);
+        }
     }
 
     &__video {
@@ -121,6 +148,7 @@
         width: 100%;
 
         iframe {
+            width: 830px;
             aspect-ratio: 16/9;
             border: none;
         }
@@ -178,15 +206,6 @@
                 animation: rainbow-color 5s linear, rainbow-background 5s linear;
                 animation-iteration-count: infinite;
 
-            }
-
-            &__cancel {
-                transition: scale 0.3s ease-in-out;
-
-                &:hover {
-                    color: inherit;
-                    scale: 1.2;
-                }
             }
 
             &__content {

@@ -144,12 +144,12 @@
 	>
 		{#snippet icon()}
 			<iconify-icon
-				icon="material-symbols:sentiment-{score < 0
-					? 'sad'
+				icon="material-symbols:{score < 0
+					? 'thumb-down'
 					: score > 0
-						? 'excited'
-						: 'neutral'}-rounded"
-				width="2rem"
+						? 'thumb-up'
+						: 'thumbs-up-down'}-rounded"
+				width="1.5rem"
 			></iconify-icon>
 		{/snippet}
 		{#snippet header()}
@@ -164,7 +164,7 @@
 			</Button>
 		{/snippet}
 	</Modal>
-	
+
 	<!-- Question Modal -->
 	<Modal
 		bind:isHidden={isQuestionModalHidden}
@@ -175,8 +175,11 @@
 	>
 		{#snippet icon()}
 			<span>
-				{selectedQuestion.solved === -1 ? '-' : selectedQuestion.solved === 1 ? '+' : ''}
-				${selectedQuestion.value}
+				{selectedQuestion.solved === -1
+					? '-'
+					: selectedQuestion.solved === 1
+						? '+'
+						: ''}${selectedQuestion.value}
 			</span>
 		{/snippet}
 		{#snippet header()}

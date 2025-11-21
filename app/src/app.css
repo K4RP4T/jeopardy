@@ -155,17 +155,20 @@
   transition: all 0.3s ease-in-out;
 }
 .modal__icon {
+  flex: 1;
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   text-align: center;
   font-weight: 700;
   padding: 0.5rem;
   min-width: 3rem;
   min-height: 3rem;
+  overflow: visible;
+  overflow-wrap: normal;
 }
 .modal__caption {
-  flex: 1;
+  flex: 11;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -173,17 +176,19 @@
   font-weight: 500;
 }
 .modal__cancel {
+  flex: 1;
   padding: 0.5rem;
-  background: transparent;
-  color: inherit;
-  box-shadow: none;
-  transform: none;
+  background: transparent !important;
+  color: inherit !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: scale 0.3s ease-in-out;
 }
 .modal__cancel::before {
   display: none;
 }
 .modal__cancel:hover {
-  color: var(--background-dark, var(--text-hover));
+  scale: 1.2;
 }
 .modal__content {
   flex: 1;
@@ -208,6 +213,21 @@
   min-width: 0;
   padding-block: 1rem;
 }
+.modal__text.win, .modal__text.tie, .modal__text.loss {
+  font-weight: 700;
+}
+.modal__text.win:last-child, .modal__text.tie:last-child, .modal__text.loss:last-child {
+  font-size: 2.5rem;
+}
+.modal__text.win {
+  color: var(--win);
+}
+.modal__text.tie {
+  color: var(--text);
+}
+.modal__text.loss {
+  color: var(--loss);
+}
 .modal__video {
   flex: 0 1 auto;
   display: flex;
@@ -216,6 +236,7 @@
   width: 100%;
 }
 .modal__video iframe {
+  width: 830px;
   aspect-ratio: 16/9;
   border: none;
 }
@@ -362,13 +383,6 @@
 .modal.rainbow .modal__header {
   animation: rainbow-color 5s linear, rainbow-background 5s linear;
   animation-iteration-count: infinite;
-}
-.modal.rainbow .modal__cancel {
-  transition: scale 0.3s ease-in-out;
-}
-.modal.rainbow .modal__cancel:hover {
-  color: inherit;
-  scale: 1.2;
 }
 @keyframes rainbow-border {
   0% {
@@ -911,9 +925,6 @@ body #load-game-input {
 .create-page .controls .btn iconify-icon {
   stroke: var(--text);
   stroke-width: 1px;
-}
-.create-page .modal__cancel:hover {
-  color: var(--text-hover);
 }
 .create-page .modal__content .settings {
   display: flex;
