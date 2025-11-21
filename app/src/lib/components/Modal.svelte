@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { fade, scale } from 'svelte/transition';
+	import { blur } from 'svelte/transition';
 	import { type Snippet } from 'svelte';
 	import Button from './Button.svelte';
 
@@ -43,27 +43,27 @@
 <svelte:body onmousedown={handleMouseDown} onkeydown={handleKeyDown} />
 
 {#if !isHidden}
-	<section class="overlay" transition:fade={{ duration: 300 }}></section>
+	<section class="overlay" transition:blur={{ duration: 300 }}></section>
 
 	<div
-		class={'modal ' + className}
-		transition:scale={{ duration: 300 }}
+		class={'modal ' + (className ?? '')}
+		transition:blur={{ duration: 300 }}
 		onintroend={() => (isClickable = true)}
 		onoutroend={() => (isClickable = false)}
 	>
-		<div class="modal-header">
-			<div class="modal-icon">{@render icon()}</div>
-			<div class="modal-caption">{@render header()}</div>
-			<Button type="button" className="modal-cancel" title="Cancel" onclick={hide}>
+		<div class="modal__header">
+			<div class="modal__icon">{@render icon()}</div>
+			<div class="modal__caption">{@render header()}</div>
+			<Button type="button" className="modal__cancel" title="Cancel" onclick={hide}>
 				{#snippet content()}
 					<iconify-icon icon="material-symbols:close-rounded" width="2rem"></iconify-icon>
 				{/snippet}
 			</Button>
 		</div>
-		<div class="modal-content">
+		<div class="modal__content">
 			{@render content()}
 		</div>
-		<div class="modal-footer">
+		<div class="modal__footer">
 			{@render footer()}
 		</div>
 	</div>

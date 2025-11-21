@@ -1,71 +1,35 @@
-export interface SelectedQuestionCreateData {
+export interface SelectedQuestionData {
     category: string;
     value: number;
-    cId: number;
-    qId: number;
-}
-
-export class SelectedQuestionCreate {
-    category: string;
-    value: number;
-    cId: number;
-    qId: number;
-
-    constructor() {
-        this.category = $state<string>('');
-        this.value = $state<number>(0);
-        this.cId = $state<number>(-1);
-        this.qId = $state<number>(-1);
-    }
-
-    reset(): void {
-        this.category = '';
-        this.value = 0;
-        this.cId = -1;
-        this.qId = -1;
-    }
-
-    set({ category, value, cId, qId }: SelectedQuestionCreateData): void {
-        this.category = category;
-        this.value = value;
-        this.cId = cId;
-        this.qId = qId;
-    }
-
-    get(): SelectedQuestionCreateData {
-        return {
-            category: this.category,
-            value: this.value,
-            cId: this.cId,
-            qId: this.qId
-        };
-    }
-}
-
-export interface SelectedQuestionGameData {
-    category: string;
-    value: number;
-    q: string;
-    a: string;
     solved: number;
+    q: string;
     qUrl: string;
-    aUrl: string;
+    qMute: boolean;
+    qLoop: boolean;
     qIsVideo: boolean;
+    a: string;
+    aUrl: string;
+    aMute: boolean;
+    aLoop: boolean;
     aIsVideo: boolean;
     cId: number;
     qId: number;
     dailyDouble: boolean;
 }
 
-export class SelectedQuestionGame {
+export class SelectedQuestion {
     category: string;
     value: number;
-    q: string;
-    a: string;
     solved: number;
+    q: string;
     qUrl: string;
-    aUrl: string;
+    qMute: boolean;
+    qLoop: boolean;
     qIsVideo: boolean;
+    a: string;
+    aUrl: string;
+    aMute: boolean;
+    aLoop: boolean;
     aIsVideo: boolean;
     cId: number;
     qId: number;
@@ -74,12 +38,16 @@ export class SelectedQuestionGame {
     constructor() {
         this.category = $state<string>('');
         this.value = $state<number>(0);
-        this.q = $state<string>('');
-        this.a = $state<string>('');
         this.solved = $state<number>(0);
+        this.q = $state<string>('');
         this.qUrl = $state<string>('');
-        this.aUrl = $state<string>('');
+        this.qMute = $state<boolean>(false);
+        this.qLoop = $state<boolean>(false);
         this.qIsVideo = $state<boolean>(false);
+        this.a = $state<string>('');
+        this.aUrl = $state<string>('');
+        this.aMute = $state<boolean>(false);
+        this.aLoop = $state<boolean>(false);
         this.aIsVideo = $state<boolean>(false);
         this.cId = $state<number>(-1);
         this.qId = $state<number>(-1);
@@ -89,43 +57,55 @@ export class SelectedQuestionGame {
     reset(): void {
         this.category = '';
         this.value = 0;
-        this.q = '';
-        this.a = '';
         this.solved = 0;
+        this.q = '';
         this.qUrl = '';
-        this.aUrl = '';
+        this.qMute = false;
+        this.qLoop = false;
         this.qIsVideo = false;
+        this.a = '';
+        this.aUrl = '';
+        this.aMute = false;
+        this.aLoop = false;
         this.aIsVideo = false;
         this.cId = -1;
         this.qId = -1;
         this.dailyDouble = false;
     }
 
-    set({ category, value, q, a, solved, qUrl, aUrl, qIsVideo, aIsVideo, cId, qId, dailyDouble }: SelectedQuestionGameData): void {
+    set({ category, value, solved, q, qUrl, qMute, qLoop, qIsVideo, a, aUrl, aMute, aLoop,  aIsVideo, cId, qId, dailyDouble }: SelectedQuestionData): void {
         this.category = category;
         this.value = value;
-        this.q = q;
-        this.a = a;
         this.solved = solved;
+        this.q = q;
         this.qUrl = qUrl;
-        this.aUrl = aUrl;
+        this.qMute = qMute;
+        this.qLoop = qLoop;
         this.qIsVideo = qIsVideo;
+        this.a = a;
+        this.aUrl = aUrl;
+        this.aMute = aMute;
+        this.aLoop = aLoop;
         this.aIsVideo = aIsVideo;
         this.cId = cId;
         this.qId = qId;
         this.dailyDouble = dailyDouble;
     }
 
-    get(): SelectedQuestionGameData {
+    get(): SelectedQuestionData {
         return {
             category: this.category,
             value: this.value,
-            q: this.q,
-            a: this.a,
             solved: this.solved,
+            q: this.q,
             qUrl: this.qUrl,
-            aUrl: this.aUrl,
+            qMute: this.qMute,
+            qLoop: this.qLoop,
             qIsVideo: this.qIsVideo,
+            a: this.a,
+            aUrl: this.aUrl,
+            aMute: this.aMute,
+            aLoop: this.aLoop,
             aIsVideo: this.aIsVideo,
             cId: this.cId,
             qId: this.qId,

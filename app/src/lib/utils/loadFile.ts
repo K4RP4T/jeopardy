@@ -1,5 +1,8 @@
-import { Game } from '$lib/classes/game.svelte';
+import { Game, type GameData } from '$lib/classes/game.svelte';
 import { DailyDouble } from '$lib/classes/dailyDouble.svelte';
+import convertJson from './convertJson';
+import compareJson from './compareJson';
+import downloadJson from './downloadJson';
 
 export default function loadFile(e: Event, source: 'root' | 'create'): Promise<boolean> {
     return new Promise((resolve) => {
@@ -17,33 +20,36 @@ export default function loadFile(e: Event, source: 'root' | 'create'): Promise<b
 
         const reader = new FileReader();
 
-        reader.onload = (e) => {
-            const contents = e.target?.result;
-            if (typeof contents !== 'string') {
-                alert('Error reading file. Please ensure it is a valid JSON file.');
-                return resolve(false);
-            }
+        reader.onload = async (e) => {
             try {
-                const game: Game = new Game();
-                game.set(JSON.parse(contents));
-                if (!game || !game.name || !Array.isArray(game.columns)) {
-                    alert('Invalid JSON format. Please ensure the JSON file is correct.');
+                const contents = e.target?.result;
+
+                if (typeof contents !== 'string') {
+                    alert('Error reading file. Please ensure it is a valid JSON file.');
                     return resolve(false);
                 }
 
-                // convert old question values to new ones
-                if (game.columns[0]?.questions[0]?.value === 100) {
-                    game.columns.forEach((column) => {
-                        column.questions.forEach((question) => {
-                            question.value *= 2;
-                        });
-                    });
+                const parsedContents: GameData = JSON.parse(contents);
+                const convertedContents: GameData = await convertJson(parsedContents);
+                
+                const game: Game = new Game();
+                game.set(convertedContents);
+                
+                if (!game || !game.name || !game.result || !Array.isArray(game.categories)) {
+                    alert('Invalid JSON format. Please ensure the JSON file is correct.');
+                    return resolve(false);
+                }
+                
+                if (!compareJson(JSON.parse(contents), convertedContents)) {
+                    if (confirm('The JSON file was in an old format and has been converted to the new format. Do you want to download the converted file?')) {
+                        downloadJson(game);
+                    }
                 }
 
                 if (source === 'root') {
                     const dailyDouble = new DailyDouble();
                     dailyDouble.set({
-                        cId: Math.floor(Math.random() * game.columns.length),
+                        cId: Math.floor(Math.random() * game.categories.length),
                         qId: Math.floor(Math.random() * 5)
                     });
 

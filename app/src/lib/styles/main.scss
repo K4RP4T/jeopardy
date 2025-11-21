@@ -1,22 +1,51 @@
 @use 'variables.scss' as *;
 @use 'mixins.scss' as *;
 
+* {
+    font-family: 'Martian Mono', 'Arimo', 'Inter', monospace, sans-serif;
+    box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+    width: 0.5rem;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background-light);
+    border-radius: 0;
+}
+
+::-webkit-scrollbar-corner {
+    background: var(--background-light);
+    border-radius: 0;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--text);
+    border-radius: 0;
+
+    &:hover {
+        background: var(--text-hover);
+    }
+}
+
 body {
     margin: 0;
     padding: 0;
     font-optical-sizing: auto;
     font-weight: 400;
     font-style: normal;
-    font-size: 24px;
+    font-size: 1rem;
     color: var(--text);
     background-image: radial-gradient(circle, var(--body-light), var(--body-dark));
+    overflow-x: hidden;
 
     .layout {
         display: flex;
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        min-height: calc(100vh - 1rem);
+        min-height: 100vh;
 
         main {
             &.container {
@@ -54,16 +83,16 @@ body {
 
             .btn {
                 flex: 1;
-                font-size: 1.5rem;
+                font-size: 1.25rem;
                 padding: 0.75rem 1.5rem;
             }
         }
 
         .game-input {
-            font-size: 1.5rem;
+            font-size: 1rem;
             padding: 0.5rem;
             border: none;
-            border-radius: 0.5rem 0 0 0.5rem;
+            border-radius: 0.5rem;
             color: var(--text);
             background: var(--background-dark);
             resize: none;
@@ -82,11 +111,10 @@ body {
             .url-input {
                 flex: 1;
                 border-radius: 0;
-                font-size: 1rem;
+                font-size: 0.75rem;
             }
 
-            .url-button {
-                font-size: 1.5rem;
+            .url-btn {
                 border-radius: 0 0.5rem 0.5rem 0;
                 padding: 0.5rem;
                 background: var(--background-dark);
@@ -143,8 +171,7 @@ body {
                             transparent);
                 }
 
-                &:hover,
-                &:focus {
+                &:hover {
                     color: var(--blue-hover);
                     box-shadow: 0 0 10px 0 var(--blue-hover);
                 }
@@ -163,8 +190,7 @@ body {
                             transparent);
                 }
 
-                &:hover,
-                &:focus {
+                &:hover {
                     color: var(--green-hover);
                     box-shadow: 0 0 10px 0 var(--green-hover);
                 }
@@ -183,8 +209,7 @@ body {
                             transparent);
                 }
 
-                &:hover,
-                &:focus {
+                &:hover {
                     color: var(--yellow-hover);
                     box-shadow: 0 0 10px 0 var(--yellow-hover);
                 }
@@ -203,8 +228,7 @@ body {
                             transparent);
                 }
 
-                &:hover,
-                &:focus {
+                &:hover {
                     color: var(--orange-hover);
                     box-shadow: 0 0 10px 0 var(--orange-hover);
                 }
@@ -223,8 +247,7 @@ body {
                             transparent);
                 }
 
-                &:hover,
-                &:focus {
+                &:hover {
                     color: var(--red-hover);
                     box-shadow: 0 0 10px 0 var(--red-hover);
                 }
@@ -271,13 +294,13 @@ body {
                     }
                 }
 
-                + iconify-icon {
+                +iconify-icon {
                     transform: rotate(0deg);
                     pointer-events: none;
                     transition: all 0.3s ease-in-out;
                 }
 
-                &:open + iconify-icon {
+                &:open+iconify-icon {
                     transform: rotate(-180deg);
                 }
             }
@@ -286,33 +309,5 @@ body {
 
     #load-game-input {
         display: none;
-    }
-}
-
-* {
-    font-family: 'Lora', serif;
-    box-sizing: border-box;
-}
-
-::-webkit-scrollbar {
-    width: 0.5rem;
-}
-
-::-webkit-scrollbar-track {
-    background: var(--background-light);
-    border-radius: 0;
-}
-
-::-webkit-scrollbar-corner {
-    background: var(--background-light);
-    border-radius: 0;
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--text);
-    border-radius: 0;
-
-    &:hover {
-        background: var(--text-hover);
     }
 }

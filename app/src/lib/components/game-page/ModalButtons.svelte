@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { type Game } from '$lib/classes/game.svelte';
-	import { type SelectedQuestionGame as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
+	import { type SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 	import playSound from '$lib/utils/playSound';
 	import Button from '../Button.svelte';
 
@@ -25,13 +25,13 @@
 {#if selectedQuestion.solved === 0}
 	<Button
 		type="button"
-		className="modal-button correct"
+		className="modal__btn correct"
 		title="Correct!"
 		disabled={selectedQuestion.solved !== 0}
 		onclick={() => {
 			if (selectedQuestion.solved !== 0) return;
 			playSound(correctSFX);
-			game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].solved = 1;
+			game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = 1;
 			selectedQuestion.solved = 1;
 			score += selectedQuestion.value;
 			autosave();
@@ -43,13 +43,13 @@
 	</Button>
 	<Button
 		type="button"
-		className="modal-button wrong"
+		className="modal__btn wrong"
 		title="Wrong!"
 		disabled={selectedQuestion.solved !== 0}
 		onclick={() => {
 			if (selectedQuestion.solved !== 0) return;
 			playSound(wrongSFX);
-			game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].solved = -1;
+			game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = -1;
 			selectedQuestion.solved = -1;
 			score -= selectedQuestion.value;
 			autosave();
@@ -60,7 +60,7 @@
 		{/snippet}
 	</Button>
 {:else}
-	<Button type="button" className="modal-button" title="Continue" onclick={hideQuestionModal}>
+	<Button type="button" className="modal__btn" title="Continue" onclick={hideQuestionModal}>
 		{#snippet content()}
 			Continue
 		{/snippet}

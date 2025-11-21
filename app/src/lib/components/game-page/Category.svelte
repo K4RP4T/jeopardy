@@ -2,14 +2,14 @@
 	import { type Game } from '$lib/classes/game.svelte';
 	import { type Category } from '$lib/classes/category.svelte';
 	import { type Question } from '$lib/classes/question.svelte';
-	import { type SelectedQuestionGame as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
+	import { type SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 	import { type DailyDouble } from '$lib/classes/dailyDouble.svelte';
 	import playSound from '$lib/utils/playSound';
 	import Button from '../Button.svelte';
 
 	interface Props {
 		game: Game;
-		column: Category;
+		category: Category;
 		cIndex: number;
 		selectedQuestion: SelectedQuestion;
 		dailyDouble: DailyDouble;
@@ -20,7 +20,7 @@
 
 	let {
 		game,
-		column,
+		category,
 		cIndex,
 		selectedQuestion,
 		dailyDouble,
@@ -55,14 +55,18 @@
 		}
 
 		selectedQuestion.set({
-			category: column.category,
+			category: category.title,
 			solved: question.solved,
 			value: question.value,
 			q: question.q,
-			a: question.a,
 			qUrl: question.qUrl,
-			aUrl: question.aUrl,
+			qMute: question.qMute,
+			qLoop: question.qLoop,
 			qIsVideo: question.qIsVideo,
+			a: question.a,
+			aUrl: question.aUrl,
+			aMute: question.aMute,
+			aLoop: question.aLoop,
 			aIsVideo: question.aIsVideo,
 			cId: cIndex,
 			qId: qIndex,
@@ -88,10 +92,10 @@
 	}
 </script>
 
-<div class="game-column">
-	<div class="category" title="Category">{column.category}</div>
+<div class="game-category">
+	<div class="category" title="Category">{category.title}</div>
 	<div class="question-list">
-		{#each column.questions as question, qIndex (qIndex)}
+		{#each category.questions as question, qIndex (qIndex)}
 			<Button
 				type="button"
 				className="question-button question-button--{qIndex}

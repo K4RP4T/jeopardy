@@ -21,7 +21,7 @@ export class DailyDouble {
         this.cId = cId;
         this.qId = qId;
     }
-    
+
     get(): DailyDoubleData {
         return {
             cId: this.cId,

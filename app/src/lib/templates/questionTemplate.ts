@@ -4,10 +4,14 @@ const questionTemplate = (value: number): QuestionData => ({
     solved: 0,
     value,
     q: '',
-    a: '',
     qUrl: '',
-    aUrl: '',
+    qMute: false,
+    qLoop: false,
     qIsVideo: false,
+    a: '',
+    aUrl: '',
+    aMute: false,
+    aLoop: false,
     aIsVideo: false
 });
 

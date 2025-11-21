@@ -2,7 +2,7 @@
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { Game } from '$lib/classes/game.svelte';
-	import { SelectedQuestionGame as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
+	import { SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 	import { DailyDouble } from '$lib/classes/dailyDouble.svelte';
 	import Modal from '$lib/components/Modal.svelte';
 	import ModalResult from '$lib/components/game-page/ModalResult.svelte';
@@ -30,25 +30,27 @@
 		isQuestionModalHidden = true;
 
 		if (
-			game.columns.every((column) => column.questions.every((question) => question.solved !== 0))
+			game.categories.every((category) =>
+				category.questions.every((question) => question.solved !== 0)
+			)
 		) {
 			if (score > 0) {
 				playSound(winSFX);
-				if (!game.winIsVideo && game.winUrl) {
-					const img = preloadedImages.get(game.winUrl);
-					game.winUrl = img ? img.src : game.winUrl;
+				if (!game.result.winIsVideo && game.result.winUrl) {
+					const img = preloadedImages.get(game.result.winUrl);
+					game.result.winUrl = img ? img.src : game.result.winUrl;
 				}
 			} else if (score === 0) {
 				// TODO: Add tie sound effect
-				if (!game.tieIsVideo && game.tieUrl) {
-					const img = preloadedImages.get(game.tieUrl);
-					game.tieUrl = img ? img.src : game.tieUrl;
+				if (!game.result.tieIsVideo && game.result.tieUrl) {
+					const img = preloadedImages.get(game.result.tieUrl);
+					game.result.tieUrl = img ? img.src : game.result.tieUrl;
 				}
 			} else {
 				playSound(lossSFX);
-				if (!game.lossIsVideo && game.lossUrl) {
-					const img = preloadedImages.get(game.lossUrl);
-					game.lossUrl = img ? img.src : game.lossUrl;
+				if (!game.result.lossIsVideo && game.result.lossUrl) {
+					const img = preloadedImages.get(game.result.lossUrl);
+					game.result.lossUrl = img ? img.src : game.result.lossUrl;
 				}
 			}
 
@@ -76,7 +78,7 @@
 
 		const parsedGame: Game = new Game();
 		parsedGame.set(JSON.parse(gameData));
-		if (!parsedGame || !parsedGame.name || !Array.isArray(parsedGame.columns)) {
+		if (!parsedGame || !parsedGame.name || !Array.isArray(parsedGame.categories)) {
 			alert('Invalid game JSON format. Please ensure the JSON file is correct.');
 			goto('/');
 			return;
@@ -106,19 +108,19 @@
 		}
 
 		const allImages: Promise<HTMLImageElement>[] = [];
-		parsedGame.columns.forEach((column) =>
-			column.questions.forEach((question) => {
+		parsedGame.categories.forEach((category) =>
+			category.questions.forEach((question) => {
 				if (!question.qIsVideo && question.qUrl) allImages.push(preloadImage(question.qUrl));
 				if (!question.aIsVideo && question.aUrl) allImages.push(preloadImage(question.aUrl));
 			})
 		);
 
-		if (!parsedGame.winIsVideo && parsedGame.winUrl)
-			allImages.push(preloadImage(parsedGame.winUrl));
-		if (!parsedGame.tieIsVideo && parsedGame.tieUrl)
-			allImages.push(preloadImage(parsedGame.tieUrl));
-		if (!parsedGame.lossIsVideo && parsedGame.lossUrl)
-			allImages.push(preloadImage(parsedGame.lossUrl));
+		if (!parsedGame.result.winIsVideo && parsedGame.result.winUrl)
+			allImages.push(preloadImage(parsedGame.result.winUrl));
+		if (!parsedGame.result.tieIsVideo && parsedGame.result.tieUrl)
+			allImages.push(preloadImage(parsedGame.result.tieUrl));
+		if (!parsedGame.result.lossIsVideo && parsedGame.result.lossUrl)
+			allImages.push(preloadImage(parsedGame.result.lossUrl));
 
 		game.set(parsedGame.get());
 		score = parseInt(savedScore, 10);
@@ -132,71 +134,73 @@
 	<title>Jeopardy! - Game</title>
 </svelte:head>
 
-<!-- Score Modal -->
-<Modal
-	bind:isHidden={isScoreModalHidden}
-	hide={endGame}
-	className="game-page-modal"
-	--header-color={`var(--${score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})`}
-	--header-color-bg={`var(--${score < 0 ? 'loss-bg' : score > 0 ? 'win-bg' : 'background-dark'})`}
->
-	{#snippet icon()}
-		<iconify-icon
-			icon="material-symbols:sentiment-{score < 0
-				? 'sad'
-				: score > 0
-					? 'excited'
-					: 'neutral'}-rounded"
-			width="2rem"
-		></iconify-icon>
-	{/snippet}
-	{#snippet header()}
-		<span>{game.name}</span>
-	{/snippet}
-	{#snippet content()}
-		<ModalResult {game} {score} />
-	{/snippet}
-	{#snippet footer()}
-		<Button type="button" className="modal-button" title="Main Menu" onclick={endGame}>
-			{#snippet content()}Main Menu{/snippet}
-		</Button>
-	{/snippet}
-</Modal>
-
-<!-- Question Modal -->
-<Modal
-	bind:isHidden={isQuestionModalHidden}
-	hide={hideQuestionModal}
-	className="game-page-modal {selectedQuestion.dailyDouble ? 'rainbow' : ''}"
-	--header-color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
-	--header-color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
->
-	{#snippet icon()}
-		<span>
-			{selectedQuestion.solved === -1 ? '-' : selectedQuestion.solved === 1 ? '+' : ''}
-			${selectedQuestion.value}
-		</span>
-	{/snippet}
-	{#snippet header()}
-		<span>{selectedQuestion.category}</span>
-	{/snippet}
-	{#snippet content()}
-		<ModalQuestion {selectedQuestion} />
-	{/snippet}
-	{#snippet footer()}
-		<ModalButtons {game} {selectedQuestion} bind:score {hideQuestionModal} />
-	{/snippet}
-</Modal>
-
 <div class="game-page container">
+	<!-- Score Modal -->
+	<Modal
+		bind:isHidden={isScoreModalHidden}
+		hide={endGame}
+		--header-color={`var(--${score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})`}
+		--header-color-bg={`var(--${score < 0 ? 'loss-bg' : score > 0 ? 'win-bg' : 'background-dark'})`}
+	>
+		{#snippet icon()}
+			<iconify-icon
+				icon="material-symbols:{score < 0
+					? 'thumb-down'
+					: score > 0
+						? 'thumb-up'
+						: 'thumbs-up-down'}-rounded"
+				width="1.5rem"
+			></iconify-icon>
+		{/snippet}
+		{#snippet header()}
+			<span>{game.name}</span>
+		{/snippet}
+		{#snippet content()}
+			<ModalResult {game} {score} />
+		{/snippet}
+		{#snippet footer()}
+			<Button type="button" className="modal__btn" title="Main Menu" onclick={endGame}>
+				{#snippet content()}Main Menu{/snippet}
+			</Button>
+		{/snippet}
+	</Modal>
+
+	<!-- Question Modal -->
+	<Modal
+		bind:isHidden={isQuestionModalHidden}
+		hide={hideQuestionModal}
+		className={selectedQuestion.dailyDouble ? 'rainbow' : ''}
+		--header-color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
+		--header-color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
+	>
+		{#snippet icon()}
+			<span>
+				{selectedQuestion.solved === -1
+					? '-'
+					: selectedQuestion.solved === 1
+						? '+'
+						: ''}${selectedQuestion.value}
+			</span>
+		{/snippet}
+		{#snippet header()}
+			<span>{selectedQuestion.category}</span>
+		{/snippet}
+		{#snippet content()}
+			<ModalQuestion {selectedQuestion} />
+		{/snippet}
+		{#snippet footer()}
+			<ModalButtons {game} {selectedQuestion} bind:score {hideQuestionModal} />
+		{/snippet}
+	</Modal>
+
 	<header>
 		<h1>{game.name}</h1>
 	</header>
-	<main class="game-grid" style="--columns: {game.columns.length}">
-		{#each game.columns as _, cIndex (cIndex)}
+	<main class="game-grid" style="--categories: {game.categories.length}">
+		{#each game.categories as _, cIndex (cIndex)}
 			<Category
 				{game}
-				column={game.columns[cIndex]}
+				category={game.categories[cIndex]}
 				{cIndex}
 				{selectedQuestion}
 				{dailyDouble}

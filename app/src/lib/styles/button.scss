@@ -19,6 +19,13 @@
     cursor: pointer;
     transition: all 0.3s ease-in-out;
 
+    &.small-btn {
+        min-height: 3.5rem;
+        max-height: 3.5rem;
+        min-width: 3.5rem;
+        max-width: 3.5rem;
+    }
+
     &::before {
         content: '';
         position: absolute;
@@ -34,8 +41,7 @@
         transition: left 0.3s ease-in-out;
     }
 
-    &:hover,
-    &:focus {
+    &:hover {
         box-shadow: 0 0 10px 0 var(--text-hover);
         z-index: 1;
         scale: 1.02;
@@ -46,12 +52,27 @@
         }
     }
 
+    &:active,
+    &.active {
+        background: linear-gradient(150deg, var(--background-dark), var(--background-light));
+        box-shadow: 0 0 15px 0 var(--text);
+        z-index: 1;
+        scale: 0.98;
+        transform: translateY(0px);
+
+        &::before {
+            left: 0%;
+        }
+    }
+
     &:disabled,
     &:disabled:hover,
-    &:disabled:focus,
+    &:disabled:active,
+    &:disabled.active,
     &.disabled,
     &.disabled:hover,
-    &.disabled:focus {
+    &.disabled:active,
+    &.disabled.active {
         cursor: not-allowed !important;
         opacity: 0.5 !important;
         background: var(--background-dark) !important;
