@@ -1,50 +1,48 @@
 @use 'variables.scss' as *;
 
 .checkbox {
-    &__container {
-        display: flex;
-        flex-direction: row;
-        align-items: center;
-        justify-content: flex-start;
-        gap: 0.5rem;
-        padding-block: 0.5rem;
-        width: fit-content;
-        font-size: 1rem;
-        color: var(--text);
-        opacity: 1;
-        cursor: pointer;
-        transition: all 0.3s ease-in-out;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 0.5rem;
+    padding-block: 0.5rem;
+    width: fit-content;
+    font-size: 1rem;
+    color: var(--text);
+    opacity: 1;
+    cursor: pointer;
+    transition: all 0.3s ease-in-out;
 
-        &:hover {
-            color: var(--text-hover);
+    &:hover {
+        color: var(--text-hover);
 
-            .checkbox__box {
-                border-color: var(--text-hover);
-                background: var(--background-dark);
+        .checkbox__box {
+            border-color: var(--text-hover);
+            background: var(--background-dark);
 
-                &.checked {
-                    background: var(--text-hover);
-                }
-
-                &.disabled {
-                    border-color: var(--text);
-                    background: var(--background-dark);
-
-                    &::after {
-                        border-color: var(--text);
-                    }
-                }
+            &.checked {
+                background: var(--text-hover);
             }
 
             &.disabled {
-                color: var(--text);
+                border-color: var(--text);
+                background: var(--background-dark);
+
+                &::after {
+                    border-color: var(--text);
+                }
             }
         }
 
         &.disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
+            color: var(--text);
         }
+    }
+
+    &.disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
     }
 
     &__box {

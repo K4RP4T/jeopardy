@@ -29,9 +29,9 @@
 		{/snippet}
 	</Button>
 {/if}
-<h1 title="Score" style="color: var(--{score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})">
+<span class="score {score < 0 ? 'loss' : score > 0 ? 'win' : ''}" title="Your Score">
 	{score < 0 ? score.toString()[0] + '$' + score.toString().slice(1) : '$' + score}
-</h1>
+</span>
 {#if game.settings.enableScoreModification}
 	<Button
 		type="button"

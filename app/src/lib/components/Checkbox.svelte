@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { type Snippet } from 'svelte';
+	import playSound from '$lib/utils/playSound';
 
 	interface Props {
 		id: string;
@@ -21,29 +22,26 @@
 		content
 	}: Props = $props();
 
-	function onclick(e: MouseEvent) {
-		if (disabled) return;
-		e.preventDefault();
-		checked = !checked;
-	}
+	const clickSFX = '/audio/click.wav';
 
 	function onkeydown(e: KeyboardEvent) {
+		e.preventDefault();
 		if (disabled) return;
 		if (e.key === ' ' || e.key === 'Enter') {
-			e.preventDefault();
 			checked = !checked;
+			playSound(clickSFX);
 		}
 	}
 </script>
 
 <label
 	for={id}
-	class={'checkbox__container ' +
+	class={'checkbox ' +
 		(className ?? '') +
 		(disabled ? ' disabled' : '') +
 		(checked ? ' checked' : '')}
 >
-	<input type="checkbox" hidden {id} {disabled} bind:checked />
+	<input type="checkbox" hidden {id} {disabled} onchange={() => playSound(clickSFX)} bind:checked />
 	<span
 		role="checkbox"
 		class={'checkbox__box ' +
@@ -56,7 +54,6 @@
 		aria-checked={checked}
 		aria-disabled={disabled}
 		tabindex={disabled ? -1 : 0}
-		{onclick}
 		{onkeydown}
 	></span>
 	<span class="checkbox__text">

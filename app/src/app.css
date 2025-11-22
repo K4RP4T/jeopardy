@@ -104,7 +104,7 @@
   left: -200% !important;
 }
 
-.checkbox__container {
+.checkbox {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -118,27 +118,27 @@
   cursor: pointer;
   transition: all 0.3s ease-in-out;
 }
-.checkbox__container:hover {
+.checkbox:hover {
   color: var(--text-hover);
 }
-.checkbox__container:hover .checkbox__box {
+.checkbox:hover .checkbox__box {
   border-color: var(--text-hover);
   background: var(--background-dark);
 }
-.checkbox__container:hover .checkbox__box.checked {
+.checkbox:hover .checkbox__box.checked {
   background: var(--text-hover);
 }
-.checkbox__container:hover .checkbox__box.disabled {
+.checkbox:hover .checkbox__box.disabled {
   border-color: var(--text);
   background: var(--background-dark);
 }
-.checkbox__container:hover .checkbox__box.disabled::after {
+.checkbox:hover .checkbox__box.disabled::after {
   border-color: var(--text);
 }
-.checkbox__container:hover.disabled {
+.checkbox:hover.disabled {
   color: var(--text);
 }
-.checkbox__container.disabled {
+.checkbox.disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
@@ -1065,10 +1065,10 @@ body #load-game-input {
   padding: 2rem 0;
 }
 .game-page.container h1 {
+  text-align: center;
   font-weight: 700;
   font-size: 3rem;
   margin: 0;
-  text-align: center;
 }
 .game-page.container .game-grid {
   display: flex;
@@ -1117,6 +1117,18 @@ body #load-game-input {
   margin-top: 2rem;
   gap: 1rem;
   width: 40rem;
+}
+.game-page.container .score-buttons .score {
+  text-align: center;
+  font-size: 3rem;
+  font-weight: 700;
+  margin-inline: auto;
+}
+.game-page.container .score-buttons .score.win {
+  color: var(--win);
+}
+.game-page.container .score-buttons .score.loss {
+  color: var(--loss);
 }
 .game-page.container .score-buttons .subtract-button {
   color: var(--loss);
