@@ -1,5 +1,5 @@
 import { Question } from './question.svelte';
-import questionTemplate from '$lib/templates/questionTemplate';
+import questionFactory from '$lib/factories/questionFactory';
 
 export interface SettingsData {
     enableScoreModification: boolean;
@@ -33,6 +33,6 @@ export class Settings {
         this.doubleCount = $state<number>(1);
         this.enableFinal = $state<boolean>(false);
         this.finalCategory = $state<string>('');
-        this.finalQuestion = $state<Question>(questionTemplate(0));
+        this.finalQuestion = $state<Question>(questionFactory(0));
     }
 }

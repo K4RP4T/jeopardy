@@ -1,6 +1,6 @@
 import { type ResultData } from "$lib/classes/result.svelte";
 
-const resultTemplate: ResultData = {
+const resultFactory = (): ResultData => ({
     win: '',
     winUrl: '',
     winMute: false,
@@ -16,6 +16,6 @@ const resultTemplate: ResultData = {
     lossMute: false,
     lossLoop: false,
     lossIsVideo: false
-};
+});
 
-export default resultTemplate;
+export default resultFactory;

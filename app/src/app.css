@@ -549,7 +549,7 @@ body {
   font-size: 1rem;
   color: var(--text);
   background-image: radial-gradient(circle, var(--body-light), var(--body-dark));
-  overflow-x: hidden;
+  overflow-x: auto;
 }
 body .layout {
   display: flex;

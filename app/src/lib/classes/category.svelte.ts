@@ -1,6 +1,6 @@
 import { Question } from './question.svelte'
-import questionTemplate from '$lib/templates/questionTemplate';
-import questionValues from '$lib/templates/questionValues';
+import questionFactory from '$lib/factories/questionFactory';
+import questionValues from '$lib/utils/questionValues';
 
 export interface CategoryData {
     title: string;
@@ -14,7 +14,7 @@ export class Category {
     constructor() {
         this.title = $state<string>('');
         this.questions = $state<Question[]>(
-            questionValues.map(q => questionTemplate(q.value))
+            questionValues.map(q => questionFactory(q.value))
         );
     }
 }

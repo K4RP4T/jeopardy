@@ -1,11 +1,11 @@
 import { type Category, type CategoryData } from './category.svelte';
 import { Result } from './result.svelte';
 import { Settings } from './settings.svelte';
-import categoryTemplate from '$lib/templates/categoryTemplate';
-import questionTemplate from '$lib/templates/questionTemplate';
-import questionValues from '$lib/templates/questionValues';
-import resultTemplate from '$lib/templates/resultTemplate';
-import settingsTemplate from '$lib/templates/settingsTemplate';
+import categoryFactory from '$lib/factories/categoryFactory';
+import questionFactory from '$lib/factories/questionFactory';
+import resultFactory from '$lib/factories/resultFactory';
+import settingsFactory from '$lib/factories/settingsFactory';
+import questionValues from '$lib/utils/questionValues';
 
 export const MIN_CATEGORIES = 0;
 export const MAX_CATEGORIES = 8;
@@ -26,15 +26,15 @@ export class Game {
 	constructor() {
 		this.name = $state<string>('');
 		this.categories = $state<Category[]>([]);
-		this.result = $state<Result>(resultTemplate);
-		this.settings = $state<Settings>(settingsTemplate);
+		this.result = $state<Result>(resultFactory());
+		this.settings = $state<Settings>(settingsFactory());
 	}
 
 	reset(): void {
 		this.name = '';
 		this.categories = [];
-		this.result = resultTemplate;
-		this.settings = settingsTemplate;
+		this.result = resultFactory();
+		this.settings = settingsFactory();
 	}
 
 	set({ name, categories, result, settings }: GameData): void {
@@ -56,7 +56,7 @@ export class Game {
 	addCategory(): boolean {
 		if (this.categories.length >= MAX_CATEGORIES) return false;
 
-		this.categories.push(categoryTemplate);
+		this.categories.push(categoryFactory());
 
 		return true;
 	}
@@ -84,7 +84,7 @@ export class Game {
 
 	resetCategory(index: number): void {
 		this.categories[index].title = '';
-		this.categories[index].questions = questionValues.map(q => questionTemplate(q.value));
+		this.categories[index].questions = questionValues.map(q => questionFactory(q.value));
 	}
 
 	setCategory(index: number, { title, questions }: CategoryData): void {

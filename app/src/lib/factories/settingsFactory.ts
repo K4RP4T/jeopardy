@@ -1,7 +1,7 @@
 import { type SettingsData } from "$lib/classes/settings.svelte";
-import questionTemplate from "./questionTemplate";
+import questionFactory from "./questionFactory";
 
-const settingsTemplate: SettingsData = {
+const settingsFactory = (): SettingsData => ({
     enableScoreModification: false,
     enableHints: false,
     enableTimer: false,
@@ -10,7 +10,7 @@ const settingsTemplate: SettingsData = {
     doubleCount: 1,
     enableFinal: false,
     finalCategory: '',
-    finalQuestion: questionTemplate(0)
-};
+    finalQuestion: questionFactory(0)
+});
 
-export default settingsTemplate;
+export default settingsFactory;

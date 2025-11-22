@@ -5,9 +5,9 @@ import { type GameData } from "$lib/classes/game.svelte";
 import { type ResultData } from "$lib/classes/result.svelte";
 import { type SettingsData } from "$lib/classes/settings.svelte";
 import { type QuestionData } from "$lib/classes/question.svelte";
-import resultTemplate from "$lib/templates/resultTemplate";
-import settingsTemplate from "$lib/templates/settingsTemplate";
-import questionTemplate from "$lib/templates/questionTemplate";
+import resultFactory from "$lib/factories/resultFactory";
+import settingsFactory from "$lib/factories/settingsFactory";
+import questionFactory from "$lib/factories/questionFactory";
 
 export default async function convertJson(data: GameData): Promise<GameData> {
     if ("columns" in data) {
@@ -15,7 +15,7 @@ export default async function convertJson(data: GameData): Promise<GameData> {
         delete data.columns;
     }
 
-    const result: ResultData = resultTemplate;
+    const result: ResultData = resultFactory();
     for (const key of Object.keys(result)) {
         if (key in data) {
             result[key] = data[key];
@@ -26,7 +26,7 @@ export default async function convertJson(data: GameData): Promise<GameData> {
     }
     data.result = result;
 
-    const settings: SettingsData = settingsTemplate;
+    const settings: SettingsData = settingsFactory();
     for (const key of Object.keys(settings)) {
         if (data.settings && key in data.settings) {
             settings[key] = data.settings[key];
@@ -42,7 +42,7 @@ export default async function convertJson(data: GameData): Promise<GameData> {
 
         c.questions.forEach((q, j) => {
             const value = (j + 1) * 200;
-            const question: QuestionData = questionTemplate(value);
+            const question: QuestionData = questionFactory(value);
 
             for (const key of Object.keys(question)) {
                 if (key in q && key !== "value") {
