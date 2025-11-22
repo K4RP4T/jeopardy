@@ -33,9 +33,8 @@
   --loss-hover: #E00000;
   --loss-bg: #FFD6D6;
   --loss-bg-hover: #FFEAEA;
-  --dd: #D4A017;
-  --dd-bg: #F6EBD1;
-  --dd-overlay: rgba(102, 85, 34, 0.5);
+  --rainbow: #D4A017;
+  --rainbow-bg: #F6EBD1;
 }
 
 .btn {
@@ -112,6 +111,7 @@
   color: var(--text);
   background: var(--background-dark);
   resize: none;
+  transition: all 0.3s ease-in-out;
 }
 .input:disabled {
   opacity: 0.5;
@@ -126,6 +126,7 @@
   flex-direction: row;
   border-radius: 0.5rem;
   background: var(--background-dark);
+  transition: all 0.3s ease-in-out;
 }
 .input__wrapper:has(.input:disabled) {
   opacity: 0.5;
@@ -318,13 +319,13 @@
   text-align: center;
   font-weight: 700;
   padding: 0.5rem;
-  min-width: 3rem;
   min-height: 3rem;
+  min-width: 3rem;
   overflow: visible;
   overflow-wrap: normal;
 }
 .modal__caption {
-  flex: 11;
+  flex: 100;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -334,6 +335,8 @@
 .modal__cancel {
   flex: 1;
   padding: 0.5rem;
+  min-height: 3rem;
+  min-width: 3rem;
   background: transparent !important;
   color: inherit !important;
   box-shadow: none !important;

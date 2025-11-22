@@ -6,6 +6,7 @@
     color: var(--text);
     background: var(--background-dark);
     resize: none;
+    transition: all 0.3s ease-in-out;
 
     &:disabled {
         opacity: 0.5;
@@ -22,6 +23,7 @@
         flex-direction: row;
         border-radius: 0.5rem;
         background: var(--background-dark);
+        transition: all 0.3s ease-in-out;
 
         &:has(.input:disabled) {
             opacity: 0.5;

@@ -3,7 +3,7 @@
 	import { onMount } from 'svelte';
 	import { Game } from '$lib/classes/game.svelte';
 	import { SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
-	import { DailyDouble } from '$lib/classes/dailyDouble.svelte';
+	import { Double } from '$lib/classes/double.svelte';
 	import Modal from '$lib/components/Modal.svelte';
 	import ModalResult from '$lib/components/game-page/ModalResult.svelte';
 	import ModalQuestion from '$lib/components/game-page/ModalQuestion.svelte';
@@ -17,7 +17,11 @@
 
 	const game = new Game();
 	const selectedQuestion = new SelectedQuestion();
-	const dailyDouble = new DailyDouble();
+	const double = new Double(
+		game.settings.enableDouble,
+		game.settings.doubleCount,
+		game.categories.length
+	);
 	let score = $state<number>(0);
 	let isQuestionModalHidden = $state<boolean>(true);
 	let isScoreModalHidden = $state<boolean>(true);
@@ -61,16 +65,16 @@
 	function endGame() {
 		isScoreModalHidden = true;
 		localStorage.removeItem('game');
+		localStorage.removeItem('double');
 		localStorage.removeItem('score');
-		localStorage.removeItem('dailyDouble');
 		goto('/');
 	}
 
 	onMount(async () => {
 		const gameData = localStorage.getItem('game');
+		const doubleData = localStorage.getItem('double');
 		const savedScore = localStorage.getItem('score');
-		const dailyDoubleData = localStorage.getItem('dailyDouble');
-		if (!gameData || !savedScore || !dailyDoubleData) {
+		if (!gameData || !doubleData || !savedScore) {
 			alert('Failed loading the game.');
 			goto('/');
 			return;
@@ -78,25 +82,25 @@
 
 		const parsedGame: Game = new Game();
 		parsedGame.set(JSON.parse(gameData));
-		if (!parsedGame || !parsedGame.name || !Array.isArray(parsedGame.categories)) {
-			alert('Invalid game JSON format. Please ensure the JSON file is correct.');
-			goto('/');
-			return;
-		}
-
-		const parsedDailyDouble: DailyDouble = new DailyDouble();
-		parsedDailyDouble.set(JSON.parse(dailyDoubleData));
 		if (
-			!parsedDailyDouble ||
-			typeof parsedDailyDouble.cId !== 'number' ||
-			typeof parsedDailyDouble.qId !== 'number'
+			!parsedGame ||
+			!parsedGame.name ||
+			!parsedGame.result ||
+			!parsedGame.settings ||
+			!Array.isArray(parsedGame.categories)
 		) {
-			alert('Invalid daily double format.');
+			alert('Invalid JSON format. Please ensure the JSON file is correct.');
 			goto('/');
 			return;
 		}
 
-		// Preload all images
+		const parsedDouble: Double = new Double(
+			parsedGame.settings.enableDouble,
+			parsedGame.settings.doubleCount,
+			parsedGame.categories.length
+		);
+		parsedDouble.set(JSON.parse(doubleData));
+
 		function preloadImage(url: string): Promise<HTMLImageElement> {
 			return new Promise((resolve) => {
 				if (preloadedImages.has(url)) return resolve(preloadedImages.get(url)!);
@@ -123,8 +127,8 @@
 			allImages.push(preloadImage(parsedGame.result.lossUrl));
 
 		game.set(parsedGame.get());
+		double.set(parsedDouble.get());
 		score = parseInt(savedScore, 10);
-		dailyDouble.set(parsedDailyDouble.get());
 
 		await Promise.all(allImages);
 	});
@@ -169,7 +173,7 @@
 	<Modal
 		bind:isHidden={isQuestionModalHidden}
 		hide={hideQuestionModal}
-		className={selectedQuestion.dailyDouble ? 'rainbow' : ''}
+		className={selectedQuestion.double ? 'rainbow' : ''}
 		--header-color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
 		--header-color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
 	>
@@ -203,7 +207,7 @@
 				category={game.categories[cIndex]}
 				{cIndex}
 				{selectedQuestion}
-				{dailyDouble}
+				{double}
 				bind:score
 				bind:isQuestionModalHidden
 				{preloadedImages}
@@ -214,6 +218,6 @@
 		<Score {game} bind:score />
 	</section>
 	<footer class="footer-buttons">
-		<Footer {game} {dailyDouble} bind:score />
+		<Footer {game} {double} bind:score />
 	</footer>
 </div>

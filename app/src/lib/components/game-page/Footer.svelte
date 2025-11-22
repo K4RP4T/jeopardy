@@ -1,16 +1,15 @@
 <script lang="ts">
 	import { type Game } from '$lib/classes/game.svelte';
-	import { type DailyDouble } from '$lib/classes/dailyDouble.svelte';
+	import { type Double } from '$lib/classes/double.svelte';
 	import Button from '../Button.svelte';
 
 	interface Props {
 		game: Game;
-		dailyDouble: DailyDouble;
+		double: Double;
 		score: number;
 	}
 
-	let { game, dailyDouble, score = $bindable<number>() }: Props = $props();
-
+	let { game, double, score = $bindable<number>() }: Props = $props();
 	function restartGame() {
 		if (confirm('Are you sure you want to restart the game?')) {
 			game.categories.forEach((category) => {
@@ -21,14 +20,11 @@
 
 			score = 0;
 
-			dailyDouble.set({
-				cId: Math.floor(Math.random() * game.categories.length),
-				qId: Math.floor(Math.random() * 5)
-			});
+			double.reset(game.settings.enableDouble, game.settings.doubleCount, game.categories.length);
 
 			localStorage.setItem('game', JSON.stringify(game.get()));
+			localStorage.setItem('double', JSON.stringify(double.get()));
 			localStorage.setItem('score', '0');
-			localStorage.setItem('dailyDouble', JSON.stringify(dailyDouble.get()));
 		}
 	}
 </script>

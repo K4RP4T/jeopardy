@@ -60,14 +60,14 @@
         text-align: center;
         font-weight: 700;
         padding: 0.5rem;
-        min-width: 3rem;
         min-height: 3rem;
+        min-width: 3rem;
         overflow: visible;
         overflow-wrap: normal;
     }
 
     &__caption {
-        flex: 11;
+        flex: 100;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -78,6 +78,8 @@
     &__cancel {
         flex: 1;
         padding: 0.5rem;
+        min-height: 3rem;
+        min-width: 3rem;
         background: transparent !important;
         color: inherit !important;
         box-shadow: none !important;
@@ -192,24 +194,23 @@
     }
 
     &.rainbow {
-        @include rainbow-border($dd);
-        @include rainbow-filter($dd);
+        @include rainbow-border($rainbow);
+        @include rainbow-filter($rainbow);
 
         animation: rainbow-border 5s linear, rainbow-filter 5s linear;
         animation-iteration-count: infinite;
 
         .modal {
             &__header {
-                @include rainbow-color($dd);
-                @include rainbow-background($dd-bg);
+                @include rainbow-color($rainbow);
+                @include rainbow-background($rainbow-bg);
 
                 animation: rainbow-color 5s linear, rainbow-background 5s linear;
                 animation-iteration-count: infinite;
-
             }
 
             &__content {
-                @include rainbow-border($dd);
+                @include rainbow-border($rainbow);
 
                 animation: rainbow-border 5s linear;
                 animation-iteration-count: infinite;

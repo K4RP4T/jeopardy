@@ -3,7 +3,7 @@
 	import { type Category } from '$lib/classes/category.svelte';
 	import { type Question } from '$lib/classes/question.svelte';
 	import { type SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
-	import { type DailyDouble } from '$lib/classes/dailyDouble.svelte';
+	import { type Double } from '$lib/classes/double.svelte';
 	import playSound from '$lib/utils/playSound';
 	import Button from '../Button.svelte';
 
@@ -12,7 +12,7 @@
 		category: Category;
 		cIndex: number;
 		selectedQuestion: SelectedQuestion;
-		dailyDouble: DailyDouble;
+		double: Double;
 		score: number;
 		isQuestionModalHidden: boolean;
 		preloadedImages: Map<string, HTMLImageElement>;
@@ -23,13 +23,13 @@
 		category,
 		cIndex,
 		selectedQuestion,
-		dailyDouble,
+		double,
 		score = $bindable<number>(),
 		isQuestionModalHidden = $bindable<boolean>(),
 		preloadedImages
 	}: Props = $props();
 
-	const dailyDoubleSFX = '/audio/dailydouble.mp3';
+	const doubleSFX = '/audio/double.mp3';
 
 	function autosave() {
 		localStorage.setItem('game', JSON.stringify(game.get()));
@@ -40,7 +40,7 @@
 		if (question.solved !== 0) {
 			let multiplier = 1;
 
-			if (cIndex === dailyDouble.cId && qIndex === dailyDouble.qId) {
+			if (double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex)) {
 				multiplier = 2;
 			}
 
@@ -70,12 +70,12 @@
 			aIsVideo: question.aIsVideo,
 			cId: cIndex,
 			qId: qIndex,
-			dailyDouble: cIndex === dailyDouble.cId && qIndex === dailyDouble.qId
+			double: double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex)
 		});
 
-		if (selectedQuestion.dailyDouble) {
+		if (selectedQuestion.double) {
 			selectedQuestion.value *= 2;
-			playSound(dailyDoubleSFX);
+			playSound(doubleSFX);
 		}
 
 		// Use preloaded images if available
@@ -102,14 +102,15 @@
 				{question.solved !== 0 ? 'question-button--solved' : ''}
 				{question.solved === 1 ? 'win' : ''}
 				{question.solved === -1 ? 'loss' : ''}
-				{cIndex === dailyDouble.cId && qIndex === dailyDouble.qId ? 'rainbow' : ''}"
+				{double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex) ? 'rainbow' : ''}"
 				title={question.value.toString()}
 				onclick={() => {
 					loadQuestion(question, qIndex);
 				}}
 			>
 				{#snippet content()}
-					${dailyDouble.cId === cIndex && dailyDouble.qId === qIndex && question.solved !== 0
+					${double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex) &&
+					question.solved !== 0
 						? question.value * 2
 						: question.value}
 				{/snippet}

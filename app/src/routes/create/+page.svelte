@@ -80,6 +80,7 @@
 		}
 
 		if (game.categories.length > 0) {
+			selectedId = -1;
 			game.reset();
 
 			setTimeout(() => {

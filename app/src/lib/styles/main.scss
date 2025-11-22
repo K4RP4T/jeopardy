@@ -135,8 +135,8 @@ body {
                 }
 
                 &.rainbow {
-                    @include rainbow-background($dd-bg);
-                    @include rainbow-shadow($dd);
+                    @include rainbow-background($rainbow-bg);
+                    @include rainbow-shadow($rainbow);
 
                     animation: rainbow-background 5s linear, rainbow-shadow 5s linear;
                     animation-iteration-count: infinite;
