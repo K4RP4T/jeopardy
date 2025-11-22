@@ -33,7 +33,7 @@
 			></iconify-icon>
 		{/snippet}
 	</Button>
-	<Button type="button" className="delete-btn" title="Clear Question" onclick={deleteQuestion}>
+	<Button type="button" className="delete-btn" title="Reset Question" onclick={deleteQuestion}>
 		{#snippet content()}
 			<iconify-icon icon="material-symbols:close-rounded" width="1.5rem"></iconify-icon>
 		{/snippet}

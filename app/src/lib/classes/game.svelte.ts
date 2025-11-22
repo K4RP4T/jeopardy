@@ -1,9 +1,11 @@
 import { type Category, type CategoryData } from './category.svelte';
 import { Result } from './result.svelte';
+import { Settings } from './settings.svelte';
 import categoryTemplate from '$lib/templates/categoryTemplate';
 import questionTemplate from '$lib/templates/questionTemplate';
 import questionValues from '$lib/templates/questionValues';
 import resultTemplate from '$lib/templates/resultTemplate';
+import settingsTemplate from '$lib/templates/settingsTemplate';
 
 export const MIN_CATEGORIES = 0;
 export const MAX_CATEGORIES = 8;
@@ -12,36 +14,42 @@ export interface GameData {
 	name: string;
 	categories: Category[];
 	result: Result;
+	settings: Settings;
 }
 
 export class Game {
 	name: string;
 	categories: Category[];
 	result: Result;
+	settings: Settings;
 
 	constructor() {
 		this.name = $state<string>('');
 		this.categories = $state<Category[]>([]);
 		this.result = $state<Result>(resultTemplate);
+		this.settings = $state<Settings>(settingsTemplate);
 	}
 
 	reset(): void {
 		this.name = '';
 		this.categories = [];
 		this.result = resultTemplate;
+		this.settings = settingsTemplate;
 	}
 
-	set({ name, categories, result }: GameData): void {
+	set({ name, categories, result, settings }: GameData): void {
 		this.name = name;
 		this.categories = categories;
 		this.result = result;
+		this.settings = settings;
 	}
 
 	get(): GameData {
 		return {
 			name: this.name,
 			categories: this.categories,
-			result: this.result
+			result: this.result,
+			settings: this.settings
 		}
 	}
 

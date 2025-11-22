@@ -211,7 +211,7 @@
 		{/each}
 	</main>
 	<section class="score-buttons">
-		<Score bind:score />
+		<Score {game} bind:score />
 	</section>
 	<footer class="footer-buttons">
 		<Footer {game} {dailyDouble} bind:score />

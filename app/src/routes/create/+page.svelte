@@ -5,6 +5,7 @@
 	import { Game, MAX_CATEGORIES } from '$lib/classes/game.svelte';
 	import Category from '$lib/components/create-page/Category.svelte';
 	import Button from '$lib/components/Button.svelte';
+	import Checkbox from '$lib/components/Checkbox.svelte';
 	import Input from '$lib/components/create-page/Input.svelte';
 	import QuestionControls from '$lib/components/create-page/QuestionControls.svelte';
 	import Modal from '$lib/components/Modal.svelte';
@@ -88,7 +89,7 @@
 		}
 	}
 
-	function clearGame() {
+	function resetGame() {
 		toggleModal();
 
 		if (!confirm('Are you sure you want to clear all data? This action cannot be undone.')) return;
@@ -126,12 +127,49 @@
 		{/snippet}
 		{#snippet content()}
 			<div class="settings">
-				<div class="settings__left">
+				<div class="settings__top">
+					<URLInput {game} type="win" />
+					<URLInput {game} type="tie" />
+					<URLInput {game} type="loss" />
+				</div>
+				<div class="settings__middle">
+					<Checkbox
+						id="score-checkbox"
+						className="settings__checkbox"
+						title="Toggle Score Modification"
+						bind:checked={game.settings.enableScoreModification}
+					>
+						{#snippet content()}Score Modification{/snippet}
+					</Checkbox>
+					<Checkbox
+						id="hints-checkbox"
+						className="settings__checkbox"
+						title="Toggle Hints"
+						bind:checked={game.settings.enableHints}
+					>
+						{#snippet content()}Hints{/snippet}
+					</Checkbox>
+					<Checkbox
+						id="double-checkbox"
+						bind:checked={game.settings.enableDouble}
+						title="Toggle Double Jeopardy"
+					>
+						{#snippet content()}Double Jeopardy{/snippet}
+					</Checkbox>
+					<Checkbox
+						id="final-checkbox"
+						bind:checked={game.settings.enableFinal}
+						title="Toggle Final Jeopardy"
+					>
+						{#snippet content()}Final Jeopardy{/snippet}
+					</Checkbox>
+				</div>
+				<div class="settings__bottom">
 					<Button
 						type="button"
-						className="clear-btn small-btn"
-						title="Clear Game"
-						onclick={clearGame}
+						className="reset-btn small-btn"
+						title="Reset Game"
+						onclick={resetGame}
 					>
 						{#snippet content()}
 							<iconify-icon icon="material-symbols:delete-forever-rounded" width="1.5rem"
@@ -153,11 +191,6 @@
 							<iconify-icon icon="material-symbols:save-rounded" width="1.5rem"></iconify-icon>
 						{/snippet}
 					</Button>
-				</div>
-				<div class="settings__right">
-					<URLInput {game} type="win" />
-					<URLInput {game} type="tie" />
-					<URLInput {game} type="loss" />
 				</div>
 			</div>
 		{/snippet}
@@ -271,5 +304,6 @@
 	bind:this={fileInput}
 	onchange={async (e) => {
 		if (await loadFile(e, 'create')) loadGame(false);
+		if (fileInput) fileInput.value = '';
 	}}
 />

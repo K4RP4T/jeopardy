@@ -1,0 +1,119 @@
+@use 'variables.scss' as *;
+
+.checkbox {
+    &__container {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-start;
+        gap: 0.5rem;
+        padding-block: 0.5rem;
+        width: fit-content;
+        font-size: 1rem;
+        color: var(--text);
+        opacity: 1;
+        cursor: pointer;
+        transition: all 0.3s ease-in-out;
+
+        &:hover {
+            color: var(--text-hover);
+
+            .checkbox__box {
+                border-color: var(--text-hover);
+                background: var(--background-dark);
+
+                &.checked {
+                    background: var(--text-hover);
+                }
+
+                &.disabled {
+                    border-color: var(--text);
+                    background: var(--background-dark);
+
+                    &::after {
+                        border-color: var(--text);
+                    }
+                }
+            }
+
+            &.disabled {
+                color: var(--text);
+            }
+        }
+
+        &.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    &__box {
+        display: inline-block;
+        position: relative;
+        width: 1.5rem;
+        height: 1.5rem;
+        border: 2px solid var(--text);
+        border-radius: 0.5rem;
+        background: var(--background-light);
+        transition: all 0.3s ease-in-out;
+
+        &::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 6px;
+            width: 5px;
+            height: 11px;
+            border: solid var(--background-dark);
+            border-width: 0 4px 4px 0;
+            border-radius: 2px;
+            opacity: 0;
+            transform: rotate(45deg);
+            transition: all 0.3s ease-in-out;
+        }
+
+        &.checked {
+            background: var(--text);
+            animation: checkbox 0.3s ease-in-out;
+
+            &::after {
+                opacity: 1;
+            }
+        }
+
+        &.disabled {
+            background: var(--background-dark);
+
+            &::after {
+                border-color: var(--text);
+            }
+        }
+
+        @keyframes checkbox {
+            0% {
+                transform: rotate(0deg);
+                scale: 1;
+            }
+
+            25% {
+                transform: rotate(-15deg);
+                scale: 1.1;
+            }
+
+            50% {
+                transform: rotate(0deg);
+                scale: 1.2;
+            }
+
+            75% {
+                transform: rotate(15deg);
+                scale: 1.1;
+            }
+
+            100% {
+                transform: rotate(0deg);
+                scale: 1;
+            }
+        }
+    }
+}
