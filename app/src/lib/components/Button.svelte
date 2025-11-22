@@ -6,7 +6,6 @@
 		type: 'button' | 'link';
 		id?: string;
 		className?: string;
-		style?: string;
 		title?: string;
 		disabled?: boolean;
 		href?: string;
@@ -14,7 +13,7 @@
 		content: Snippet;
 	}
 
-	let { type, id, className, style, title, disabled, href, onclick, content }: Props = $props();
+	let { type, id, className, title, disabled, href, onclick, content }: Props = $props();
 
 	const clickSFX = '/audio/click.wav';
 	let btn = $state<HTMLButtonElement | HTMLAnchorElement | null>(null);
@@ -30,7 +29,6 @@
 	<button
 		{id}
 		class={'btn ' + (className ?? '')}
-		{style}
 		{title}
 		aria-label={title}
 		{disabled}
@@ -46,7 +44,6 @@
 	<a
 		{id}
 		class={'btn ' + (className ?? '') + (disabled ? ' disabled' : '')}
-		{style}
 		{title}
 		aria-label={title}
 		{href}

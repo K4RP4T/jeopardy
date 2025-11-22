@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Game } from '$lib/classes/game.svelte';
 	import Button from '../Button.svelte';
+	import Input from '../Input.svelte';
 
 	interface Props {
 		game: Game;
@@ -12,22 +13,19 @@
 
 <div class="input-area">
 	{#if type === 'win'}
-		<textarea
+		<Input
+			type="textarea"
 			id="win-input"
-			class="game-input text-input"
+			className="text-input"
 			title="Win Text"
-			autocomplete="off"
-			placeholder="Win Text"
 			bind:value={game.result.win}
-		></textarea>
+		/>
 		<div class="url-input-container">
-			<input
-				id="win-media-input"
-				class="game-input url-input"
-				title="Win {game.result.winIsVideo ? 'YT Video' : 'Image'} URL"
+			<Input
 				type="text"
-				autocomplete="off"
-				placeholder="Win {game.result.winIsVideo ? 'YT Video' : 'Image'} URL"
+				id="win-media-input"
+				className="url-input"
+				title="Win {game.result.winIsVideo ? 'YT Video' : 'Image'} URL"
 				bind:value={game.result.winUrl}
 			/>
 			{#if game.result.winIsVideo}
@@ -81,22 +79,19 @@
 			</Button>
 		</div>
 	{:else if type === 'tie'}
-		<textarea
+		<Input
+			type="textarea"
 			id="tie-input"
-			class="game-input text-input"
+			className="text-input"
 			title="Tie Text"
-			autocomplete="off"
-			placeholder="Tie Text"
 			bind:value={game.result.tie}
-		></textarea>
+		/>
 		<div class="url-input-container">
-			<input
-				id="tie-media-input"
-				class="game-input url-input"
-				title="Tie {game.result.tieIsVideo ? 'YT Video' : 'Image'} URL"
+			<Input
 				type="text"
-				autocomplete="off"
-				placeholder="Tie {game.result.tieIsVideo ? 'YT Video' : 'Image'} URL"
+				id="tie-media-input"
+				className="url-input"
+				title="Tie {game.result.tieIsVideo ? 'YT Video' : 'Image'} URL"
 				bind:value={game.result.tieUrl}
 			/>
 			{#if game.result.tieIsVideo}
@@ -150,22 +145,19 @@
 			</Button>
 		</div>
 	{:else if type === 'loss'}
-		<textarea
+		<Input
+			type="textarea"
 			id="loss-input"
-			class="game-input text-input"
+			className="text-input"
 			title="Loss Text"
-			autocomplete="off"
-			placeholder="Loss Text"
 			bind:value={game.result.loss}
-		></textarea>
+		/>
 		<div class="url-input-container">
-			<input
-				id="loss-media-input"
-				class="game-input url-input"
-				title="Loss {game.result.lossIsVideo ? 'YT Video' : 'Image'} URL"
+			<Input
 				type="text"
-				autocomplete="off"
-				placeholder="Loss {game.result.lossIsVideo ? 'YT Video' : 'Image'} URL"
+				id="loss-media-input"
+				className="url-input"
+				title="Loss {game.result.lossIsVideo ? 'YT Video' : 'Image'} URL"
 				bind:value={game.result.lossUrl}
 			/>
 			{#if game.result.lossIsVideo}

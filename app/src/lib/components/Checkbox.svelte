@@ -25,9 +25,9 @@
 	const clickSFX = '/audio/click.wav';
 
 	function onkeydown(e: KeyboardEvent) {
-		e.preventDefault();
-		if (disabled) return;
 		if (e.key === ' ' || e.key === 'Enter') {
+			if (disabled) return;
+			e.preventDefault();
 			checked = !checked;
 			playSound(clickSFX);
 		}

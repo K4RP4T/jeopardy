@@ -5,11 +5,12 @@
 	import { Game, MAX_CATEGORIES } from '$lib/classes/game.svelte';
 	import Category from '$lib/components/create-page/Category.svelte';
 	import Button from '$lib/components/Button.svelte';
+	import Input from '$lib/components/Input.svelte';
 	import Checkbox from '$lib/components/Checkbox.svelte';
-	import Input from '$lib/components/create-page/Input.svelte';
+	import QuestionInput from '$lib/components/create-page/QuestionInput.svelte';
 	import QuestionControls from '$lib/components/create-page/QuestionControls.svelte';
 	import Modal from '$lib/components/Modal.svelte';
-	import URLInput from '$lib/components/create-page/URLInput.svelte';
+	import ResultInput from '$lib/components/create-page/ResultInput.svelte';
 	import downloadJson from '$lib/utils/downloadJson';
 	import loadFile from '$lib/utils/loadFile';
 
@@ -109,6 +110,11 @@
 	});
 
 	$effect(() => {
+		game.settings.doubleCount = Math.min(
+			game.settings.doubleCount,
+			Math.max(game.categories.length * 5, 1)
+		);
+
 		localStorage.setItem('create', JSON.stringify(game.get()));
 	});
 </script>
@@ -127,44 +133,83 @@
 		{/snippet}
 		{#snippet content()}
 			<div class="settings">
-				<div class="settings__top">
-					<URLInput {game} type="win" />
-					<URLInput {game} type="tie" />
-					<URLInput {game} type="loss" />
+				<div class="settings__row">
+					<ResultInput {game} type="win" />
+					<ResultInput {game} type="tie" />
+					<ResultInput {game} type="loss" />
 				</div>
-				<div class="settings__middle">
-					<Checkbox
-						id="score-checkbox"
-						className="settings__checkbox"
-						title="Toggle Score Modification"
-						bind:checked={game.settings.enableScoreModification}
-					>
-						{#snippet content()}Score Modification{/snippet}
-					</Checkbox>
-					<Checkbox
-						id="hints-checkbox"
-						className="settings__checkbox"
-						title="Toggle Hints"
-						bind:checked={game.settings.enableHints}
-					>
-						{#snippet content()}Hints{/snippet}
-					</Checkbox>
-					<Checkbox
-						id="double-checkbox"
-						bind:checked={game.settings.enableDouble}
-						title="Toggle Double Jeopardy"
-					>
-						{#snippet content()}Double Jeopardy{/snippet}
-					</Checkbox>
-					<Checkbox
-						id="final-checkbox"
-						bind:checked={game.settings.enableFinal}
-						title="Toggle Final Jeopardy"
-					>
-						{#snippet content()}Final Jeopardy{/snippet}
-					</Checkbox>
+				<div class="settings__row">
+					<div class="settings__column">
+						<Checkbox
+							id="score-checkbox"
+							className="settings__checkbox"
+							title="Toggle Score Modification"
+							bind:checked={game.settings.enableScoreModification}
+						>
+							{#snippet content()}Score Modification{/snippet}
+						</Checkbox>
+						<Checkbox
+							id="hints-checkbox"
+							className="settings__checkbox"
+							title="Toggle Hints"
+							bind:checked={game.settings.enableHints}
+							disabled={true}
+						>
+							{#snippet content()}Hints{/snippet}
+						</Checkbox>
+						<Checkbox
+							id="final-checkbox"
+							className="settings__checkbox"
+							title="Toggle Final Jeopardy"
+							bind:checked={game.settings.enableFinal}
+							disabled={true}
+						>
+							{#snippet content()}Final Jeopardy{/snippet}
+						</Checkbox>
+					</div>
+					<div class="settings__column">
+						<Checkbox
+							id="double-checkbox"
+							className="settings__checkbox"
+							title="Toggle Double Jeopardy"
+							bind:checked={game.settings.enableDouble}
+						>
+							{#snippet content()}Double Jeopardy{/snippet}
+						</Checkbox>
+						<Input
+							type="number"
+							id="double-input"
+							className="settings__input"
+							title="Double Jeopardy Count"
+							min={1}
+							max={Math.max(game.categories.length * 5, 1)}
+							disabled={!game.settings.enableDouble}
+							bind:value={game.settings.doubleCount}
+						/>
+					</div>
+					<div class="settings__column">
+						<Checkbox
+							id="timer-checkbox"
+							className="settings__checkbox"
+							title="Toggle Timer"
+							bind:checked={game.settings.enableTimer}
+							disabled={true}
+						>
+							{#snippet content()}Timer{/snippet}
+						</Checkbox>
+						<Input
+							type="number"
+							id="timer-input"
+							className="settings__input"
+							title="Timer Duration (seconds)"
+							min={15}
+							max={300}
+							disabled={!game.settings.enableTimer}
+							bind:value={game.settings.timerDuration}
+						/>
+					</div>
 				</div>
-				<div class="settings__bottom">
+				<div class="settings__row">
 					<Button
 						type="button"
 						className="reset-btn small-btn"
@@ -241,13 +286,11 @@
 						<iconify-icon icon="material-symbols:upload-2-rounded" width="1.5rem"></iconify-icon>
 					{/snippet}
 				</Button>
-				<input
+				<Input
+					type="text"
 					id="name-input"
-					class="game-input"
 					title="Game Name"
-					autocomplete="off"
-					maxlength="50"
-					placeholder="Game Name"
+					maxlength={50}
 					bind:value={game.name}
 				/>
 				<Button type="button" className="save-btn small-btn" title="Save Game" onclick={saveGame}>
@@ -284,8 +327,8 @@
 						<div class="question-inputs">
 							{#each game.categories[selectedId].questions as question, qIndex (question)}
 								<div class="question-answer-pair" animate:flip={{ duration: 300 }}>
-									<Input {game} cId={selectedId} qId={qIndex} type="question" />
-									<Input {game} cId={selectedId} qId={qIndex} type="answer" />
+									<QuestionInput {game} cId={selectedId} qId={qIndex} type="question" />
+									<QuestionInput {game} cId={selectedId} qId={qIndex} type="answer" />
 									<QuestionControls {game} cId={selectedId} qId={qIndex} />
 								</div>
 							{/each}

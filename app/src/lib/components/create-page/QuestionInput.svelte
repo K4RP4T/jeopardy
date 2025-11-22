@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { type Game } from '$lib/classes/game.svelte';
 	import Button from '../Button.svelte';
+	import Input from '../Input.svelte';
 
 	interface Props {
 		game: Game;
@@ -14,24 +15,19 @@
 
 <div class="input-area">
 	{#if type === 'question'}
-		<textarea
+		<Input
+			type="textarea"
 			id="question-input-{cId}-{qId}"
-			class="game-input text-input"
+			className="text-input"
 			title="Question"
-			autocomplete="off"
-			placeholder="Question"
 			bind:value={game.categories[cId].questions[qId].q}
-		></textarea>
+		/>
 		<div class="url-input-container">
-			<input
-				id="question-media-input-{cId}-{qId}"
-				class="game-input url-input"
-				title="Question {game.categories[cId].questions[qId].qIsVideo ? 'YT Video' : 'Image'} URL"
+			<Input
 				type="text"
-				autocomplete="off"
-				placeholder="Question {game.categories[cId].questions[qId].qIsVideo
-					? 'YT Video'
-					: 'Image'} URL"
+				id="question-media-input-{cId}-{qId}"
+				className="url-input"
+				title="Question {game.categories[cId].questions[qId].qIsVideo ? 'YT Video' : 'Image'} URL"
 				bind:value={game.categories[cId].questions[qId].qUrl}
 			/>
 			{#if game.categories[cId].questions[qId].qIsVideo}
@@ -90,24 +86,19 @@
 			</Button>
 		</div>
 	{:else if type === 'answer'}
-		<textarea
+		<Input
+			type="textarea"
 			id="answer-input-{cId}-{qId}"
-			class="game-input text-input"
+			className="text-input"
 			title="Answer"
-			autocomplete="off"
-			placeholder="Answer"
 			bind:value={game.categories[cId].questions[qId].a}
-		></textarea>
+		/>
 		<div class="url-input-container">
-			<input
-				id="answer-media-input-{cId}-{qId}"
-				class="game-input url-input"
-				title="Answer {game.categories[cId].questions[qId].aIsVideo ? 'YT Video' : 'Image'} URL"
+			<Input
 				type="text"
-				autocomplete="off"
-				placeholder="Answer {game.categories[cId].questions[qId].aIsVideo
-					? 'YT Video'
-					: 'Image'} URL"
+				id="answer-media-input-{cId}-{qId}"
+				className="url-input"
+				title="Answer {game.categories[cId].questions[qId].aIsVideo ? 'YT Video' : 'Image'} URL"
 				bind:value={game.categories[cId].questions[qId].aUrl}
 			/>
 			{#if game.categories[cId].questions[qId].aIsVideo}

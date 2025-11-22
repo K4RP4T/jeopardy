@@ -104,6 +104,64 @@
   left: -200% !important;
 }
 
+.input {
+  font-size: 1rem;
+  padding: 0.5rem;
+  border: none;
+  border-radius: 0.5rem;
+  color: var(--text);
+  background: var(--background-dark);
+  resize: none;
+}
+.input:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.input:focus {
+  box-shadow: 0 0 10px 0 var(--text-hover);
+  z-index: 1;
+}
+.input__wrapper {
+  display: flex;
+  flex-direction: row;
+  border-radius: 0.5rem;
+  background: var(--background-dark);
+}
+.input__wrapper:has(.input:disabled) {
+  opacity: 0.5;
+}
+.input__wrapper .input {
+  flex: 1;
+  border-radius: 0.5rem 0 0 0.5rem;
+}
+.input__wrapper .input:disabled {
+  opacity: 1;
+}
+.input__btn-container {
+  display: flex;
+  flex-direction: column;
+}
+.input__btn {
+  border-radius: 0;
+  padding: 0.5rem;
+  background: var(--background-dark);
+  scale: 1;
+  transform: none;
+}
+.input__btn:hover {
+  scale: 1;
+  transform: none;
+}
+.input__btn:first-child {
+  border-radius: 0 0.5rem 0 0;
+}
+.input__btn:last-child {
+  border-radius: 0 0 0.5rem 0;
+}
+.input[type=number]::-webkit-inner-spin-button, .input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+}
+
 .checkbox {
   display: flex;
   flex-direction: row;
@@ -591,19 +649,6 @@ body .layout .footer-buttons .btn {
   font-size: 1.25rem;
   padding: 0.75rem 1.5rem;
 }
-body .layout .game-input {
-  font-size: 1rem;
-  padding: 0.5rem;
-  border: none;
-  border-radius: 0.5rem;
-  color: var(--text);
-  background: var(--background-dark);
-  resize: none;
-}
-body .layout .game-input:focus {
-  box-shadow: 0 0 10px 0 var(--text-hover);
-  z-index: 1;
-}
 body .layout .url-input-container {
   display: flex;
   flex-direction: row;
@@ -817,7 +862,8 @@ body #load-game-input {
   max-width: 1920px;
   padding: 1.5rem;
   margin: auto;
-  --row-height: 9rem;
+  --big-row-height: 9rem;
+  --small-row-height: calc(var(--big-row-height) / 3 + 0.5rem);
 }
 .create-page__grid {
   display: grid;
@@ -831,8 +877,8 @@ body #load-game-input {
   display: flex;
   flex-direction: row;
   gap: 1rem;
-  min-height: calc(var(--row-height) / 3 + 0.5rem);
-  max-height: calc(var(--row-height) / 3 + 0.5rem);
+  min-height: var(--small-row-height);
+  max-height: var(--small-row-height);
   width: 100%;
 }
 .create-page__buttons .back-btn iconify-icon {
@@ -850,8 +896,8 @@ body #load-game-input {
   display: flex;
   flex-direction: row;
   gap: 1rem;
-  min-height: calc(var(--row-height) / 3 + 0.5rem);
-  max-height: calc(var(--row-height) / 3 + 0.5rem);
+  min-height: var(--small-row-height);
+  max-height: var(--small-row-height);
   width: 100%;
 }
 .create-page__header #name-input {
@@ -878,8 +924,8 @@ body #load-game-input {
   display: flex;
   flex-direction: row;
   gap: 1rem;
-  min-height: var(--row-height);
-  max-height: var(--row-height);
+  min-height: var(--big-row-height);
+  max-height: var(--big-row-height);
 }
 .create-page__categories .category-container .category-input {
   flex: 1;
@@ -923,8 +969,8 @@ body #load-game-input {
   padding-inline: 1.75rem;
   border: none;
   border-radius: 0.5rem;
-  min-height: var(--row-height);
-  max-height: var(--row-height);
+  min-height: var(--big-row-height);
+  max-height: var(--big-row-height);
   min-width: 3.5rem;
   max-width: 3.5rem;
   overflow-wrap: anywhere;
@@ -964,8 +1010,8 @@ body #load-game-input {
   display: flex;
   flex-direction: row;
   gap: 1rem;
-  min-height: var(--row-height);
-  max-height: var(--row-height);
+  min-height: var(--big-row-height);
+  max-height: var(--big-row-height);
 }
 .create-page .input-area {
   flex: 1;
@@ -1030,29 +1076,26 @@ body #load-game-input {
   gap: 1rem;
   width: 100%;
 }
-.create-page .modal__content .settings__top {
+.create-page .modal__content .settings__row {
   display: flex;
   flex-direction: row;
   gap: 1rem;
   width: 100%;
 }
-.create-page .modal__content .settings__top .input-area {
-  min-height: var(--row-height);
-  max-height: var(--row-height);
-  min-width: 305px;
-}
-.create-page .modal__content .settings__middle {
+.create-page .modal__content .settings__column {
+  flex: 1;
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  width: 100%;
 }
-.create-page .modal__content .settings__bottom {
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
-  gap: 1rem;
-  width: 100%;
+.create-page .modal__content .settings .input-area {
+  min-height: var(--big-row-height);
+  max-height: var(--big-row-height);
+  min-width: 305px;
+}
+.create-page .modal__content .settings__input {
+  min-height: var(--small-row-height);
+  max-height: var(--small-row-height);
 }
 
 .game-page.container {
