@@ -70,7 +70,10 @@
 			aIsVideo: question.aIsVideo,
 			cId: cIndex,
 			qId: qIndex,
-			double: double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex)
+			double: double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex),
+			timerDuration: game.settings.timerDuration,
+			timerElapsed: 0,
+			timerRunning: game.settings.enableTimer,
 		});
 
 		if (selectedQuestion.double) {

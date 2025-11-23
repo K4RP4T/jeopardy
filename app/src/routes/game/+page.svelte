@@ -8,6 +8,7 @@
 	import ModalResult from '$lib/components/game-page/ModalResult.svelte';
 	import ModalQuestion from '$lib/components/game-page/ModalQuestion.svelte';
 	import ModalButtons from '$lib/components/game-page/ModalButtons.svelte';
+	import ModalTimer from '$lib/components/game-page/ModalTimer.svelte';
 	import Category from '$lib/components/game-page/Category.svelte';
 	import Score from '$lib/components/game-page/Score.svelte';
 	import Footer from '$lib/components/game-page/Footer.svelte';
@@ -27,10 +28,38 @@
 	let isScoreModalHidden = $state<boolean>(true);
 
 	const preloadedImages: Map<string, HTMLImageElement> = new Map();
+	const correctSFX = '/audio/correct.wav';
+	const wrongSFX = '/audio/wrong.wav';
 	const winSFX = '/audio/win.mp3';
 	const lossSFX = '/audio/loss.wav';
 
+	function autosave() {
+		localStorage.setItem('game', JSON.stringify(game.get()));
+		localStorage.setItem('score', score.toString());
+	}
+
+	function answerQuestion(correct: boolean) {
+		if (selectedQuestion.solved !== 0) return;
+
+		if (correct) {
+			playSound(correctSFX);
+			game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = 1;
+			selectedQuestion.solved = 1;
+			score += selectedQuestion.value;
+		} else {
+			playSound(wrongSFX);
+			game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = -1;
+			selectedQuestion.solved = -1;
+			score -= selectedQuestion.value;
+		}
+
+		selectedQuestion.timerRunning = false;
+		autosave();
+	}
+
 	function hideQuestionModal() {
+		if (selectedQuestion.timerRunning) return;
+
 		isQuestionModalHidden = true;
 
 		if (
@@ -172,6 +201,9 @@
 	<!-- Question Modal -->
 	<Modal
 		bind:isHidden={isQuestionModalHidden}
+		timerDuration={selectedQuestion.timerDuration}
+		bind:timerElapsed={selectedQuestion.timerElapsed}
+		bind:timerRunning={selectedQuestion.timerRunning}
 		hide={hideQuestionModal}
 		className={selectedQuestion.double ? 'rainbow' : ''}
 		--header-color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
@@ -189,11 +221,21 @@
 		{#snippet header()}
 			<span>{selectedQuestion.category}</span>
 		{/snippet}
+		{#snippet timer()}
+			{#if game.settings.enableTimer}
+				<ModalTimer
+					duration={game.settings.timerDuration}
+					bind:elapsed={selectedQuestion.timerElapsed}
+					bind:running={selectedQuestion.timerRunning}
+					{answerQuestion}
+				/>
+			{/if}
+		{/snippet}
 		{#snippet content()}
 			<ModalQuestion {selectedQuestion} />
 		{/snippet}
 		{#snippet footer()}
-			<ModalButtons {game} {selectedQuestion} bind:score {hideQuestionModal} />
+			<ModalButtons {selectedQuestion} bind:score {answerQuestion} {hideQuestionModal} />
 		{/snippet}
 	</Modal>
 

@@ -30,6 +30,13 @@
 }
 
 body {
+    @include rainbow-color;
+    @include rainbow-background;
+    @include rainbow-bar;
+    @include rainbow-border;
+    @include rainbow-shadow;
+    @include rainbow-filter;
+
     margin: 0;
     padding: 0;
     font-optical-sizing: auto;
@@ -135,11 +142,7 @@ body {
                 }
 
                 &.rainbow {
-                    @include rainbow-background($rainbow-bg);
-                    @include rainbow-shadow($rainbow);
-
-                    animation: rainbow-background 5s linear, rainbow-shadow 5s linear;
-                    animation-iteration-count: infinite;
+                    animation: rainbow-background 5s linear infinite, rainbow-shadow 5s linear infinite;
                 }
             }
 

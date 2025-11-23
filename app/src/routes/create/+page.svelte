@@ -6,6 +6,7 @@
 	import Category from '$lib/components/create-page/Category.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import Input from '$lib/components/Input.svelte';
+	import NumberInput from '$lib/components/NumberInput.svelte';
 	import Checkbox from '$lib/components/Checkbox.svelte';
 	import QuestionInput from '$lib/components/create-page/QuestionInput.svelte';
 	import QuestionControls from '$lib/components/create-page/QuestionControls.svelte';
@@ -20,6 +21,9 @@
 	let categoriesContainer = $state<HTMLElement | null>(null);
 	let isModalHidden = $state<boolean>(true);
 	let isPageLoaded = $state<boolean>(false);
+
+	const MIN_TIMER_DURATION = 15;
+	const MAX_TIMER_DURATION = 600;
 
 	function addCategory() {
 		if (!game.addCategory()) {
@@ -111,11 +115,6 @@
 	});
 
 	$effect(() => {
-		game.settings.doubleCount = Math.min(
-			game.settings.doubleCount,
-			Math.max(game.categories.length * 5, 1)
-		);
-
 		localStorage.setItem('create', JSON.stringify(game.get()));
 	});
 </script>
@@ -177,11 +176,10 @@
 						>
 							{#snippet content()}Double Jeopardy{/snippet}
 						</Checkbox>
-						<Input
-							type="number"
+						<NumberInput
 							id="double-input"
 							className="settings__input"
-							title="Double Jeopardy Count"
+							title="Doubles Count"
 							min={1}
 							max={Math.max(game.categories.length * 5, 1)}
 							disabled={!game.settings.enableDouble}
@@ -194,17 +192,15 @@
 							className="settings__checkbox"
 							title="Toggle Timer"
 							bind:checked={game.settings.enableTimer}
-							disabled={true}
 						>
 							{#snippet content()}Timer{/snippet}
 						</Checkbox>
-						<Input
-							type="number"
+						<NumberInput
 							id="timer-input"
 							className="settings__input"
-							title="Timer Duration (seconds)"
-							min={15}
-							max={300}
+							title="Timer Duration (s)"
+							min={MIN_TIMER_DURATION}
+							max={MAX_TIMER_DURATION}
 							disabled={!game.settings.enableTimer}
 							bind:value={game.settings.timerDuration}
 						/>

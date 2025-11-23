@@ -9,17 +9,30 @@
 		title?: string;
 		disabled?: boolean;
 		href?: string;
-		onclick?: () => void;
+		onclick?: (e: MouseEvent) => void;
+		onmousedown?: (e: MouseEvent) => void;
+		onkeydown?: (e: KeyboardEvent) => void;
 		content: Snippet;
 	}
 
-	let { type, id, className, title, disabled, href, onclick, content }: Props = $props();
+	let {
+		type,
+		id,
+		className,
+		title,
+		disabled,
+		href,
+		onclick,
+		onmousedown,
+		onkeydown,
+		content
+	}: Props = $props();
 
 	const clickSFX = '/audio/click.wav';
 	let btn = $state<HTMLButtonElement | HTMLAnchorElement | null>(null);
 
 	function handleClick() {
-		if (btn && !btn.classList.contains('correct') && !btn.classList.contains('wrong')) {
+		if (!className?.includes('correct') && !className?.includes('wrong')) {
 			playSound(clickSFX);
 		}
 	}
@@ -28,13 +41,21 @@
 {#if type === 'button'}
 	<button
 		{id}
-		class={'btn ' + (className ?? '')}
+		class={'btn ' + (className ?? '') + (disabled ? ' disabled' : '')}
 		{title}
 		aria-label={title}
-		{disabled}
-		onclick={() => {
+		onclick={(e) => {
+			if (disabled) return;
 			handleClick();
-			onclick?.();
+			onclick?.(e);
+		}}
+		onmousedown={(e) => {
+			if (disabled) return;
+			onmousedown?.(e);
+		}}
+		onkeydown={(e) => {
+			if (disabled) return;
+			onkeydown?.(e);
 		}}
 		bind:this={btn}
 	>
@@ -47,9 +68,18 @@
 		{title}
 		aria-label={title}
 		{href}
-		onclick={() => {
+		onclick={(e) => {
+			if (disabled) return;
 			handleClick();
-			onclick?.();
+			onclick?.(e);
+		}}
+		onmousedown={(e) => {
+			if (disabled) return;
+			onmousedown?.(e);
+		}}
+		onkeydown={(e) => {
+			if (disabled) return;
+			onkeydown?.(e);
 		}}
 		bind:this={btn}
 	>
