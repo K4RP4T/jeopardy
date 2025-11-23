@@ -11,7 +11,7 @@
 	let { game, type }: Props = $props();
 </script>
 
-<div class="input-area">
+<div class="input-area result-area">
 	{#if type === 'win'}
 		<Input
 			type="textarea"

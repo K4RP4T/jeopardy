@@ -135,9 +135,29 @@
 		{#snippet content()}
 			<div class="settings">
 				<div class="settings__row">
-					<ResultInput {game} type="win" />
-					<ResultInput {game} type="tie" />
-					<ResultInput {game} type="loss" />
+					<div class="settings__column">
+						<Checkbox
+							id="final-checkbox"
+							className="settings__checkbox"
+							title="Toggle Final Jeopardy"
+							bind:checked={game.settings.enableFinal}
+							disabled={true}
+						>
+							{#snippet content()}Final Jeopardy{/snippet}
+						</Checkbox>
+					</div>
+					<Input
+						type="text"
+						id="final-category-input"
+						className="settings__input"
+						title="Final Category"
+						disabled={!game.settings.enableFinal}
+						bind:value={game.settings.finalCategory}
+					/>
+				</div>
+				<div class="settings__row">
+					<FinalInput {game} type="question" />
+					<FinalInput {game} type="answer" />
 				</div>
 				<div class="settings__row">
 					<div class="settings__column">
@@ -182,10 +202,10 @@
 						<Checkbox
 							id="timer-checkbox"
 							className="settings__checkbox"
-							title="Toggle Timer"
+							title="Toggle Question Timer"
 							bind:checked={game.settings.enableTimer}
 						>
-							{#snippet content()}Timer{/snippet}
+							{#snippet content()}Question Timer{/snippet}
 						</Checkbox>
 						<NumberInput
 							id="timer-input"
@@ -199,29 +219,9 @@
 					</div>
 				</div>
 				<div class="settings__row">
-					<div class="settings__column">
-						<Checkbox
-							id="final-checkbox"
-							className="settings__checkbox"
-							title="Toggle Final Jeopardy"
-							bind:checked={game.settings.enableFinal}
-							disabled={true}
-						>
-							{#snippet content()}Final Jeopardy{/snippet}
-						</Checkbox>
-					</div>
-					<Input
-						type="text"
-						id="final-category-input"
-						className="settings__input"
-						title="Final Category"
-						disabled={!game.settings.enableFinal}
-						bind:value={game.settings.finalCategory}
-					/>
-				</div>
-				<div class="settings__row">
-					<FinalInput {game} type="question" />
-					<FinalInput {game} type="answer" />
+					<ResultInput {game} type="win" />
+					<ResultInput {game} type="tie" />
+					<ResultInput {game} type="loss" />
 				</div>
 				<div class="settings__row">
 					<Button

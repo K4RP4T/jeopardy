@@ -302,6 +302,11 @@
                     min-height: var(--big-row-height);
                     max-height: var(--big-row-height);
                     min-width: 305px;
+
+                    &.result-area {
+                        min-height: 7.75rem;
+                        max-height: 7.75rem;
+                    }
                 }
 
                 &__input {
