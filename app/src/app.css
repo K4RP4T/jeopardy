@@ -886,6 +886,21 @@ body #load-game-input {
   height: 100%;
   width: 100%;
 }
+.create-page__grid .back-btn iconify-icon {
+  stroke: currentColor;
+  stroke-width: 1px;
+}
+.create-page__grid .add-btn {
+  flex: 1;
+}
+.create-page__grid .add-btn iconify-icon {
+  stroke: currentColor;
+  stroke-width: 2px;
+}
+.create-page__grid .preview-btn iconify-icon {
+  stroke: currentColor;
+  stroke-width: 1px;
+}
 .create-page__buttons {
   display: flex;
   flex-direction: row;
@@ -893,17 +908,6 @@ body #load-game-input {
   min-height: var(--small-row-height);
   max-height: var(--small-row-height);
   width: 100%;
-}
-.create-page__buttons .back-btn iconify-icon {
-  stroke: currentColor;
-  stroke-width: 1px;
-}
-.create-page__buttons .add-btn {
-  flex: 1;
-}
-.create-page__buttons .add-btn iconify-icon {
-  stroke: currentColor;
-  stroke-width: 2px;
 }
 .create-page__header {
   display: flex;
@@ -1102,16 +1106,23 @@ body #load-game-input {
   width: 100%;
 }
 .create-page .modal__content .settings__row {
+  flex: 1;
   display: flex;
   flex-direction: row;
   gap: 1rem;
-  width: 100%;
 }
 .create-page .modal__content .settings__column {
   flex: 1;
   display: flex;
   flex-direction: column;
   gap: 1rem;
+}
+.create-page .modal__content .settings__buttons {
+  justify-content: space-between;
+}
+.create-page .modal__content .settings__input {
+  min-height: var(--small-row-height);
+  max-height: var(--small-row-height);
 }
 .create-page .modal__content .settings .input-area {
   min-height: var(--big-row-height);
@@ -1122,11 +1133,8 @@ body #load-game-input {
   min-height: 7.75rem;
   max-height: 7.75rem;
 }
-.create-page .modal__content .settings__input {
-  min-height: var(--small-row-height);
-  max-height: var(--small-row-height);
-}
-.create-page .modal__content .settings #final-category-input {
+.create-page .modal__content .settings #final-category-input,
+.create-page .modal__content .settings #author-input {
   flex: 2;
 }
 

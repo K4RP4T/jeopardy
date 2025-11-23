@@ -11,6 +11,7 @@ export interface SettingsData {
     enableFinal: boolean;
     finalCategory: string;
     finalQuestion: Question;
+    author: string;
 }
 
 export class Settings {
@@ -23,16 +24,18 @@ export class Settings {
     enableFinal: boolean;
     finalCategory: string;
     finalQuestion: Question;
+    author: string;
 
     constructor() {
         this.enableScoreModification = $state<boolean>(false);
         this.enableHints = $state<boolean>(false);
         this.enableTimer = $state<boolean>(false);
-        this.timerDuration = $state<number>(60);
-        this.enableDouble = $state<boolean>(true);
-        this.doubleCount = $state<number>(1);
+        this.timerDuration = $state<number>(0);
+        this.enableDouble = $state<boolean>(false);
+        this.doubleCount = $state<number>(0);
         this.enableFinal = $state<boolean>(false);
         this.finalCategory = $state<string>('');
         this.finalQuestion = $state<Question>(questionFactory(0));
+        this.author = $state<string>('');
     }
 }

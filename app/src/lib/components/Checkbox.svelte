@@ -5,21 +5,21 @@
 	interface Props {
 		id: string;
 		className?: string;
-		style?: string;
 		title?: string;
 		disabled?: boolean;
 		checked: boolean;
 		content: Snippet;
+		onchange?: (e: Event) => void;
 	}
 
 	let {
 		id,
 		className,
-		style,
 		title,
 		disabled,
 		checked = $bindable<boolean>(),
-		content
+		content,
+		onchange
 	}: Props = $props();
 
 	const clickSFX = '/audio/click.wav';
@@ -40,17 +40,26 @@
 		(className ?? '') +
 		(disabled ? ' disabled' : '') +
 		(checked ? ' checked' : '')}
+	{title}
+	aria-label={title}
 >
-	<input type="checkbox" hidden {id} {disabled} onchange={() => playSound(clickSFX)} bind:checked />
+	<input
+		type="checkbox"
+		hidden
+		{id}
+		{disabled}
+		onchange={(e) => {
+			playSound(clickSFX);
+			onchange?.(e);
+		}}
+		bind:checked
+	/>
 	<span
 		role="checkbox"
 		class={'checkbox__box ' +
 			(className ?? '') +
 			(disabled ? ' disabled' : '') +
 			(checked ? ' checked' : '')}
-		{style}
-		{title}
-		aria-label={title}
 		aria-checked={checked}
 		aria-disabled={disabled}
 		tabindex={disabled ? -1 : 0}

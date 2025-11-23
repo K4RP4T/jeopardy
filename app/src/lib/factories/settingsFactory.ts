@@ -5,12 +5,13 @@ const settingsFactory = (): SettingsData => ({
     enableScoreModification: false,
     enableHints: false,
     enableTimer: false,
-    timerDuration: 60,
-    enableDouble: true,
-    doubleCount: 1,
+    timerDuration: 0,
+    enableDouble: false,
+    doubleCount: 0,
     enableFinal: false,
     finalCategory: '',
-    finalQuestion: questionFactory(0)
+    finalQuestion: questionFactory(0),
+    author: '',
 });
 
 export default settingsFactory;

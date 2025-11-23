@@ -28,10 +28,43 @@
 	let isScoreModalHidden = $state<boolean>(true);
 
 	const preloadedImages: Map<string, HTMLImageElement> = new Map();
+
+	const lossSFX = [
+		'baby-laugh',
+		'brain-fart',
+		'jumpscare',
+		'metal-pipe',
+		'omg-bro',
+		'sad-violin',
+		'social-credit',
+		'stank',
+		'wasted'
+	];
+	const tieSFX = ['among-us', 'cave', 'lobotomy', 'prowler', 'what-the-sigma'];
+	const winSFX = [
+		'dexter',
+		'freddy-beatbox',
+		'gong',
+		'max-verstappen',
+		'outro',
+		'rizz',
+		'wide-putin',
+		'yay',
+		'yippee'
+	];
+
+	const randomLossIndex = Math.floor(Math.random() * lossSFX.length);
+	const randomTieIndex = Math.floor(Math.random() * tieSFX.length);
+	const randomWinIndex = Math.floor(Math.random() * winSFX.length);
+
+	const lossPath = `/audio/loss/${lossSFX[randomLossIndex]}.mp3`;
+	const tiePath = `/audio/tie/${tieSFX[randomTieIndex]}.mp3`;
+	const winPath = `/audio/win/${winSFX[randomWinIndex]}.mp3`;
+
 	const correctSFX = '/audio/correct.wav';
+	const doubleCorrectSFX = '/audio/double-correct.mp3';
 	const wrongSFX = '/audio/wrong.wav';
-	const winSFX = '/audio/win.mp3';
-	const lossSFX = '/audio/loss.wav';
+	const doubleWrongSFX = '/audio/double-wrong.mp3';
 
 	function autosave() {
 		localStorage.setItem('game', JSON.stringify(game.get()));
@@ -42,12 +75,12 @@
 		if (selectedQuestion.solved !== 0) return;
 
 		if (correct) {
-			playSound(correctSFX);
+			selectedQuestion.double ? playSound(doubleCorrectSFX) : playSound(correctSFX);
 			game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = 1;
 			selectedQuestion.solved = 1;
 			score += selectedQuestion.value;
 		} else {
-			playSound(wrongSFX);
+			selectedQuestion.double ? playSound(doubleWrongSFX) : playSound(wrongSFX);
 			game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = -1;
 			selectedQuestion.solved = -1;
 			score -= selectedQuestion.value;
@@ -68,19 +101,19 @@
 			)
 		) {
 			if (score > 0) {
-				playSound(winSFX);
+				playSound(winPath);
 				if (!game.result.winIsVideo && game.result.winUrl) {
 					const img = preloadedImages.get(game.result.winUrl);
 					game.result.winUrl = img ? img.src : game.result.winUrl;
 				}
 			} else if (score === 0) {
-				// TODO: Add tie sound effect
+				playSound(tiePath);
 				if (!game.result.tieIsVideo && game.result.tieUrl) {
 					const img = preloadedImages.get(game.result.tieUrl);
 					game.result.tieUrl = img ? img.src : game.result.tieUrl;
 				}
 			} else {
-				playSound(lossSFX);
+				playSound(lossPath);
 				if (!game.result.lossIsVideo && game.result.lossUrl) {
 					const img = preloadedImages.get(game.result.lossUrl);
 					game.result.lossUrl = img ? img.src : game.result.lossUrl;
@@ -154,6 +187,10 @@
 			allImages.push(preloadImage(parsedGame.result.tieUrl));
 		if (!parsedGame.result.lossIsVideo && parsedGame.result.lossUrl)
 			allImages.push(preloadImage(parsedGame.result.lossUrl));
+		if (!parsedGame.settings.finalQuestion.qIsVideo && parsedGame.settings.finalQuestion.qUrl)
+			allImages.push(preloadImage(parsedGame.settings.finalQuestion.qUrl));
+		if (!parsedGame.settings.finalQuestion.aIsVideo && parsedGame.settings.finalQuestion.aUrl)
+			allImages.push(preloadImage(parsedGame.settings.finalQuestion.aUrl));
 
 		game.set(parsedGame.get());
 		double.set(parsedDouble.get());

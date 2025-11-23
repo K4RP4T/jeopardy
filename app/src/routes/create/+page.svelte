@@ -1,8 +1,10 @@
 <script lang="ts">
 	import { onMount, tick } from 'svelte';
+	import { goto } from '$app/navigation';
 	import { blur } from 'svelte/transition';
 	import { flip } from 'svelte/animate';
 	import { Game, MAX_CATEGORIES } from '$lib/classes/game.svelte';
+	import { Double } from '$lib/classes/double.svelte';
 	import Category from '$lib/components/create-page/Category.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import Input from '$lib/components/Input.svelte';
@@ -106,6 +108,20 @@
 		localStorage.removeItem('create');
 	}
 
+	function previewGame() {
+		const double = new Double(
+			game.settings.enableDouble,
+			game.settings.doubleCount,
+			game.categories.length
+		);
+
+		localStorage.setItem('game', JSON.stringify(game.get()));
+		localStorage.setItem('double', JSON.stringify(double.get()));
+		localStorage.setItem('score', '0');
+
+		goto('/game');
+	}
+
 	function toggleModal() {
 		isModalHidden = !isModalHidden;
 	}
@@ -184,7 +200,15 @@
 							id="double-checkbox"
 							className="settings__checkbox"
 							title="Toggle Double Jeopardy"
+							disabled={game.categories.length === 0}
 							bind:checked={game.settings.enableDouble}
+							onchange={() => {
+								if (game.settings.enableDouble) {
+									game.settings.doubleCount = 1;
+								} else {
+									game.settings.doubleCount = 0;
+								}
+							}}
 						>
 							{#snippet content()}Double Jeopardy{/snippet}
 						</Checkbox>
@@ -204,6 +228,13 @@
 							className="settings__checkbox"
 							title="Toggle Question Timer"
 							bind:checked={game.settings.enableTimer}
+							onchange={() => {
+								if (game.settings.enableTimer) {
+									game.settings.timerDuration = 60;
+								} else {
+									game.settings.timerDuration = 0;
+								}
+							}}
 						>
 							{#snippet content()}Question Timer{/snippet}
 						</Checkbox>
@@ -224,32 +255,59 @@
 					<ResultInput {game} type="loss" />
 				</div>
 				<div class="settings__row">
-					<Button
-						type="button"
-						className="reset-btn small-btn"
-						title="Reset Game"
-						onclick={resetGame}
-					>
-						{#snippet content()}
-							<iconify-icon icon="material-symbols:delete-forever-rounded" width="1.5rem"
-							></iconify-icon>
-						{/snippet}
-					</Button>
-					<Button
-						type="button"
-						className="load-btn small-btn"
-						title="Load Game"
-						onclick={selectFile}
-					>
-						{#snippet content()}
-							<iconify-icon icon="material-symbols:upload-2-rounded" width="1.5rem"></iconify-icon>
-						{/snippet}
-					</Button>
-					<Button type="button" className="save-btn small-btn" title="Save Game" onclick={saveGame}>
-						{#snippet content()}
-							<iconify-icon icon="material-symbols:save-rounded" width="1.5rem"></iconify-icon>
-						{/snippet}
-					</Button>
+					<Input
+						type="text"
+						id="author-input"
+						className="settings__input"
+						title="Author Name"
+						maxlength={50}
+						bind:value={game.settings.author}
+					/>
+					<div class="settings__row settings__buttons">
+						<Button
+							type="button"
+							className="preview-btn small-btn"
+							title="Preview Game"
+							disabled={!game.name || game.categories.length === 0}
+							onclick={previewGame}
+						>
+							{#snippet content()}
+								<iconify-icon icon="material-symbols:search-rounded" width="1.5rem"></iconify-icon>
+							{/snippet}
+						</Button>
+						<Button
+							type="button"
+							className="reset-btn small-btn"
+							title="Reset Game"
+							onclick={resetGame}
+						>
+							{#snippet content()}
+								<iconify-icon icon="material-symbols:delete-forever-rounded" width="1.5rem"
+								></iconify-icon>
+							{/snippet}
+						</Button>
+						<Button
+							type="button"
+							className="load-btn small-btn"
+							title="Load Game"
+							onclick={selectFile}
+						>
+							{#snippet content()}
+								<iconify-icon icon="material-symbols:upload-2-rounded" width="1.5rem"
+								></iconify-icon>
+							{/snippet}
+						</Button>
+						<Button
+							type="button"
+							className="save-btn small-btn"
+							title="Save Game"
+							onclick={saveGame}
+						>
+							{#snippet content()}
+								<iconify-icon icon="material-symbols:save-rounded" width="1.5rem"></iconify-icon>
+							{/snippet}
+						</Button>
+					</div>
 				</div>
 			</div>
 		{/snippet}
