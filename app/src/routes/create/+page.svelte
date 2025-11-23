@@ -12,6 +12,7 @@
 	import QuestionControls from '$lib/components/create-page/QuestionControls.svelte';
 	import Modal from '$lib/components/Modal.svelte';
 	import ResultInput from '$lib/components/create-page/ResultInput.svelte';
+	import FinalInput from '$lib/components/create-page/FinalInput.svelte';
 	import downloadJson from '$lib/utils/downloadJson';
 	import loadFile from '$lib/utils/loadFile';
 
@@ -126,7 +127,7 @@
 <div class="create-page">
 	<Modal bind:isHidden={isModalHidden} hide={toggleModal}>
 		{#snippet icon()}
-			<iconify-icon icon="material-symbols:settings-rounded" width="1.5rem"></iconify-icon>
+			<iconify-icon icon="material-symbols:settings-rounded" width="2rem"></iconify-icon>
 		{/snippet}
 		{#snippet header()}
 			<span>Game Settings</span>
@@ -156,15 +157,6 @@
 							disabled={true}
 						>
 							{#snippet content()}Hints{/snippet}
-						</Checkbox>
-						<Checkbox
-							id="final-checkbox"
-							className="settings__checkbox"
-							title="Toggle Final Jeopardy"
-							bind:checked={game.settings.enableFinal}
-							disabled={true}
-						>
-							{#snippet content()}Final Jeopardy{/snippet}
 						</Checkbox>
 					</div>
 					<div class="settings__column">
@@ -205,6 +197,31 @@
 							bind:value={game.settings.timerDuration}
 						/>
 					</div>
+				</div>
+				<div class="settings__row">
+					<div class="settings__column">
+						<Checkbox
+							id="final-checkbox"
+							className="settings__checkbox"
+							title="Toggle Final Jeopardy"
+							bind:checked={game.settings.enableFinal}
+							disabled={true}
+						>
+							{#snippet content()}Final Jeopardy{/snippet}
+						</Checkbox>
+					</div>
+					<Input
+						type="text"
+						id="final-category-input"
+						className="settings__input"
+						title="Final Category"
+						disabled={!game.settings.enableFinal}
+						bind:value={game.settings.finalCategory}
+					/>
+				</div>
+				<div class="settings__row">
+					<FinalInput {game} type="question" />
+					<FinalInput {game} type="answer" />
 				</div>
 				<div class="settings__row">
 					<Button

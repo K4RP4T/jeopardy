@@ -182,7 +182,7 @@
 					: score > 0
 						? 'thumb-up'
 						: 'thumbs-up-down'}-rounded"
-				width="1.5rem"
+				width="2rem"
 			></iconify-icon>
 		{/snippet}
 		{#snippet header()}

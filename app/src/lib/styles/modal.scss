@@ -87,6 +87,11 @@
         transform: none !important;
         transition: scale 0.3s ease-in-out;
 
+        iconify-icon {
+            stroke: currentColor;
+            stroke-width: 1px;
+        }
+
         &::before {
             display: none;
         }
@@ -216,6 +221,7 @@
         flex: 1;
         font-size: 1.5rem;
         border-radius: 0;
+        box-shadow: none;
         scale: 1;
         transform: none;
 
