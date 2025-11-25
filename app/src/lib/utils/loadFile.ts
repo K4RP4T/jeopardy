@@ -1,5 +1,5 @@
 import { Game, type GameData } from '$lib/classes/game.svelte';
-import { DailyDouble } from '$lib/classes/dailyDouble.svelte';
+import { Double } from '$lib/classes/double.svelte';
 import convertJson from './convertJson';
 import compareJson from './compareJson';
 import downloadJson from './downloadJson';
@@ -31,15 +31,15 @@ export default function loadFile(e: Event, source: 'root' | 'create'): Promise<b
 
                 const parsedContents: GameData = JSON.parse(contents);
                 const convertedContents: GameData = await convertJson(parsedContents);
-                
+
                 const game: Game = new Game();
                 game.set(convertedContents);
-                
-                if (!game || !game.name || !game.result || !Array.isArray(game.categories)) {
+
+                if (!game || !game.name || !game.result || !game.settings || !Array.isArray(game.categories)) {
                     alert('Invalid JSON format. Please ensure the JSON file is correct.');
                     return resolve(false);
                 }
-                
+
                 if (!compareJson(JSON.parse(contents), convertedContents)) {
                     if (confirm('The JSON file was in an old format and has been converted to the new format. Do you want to download the converted file?')) {
                         downloadJson(game);
@@ -47,15 +47,11 @@ export default function loadFile(e: Event, source: 'root' | 'create'): Promise<b
                 }
 
                 if (source === 'root') {
-                    const dailyDouble = new DailyDouble();
-                    dailyDouble.set({
-                        cId: Math.floor(Math.random() * game.categories.length),
-                        qId: Math.floor(Math.random() * 5)
-                    });
+                    const double = new Double(game.settings.enableDouble, game.settings.doubleCount, game.categories.length);
 
                     localStorage.setItem('game', JSON.stringify(game.get()));
+                    localStorage.setItem('double', JSON.stringify(double.get()));
                     localStorage.setItem('score', '0');
-                    localStorage.setItem('dailyDouble', JSON.stringify(dailyDouble.get()));
                 } else if (source === 'create') {
                     localStorage.setItem('create', JSON.stringify(game.get()));
                 }

@@ -29,7 +29,7 @@
     filter: var(--modal-shadow, drop-shadow(0px 0px 30px var(--text-hover)));
     color: var(--text);
     min-height: 288px;
-    max-height: 720px;
+    max-height: 753px;
     height: fit-content;
     min-width: 512px;
     max-width: 1280px;
@@ -60,14 +60,14 @@
         text-align: center;
         font-weight: 700;
         padding: 0.5rem;
-        min-width: 3rem;
         min-height: 3rem;
+        min-width: 3rem;
         overflow: visible;
         overflow-wrap: normal;
     }
 
     &__caption {
-        flex: 11;
+        flex: 100;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -78,11 +78,19 @@
     &__cancel {
         flex: 1;
         padding: 0.5rem;
+        min-height: 3rem;
+        min-width: 3rem;
+        font-size: 1.25rem;
         background: transparent !important;
         color: inherit !important;
         box-shadow: none !important;
         transform: none !important;
         transition: scale 0.3s ease-in-out;
+
+        iconify-icon {
+            stroke: currentColor;
+            stroke-width: 1px;
+        }
 
         &::before {
             display: none;
@@ -90,6 +98,37 @@
 
         &:hover {
             scale: 1.2;
+        }
+
+        &--timer {
+            justify-content: flex-end;
+            text-align: center;
+            font-weight: 700;
+            overflow: visible;
+            overflow-wrap: normal;
+
+            &:disabled,
+            &.disabled,
+            &:disabled:hover,
+            &.disabled:hover {
+                background: transparent !important;
+                opacity: 1 !important;
+                cursor: default !important;
+                scale: 1 !important;
+            }
+        }
+    }
+
+    &__timer {
+        display: flex;
+        width: 100%;
+        height: 0.5rem;
+        background: var(--header-color-bg, var(--background-dark));
+
+        &--fill {
+            height: 100%;
+            width: 0%;
+            background: var(--header-color, var(--text));
         }
     }
 
@@ -105,7 +144,7 @@
         height: 100%;
         font-size: 1.25rem;
         background: var(--background-light);
-        border-block: 2px solid var(--header-color, var(--text));
+        border-top: 2px solid var(--header-color, var(--text));
         overflow-x: hidden;
         overflow-y: auto;
         overflow-wrap: anywhere;
@@ -175,12 +214,14 @@
         display: flex;
         flex-direction: row;
         justify-content: center;
+        border-top: 2px solid var(--header-color, var(--text));
     }
 
     &__btn {
         flex: 1;
         font-size: 1.5rem;
         border-radius: 0;
+        box-shadow: none;
         scale: 1;
         transform: none;
 
@@ -192,27 +233,27 @@
     }
 
     &.rainbow {
-        @include rainbow-border($dd);
-        @include rainbow-filter($dd);
-
-        animation: rainbow-border 5s linear, rainbow-filter 5s linear;
-        animation-iteration-count: infinite;
+        animation: rainbow-border 5s linear infinite, rainbow-filter 5s linear infinite;
 
         .modal {
             &__header {
-                @include rainbow-color($dd);
-                @include rainbow-background($dd-bg);
+                animation: rainbow-color 5s linear infinite, rainbow-background 5s linear infinite;
+            }
 
-                animation: rainbow-color 5s linear, rainbow-background 5s linear;
-                animation-iteration-count: infinite;
+            &__timer {
+                animation: rainbow-background 5s linear infinite;
 
+                &--fill {
+                    animation: rainbow-bar 5s linear infinite;
+                }
             }
 
             &__content {
-                @include rainbow-border($dd);
+                animation: rainbow-border 5s linear infinite;
+            }
 
-                animation: rainbow-border 5s linear;
-                animation-iteration-count: infinite;
+            &__footer {
+                animation: rainbow-border 5s linear infinite;
             }
         }
     }

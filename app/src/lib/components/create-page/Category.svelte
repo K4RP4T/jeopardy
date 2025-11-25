@@ -3,6 +3,7 @@
 	import { type Category } from '$lib/classes/category.svelte';
 	import CategoryControls from './CategoryControls.svelte';
 	import Button from '../Button.svelte';
+	import Input from '../Input.svelte';
 
 	interface Props {
 		game: Game;
@@ -36,18 +37,17 @@
 </script>
 
 <CategoryControls {game} index={cIndex} bind:selectedId />
-<textarea
+<Input
+	type="textarea"
 	id="category-input-{cIndex}"
-	class="game-input category-input {selectedId === cIndex ? 'active' : ''}"
+	className="category-input {selectedId === cIndex ? 'active' : ''}"
 	title="Category"
-	autocomplete="off"
-	maxlength="50"
-	placeholder="Category"
+	maxlength={50}
 	bind:value={category.title}
 	onclick={() => {
 		if (selectedId !== cIndex) selectCategory();
 	}}
-></textarea>
+/>
 <Button
 	type="button"
 	className="category-btn small-btn {selectedId === cIndex ? 'active' : ''}"

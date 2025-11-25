@@ -1,181 +1,218 @@
 @use 'sass:color';
+@use 'variables.scss' as *;
 
-@mixin rainbow-color($color) {
+@mixin rainbow-color() {
     @keyframes rainbow-color {
         0% {
-            color: color.adjust($color, $hue: 0deg);
+            color: color.adjust($rainbow, $hue: 0deg);
         }
 
         14% {
-            color: color.adjust($color, $hue: 51.5deg);
+            color: color.adjust($rainbow, $hue: 51.5deg);
         }
 
         28% {
-            color: color.adjust($color, $hue: 103deg);
+            color: color.adjust($rainbow, $hue: 103deg);
         }
 
         43% {
-            color: color.adjust($color, $hue: 154.5deg);
+            color: color.adjust($rainbow, $hue: 154.5deg);
         }
 
         57% {
-            color: color.adjust($color, $hue: 206deg);
+            color: color.adjust($rainbow, $hue: 206deg);
         }
 
         71% {
-            color: color.adjust($color, $hue: 257.5deg);
+            color: color.adjust($rainbow, $hue: 257.5deg);
         }
 
         86% {
-            color: color.adjust($color, $hue: 309deg);
+            color: color.adjust($rainbow, $hue: 309deg);
         }
 
         100% {
-            color: color.adjust($color, $hue: 360deg);
+            color: color.adjust($rainbow, $hue: 360deg);
         }
     }
 }
 
-@mixin rainbow-background($color) {
+@mixin rainbow-background() {
     @keyframes rainbow-background {
         0% {
-            background: color.adjust($color, $hue: 0deg);
+            background: color.adjust($rainbow-bg, $hue: 0deg);
         }
 
         14% {
-            background: color.adjust($color, $hue: 51.5deg);
+            background: color.adjust($rainbow-bg, $hue: 51.5deg);
         }
 
         28% {
-            background: color.adjust($color, $hue: 103deg);
+            background: color.adjust($rainbow-bg, $hue: 103deg);
         }
 
         43% {
-            background: color.adjust($color, $hue: 154.5deg);
+            background: color.adjust($rainbow-bg, $hue: 154.5deg);
         }
 
         57% {
-            background: color.adjust($color, $hue: 206deg);
+            background: color.adjust($rainbow-bg, $hue: 206deg);
         }
 
         71% {
-            background: color.adjust($color, $hue: 257.5deg);
+            background: color.adjust($rainbow-bg, $hue: 257.5deg);
         }
 
         86% {
-            background: color.adjust($color, $hue: 309deg);
+            background: color.adjust($rainbow-bg, $hue: 309deg);
         }
 
         100% {
-            background: color.adjust($color, $hue: 360deg);
+            background: color.adjust($rainbow-bg, $hue: 360deg);
         }
     }
 }
 
-@mixin rainbow-border($color) {
+@mixin rainbow-bar() {
+    @keyframes rainbow-bar {
+        0% {
+            background: color.adjust($rainbow, $hue: 0deg);
+        }
+
+        14% {
+            background: color.adjust($rainbow, $hue: 51.5deg);
+        }
+
+        28% {
+            background: color.adjust($rainbow, $hue: 103deg);
+        }
+
+        43% {
+            background: color.adjust($rainbow, $hue: 154.5deg);
+        }
+
+        57% {
+            background: color.adjust($rainbow, $hue: 206deg);
+        }
+
+        71% {
+            background: color.adjust($rainbow, $hue: 257.5deg);
+        }
+
+        86% {
+            background: color.adjust($rainbow, $hue: 309deg);
+        }
+
+        100% {
+            background: color.adjust($rainbow, $hue: 360deg);
+        }
+    }
+}
+
+@mixin rainbow-border() {
     @keyframes rainbow-border {
         0% {
-            border-color: color.adjust($color, $hue: 0deg);
+            border-color: color.adjust($rainbow, $hue: 0deg);
         }
 
         14% {
-            border-color: color.adjust($color, $hue: 51.5deg);
+            border-color: color.adjust($rainbow, $hue: 51.5deg);
         }
 
         28% {
-            border-color: color.adjust($color, $hue: 103deg);
+            border-color: color.adjust($rainbow, $hue: 103deg);
         }
 
         43% {
-            border-color: color.adjust($color, $hue: 154.5deg);
+            border-color: color.adjust($rainbow, $hue: 154.5deg);
         }
 
         57% {
-            border-color: color.adjust($color, $hue: 206deg);
+            border-color: color.adjust($rainbow, $hue: 206deg);
         }
 
         71% {
-            border-color: color.adjust($color, $hue: 257.5deg);
+            border-color: color.adjust($rainbow, $hue: 257.5deg);
         }
 
         86% {
-            border-color: color.adjust($color, $hue: 309deg);
+            border-color: color.adjust($rainbow, $hue: 309deg);
         }
 
         100% {
-            border-color: color.adjust($color, $hue: 360deg);
+            border-color: color.adjust($rainbow, $hue: 360deg);
         }
     }
 }
 
-@mixin rainbow-shadow($color) {
+@mixin rainbow-shadow() {
     @keyframes rainbow-shadow {
         0% {
-            box-shadow: inset 0 0 20px 0 color.adjust($color, $hue: 0deg);
+            box-shadow: inset 0 0 20px 0 color.adjust($rainbow, $hue: 0deg);
         }
 
         14% {
-            box-shadow: inset 0 0 20px 0 color.adjust($color, $hue: 51.5deg);
+            box-shadow: inset 0 0 20px 0 color.adjust($rainbow, $hue: 51.5deg);
         }
 
         28% {
-            box-shadow: inset 0 0 20px 0 color.adjust($color, $hue: 103deg);
+            box-shadow: inset 0 0 20px 0 color.adjust($rainbow, $hue: 103deg);
         }
 
         43% {
-            box-shadow: inset 0 0 20px 0 color.adjust($color, $hue: 154.5deg);
+            box-shadow: inset 0 0 20px 0 color.adjust($rainbow, $hue: 154.5deg);
         }
 
         57% {
-            box-shadow: inset 0 0 20px 0 color.adjust($color, $hue: 206deg);
+            box-shadow: inset 0 0 20px 0 color.adjust($rainbow, $hue: 206deg);
         }
 
         71% {
-            box-shadow: inset 0 0 20px 0 color.adjust($color, $hue: 257.5deg);
+            box-shadow: inset 0 0 20px 0 color.adjust($rainbow, $hue: 257.5deg);
         }
 
         86% {
-            box-shadow: inset 0 0 20px 0 color.adjust($color, $hue: 309deg);
+            box-shadow: inset 0 0 20px 0 color.adjust($rainbow, $hue: 309deg);
         }
 
         100% {
-            box-shadow: inset 0 0 20px 0 color.adjust($color, $hue: 360deg);
+            box-shadow: inset 0 0 20px 0 color.adjust($rainbow, $hue: 360deg);
         }
     }
 }
 
-@mixin rainbow-filter($color) {
+@mixin rainbow-filter() {
     @keyframes rainbow-filter {
         0% {
-            filter: drop-shadow(0px 0px 75px color.adjust($color, $hue: 0deg));
+            filter: drop-shadow(0px 0px 75px color.adjust($rainbow, $hue: 0deg));
         }
 
         14% {
-            filter: drop-shadow(0px 0px 75px color.adjust($color, $hue: 51.5deg));
+            filter: drop-shadow(0px 0px 75px color.adjust($rainbow, $hue: 51.5deg));
         }
 
         28% {
-            filter: drop-shadow(0px 0px 75px color.adjust($color, $hue: 103deg));
+            filter: drop-shadow(0px 0px 75px color.adjust($rainbow, $hue: 103deg));
         }
 
         43% {
-            filter: drop-shadow(0px 0px 75px color.adjust($color, $hue: 154.5deg));
+            filter: drop-shadow(0px 0px 75px color.adjust($rainbow, $hue: 154.5deg));
         }
 
         57% {
-            filter: drop-shadow(0px 0px 75px color.adjust($color, $hue: 206deg));
+            filter: drop-shadow(0px 0px 75px color.adjust($rainbow, $hue: 206deg));
         }
 
         71% {
-            filter: drop-shadow(0px 0px 75px color.adjust($color, $hue: 257.5deg));
+            filter: drop-shadow(0px 0px 75px color.adjust($rainbow, $hue: 257.5deg));
         }
 
         86% {
-            filter: drop-shadow(0px 0px 75px color.adjust($color, $hue: 309deg));
+            filter: drop-shadow(0px 0px 75px color.adjust($rainbow, $hue: 309deg));
         }
 
         100% {
-            filter: drop-shadow(0px 0px 75px color.adjust($color, $hue: 360deg));
+            filter: drop-shadow(0px 0px 75px color.adjust($rainbow, $hue: 360deg));
         }
     }
 }

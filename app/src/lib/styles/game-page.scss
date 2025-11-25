@@ -11,10 +11,10 @@
         padding: 2rem 0;
 
         h1 {
+            text-align: center;
             font-weight: 700;
             font-size: 3rem;
             margin: 0;
-            text-align: center;
         }
 
         .game-grid {
@@ -69,6 +69,21 @@
             gap: 1rem;
             width: 40rem;
 
+            .score {
+                text-align: center;
+                font-size: 3rem;
+                font-weight: 700;
+                margin-inline: auto;
+
+                &.win {
+                    color: var(--win);
+                }
+
+                &.loss {
+                    color: var(--loss);
+                }
+            }
+
             .subtract-button {
                 color: var(--loss);
 
@@ -105,7 +120,7 @@
         &__btn {
             &.correct {
                 color: var(--win);
-                background: var(--win-bg);
+                background: linear-gradient(150deg, var(--win-bg-hover), var(--win-bg));
                 box-shadow: none;
 
                 &::before {
@@ -123,7 +138,7 @@
 
             &.wrong {
                 color: var(--loss);
-                background: var(--loss-bg);
+                background: linear-gradient(150deg, var(--loss-bg-hover), var(--loss-bg));
                 box-shadow: none;
 
                 &::before {

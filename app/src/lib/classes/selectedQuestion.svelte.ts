@@ -14,7 +14,10 @@ export interface SelectedQuestionData {
     aIsVideo: boolean;
     cId: number;
     qId: number;
-    dailyDouble: boolean;
+    double: boolean;
+    timerDuration: number;
+    timerElapsed: number;
+    timerRunning: boolean;
 }
 
 export class SelectedQuestion {
@@ -33,7 +36,10 @@ export class SelectedQuestion {
     aIsVideo: boolean;
     cId: number;
     qId: number;
-    dailyDouble: boolean;
+    double: boolean;
+    timerDuration: number;
+    timerElapsed: number;
+    timerRunning: boolean;
 
     constructor() {
         this.category = $state<string>('');
@@ -51,7 +57,10 @@ export class SelectedQuestion {
         this.aIsVideo = $state<boolean>(false);
         this.cId = $state<number>(-1);
         this.qId = $state<number>(-1);
-        this.dailyDouble = $state<boolean>(false);
+        this.double = $state<boolean>(false);
+        this.timerDuration = $state<number>(0);
+        this.timerElapsed = $state<number>(0);
+        this.timerRunning = $state<boolean>(false);
     }
 
     reset(): void {
@@ -70,10 +79,13 @@ export class SelectedQuestion {
         this.aIsVideo = false;
         this.cId = -1;
         this.qId = -1;
-        this.dailyDouble = false;
+        this.double = false;
+        this.timerDuration = 0;
+        this.timerElapsed = 0;
+        this.timerRunning = false;
     }
 
-    set({ category, value, solved, q, qUrl, qMute, qLoop, qIsVideo, a, aUrl, aMute, aLoop,  aIsVideo, cId, qId, dailyDouble }: SelectedQuestionData): void {
+    set({ category, value, solved, q, qUrl, qMute, qLoop, qIsVideo, a, aUrl, aMute, aLoop,  aIsVideo, cId, qId, double, timerDuration, timerElapsed, timerRunning }: SelectedQuestionData): void {
         this.category = category;
         this.value = value;
         this.solved = solved;
@@ -89,7 +101,10 @@ export class SelectedQuestion {
         this.aIsVideo = aIsVideo;
         this.cId = cId;
         this.qId = qId;
-        this.dailyDouble = dailyDouble;
+        this.double = double;
+        this.timerDuration = timerDuration;
+        this.timerElapsed = timerElapsed;
+        this.timerRunning = timerRunning;
     }
 
     get(): SelectedQuestionData {
@@ -109,7 +124,10 @@ export class SelectedQuestion {
             aIsVideo: this.aIsVideo,
             cId: this.cId,
             qId: this.qId,
-            dailyDouble: this.dailyDouble
+            double: this.double,
+            timerDuration: this.timerDuration,
+            timerElapsed: this.timerElapsed,
+            timerRunning: this.timerRunning
         };
     }
 }

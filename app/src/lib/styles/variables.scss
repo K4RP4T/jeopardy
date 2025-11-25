@@ -1,3 +1,5 @@
+@use 'sass:color';
+
 $body-light: #2D75C7;
 $body-dark: #012A5E;
 $text: #FFFFFF;
@@ -40,9 +42,8 @@ $loss-hover: #E00000;
 $loss-bg: #FFD6D6;
 $loss-bg-hover: #FFEAEA;
 
-$dd: #D4A017;
-$dd-bg: #F6EBD1;
-$dd-overlay: rgba(#665522, 0.5);
+$rainbow: #D4A017;
+$rainbow-bg: #F6EBD1;
 
 :root {
     --body-light: #{$body-light};
@@ -87,7 +88,6 @@ $dd-overlay: rgba(#665522, 0.5);
     --loss-bg: #{$loss-bg};
     --loss-bg-hover: #{$loss-bg-hover};
 
-    --dd: #{$dd};
-    --dd-bg: #{$dd-bg};
-    --dd-overlay: #{$dd-overlay};
+    --rainbow: #{$rainbow};
+    --rainbow-bg: #{$rainbow-bg};
 }

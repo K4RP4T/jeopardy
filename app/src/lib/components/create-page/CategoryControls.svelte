@@ -36,6 +36,14 @@
 		} else if (selectedId > index) {
 			selectedId -= 1;
 		}
+
+		if (game.settings.doubleCount > game.categories.length * 5) {
+			game.settings.doubleCount = game.categories.length * 5;
+		}
+
+		if (game.categories.length === 0) {
+			game.settings.enableDouble = false;
+		}
 	}
 </script>
 

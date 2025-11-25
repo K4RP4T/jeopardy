@@ -1,25 +1,20 @@
 <script lang="ts">
-	import { type Game } from '$lib/classes/game.svelte';
 	import { type SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
-	import playSound from '$lib/utils/playSound';
 	import Button from '../Button.svelte';
 
 	interface Props {
-		game: Game;
 		selectedQuestion: SelectedQuestion;
 		score: number;
+		answerQuestion: (correct: boolean) => void;
 		hideQuestionModal: () => void;
 	}
 
-	let { game, selectedQuestion, score = $bindable<number>(), hideQuestionModal }: Props = $props();
-
-	const correctSFX = '/audio/correct.wav';
-	const wrongSFX = '/audio/wrong.wav';
-
-	function autosave() {
-		localStorage.setItem('game', JSON.stringify(game.get()));
-		localStorage.setItem('score', score.toString());
-	}
+	let {
+		selectedQuestion,
+		score = $bindable<number>(),
+		answerQuestion,
+		hideQuestionModal
+	}: Props = $props();
 </script>
 
 {#if selectedQuestion.solved === 0}
@@ -28,14 +23,7 @@
 		className="modal__btn correct"
 		title="Correct!"
 		disabled={selectedQuestion.solved !== 0}
-		onclick={() => {
-			if (selectedQuestion.solved !== 0) return;
-			playSound(correctSFX);
-			game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = 1;
-			selectedQuestion.solved = 1;
-			score += selectedQuestion.value;
-			autosave();
-		}}
+		onclick={() => answerQuestion(true)}
 	>
 		{#snippet content()}
 			Correct!
@@ -46,14 +34,7 @@
 		className="modal__btn wrong"
 		title="Wrong!"
 		disabled={selectedQuestion.solved !== 0}
-		onclick={() => {
-			if (selectedQuestion.solved !== 0) return;
-			playSound(wrongSFX);
-			game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = -1;
-			selectedQuestion.solved = -1;
-			score -= selectedQuestion.value;
-			autosave();
-		}}
+		onclick={() => answerQuestion(false)}
 	>
 		{#snippet content()}
 			Wrong!

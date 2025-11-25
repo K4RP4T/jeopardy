@@ -1,0 +1,17 @@
+import { type SettingsData } from "$lib/classes/settings.svelte";
+import questionFactory from "./questionFactory";
+
+const settingsFactory = (): SettingsData => ({
+    enableScoreModification: false,
+    enableHints: false,
+    enableTimer: false,
+    timerDuration: 0,
+    enableDouble: false,
+    doubleCount: 0,
+    enableFinal: false,
+    finalCategory: '',
+    finalQuestion: questionFactory(0),
+    author: '',
+});
+
+export default settingsFactory;

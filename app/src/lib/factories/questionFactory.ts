@@ -1,6 +1,6 @@
 import { type QuestionData } from "$lib/classes/question.svelte";
 
-const questionTemplate = (value: number): QuestionData => ({
+const questionFactory = (value: number): QuestionData => ({
     solved: 0,
     value,
     q: '',
@@ -15,4 +15,4 @@ const questionTemplate = (value: number): QuestionData => ({
     aIsVideo: false
 });
 
-export default questionTemplate;
+export default questionFactory;
