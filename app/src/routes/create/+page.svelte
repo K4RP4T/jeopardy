@@ -65,10 +65,6 @@
 	}
 
 	function saveGame() {
-		if (!game.name) {
-			alert('Please name the game.');
-			return;
-		}
 		downloadJson(game);
 		localStorage.removeItem('create');
 	}
@@ -115,6 +111,7 @@
 			game.categories.length
 		);
 
+		localStorage.setItem('preview', 'true');
 		localStorage.setItem('game', JSON.stringify(game.get()));
 		localStorage.setItem('double', JSON.stringify(double.get()));
 		localStorage.setItem('score', '0');
@@ -260,7 +257,7 @@
 						id="author-input"
 						className="settings__input"
 						title="Author Name"
-						maxlength={50}
+						maxlength={45}
 						bind:value={game.settings.author}
 					/>
 					<div class="settings__row settings__buttons">
@@ -268,7 +265,6 @@
 							type="button"
 							className="preview-btn small-btn"
 							title="Preview Game"
-							disabled={!game.name || game.categories.length === 0}
 							onclick={previewGame}
 						>
 							{#snippet content()}
@@ -362,8 +358,8 @@
 					type="text"
 					id="name-input"
 					title="Game Name"
-					maxlength={50}
-					bind:value={game.name}
+					maxlength={45}
+					bind:value={game.settings.name}
 				/>
 				<Button type="button" className="save-btn small-btn" title="Save Game" onclick={saveGame}>
 					{#snippet content()}

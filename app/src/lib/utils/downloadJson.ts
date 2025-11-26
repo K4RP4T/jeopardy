@@ -7,7 +7,7 @@ export default function downloadJson(game: Game): void {
 
     const element = document.createElement('a');
     element.href = URL.createObjectURL(blob);
-    element.setAttribute('download', game.name ? `${game.name}.json` : 'jeopardy.json');
+    element.setAttribute('download', game.settings.name ? `${game.settings.name}.json` : 'jeopardy.json');
 
     element.style.display = 'none';
     document.body.appendChild(element);

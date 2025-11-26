@@ -42,7 +42,7 @@
 	id="category-input-{cIndex}"
 	className="category-input {selectedId === cIndex ? 'active' : ''}"
 	title="Category"
-	maxlength={50}
+	maxlength={45}
 	bind:value={category.title}
 	onclick={() => {
 		if (selectedId !== cIndex) selectCategory();

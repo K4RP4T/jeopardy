@@ -2,6 +2,9 @@ import { Question } from './question.svelte';
 import questionFactory from '$lib/factories/questionFactory';
 
 export interface SettingsData {
+    name: string;
+    author: string;
+    logo: string;
     enableScoreModification: boolean;
     enableHints: boolean;
     enableTimer: boolean;
@@ -11,10 +14,12 @@ export interface SettingsData {
     enableFinal: boolean;
     finalCategory: string;
     finalQuestion: Question;
-    author: string;
 }
 
 export class Settings {
+    name: string;
+    author: string;
+    logo: string;
     enableScoreModification: boolean;
     enableHints: boolean;
     enableTimer: boolean;
@@ -24,9 +29,11 @@ export class Settings {
     enableFinal: boolean;
     finalCategory: string;
     finalQuestion: Question;
-    author: string;
 
     constructor() {
+        this.name = $state<string>('');
+        this.author = $state<string>('');
+        this.logo = $state<string>('');
         this.enableScoreModification = $state<boolean>(false);
         this.enableHints = $state<boolean>(false);
         this.enableTimer = $state<boolean>(false);
@@ -36,6 +43,5 @@ export class Settings {
         this.enableFinal = $state<boolean>(false);
         this.finalCategory = $state<string>('');
         this.finalQuestion = $state<Question>(questionFactory(0));
-        this.author = $state<string>('');
     }
 }

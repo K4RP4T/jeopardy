@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
+	import { blur } from 'svelte/transition';
 	import { Game } from '$lib/classes/game.svelte';
 	import { SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 	import { Double } from '$lib/classes/double.svelte';
@@ -10,8 +11,6 @@
 	import ModalButtons from '$lib/components/game-page/ModalButtons.svelte';
 	import ModalTimer from '$lib/components/game-page/ModalTimer.svelte';
 	import Category from '$lib/components/game-page/Category.svelte';
-	import Score from '$lib/components/game-page/Score.svelte';
-	import Footer from '$lib/components/game-page/Footer.svelte';
 	import playSound from '$lib/utils/playSound';
 	import valueToColor from '$lib/utils/valueToColor';
 	import Button from '$lib/components/Button.svelte';
@@ -26,6 +25,7 @@
 	let score = $state<number>(0);
 	let isQuestionModalHidden = $state<boolean>(true);
 	let isScoreModalHidden = $state<boolean>(true);
+	let isPageLoaded = $state<boolean>(false);
 
 	const preloadedImages: Map<string, HTMLImageElement> = new Map();
 
@@ -69,6 +69,24 @@
 	function autosave() {
 		localStorage.setItem('game', JSON.stringify(game.get()));
 		localStorage.setItem('score', score.toString());
+	}
+
+	function restartGame() {
+		if (confirm('Are you sure you want to restart the game?')) {
+			game.categories.forEach((category) => {
+				category.questions.forEach((question) => {
+					question.solved = 0;
+				});
+			});
+
+			score = 0;
+
+			double.reset(game.settings.enableDouble, game.settings.doubleCount, game.categories.length);
+
+			localStorage.setItem('game', JSON.stringify(game.get()));
+			localStorage.setItem('double', JSON.stringify(double.get()));
+			localStorage.setItem('score', '0');
+		}
 	}
 
 	function answerQuestion(correct: boolean) {
@@ -146,7 +164,6 @@
 		parsedGame.set(JSON.parse(gameData));
 		if (
 			!parsedGame ||
-			!parsedGame.name ||
 			!parsedGame.result ||
 			!parsedGame.settings ||
 			!Array.isArray(parsedGame.categories)
@@ -197,6 +214,8 @@
 		score = parseInt(savedScore, 10);
 
 		await Promise.all(allImages);
+
+		isPageLoaded = true;
 	});
 </script>
 
@@ -204,7 +223,7 @@
 	<title>Jeopardy! - Game</title>
 </svelte:head>
 
-<div class="game-page container">
+<div class="game-page">
 	<!-- Score Modal -->
 	<Modal
 		bind:isHidden={isScoreModalHidden}
@@ -223,7 +242,7 @@
 			></iconify-icon>
 		{/snippet}
 		{#snippet header()}
-			<span>{game.name}</span>
+			<span>{game.settings.name}</span>
 		{/snippet}
 		{#snippet content()}
 			<ModalResult {game} {score} />
@@ -276,27 +295,104 @@
 		{/snippet}
 	</Modal>
 
-	<header>
-		<h1>{game.name}</h1>
-	</header>
-	<main class="game-grid" style="--categories: {game.categories.length}">
-		{#each game.categories as _, cIndex (cIndex)}
-			<Category
-				{game}
-				category={game.categories[cIndex]}
-				{cIndex}
-				{selectedQuestion}
-				{double}
-				bind:score
-				bind:isQuestionModalHidden
-				{preloadedImages}
-			/>
-		{/each}
-	</main>
-	<section class="score-buttons">
-		<Score {game} bind:score />
-	</section>
-	<footer class="footer-buttons">
-		<Footer {game} {double} bind:score />
-	</footer>
+	{#if isPageLoaded}
+		<div class="game-page__grid" in:blur={{ duration: 300 }}>
+			<aside class="game-page__aside">
+				<div class="game-page__buttons">
+					<Button
+						type="button"
+						className="back-btn small-btn"
+						title="Go Back"
+						onclick={() => {
+							if (localStorage.getItem('preview') === 'true') {
+								localStorage.removeItem('preview');
+								localStorage.removeItem('game');
+								localStorage.removeItem('double');
+								localStorage.removeItem('score');
+							}
+							window.history.back();
+						}}
+					>
+						{#snippet content()}
+							<iconify-icon
+								icon="material-symbols:arrow-forward-ios-rounded"
+								rotate="2"
+								width="1.5rem"
+							></iconify-icon>
+						{/snippet}
+					</Button>
+					<Button
+						type="button"
+						className="restart-btn small-btn"
+						title="Restart Game"
+						onclick={restartGame}
+					>
+						{#snippet content()}
+							<iconify-icon icon="material-symbols:refresh-rounded" width="2rem"></iconify-icon>
+						{/snippet}
+					</Button>
+				</div>
+				<div class="game-page__score">
+					{#if game.settings.enableScoreModification}
+						<Button
+							type="button"
+							className="subtract-button"
+							title="Subtract 100"
+							onclick={() => {
+								score -= 100;
+								autosave();
+							}}
+						>
+							{#snippet content()}
+								-$100
+							{/snippet}
+						</Button>
+					{/if}
+					<span class="game-page__score-text {score < 0 ? 'loss' : score > 0 ? 'win' : ''}">
+						{score < 0 ? score.toString()[0] + '$' + score.toString().slice(1) : '$' + score}
+					</span>
+					{#if game.settings.enableScoreModification}
+						<Button
+							type="button"
+							className="add-button"
+							title="Add 100"
+							onclick={() => {
+								score += 100;
+								autosave();
+							}}
+						>
+							{#snippet content()}
+								+$100
+							{/snippet}
+						</Button>
+					{/if}
+				</div>
+			</aside>
+			<header class="game-page__header">
+				<div class="game-page__logo">
+					{#if game.settings.logo}
+						<img src={game.settings.logo} alt="Game logo" />
+					{/if}
+				</div>
+				<div class="game-page__title">
+					<h1 class="game-page__name">{game.settings.name}</h1>
+					<h2 class="game-page__author">By: {game.settings.author}</h2>
+				</div>
+			</header>
+			<main class="game-page__main">
+				{#each game.categories as _, cIndex (cIndex)}
+					<Category
+						{game}
+						category={game.categories[cIndex]}
+						{cIndex}
+						{selectedQuestion}
+						{double}
+						bind:score
+						bind:isQuestionModalHidden
+						{preloadedImages}
+					/>
+				{/each}
+			</main>
+		</div>
+	{/if}
 </div>

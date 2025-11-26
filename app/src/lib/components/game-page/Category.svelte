@@ -73,7 +73,7 @@
 			double: double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex),
 			timerDuration: game.settings.timerDuration,
 			timerElapsed: 0,
-			timerRunning: game.settings.enableTimer,
+			timerRunning: game.settings.enableTimer
 		});
 
 		if (selectedQuestion.double) {
@@ -81,7 +81,6 @@
 			playSound(doubleSFX);
 		}
 
-		// Use preloaded images if available
 		if (!selectedQuestion.qIsVideo && selectedQuestion.qUrl) {
 			const img = preloadedImages.get(selectedQuestion.qUrl);
 			selectedQuestion.qUrl = img ? img.src : selectedQuestion.qUrl;
@@ -97,27 +96,29 @@
 
 <div class="game-category">
 	<div class="category" title="Category">{category.title}</div>
-	<div class="question-list">
+	<ol class="question-list">
 		{#each category.questions as question, qIndex (qIndex)}
-			<Button
-				type="button"
-				className="question-button question-button--{qIndex}
+			<li>
+				<Button
+					type="button"
+					className="question-button question-button--{qIndex}
 				{question.solved !== 0 ? 'question-button--solved' : ''}
 				{question.solved === 1 ? 'win' : ''}
 				{question.solved === -1 ? 'loss' : ''}
 				{double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex) ? 'rainbow' : ''}"
-				title={question.value.toString()}
-				onclick={() => {
-					loadQuestion(question, qIndex);
-				}}
-			>
-				{#snippet content()}
-					${double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex) &&
-					question.solved !== 0
-						? question.value * 2
-						: question.value}
-				{/snippet}
-			</Button>
+					title={question.value.toString()}
+					onclick={() => {
+						loadQuestion(question, qIndex);
+					}}
+				>
+					{#snippet content()}
+						${double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex) &&
+						question.solved !== 0
+							? question.value * 2
+							: question.value}
+					{/snippet}
+				</Button>
+			</li>
 		{/each}
-	</div>
+	</ol>
 </div>

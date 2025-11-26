@@ -2,6 +2,9 @@ import { type SettingsData } from "$lib/classes/settings.svelte";
 import questionFactory from "./questionFactory";
 
 const settingsFactory = (): SettingsData => ({
+    name: '',
+    author: '',
+    logo: '',
     enableScoreModification: false,
     enableHints: false,
     enableTimer: false,
@@ -10,8 +13,7 @@ const settingsFactory = (): SettingsData => ({
     doubleCount: 0,
     enableFinal: false,
     finalCategory: '',
-    finalQuestion: questionFactory(0),
-    author: '',
+    finalQuestion: questionFactory(0)
 });
 
 export default settingsFactory;

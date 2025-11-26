@@ -35,7 +35,7 @@ export default function loadFile(e: Event, source: 'root' | 'create'): Promise<b
                 const game: Game = new Game();
                 game.set(convertedContents);
 
-                if (!game || !game.name || !game.result || !game.settings || !Array.isArray(game.categories)) {
+                if (!game || !game.result || !game.settings || !Array.isArray(game.categories)) {
                     alert('Invalid JSON format. Please ensure the JSON file is correct.');
                     return resolve(false);
                 }
