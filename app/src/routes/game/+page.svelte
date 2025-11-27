@@ -369,15 +369,27 @@
 				</div>
 			</aside>
 			<header class="game-page__header">
-				<div class="game-page__logo">
-					{#if game.settings.logo}
-						<img src={game.settings.logo} alt="Game logo" />
+				<div class="game-page__title">
+					{#if game.settings.name}
+						<h1
+							class="game-page__name
+							{game.settings.author ? 'game-page__name--author' : ''}
+							{game.settings.logo ? 'game-page__name--logo' : ''}"
+						>
+							{game.settings.name}
+						</h1>
+					{/if}
+					{#if game.settings.author}
+						<h2 class="game-page__author {game.settings.name ? 'game-page__author--name' : ''}">
+							By: {game.settings.author}
+						</h2>
 					{/if}
 				</div>
-				<div class="game-page__title">
-					<h1 class="game-page__name">{game.settings.name}</h1>
-					<h2 class="game-page__author">By: {game.settings.author}</h2>
-				</div>
+				{#if game.settings.logo}
+					<div class="game-page__logo">
+						<img src={game.settings.logo} alt="Game logo" />
+					</div>
+				{/if}
 			</header>
 			<main class="game-page__main">
 				{#each game.categories as _, cIndex (cIndex)}

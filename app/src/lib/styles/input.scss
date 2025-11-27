@@ -13,7 +13,7 @@
         cursor: not-allowed;
     }
 
-    &:focus {
+    &:focus-visible {
         box-shadow: 0 0 10px 0 var(--text-hover);
         z-index: 1;
     }

@@ -95,7 +95,7 @@
 </script>
 
 <div class="game-category">
-	<div class="category" title="Category">{category.title}</div>
+	<div class="category" title="Category">{category.title ? category.title : `Category ${cIndex + 1}`}</div>
 	<ol class="question-list">
 		{#each category.questions as question, qIndex (qIndex)}
 			<li>

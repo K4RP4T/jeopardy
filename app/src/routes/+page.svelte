@@ -48,7 +48,7 @@
 <input
 	id="load-game-input"
 	type="file"
-	accept=".json"
+	accept=".jeopardy.json,.json"
 	bind:this={fileInput}
 	onchange={async (e) => {
 		if (await loadFile(e, 'root')) goto('/game');

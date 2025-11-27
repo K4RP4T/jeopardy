@@ -95,8 +95,6 @@
 	}
 
 	function resetGame() {
-		toggleModal();
-
 		if (!confirm('Are you sure you want to clear all data? This action cannot be undone.')) return;
 
 		selectedId = -1;
@@ -137,6 +135,16 @@
 	<title>Jeopardy! - Creator</title>
 </svelte:head>
 
+<svelte:body
+	onkeydown={(e) => {
+		if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+			e.preventDefault();
+			console.log('Custom save triggered!');
+			saveGame();
+		}
+	}}
+/>
+
 <div class="create-page">
 	<Modal bind:isHidden={isModalHidden} hide={toggleModal}>
 		{#snippet icon()}
@@ -147,6 +155,23 @@
 		{/snippet}
 		{#snippet content()}
 			<div class="settings">
+				<div class="settings__row">
+					<Input
+						type="text"
+						id="author-input"
+						className="settings__input"
+						title="Author Name"
+						maxlength={45}
+						bind:value={game.settings.author}
+					/>
+					<Input
+						type="text"
+						id="logo-input"
+						className="settings__input"
+						title="Logo Image URL"
+						bind:value={game.settings.logo}
+					/>
+				</div>
 				<div class="settings__row">
 					<div class="settings__column">
 						<Checkbox
@@ -251,60 +276,6 @@
 					<ResultInput {game} type="tie" />
 					<ResultInput {game} type="loss" />
 				</div>
-				<div class="settings__row">
-					<Input
-						type="text"
-						id="author-input"
-						className="settings__input"
-						title="Author Name"
-						maxlength={45}
-						bind:value={game.settings.author}
-					/>
-					<div class="settings__row settings__buttons">
-						<Button
-							type="button"
-							className="preview-btn small-btn"
-							title="Preview Game"
-							onclick={previewGame}
-						>
-							{#snippet content()}
-								<iconify-icon icon="material-symbols:search-rounded" width="1.5rem"></iconify-icon>
-							{/snippet}
-						</Button>
-						<Button
-							type="button"
-							className="reset-btn small-btn"
-							title="Reset Game"
-							onclick={resetGame}
-						>
-							{#snippet content()}
-								<iconify-icon icon="material-symbols:delete-forever-rounded" width="1.5rem"
-								></iconify-icon>
-							{/snippet}
-						</Button>
-						<Button
-							type="button"
-							className="load-btn small-btn"
-							title="Load Game"
-							onclick={selectFile}
-						>
-							{#snippet content()}
-								<iconify-icon icon="material-symbols:upload-2-rounded" width="1.5rem"
-								></iconify-icon>
-							{/snippet}
-						</Button>
-						<Button
-							type="button"
-							className="save-btn small-btn"
-							title="Save Game"
-							onclick={saveGame}
-						>
-							{#snippet content()}
-								<iconify-icon icon="material-symbols:save-rounded" width="1.5rem"></iconify-icon>
-							{/snippet}
-						</Button>
-					</div>
-				</div>
 			</div>
 		{/snippet}
 		{#snippet footer()}
@@ -349,9 +320,25 @@
 				</Button>
 			</aside>
 			<header class="create-page__header">
-				<Button type="button" className="load-btn small-btn" title="Load Game" onclick={selectFile}>
+				<Button
+					type="button"
+					className="reset-btn small-btn"
+					title="Reset Game"
+					onclick={resetGame}
+				>
 					{#snippet content()}
-						<iconify-icon icon="material-symbols:upload-2-rounded" width="1.5rem"></iconify-icon>
+						<iconify-icon icon="material-symbols:delete-forever-rounded" width="1.5rem"
+						></iconify-icon>
+					{/snippet}
+				</Button>
+				<Button
+					type="button"
+					className="preview-btn small-btn"
+					title="Preview Game"
+					onclick={previewGame}
+				>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:search-rounded" width="1.5rem"></iconify-icon>
 					{/snippet}
 				</Button>
 				<Input
@@ -361,6 +348,11 @@
 					maxlength={45}
 					bind:value={game.settings.name}
 				/>
+				<Button type="button" className="load-btn small-btn" title="Load Game" onclick={selectFile}>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:upload-2-rounded" width="1.5rem"></iconify-icon>
+					{/snippet}
+				</Button>
 				<Button type="button" className="save-btn small-btn" title="Save Game" onclick={saveGame}>
 					{#snippet content()}
 						<iconify-icon icon="material-symbols:save-rounded" width="1.5rem"></iconify-icon>
@@ -387,20 +379,20 @@
 			<main class="create-page__main">
 				{#if selectedId !== -1}
 					<div class="question-container" transition:blur={{ duration: 300 }}>
-						<div class="question-values">
+						<ol class="question-values">
 							{#each game.categories[selectedId].questions as question, qIndex (question)}
-								<div class="question-value question-value--{qIndex}">${question.value}</div>
+								<li class="question-value question-value--{qIndex}">${question.value}</li>
 							{/each}
-						</div>
-						<div class="question-inputs">
+						</ol>
+						<ol class="question-inputs">
 							{#each game.categories[selectedId].questions as question, qIndex (question)}
-								<div class="question-answer-pair" animate:flip={{ duration: 300 }}>
+								<li class="question-answer-pair" animate:flip={{ duration: 300 }}>
 									<QuestionInput {game} cId={selectedId} qId={qIndex} type="question" />
 									<QuestionInput {game} cId={selectedId} qId={qIndex} type="answer" />
 									<QuestionControls {game} cId={selectedId} qId={qIndex} />
-								</div>
+								</li>
 							{/each}
-						</div>
+						</ol>
 					</div>
 				{/if}
 			</main>
@@ -411,7 +403,7 @@
 <input
 	id="load-game-input"
 	type="file"
-	accept=".json"
+	accept=".jeopardy.json,.json"
 	bind:this={fileInput}
 	onchange={async (e) => {
 		if (await loadFile(e, 'create')) loadGame(false);

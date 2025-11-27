@@ -44,6 +44,7 @@
 		class={'btn ' + (className ?? '') + (disabled ? ' disabled' : '')}
 		{title}
 		aria-label={title}
+		tabindex={disabled ? -1 : 0}
 		onclick={(e) => {
 			if (disabled) return;
 			handleClick();
@@ -67,6 +68,7 @@
 		class={'btn ' + (className ?? '') + (disabled ? ' disabled' : '')}
 		{title}
 		aria-label={title}
+		tabindex={disabled ? -1 : 0}
 		{href}
 		onclick={(e) => {
 			if (disabled) return;
