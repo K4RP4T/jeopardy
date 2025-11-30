@@ -28,20 +28,25 @@
 	<title>Jeopardy!</title>
 </svelte:head>
 
-<main class="container">
+<main class="main-page">
 	<img src={jeopardyLogo} alt="Jeopardy!" />
-	<div class="main-buttons">
+	<div class="main-page__buttons">
 		<Button type="link" title="Create Game" href="/create">
-			{#snippet content()}Create{/snippet}
+			{#snippet content()}
+				<iconify-icon icon="material-symbols:build-outline-rounded" width="4rem"
+				></iconify-icon>Create
+			{/snippet}
 		</Button>
 		<Button type="button" title="Play Game" onclick={selectFile}>
-			{#snippet content()}Play{/snippet}
+			{#snippet content()}
+				<iconify-icon icon="material-symbols:sports-esports-outline-rounded" width="4rem"></iconify-icon>Play
+			{/snippet}
 		</Button>
-		{#if isGameStarted}
-			<Button type="link" title="Resume Game" href="/game">
-				{#snippet content()}Resume{/snippet}
-			</Button>
-		{/if}
+		<Button type="link" title="Resume Game" href="/game" disabled={!isGameStarted}>
+			{#snippet content()}
+				<iconify-icon icon="material-symbols:resume-outline-rounded" width="4rem"></iconify-icon>Resume
+			{/snippet}
+		</Button>
 	</div>
 </main>
 

@@ -25,10 +25,12 @@
 	);
 	let score = $state<number>(0);
 	let isQuestionModalHidden = $state<boolean>(true);
-	let isScoreModalHidden = $state<boolean>(true);
+	let isFinalModalHidden = $state<boolean>(true);
+	let isResultModalHidden = $state<boolean>(true);
 	let isPageLoaded = $state<boolean>(false);
 	let preloadedImages = $state<Map<string, HTMLImageElement>>(new Map());
 
+	const clickSFX = '/audio/click.wav';
 	const lossSFX = [
 		'baby-laugh',
 		'brain-fart',
@@ -66,11 +68,6 @@
 	const wrongSFX = '/audio/wrong.wav';
 	const doubleWrongSFX = '/audio/double-wrong.mp3';
 
-	function autosave() {
-		localStorage.setItem('game', JSON.stringify(game.get()));
-		localStorage.setItem('score', score.toString());
-	}
-
 	function restartGame() {
 		if (confirm('Are you sure you want to restart the game?')) {
 			game.categories.forEach((category) => {
@@ -94,27 +91,82 @@
 
 		if (correct) {
 			selectedQuestion.double ? playSound(doubleCorrectSFX) : playSound(correctSFX);
-			game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = 1;
+
+			if (selectedQuestion.cId !== -1 && selectedQuestion.qId !== -1) {
+				game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = 1;
+			} else {
+				game.settings.finalQuestion.solved = 1;
+			}
+
 			selectedQuestion.solved = 1;
 			score += selectedQuestion.value;
 		} else {
 			selectedQuestion.double ? playSound(doubleWrongSFX) : playSound(wrongSFX);
-			game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = -1;
+
+			if (selectedQuestion.cId !== -1 && selectedQuestion.qId !== -1) {
+				game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = -1;
+			} else {
+				game.settings.finalQuestion.solved = -1;
+			}
+
 			selectedQuestion.solved = -1;
 			score -= selectedQuestion.value;
 		}
 
 		selectedQuestion.timerRunning = false;
-		autosave();
 	}
 
 	function hideQuestionModal() {
 		if (selectedQuestion.timerRunning) return;
 
+		if (game.settings.finalQuestion.solved !== 0) finishGame(false);
+
 		isQuestionModalHidden = true;
 	}
 
-	function finishGame() {
+	function loadFinalQuestion() {
+		selectedQuestion.set({
+			category: game.settings.finalCategory,
+			solved: game.settings.finalQuestion.solved,
+			value: Math.abs(score),
+			q: game.settings.finalQuestion.q,
+			qUrl: game.settings.finalQuestion.qUrl,
+			qMute: game.settings.finalQuestion.qMute,
+			qLoop: game.settings.finalQuestion.qLoop,
+			qIsVideo: game.settings.finalQuestion.qIsVideo,
+			a: game.settings.finalQuestion.a,
+			aUrl: game.settings.finalQuestion.aUrl,
+			aMute: game.settings.finalQuestion.aMute,
+			aLoop: game.settings.finalQuestion.aLoop,
+			aIsVideo: game.settings.finalQuestion.aIsVideo,
+			cId: -1,
+			qId: -1,
+			double: false,
+			timerDuration: game.settings.timerDuration,
+			timerElapsed: 0,
+			timerRunning: game.settings.enableTimer,
+			isFinal: true
+		});
+
+		if (!selectedQuestion.qIsVideo && selectedQuestion.qUrl) {
+			const img = preloadedImages.get(selectedQuestion.qUrl);
+			selectedQuestion.qUrl = img ? img.src : selectedQuestion.qUrl;
+		}
+		if (!selectedQuestion.aIsVideo && selectedQuestion.aUrl) {
+			const img = preloadedImages.get(selectedQuestion.aUrl);
+			selectedQuestion.aUrl = img ? img.src : selectedQuestion.aUrl;
+		}
+
+		isFinalModalHidden = true;
+		isQuestionModalHidden = false;
+	}
+
+	function finishGame(showFinal: boolean) {
+		if (showFinal && game.settings.enableFinal && isFinalModalHidden) {
+			isFinalModalHidden = false;
+			return;
+		}
+
 		if (score > 0) {
 			playSound(winPath);
 			if (!game.result.winIsVideo && game.result.winUrl) {
@@ -135,11 +187,12 @@
 			}
 		}
 
-		isScoreModalHidden = false;
+		isFinalModalHidden = true;
+		isResultModalHidden = false;
 	}
 
 	function endGame() {
-		isScoreModalHidden = true;
+		isResultModalHidden = true;
 		localStorage.removeItem('game');
 		localStorage.removeItem('double');
 		localStorage.removeItem('score');
@@ -186,6 +239,11 @@
 
 		isPageLoaded = true;
 	});
+
+	$effect(() => {
+		localStorage.setItem('game', JSON.stringify(game.get()));
+		localStorage.setItem('score', score.toString());
+	});
 </script>
 
 <svelte:head>
@@ -193,9 +251,9 @@
 </svelte:head>
 
 <div class="game-page">
-	<!-- Score Modal -->
+	<!-- Result Modal -->
 	<Modal
-		bind:isHidden={isScoreModalHidden}
+		bind:isHidden={isResultModalHidden}
 		hide={endGame}
 		--header-color={`var(--${score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})`}
 		--header-color-bg={`var(--${score < 0 ? 'loss-bg' : score > 0 ? 'win-bg' : 'background-dark'})`}
@@ -223,16 +281,86 @@
 		{/snippet}
 	</Modal>
 
+	<!-- Final Modal -->
+	<Modal
+		bind:isHidden={isFinalModalHidden}
+		hide={() => {
+			isFinalModalHidden = true;
+		}}
+		--header-color={`var(--rainbow)`}
+		--header-color-bg={`var(--rainbow-bg)`}
+		--modal-shadow={`drop-shadow(0 0 30px var(--rainbow))`}
+	>
+		{#snippet icon()}
+			<iconify-icon icon="material-symbols:currency-bitcoin-rounded" width="2rem"></iconify-icon>
+		{/snippet}
+		{#snippet header()}
+			<span>Final Jeopardy</span>
+		{/snippet}
+		{#snippet content()}
+			<div class="modal__text">
+				<span>Category: <span class="rainbow">{game.settings.finalCategory}</span></span>
+				<br /><br />
+				<span
+					>Take a bold step and go <span class="win">All In</span> on the final question, putting your
+					entire score on the line for a chance to double it!</span
+				>
+				<br /><br />
+				<span
+					>If your score is negative, this is your opportunity to turn things around and break even.</span
+				>
+				<br /><br />
+				<span
+					>Prefer to play it safe? Choose <span class="loss">No Thanks</span> to conclude the game with
+					your current score.</span
+				>
+			</div>
+		{/snippet}
+		{#snippet footer()}
+			<Button
+				type="button"
+				className="modal__btn correct"
+				title="All In!"
+				onclick={() => {
+					playSound(clickSFX);
+					loadFinalQuestion();
+				}}
+			>
+				{#snippet content()}
+					All In!
+				{/snippet}
+			</Button>
+			<Button
+				type="button"
+				className="modal__btn wrong"
+				title="No Thanks!"
+				onclick={() => {
+					playSound(clickSFX);
+					finishGame(false);
+				}}
+			>
+				{#snippet content()}
+					No Thanks!
+				{/snippet}
+			</Button>
+		{/snippet}
+	</Modal>
+
 	<!-- Question Modal -->
 	<Modal
 		bind:isHidden={isQuestionModalHidden}
 		timerDuration={selectedQuestion.timerDuration}
 		bind:timerElapsed={selectedQuestion.timerElapsed}
 		bind:timerRunning={selectedQuestion.timerRunning}
-		hide={hideQuestionModal}
+		hide={() => {
+			if (selectedQuestion.isFinal) {
+				answerQuestion(false);
+			}
+			hideQuestionModal();
+		}}
 		className={selectedQuestion.double ? 'rainbow' : ''}
-		--header-color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
-		--header-color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
+		--header-color={`var(--${selectedQuestion.isFinal ? 'rainbow' : selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
+		--header-color-bg={`var(--${selectedQuestion.isFinal ? 'rainbow' : selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
 	>
 		{#snippet icon()}
 			<span>
@@ -244,7 +372,7 @@
 			</span>
 		{/snippet}
 		{#snippet header()}
-			<span>{selectedQuestion.category}</span>
+			<span>{selectedQuestion.category.trim().replaceAll('\n', ' ')}</span>
 		{/snippet}
 		{#snippet timer()}
 			{#if game.settings.enableTimer}
@@ -300,10 +428,38 @@
 							<iconify-icon icon="material-symbols:refresh-rounded" width="2.5rem"></iconify-icon>
 						{/snippet}
 					</Button>
-					<Button type="button" className="finish-btn" title="Finish Game" onclick={finishGame}>
+					<Button
+						type="button"
+						className="finish-btn"
+						title="Finish Game"
+						onclick={() => finishGame(true)}
+					>
 						{#snippet content()}
 							<iconify-icon icon="material-symbols:trophy-rounded" width="2rem"
 							></iconify-icon>Finish
+						{/snippet}
+					</Button>
+					<Button
+						type="button"
+						className="rules-btn small-btn"
+						title="View Game Rules"
+						onclick={() => {}}
+						disabled={true}
+					>
+						{#snippet content()}
+							<iconify-icon icon="material-symbols:info-outline-rounded" width="2.5rem"
+							></iconify-icon>
+						{/snippet}
+					</Button>
+					<Button
+						type="button"
+						className="qr-btn small-btn"
+						title="View QR Code"
+						onclick={() => {}}
+						disabled={true}
+					>
+						{#snippet content()}
+							<iconify-icon icon="material-symbols:qr-code-2-rounded" width="2.5rem"></iconify-icon>
 						{/snippet}
 					</Button>
 				</div>
@@ -315,7 +471,6 @@
 							title="Subtract 100"
 							onclick={() => {
 								score -= 100;
-								autosave();
 							}}
 						>
 							{#snippet content()}
@@ -333,7 +488,6 @@
 							title="Add 100"
 							onclick={() => {
 								score += 100;
-								autosave();
 							}}
 						>
 							{#snippet content()}
@@ -350,12 +504,12 @@
 							{game.settings.author ? 'game-page__name--author' : ''}
 							{game.settings.logo ? 'game-page__name--logo' : ''}"
 					>
-						{game.settings.name}
+						{game.settings.name.trim().replaceAll('\n', ' ')}
 					</h1>
 				{/if}
 				{#if game.settings.author}
 					<h2 class="game-page__author {game.settings.name ? 'game-page__author--name' : ''}">
-						Made by: {game.settings.author}
+						Made by: {game.settings.author.trim().replaceAll('\n', ' ')}
 					</h2>
 				{/if}
 			</header>

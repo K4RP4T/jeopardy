@@ -1,6 +1,7 @@
 <script lang="ts">
-	import { type Game, MIN_CATEGORIES } from '$lib/classes/game.svelte';
+	import { type Game } from '$lib/classes/game.svelte';
 	import Button from '../Button.svelte';
+	import { MIN_CATEGORIES } from '$lib/utils/constants';
 
 	interface Props {
 		game: Game;

@@ -6,9 +6,7 @@ import questionFactory from '$lib/factories/questionFactory';
 import resultFactory from '$lib/factories/resultFactory';
 import settingsFactory from '$lib/factories/settingsFactory';
 import questionValues from '$lib/utils/questionValues';
-
-export const MIN_CATEGORIES = 0;
-export const MAX_CATEGORIES = 10;
+import { MIN_CATEGORIES, MAX_CATEGORIES } from '$lib/utils/constants';
 
 export interface GameData {
 	categories: Category[];

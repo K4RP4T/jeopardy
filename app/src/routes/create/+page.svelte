@@ -3,20 +3,18 @@
 	import { goto } from '$app/navigation';
 	import { blur } from 'svelte/transition';
 	import { flip } from 'svelte/animate';
-	import { Game, MAX_CATEGORIES } from '$lib/classes/game.svelte';
+	import { Game } from '$lib/classes/game.svelte';
 	import { Double } from '$lib/classes/double.svelte';
 	import Category from '$lib/components/create-page/Category.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import Input from '$lib/components/Input.svelte';
-	import NumberInput from '$lib/components/NumberInput.svelte';
-	import Checkbox from '$lib/components/Checkbox.svelte';
 	import QuestionInput from '$lib/components/create-page/QuestionInput.svelte';
 	import QuestionControls from '$lib/components/create-page/QuestionControls.svelte';
+	import Settings from '$lib/components/create-page/Settings.svelte';
 	import Modal from '$lib/components/Modal.svelte';
-	import ResultInput from '$lib/components/create-page/ResultInput.svelte';
-	import FinalInput from '$lib/components/create-page/FinalInput.svelte';
 	import downloadJson from '$lib/utils/downloadJson';
 	import loadFile from '$lib/utils/loadFile';
+	import { MAX_CATEGORIES, MAX_INPUT_LENGTH } from '$lib/utils/constants';
 
 	const game = new Game();
 	let selectedId = $state<number>(-1);
@@ -24,9 +22,6 @@
 	let categoriesContainer = $state<HTMLElement | null>(null);
 	let isModalHidden = $state<boolean>(true);
 	let isPageLoaded = $state<boolean>(false);
-
-	const MIN_TIMER_DURATION = 15;
-	const MAX_TIMER_DURATION = 600;
 
 	function addCategory() {
 		if (!game.addCategory()) {
@@ -125,7 +120,7 @@
 		isPageLoaded = false;
 
 		loadGame(true);
-		
+
 		isPageLoaded = true;
 	});
 
@@ -142,7 +137,6 @@
 	onkeydown={(e) => {
 		if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
 			e.preventDefault();
-			console.log('Custom save triggered!');
 			saveGame();
 		}
 	}}
@@ -157,129 +151,7 @@
 			<span>Game Settings</span>
 		{/snippet}
 		{#snippet content()}
-			<div class="settings">
-				<div class="settings__row">
-					<Input
-						type="text"
-						id="author-input"
-						className="settings__input"
-						title="Author Name"
-						maxlength={45}
-						bind:value={game.settings.author}
-					/>
-					<Input
-						type="text"
-						id="logo-input"
-						className="settings__input"
-						title="Logo Image URL"
-						bind:value={game.settings.logo}
-					/>
-				</div>
-				<div class="settings__row">
-					<div class="settings__column">
-						<Checkbox
-							id="final-checkbox"
-							className="settings__checkbox"
-							title="Toggle Final Jeopardy"
-							bind:checked={game.settings.enableFinal}
-							disabled={true}
-						>
-							{#snippet content()}Final Jeopardy{/snippet}
-						</Checkbox>
-					</div>
-					<Input
-						type="text"
-						id="final-category-input"
-						className="settings__input"
-						title="Final Category"
-						disabled={!game.settings.enableFinal}
-						bind:value={game.settings.finalCategory}
-					/>
-				</div>
-				<div class="settings__row">
-					<FinalInput {game} type="question" />
-					<FinalInput {game} type="answer" />
-				</div>
-				<div class="settings__row">
-					<div class="settings__column">
-						<Checkbox
-							id="score-checkbox"
-							className="settings__checkbox"
-							title="Toggle Score Modification"
-							bind:checked={game.settings.enableScoreModification}
-						>
-							{#snippet content()}Score Modification{/snippet}
-						</Checkbox>
-						<Checkbox
-							id="hints-checkbox"
-							className="settings__checkbox"
-							title="Toggle Hints"
-							bind:checked={game.settings.enableHints}
-							disabled={true}
-						>
-							{#snippet content()}Hints{/snippet}
-						</Checkbox>
-					</div>
-					<div class="settings__column">
-						<Checkbox
-							id="double-checkbox"
-							className="settings__checkbox"
-							title="Toggle Double Jeopardy"
-							disabled={game.categories.length === 0}
-							bind:checked={game.settings.enableDouble}
-							onchange={() => {
-								if (game.settings.enableDouble) {
-									game.settings.doubleCount = 1;
-								} else {
-									game.settings.doubleCount = 0;
-								}
-							}}
-						>
-							{#snippet content()}Double Jeopardy{/snippet}
-						</Checkbox>
-						<NumberInput
-							id="double-input"
-							className="settings__input"
-							title="Doubles Count"
-							min={1}
-							max={Math.max(game.categories.length * 5, 1)}
-							disabled={!game.settings.enableDouble}
-							bind:value={game.settings.doubleCount}
-						/>
-					</div>
-					<div class="settings__column">
-						<Checkbox
-							id="timer-checkbox"
-							className="settings__checkbox"
-							title="Toggle Question Timer"
-							bind:checked={game.settings.enableTimer}
-							onchange={() => {
-								if (game.settings.enableTimer) {
-									game.settings.timerDuration = 60;
-								} else {
-									game.settings.timerDuration = 0;
-								}
-							}}
-						>
-							{#snippet content()}Question Timer{/snippet}
-						</Checkbox>
-						<NumberInput
-							id="timer-input"
-							className="settings__input"
-							title="Timer Duration (s)"
-							min={MIN_TIMER_DURATION}
-							max={MAX_TIMER_DURATION}
-							disabled={!game.settings.enableTimer}
-							bind:value={game.settings.timerDuration}
-						/>
-					</div>
-				</div>
-				<div class="settings__row">
-					<ResultInput {game} type="win" />
-					<ResultInput {game} type="tie" />
-					<ResultInput {game} type="loss" />
-				</div>
-			</div>
+			<Settings {game} />
 		{/snippet}
 		{#snippet footer()}
 			<Button type="button" className="modal__btn" title="Apply" onclick={toggleModal}>
@@ -348,7 +220,7 @@
 					type="text"
 					id="name-input"
 					title="Game Name"
-					maxlength={45}
+					maxlength={MAX_INPUT_LENGTH}
 					bind:value={game.settings.name}
 				/>
 				<Button type="button" className="load-btn small-btn" title="Load Game" onclick={selectFile}>

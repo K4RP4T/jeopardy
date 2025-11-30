@@ -69,7 +69,7 @@
 		{title}
 		aria-label={title}
 		tabindex={disabled ? -1 : 0}
-		{href}
+		href={disabled ? '#' : href}
 		onclick={(e) => {
 			if (disabled) return;
 			handleClick();

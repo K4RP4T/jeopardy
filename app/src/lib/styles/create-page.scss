@@ -71,6 +71,7 @@
 
         .input {
             flex: 1;
+            font-size: 1.5rem;
         }
     }
 
@@ -100,6 +101,7 @@
 
             .category-input {
                 flex: 1;
+                font-size: 1.5rem;
 
                 &.active {
                     box-shadow: 0 0 15px 0 var(--text);
@@ -324,9 +326,13 @@
                     }
                 }
 
-                #author-input,
+                #author-input {
+                    flex: 2;
+                }
+
                 #logo-input {
                     flex: 1;
+                    font-size: 0.75rem;
                 }
 
                 #final-category-input {

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Button from './Button.svelte';
+	import { INTERVAL_DELAY, TIMEOUT_DELAY } from '$lib/utils/constants';
 
 	interface Props {
 		id: string;
@@ -25,8 +26,6 @@
 
 	let interval: number;
 	let timeout: number;
-	const INTERVAL_DELAY = 50;
-	const TIMEOUT_DELAY = 300;
 
 	function increment() {
 		if (typeof value === 'number') {

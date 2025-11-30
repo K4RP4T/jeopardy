@@ -44,6 +44,7 @@
         justify-content: space-between;
         gap: 1rem;
         padding: 1rem;
+        min-height: 5rem;
         font-size: 1.25rem;
         background: var(--header-color-bg, var(--background-dark));
         color: var(--header-color, var(--text));
@@ -73,6 +74,7 @@
         justify-content: center;
         text-align: center;
         font-weight: 500;
+        margin-inline: 1rem;
     }
 
     &__cancel {
@@ -156,26 +158,44 @@
         min-width: 0;
         padding-block: 1rem;
 
-        &.win,
-        &.tie,
-        &.loss {
-            font-weight: 700;
-
-            &:last-child {
-                font-size: 2.5rem;
-            }
+        span {
+            line-height: 1.75rem;
+            white-space: normal;
         }
 
-        &.win {
+        &.score {
+            font-size: 2.5rem;
+        }
+
+        &.win,
+        &.tie,
+        &.loss,
+        &.rainbow,
+        .win,
+        .tie,
+        .loss,
+        .rainbow {
+            font-weight: 700;
+        }
+
+        &.win,
+        .win {
             color: var(--win);
         }
 
-        &.tie {
+        &.tie,
+        .tie {
             color: var(--text);
         }
 
-        &.loss {
+        &.loss,
+        .loss {
             color: var(--loss);
+        }
+
+        &.rainbow,
+        .rainbow {
+            color: var(--rainbow);
         }
     }
 

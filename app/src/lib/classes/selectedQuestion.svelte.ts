@@ -18,6 +18,7 @@ export interface SelectedQuestionData {
     timerDuration: number;
     timerElapsed: number;
     timerRunning: boolean;
+    isFinal: boolean;
 }
 
 export class SelectedQuestion {
@@ -40,6 +41,7 @@ export class SelectedQuestion {
     timerDuration: number;
     timerElapsed: number;
     timerRunning: boolean;
+    isFinal: boolean;
 
     constructor() {
         this.category = $state<string>('');
@@ -61,6 +63,7 @@ export class SelectedQuestion {
         this.timerDuration = $state<number>(0);
         this.timerElapsed = $state<number>(0);
         this.timerRunning = $state<boolean>(false);
+        this.isFinal = $state<boolean>(false);
     }
 
     reset(): void {
@@ -83,9 +86,10 @@ export class SelectedQuestion {
         this.timerDuration = 0;
         this.timerElapsed = 0;
         this.timerRunning = false;
+        this.isFinal = false;
     }
 
-    set({ category, value, solved, q, qUrl, qMute, qLoop, qIsVideo, a, aUrl, aMute, aLoop,  aIsVideo, cId, qId, double, timerDuration, timerElapsed, timerRunning }: SelectedQuestionData): void {
+    set({ category, value, solved, q, qUrl, qMute, qLoop, qIsVideo, a, aUrl, aMute, aLoop, aIsVideo, cId, qId, double, timerDuration, timerElapsed, timerRunning, isFinal }: SelectedQuestionData): void {
         this.category = category;
         this.value = value;
         this.solved = solved;
@@ -105,6 +109,7 @@ export class SelectedQuestion {
         this.timerDuration = timerDuration;
         this.timerElapsed = timerElapsed;
         this.timerRunning = timerRunning;
+        this.isFinal = isFinal;
     }
 
     get(): SelectedQuestionData {
@@ -127,7 +132,8 @@ export class SelectedQuestion {
             double: this.double,
             timerDuration: this.timerDuration,
             timerElapsed: this.timerElapsed,
-            timerRunning: this.timerRunning
+            timerRunning: this.timerRunning,
+            isFinal: this.isFinal
         };
     }
 }

@@ -305,6 +305,7 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 1rem;
+  min-height: 5rem;
   font-size: 1.25rem;
   background: var(--header-color-bg, var(--background-dark));
   color: var(--header-color, var(--text));
@@ -332,6 +333,7 @@
   justify-content: center;
   text-align: center;
   font-weight: 500;
+  margin-inline: 1rem;
 }
 .modal__cancel {
   flex: 1;
@@ -402,20 +404,35 @@
   min-width: 0;
   padding-block: 1rem;
 }
-.modal__text.win, .modal__text.tie, .modal__text.loss {
-  font-weight: 700;
+.modal__text span {
+  line-height: 1.75rem;
+  white-space: normal;
 }
-.modal__text.win:last-child, .modal__text.tie:last-child, .modal__text.loss:last-child {
+.modal__text.score {
   font-size: 2.5rem;
 }
-.modal__text.win {
+.modal__text.win, .modal__text.tie, .modal__text.loss, .modal__text.rainbow,
+.modal__text .win,
+.modal__text .tie,
+.modal__text .loss,
+.modal__text .rainbow {
+  font-weight: 700;
+}
+.modal__text.win,
+.modal__text .win {
   color: var(--win);
 }
-.modal__text.tie {
+.modal__text.tie,
+.modal__text .tie {
   color: var(--text);
 }
-.modal__text.loss {
+.modal__text.loss,
+.modal__text .loss {
   color: var(--loss);
+}
+.modal__text.rainbow,
+.modal__text .rainbow {
+  color: var(--rainbow);
 }
 .modal__video {
   flex: 0 1 auto;
@@ -684,25 +701,37 @@ body .layout {
   align-items: center;
   min-height: 100vh;
 }
-body .layout main.container {
+body .main-page {
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
+  height: 928px;
+  min-height: 928px;
+  max-height: 928px;
+  width: 100%;
+  min-width: 1280px;
+  max-width: 1920px;
+  padding: 1.5rem;
+  margin: auto;
   justify-content: center;
-  align-items: stretch;
+  width: unset;
+  gap: 4rem;
 }
-body .layout main.container img {
-  margin-bottom: 4rem;
-}
-body .layout main.container .main-buttons {
+body .main-page__buttons {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: stretch;
   gap: 2rem;
 }
-body .layout main.container .main-buttons .btn {
+body .main-page__buttons .btn {
+  justify-content: flex-start;
+  gap: 1rem;
+  padding-inline: 38%;
+  min-height: 6rem;
   font-size: 2.5rem;
-  padding: 1rem 2rem;
+}
+body .main-page__buttons .btn iconify-icon {
+  min-height: 4rem;
+  min-width: 4rem;
 }
 body #load-game-input {
   display: none;
@@ -781,6 +810,7 @@ body #load-game-input {
 }
 .create-page__header .input {
   flex: 1;
+  font-size: 1.5rem;
 }
 .create-page__categories {
   display: flex;
@@ -808,6 +838,7 @@ body #load-game-input {
 }
 .create-page__categories .category-container .category-input {
   flex: 1;
+  font-size: 1.5rem;
 }
 .create-page__categories .category-container .category-input.active {
   box-shadow: 0 0 15px 0 var(--text);
@@ -1014,9 +1045,12 @@ body #load-game-input {
   min-height: 7.75rem;
   max-height: 7.75rem;
 }
-.create-page .modal__content .settings #author-input,
+.create-page .modal__content .settings #author-input {
+  flex: 2;
+}
 .create-page .modal__content .settings #logo-input {
   flex: 1;
+  font-size: 0.75rem;
 }
 .create-page .modal__content .settings #final-category-input {
   flex: 2;
@@ -1091,6 +1125,9 @@ body #load-game-input {
   flex-direction: row;
   gap: 1rem;
   width: 100%;
+}
+.game-page__buttons .finish-btn {
+  flex: 1;
 }
 .game-page__score {
   display: flex;
@@ -1218,7 +1255,7 @@ body #load-game-input {
   color: var(--text);
   background: linear-gradient(150deg, var(--background-light), var(--background-dark));
   box-shadow: inset 0 0 5px 1px var(--background-dark);
-  white-space: pre-line;
+  white-space: normal;
   text-overflow: ellipsis;
   overflow: hidden;
   overflow-wrap: anywhere;
@@ -1233,14 +1270,9 @@ body #load-game-input {
   padding: 0;
 }
 .game-page .game-category .question-list .question-button {
-  display: inline-block;
-  text-align: center;
-  text-overflow: ellipsis;
-  overflow: hidden;
-  white-space: pre-line;
+  height: var(--medium-row-height);
   width: 100%;
   font-weight: 700;
-  height: var(--medium-row-height);
 }
 .game-page .game-category .question-list .question-button--filled {
   font-size: 1rem;
