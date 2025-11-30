@@ -11,9 +11,10 @@
 	import ModalButtons from '$lib/components/game-page/ModalButtons.svelte';
 	import ModalTimer from '$lib/components/game-page/ModalTimer.svelte';
 	import Category from '$lib/components/game-page/Category.svelte';
+	import Button from '$lib/components/Button.svelte';
+	import preloadImages from '$lib/utils/preloadImages';
 	import playSound from '$lib/utils/playSound';
 	import valueToColor from '$lib/utils/valueToColor';
-	import Button from '$lib/components/Button.svelte';
 
 	const game = new Game();
 	const selectedQuestion = new SelectedQuestion();
@@ -26,8 +27,7 @@
 	let isQuestionModalHidden = $state<boolean>(true);
 	let isScoreModalHidden = $state<boolean>(true);
 	let isPageLoaded = $state<boolean>(false);
-
-	const preloadedImages: Map<string, HTMLImageElement> = new Map();
+	let preloadedImages = $state<Map<string, HTMLImageElement>>(new Map());
 
 	const lossSFX = [
 		'baby-laugh',
@@ -112,34 +112,30 @@
 		if (selectedQuestion.timerRunning) return;
 
 		isQuestionModalHidden = true;
+	}
 
-		if (
-			game.categories.every((category) =>
-				category.questions.every((question) => question.solved !== 0)
-			)
-		) {
-			if (score > 0) {
-				playSound(winPath);
-				if (!game.result.winIsVideo && game.result.winUrl) {
-					const img = preloadedImages.get(game.result.winUrl);
-					game.result.winUrl = img ? img.src : game.result.winUrl;
-				}
-			} else if (score === 0) {
-				playSound(tiePath);
-				if (!game.result.tieIsVideo && game.result.tieUrl) {
-					const img = preloadedImages.get(game.result.tieUrl);
-					game.result.tieUrl = img ? img.src : game.result.tieUrl;
-				}
-			} else {
-				playSound(lossPath);
-				if (!game.result.lossIsVideo && game.result.lossUrl) {
-					const img = preloadedImages.get(game.result.lossUrl);
-					game.result.lossUrl = img ? img.src : game.result.lossUrl;
-				}
+	function finishGame() {
+		if (score > 0) {
+			playSound(winPath);
+			if (!game.result.winIsVideo && game.result.winUrl) {
+				const img = preloadedImages.get(game.result.winUrl);
+				game.result.winUrl = img ? img.src : game.result.winUrl;
 			}
-
-			isScoreModalHidden = false;
+		} else if (score === 0) {
+			playSound(tiePath);
+			if (!game.result.tieIsVideo && game.result.tieUrl) {
+				const img = preloadedImages.get(game.result.tieUrl);
+				game.result.tieUrl = img ? img.src : game.result.tieUrl;
+			}
+		} else {
+			playSound(lossPath);
+			if (!game.result.lossIsVideo && game.result.lossUrl) {
+				const img = preloadedImages.get(game.result.lossUrl);
+				game.result.lossUrl = img ? img.src : game.result.lossUrl;
+			}
 		}
+
+		isScoreModalHidden = false;
 	}
 
 	function endGame() {
@@ -150,7 +146,9 @@
 		goto('/');
 	}
 
-	onMount(async () => {
+	onMount(() => {
+		isPageLoaded = false;
+
 		const gameData = localStorage.getItem('game');
 		const doubleData = localStorage.getItem('double');
 		const savedScore = localStorage.getItem('score');
@@ -180,40 +178,11 @@
 		);
 		parsedDouble.set(JSON.parse(doubleData));
 
-		function preloadImage(url: string): Promise<HTMLImageElement> {
-			return new Promise((resolve) => {
-				if (preloadedImages.has(url)) return resolve(preloadedImages.get(url)!);
-				const img = new Image();
-				img.src = url;
-				img.onload = () => resolve(img);
-				preloadedImages.set(url, img);
-			});
-		}
-
-		const allImages: Promise<HTMLImageElement>[] = [];
-		parsedGame.categories.forEach((category) =>
-			category.questions.forEach((question) => {
-				if (!question.qIsVideo && question.qUrl) allImages.push(preloadImage(question.qUrl));
-				if (!question.aIsVideo && question.aUrl) allImages.push(preloadImage(question.aUrl));
-			})
-		);
-
-		if (!parsedGame.result.winIsVideo && parsedGame.result.winUrl)
-			allImages.push(preloadImage(parsedGame.result.winUrl));
-		if (!parsedGame.result.tieIsVideo && parsedGame.result.tieUrl)
-			allImages.push(preloadImage(parsedGame.result.tieUrl));
-		if (!parsedGame.result.lossIsVideo && parsedGame.result.lossUrl)
-			allImages.push(preloadImage(parsedGame.result.lossUrl));
-		if (!parsedGame.settings.finalQuestion.qIsVideo && parsedGame.settings.finalQuestion.qUrl)
-			allImages.push(preloadImage(parsedGame.settings.finalQuestion.qUrl));
-		if (!parsedGame.settings.finalQuestion.aIsVideo && parsedGame.settings.finalQuestion.aUrl)
-			allImages.push(preloadImage(parsedGame.settings.finalQuestion.aUrl));
-
 		game.set(parsedGame.get());
 		double.set(parsedDouble.get());
 		score = parseInt(savedScore, 10);
 
-		await Promise.all(allImages);
+		preloadedImages = preloadImages(parsedGame);
 
 		isPageLoaded = true;
 	});
@@ -296,7 +265,7 @@
 	</Modal>
 
 	{#if isPageLoaded}
-		<div class="game-page__grid" in:blur={{ duration: 300 }}>
+		<div class="game-page__grid {game.settings.logo ? 'logo' : ''}" in:blur={{ duration: 300 }}>
 			<aside class="game-page__aside">
 				<div class="game-page__buttons">
 					<Button
@@ -317,7 +286,7 @@
 							<iconify-icon
 								icon="material-symbols:arrow-forward-ios-rounded"
 								rotate="2"
-								width="1.5rem"
+								width="2rem"
 							></iconify-icon>
 						{/snippet}
 					</Button>
@@ -328,7 +297,13 @@
 						onclick={restartGame}
 					>
 						{#snippet content()}
-							<iconify-icon icon="material-symbols:refresh-rounded" width="2rem"></iconify-icon>
+							<iconify-icon icon="material-symbols:refresh-rounded" width="2.5rem"></iconify-icon>
+						{/snippet}
+					</Button>
+					<Button type="button" className="finish-btn" title="Finish Game" onclick={finishGame}>
+						{#snippet content()}
+							<iconify-icon icon="material-symbols:trophy-rounded" width="2rem"
+							></iconify-icon>Finish
 						{/snippet}
 					</Button>
 				</div>
@@ -369,28 +344,26 @@
 				</div>
 			</aside>
 			<header class="game-page__header">
-				<div class="game-page__title">
-					{#if game.settings.name}
-						<h1
-							class="game-page__name
+				{#if game.settings.name}
+					<h1
+						class="game-page__name
 							{game.settings.author ? 'game-page__name--author' : ''}
 							{game.settings.logo ? 'game-page__name--logo' : ''}"
-						>
-							{game.settings.name}
-						</h1>
-					{/if}
-					{#if game.settings.author}
-						<h2 class="game-page__author {game.settings.name ? 'game-page__author--name' : ''}">
-							By: {game.settings.author}
-						</h2>
-					{/if}
-				</div>
-				{#if game.settings.logo}
-					<div class="game-page__logo">
-						<img src={game.settings.logo} alt="Game logo" />
-					</div>
+					>
+						{game.settings.name}
+					</h1>
+				{/if}
+				{#if game.settings.author}
+					<h2 class="game-page__author {game.settings.name ? 'game-page__author--name' : ''}">
+						Made by: {game.settings.author}
+					</h2>
 				{/if}
 			</header>
+			{#if game.settings.logo}
+				<div class="game-page__logo">
+					<img src={game.settings.logo} alt="Game logo" />
+				</div>
+			{/if}
 			<main class="game-page__main">
 				{#each game.categories as _, cIndex (cIndex)}
 					<Category
@@ -405,6 +378,12 @@
 					/>
 				{/each}
 			</main>
+		</div>
+	{:else}
+		<div class="game-page__loading">
+			<iconify-icon class="game-page__loading-icon" icon="line-md:loading-twotone-loop" width="8rem"
+			></iconify-icon>
+			<span class="game-page__loading-text">Loading game...</span>
 		</div>
 	{/if}
 </div>

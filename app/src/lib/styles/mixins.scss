@@ -13,24 +13,19 @@
     max-width: 1920px;
     padding: 1.5rem;
     margin: auto;
-
-    --big-row-height: 9rem;
-    --medium-row-height: 6.25rem;
-    --small-row-height: 3.5rem;
-    --column-width: 13.75rem;
 }
 
-@mixin flex-row() {
+@mixin flex-row($gap: 1rem) {
     display: flex;
     flex-direction: row;
-    gap: 1rem;
+    gap: $gap;
     width: 100%;
 }
 
-@mixin flex-column() {
+@mixin flex-column($gap: 1rem) {
     display: flex;
     flex-direction: column;
-    gap: 1rem;
+    gap: $gap;
     width: 100%;
 }
 

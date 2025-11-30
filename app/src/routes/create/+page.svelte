@@ -122,7 +122,10 @@
 	}
 
 	onMount(() => {
+		isPageLoaded = false;
+
 		loadGame(true);
+		
 		isPageLoaded = true;
 	});
 
@@ -396,6 +399,15 @@
 					</div>
 				{/if}
 			</main>
+		</div>
+	{:else}
+		<div class="create-page__loading">
+			<iconify-icon
+				class="create-page__loading-icon"
+				icon="line-md:loading-twotone-loop"
+				width="8rem"
+			></iconify-icon>
+			<span class="create-page__loading-text">Loading creator...</span>
 		</div>
 	{/if}
 </div>
