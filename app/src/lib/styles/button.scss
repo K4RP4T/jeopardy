@@ -5,6 +5,7 @@
     flex-direction: row;
     align-items: center;
     justify-content: center;
+    gap: 0.5rem;
     position: relative;
     overflow: hidden;
     text-decoration: none;
@@ -41,7 +42,8 @@
         transition: left 0.3s ease-in-out;
     }
 
-    &:hover {
+    &:hover,
+    &:focus-visible {
         box-shadow: 0 0 10px 0 var(--text-hover);
         z-index: 1;
         scale: 1.02;

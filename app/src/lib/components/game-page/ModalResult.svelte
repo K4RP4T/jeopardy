@@ -25,7 +25,7 @@
 
 {#if score > 0}
 	<span class="modal__text win">{game.result.win ? game.result.win : 'YOU WIN!'}</span>
-	<span class="modal__text win">{scoreDisplay}</span>
+	<span class="modal__text win score">{scoreDisplay}</span>
 	{#if game.result.winUrl}
 		{#if game.result.winIsVideo && winUrl}
 			<div class="modal__video">
@@ -39,7 +39,7 @@
 	{/if}
 {:else if score === 0}
 	<span class="modal__text tie">{game.result.tie ? game.result.tie : 'YOU... TIE?'}</span>
-	<span class="modal__text tie">{scoreDisplay}</span>
+	<span class="modal__text tie score">{scoreDisplay}</span>
 	{#if game.result.tieUrl}
 		{#if game.result.tieIsVideo && tieUrl}
 			<div class="modal__video">
@@ -53,7 +53,7 @@
 	{/if}
 {:else if score < 0}
 	<span class="modal__text loss">{game.result.loss ? game.result.loss : 'YOU LOSE!'}</span>
-	<span class="modal__text loss">{scoreDisplay}</span>
+	<span class="modal__text loss score">{scoreDisplay}</span>
 	{#if game.result.lossUrl}
 		{#if game.result.lossIsVideo && lossUrl}
 			<div class="modal__video">

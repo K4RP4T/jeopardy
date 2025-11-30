@@ -4,6 +4,7 @@
 	import CategoryControls from './CategoryControls.svelte';
 	import Button from '../Button.svelte';
 	import Input from '../Input.svelte';
+	import { MAX_INPUT_LENGTH } from '$lib/utils/constants';
 
 	interface Props {
 		game: Game;
@@ -42,7 +43,7 @@
 	id="category-input-{cIndex}"
 	className="category-input {selectedId === cIndex ? 'active' : ''}"
 	title="Category"
-	maxlength={50}
+	maxlength={MAX_INPUT_LENGTH}
 	bind:value={category.title}
 	onclick={() => {
 		if (selectedId !== cIndex) selectCategory();

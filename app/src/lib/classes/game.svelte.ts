@@ -6,39 +6,32 @@ import questionFactory from '$lib/factories/questionFactory';
 import resultFactory from '$lib/factories/resultFactory';
 import settingsFactory from '$lib/factories/settingsFactory';
 import questionValues from '$lib/utils/questionValues';
-
-export const MIN_CATEGORIES = 0;
-export const MAX_CATEGORIES = 8;
+import { MIN_CATEGORIES, MAX_CATEGORIES } from '$lib/utils/constants';
 
 export interface GameData {
-	name: string;
 	categories: Category[];
 	result: Result;
 	settings: Settings;
 }
 
 export class Game {
-	name: string;
 	categories: Category[];
 	result: Result;
 	settings: Settings;
 
 	constructor() {
-		this.name = $state<string>('');
 		this.categories = $state<Category[]>([]);
 		this.result = $state<Result>(resultFactory());
 		this.settings = $state<Settings>(settingsFactory());
 	}
 
 	reset(): void {
-		this.name = '';
 		this.categories = [];
 		this.result = resultFactory();
 		this.settings = settingsFactory();
 	}
 
-	set({ name, categories, result, settings }: GameData): void {
-		this.name = name;
+	set({ categories, result, settings }: GameData): void {
 		this.categories = categories;
 		this.result = result;
 		this.settings = settings;
@@ -46,7 +39,6 @@ export class Game {
 
 	get(): GameData {
 		return {
-			name: this.name,
 			categories: this.categories,
 			result: this.result,
 			settings: this.settings

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
+	import { blur } from 'svelte/transition';
 	import { Game } from '$lib/classes/game.svelte';
 	import { SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 	import { Double } from '$lib/classes/double.svelte';
@@ -10,11 +11,10 @@
 	import ModalButtons from '$lib/components/game-page/ModalButtons.svelte';
 	import ModalTimer from '$lib/components/game-page/ModalTimer.svelte';
 	import Category from '$lib/components/game-page/Category.svelte';
-	import Score from '$lib/components/game-page/Score.svelte';
-	import Footer from '$lib/components/game-page/Footer.svelte';
+	import Button from '$lib/components/Button.svelte';
+	import preloadImages from '$lib/utils/preloadImages';
 	import playSound from '$lib/utils/playSound';
 	import valueToColor from '$lib/utils/valueToColor';
-	import Button from '$lib/components/Button.svelte';
 
 	const game = new Game();
 	const selectedQuestion = new SelectedQuestion();
@@ -25,10 +25,12 @@
 	);
 	let score = $state<number>(0);
 	let isQuestionModalHidden = $state<boolean>(true);
-	let isScoreModalHidden = $state<boolean>(true);
+	let isFinalModalHidden = $state<boolean>(true);
+	let isResultModalHidden = $state<boolean>(true);
+	let isPageLoaded = $state<boolean>(false);
+	let preloadedImages = $state<Map<string, HTMLImageElement>>(new Map());
 
-	const preloadedImages: Map<string, HTMLImageElement> = new Map();
-
+	const clickSFX = '/audio/click.wav';
 	const lossSFX = [
 		'baby-laugh',
 		'brain-fart',
@@ -66,9 +68,22 @@
 	const wrongSFX = '/audio/wrong.wav';
 	const doubleWrongSFX = '/audio/double-wrong.mp3';
 
-	function autosave() {
-		localStorage.setItem('game', JSON.stringify(game.get()));
-		localStorage.setItem('score', score.toString());
+	function restartGame() {
+		if (confirm('Are you sure you want to restart the game?')) {
+			game.categories.forEach((category) => {
+				category.questions.forEach((question) => {
+					question.solved = 0;
+				});
+			});
+
+			score = 0;
+
+			double.reset(game.settings.enableDouble, game.settings.doubleCount, game.categories.length);
+
+			localStorage.setItem('game', JSON.stringify(game.get()));
+			localStorage.setItem('double', JSON.stringify(double.get()));
+			localStorage.setItem('score', '0');
+		}
 	}
 
 	function answerQuestion(correct: boolean) {
@@ -76,63 +91,117 @@
 
 		if (correct) {
 			selectedQuestion.double ? playSound(doubleCorrectSFX) : playSound(correctSFX);
-			game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = 1;
+
+			if (selectedQuestion.cId !== -1 && selectedQuestion.qId !== -1) {
+				game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = 1;
+			} else {
+				game.settings.finalQuestion.solved = 1;
+			}
+
 			selectedQuestion.solved = 1;
 			score += selectedQuestion.value;
 		} else {
 			selectedQuestion.double ? playSound(doubleWrongSFX) : playSound(wrongSFX);
-			game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = -1;
+
+			if (selectedQuestion.cId !== -1 && selectedQuestion.qId !== -1) {
+				game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = -1;
+			} else {
+				game.settings.finalQuestion.solved = -1;
+			}
+
 			selectedQuestion.solved = -1;
 			score -= selectedQuestion.value;
 		}
 
 		selectedQuestion.timerRunning = false;
-		autosave();
 	}
 
 	function hideQuestionModal() {
 		if (selectedQuestion.timerRunning) return;
 
+		if (game.settings.finalQuestion.solved !== 0) finishGame(false);
+
 		isQuestionModalHidden = true;
+	}
 
-		if (
-			game.categories.every((category) =>
-				category.questions.every((question) => question.solved !== 0)
-			)
-		) {
-			if (score > 0) {
-				playSound(winPath);
-				if (!game.result.winIsVideo && game.result.winUrl) {
-					const img = preloadedImages.get(game.result.winUrl);
-					game.result.winUrl = img ? img.src : game.result.winUrl;
-				}
-			} else if (score === 0) {
-				playSound(tiePath);
-				if (!game.result.tieIsVideo && game.result.tieUrl) {
-					const img = preloadedImages.get(game.result.tieUrl);
-					game.result.tieUrl = img ? img.src : game.result.tieUrl;
-				}
-			} else {
-				playSound(lossPath);
-				if (!game.result.lossIsVideo && game.result.lossUrl) {
-					const img = preloadedImages.get(game.result.lossUrl);
-					game.result.lossUrl = img ? img.src : game.result.lossUrl;
-				}
-			}
+	function loadFinalQuestion() {
+		selectedQuestion.set({
+			category: game.settings.finalCategory,
+			solved: game.settings.finalQuestion.solved,
+			value: Math.abs(score),
+			q: game.settings.finalQuestion.q,
+			qUrl: game.settings.finalQuestion.qUrl,
+			qMute: game.settings.finalQuestion.qMute,
+			qLoop: game.settings.finalQuestion.qLoop,
+			qIsVideo: game.settings.finalQuestion.qIsVideo,
+			a: game.settings.finalQuestion.a,
+			aUrl: game.settings.finalQuestion.aUrl,
+			aMute: game.settings.finalQuestion.aMute,
+			aLoop: game.settings.finalQuestion.aLoop,
+			aIsVideo: game.settings.finalQuestion.aIsVideo,
+			cId: -1,
+			qId: -1,
+			double: false,
+			timerDuration: game.settings.timerDuration,
+			timerElapsed: 0,
+			timerRunning: game.settings.enableTimer,
+			isFinal: true
+		});
 
-			isScoreModalHidden = false;
+		if (!selectedQuestion.qIsVideo && selectedQuestion.qUrl) {
+			const img = preloadedImages.get(selectedQuestion.qUrl);
+			selectedQuestion.qUrl = img ? img.src : selectedQuestion.qUrl;
 		}
+		if (!selectedQuestion.aIsVideo && selectedQuestion.aUrl) {
+			const img = preloadedImages.get(selectedQuestion.aUrl);
+			selectedQuestion.aUrl = img ? img.src : selectedQuestion.aUrl;
+		}
+
+		isFinalModalHidden = true;
+		isQuestionModalHidden = false;
+	}
+
+	function finishGame(showFinal: boolean) {
+		if (showFinal && game.settings.enableFinal && isFinalModalHidden) {
+			isFinalModalHidden = false;
+			return;
+		}
+
+		if (score > 0) {
+			playSound(winPath);
+			if (!game.result.winIsVideo && game.result.winUrl) {
+				const img = preloadedImages.get(game.result.winUrl);
+				game.result.winUrl = img ? img.src : game.result.winUrl;
+			}
+		} else if (score === 0) {
+			playSound(tiePath);
+			if (!game.result.tieIsVideo && game.result.tieUrl) {
+				const img = preloadedImages.get(game.result.tieUrl);
+				game.result.tieUrl = img ? img.src : game.result.tieUrl;
+			}
+		} else {
+			playSound(lossPath);
+			if (!game.result.lossIsVideo && game.result.lossUrl) {
+				const img = preloadedImages.get(game.result.lossUrl);
+				game.result.lossUrl = img ? img.src : game.result.lossUrl;
+			}
+		}
+
+		isFinalModalHidden = true;
+		isResultModalHidden = false;
 	}
 
 	function endGame() {
-		isScoreModalHidden = true;
+		isResultModalHidden = true;
 		localStorage.removeItem('game');
 		localStorage.removeItem('double');
 		localStorage.removeItem('score');
 		goto('/');
 	}
 
-	onMount(async () => {
+	onMount(() => {
+		isPageLoaded = false;
+
 		const gameData = localStorage.getItem('game');
 		const doubleData = localStorage.getItem('double');
 		const savedScore = localStorage.getItem('score');
@@ -146,7 +215,6 @@
 		parsedGame.set(JSON.parse(gameData));
 		if (
 			!parsedGame ||
-			!parsedGame.name ||
 			!parsedGame.result ||
 			!parsedGame.settings ||
 			!Array.isArray(parsedGame.categories)
@@ -163,40 +231,18 @@
 		);
 		parsedDouble.set(JSON.parse(doubleData));
 
-		function preloadImage(url: string): Promise<HTMLImageElement> {
-			return new Promise((resolve) => {
-				if (preloadedImages.has(url)) return resolve(preloadedImages.get(url)!);
-				const img = new Image();
-				img.src = url;
-				img.onload = () => resolve(img);
-				preloadedImages.set(url, img);
-			});
-		}
-
-		const allImages: Promise<HTMLImageElement>[] = [];
-		parsedGame.categories.forEach((category) =>
-			category.questions.forEach((question) => {
-				if (!question.qIsVideo && question.qUrl) allImages.push(preloadImage(question.qUrl));
-				if (!question.aIsVideo && question.aUrl) allImages.push(preloadImage(question.aUrl));
-			})
-		);
-
-		if (!parsedGame.result.winIsVideo && parsedGame.result.winUrl)
-			allImages.push(preloadImage(parsedGame.result.winUrl));
-		if (!parsedGame.result.tieIsVideo && parsedGame.result.tieUrl)
-			allImages.push(preloadImage(parsedGame.result.tieUrl));
-		if (!parsedGame.result.lossIsVideo && parsedGame.result.lossUrl)
-			allImages.push(preloadImage(parsedGame.result.lossUrl));
-		if (!parsedGame.settings.finalQuestion.qIsVideo && parsedGame.settings.finalQuestion.qUrl)
-			allImages.push(preloadImage(parsedGame.settings.finalQuestion.qUrl));
-		if (!parsedGame.settings.finalQuestion.aIsVideo && parsedGame.settings.finalQuestion.aUrl)
-			allImages.push(preloadImage(parsedGame.settings.finalQuestion.aUrl));
-
 		game.set(parsedGame.get());
 		double.set(parsedDouble.get());
 		score = parseInt(savedScore, 10);
 
-		await Promise.all(allImages);
+		preloadedImages = preloadImages(parsedGame);
+
+		isPageLoaded = true;
+	});
+
+	$effect(() => {
+		localStorage.setItem('game', JSON.stringify(game.get()));
+		localStorage.setItem('score', score.toString());
 	});
 </script>
 
@@ -204,10 +250,10 @@
 	<title>Jeopardy! - Game</title>
 </svelte:head>
 
-<div class="game-page container">
-	<!-- Score Modal -->
+<div class="game-page">
+	<!-- Result Modal -->
 	<Modal
-		bind:isHidden={isScoreModalHidden}
+		bind:isHidden={isResultModalHidden}
 		hide={endGame}
 		--header-color={`var(--${score < 0 ? 'loss' : score > 0 ? 'win' : 'text'})`}
 		--header-color-bg={`var(--${score < 0 ? 'loss-bg' : score > 0 ? 'win-bg' : 'background-dark'})`}
@@ -223,7 +269,7 @@
 			></iconify-icon>
 		{/snippet}
 		{#snippet header()}
-			<span>{game.name}</span>
+			<span>{game.settings.name}</span>
 		{/snippet}
 		{#snippet content()}
 			<ModalResult {game} {score} />
@@ -235,16 +281,86 @@
 		{/snippet}
 	</Modal>
 
+	<!-- Final Modal -->
+	<Modal
+		bind:isHidden={isFinalModalHidden}
+		hide={() => {
+			isFinalModalHidden = true;
+		}}
+		--header-color={`var(--rainbow)`}
+		--header-color-bg={`var(--rainbow-bg)`}
+		--modal-shadow={`drop-shadow(0 0 30px var(--rainbow))`}
+	>
+		{#snippet icon()}
+			<iconify-icon icon="material-symbols:currency-bitcoin-rounded" width="2rem"></iconify-icon>
+		{/snippet}
+		{#snippet header()}
+			<span>Final Jeopardy</span>
+		{/snippet}
+		{#snippet content()}
+			<div class="modal__text">
+				<span>Category: <span class="rainbow">{game.settings.finalCategory}</span></span>
+				<br /><br />
+				<span
+					>Take a bold step and go <span class="win">All In</span> on the final question, putting your
+					entire score on the line for a chance to double it!</span
+				>
+				<br /><br />
+				<span
+					>If your score is negative, this is your opportunity to turn things around and break even.</span
+				>
+				<br /><br />
+				<span
+					>Prefer to play it safe? Choose <span class="loss">No Thanks</span> to conclude the game with
+					your current score.</span
+				>
+			</div>
+		{/snippet}
+		{#snippet footer()}
+			<Button
+				type="button"
+				className="modal__btn correct"
+				title="All In!"
+				onclick={() => {
+					playSound(clickSFX);
+					loadFinalQuestion();
+				}}
+			>
+				{#snippet content()}
+					All In!
+				{/snippet}
+			</Button>
+			<Button
+				type="button"
+				className="modal__btn wrong"
+				title="No Thanks!"
+				onclick={() => {
+					playSound(clickSFX);
+					finishGame(false);
+				}}
+			>
+				{#snippet content()}
+					No Thanks!
+				{/snippet}
+			</Button>
+		{/snippet}
+	</Modal>
+
 	<!-- Question Modal -->
 	<Modal
 		bind:isHidden={isQuestionModalHidden}
 		timerDuration={selectedQuestion.timerDuration}
 		bind:timerElapsed={selectedQuestion.timerElapsed}
 		bind:timerRunning={selectedQuestion.timerRunning}
-		hide={hideQuestionModal}
+		hide={() => {
+			if (selectedQuestion.isFinal) {
+				answerQuestion(false);
+			}
+			hideQuestionModal();
+		}}
 		className={selectedQuestion.double ? 'rainbow' : ''}
-		--header-color={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
-		--header-color-bg={`var(--${selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
+		--header-color={`var(--${selectedQuestion.isFinal ? 'rainbow' : selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
+		--header-color-bg={`var(--${selectedQuestion.isFinal ? 'rainbow' : selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
 	>
 		{#snippet icon()}
 			<span>
@@ -256,7 +372,7 @@
 			</span>
 		{/snippet}
 		{#snippet header()}
-			<span>{selectedQuestion.category}</span>
+			<span>{selectedQuestion.category.trim().replaceAll('\n', ' ')}</span>
 		{/snippet}
 		{#snippet timer()}
 			{#if game.settings.enableTimer}
@@ -276,27 +392,152 @@
 		{/snippet}
 	</Modal>
 
-	<header>
-		<h1>{game.name}</h1>
-	</header>
-	<main class="game-grid" style="--categories: {game.categories.length}">
-		{#each game.categories as _, cIndex (cIndex)}
-			<Category
-				{game}
-				category={game.categories[cIndex]}
-				{cIndex}
-				{selectedQuestion}
-				{double}
-				bind:score
-				bind:isQuestionModalHidden
-				{preloadedImages}
-			/>
-		{/each}
-	</main>
-	<section class="score-buttons">
-		<Score {game} bind:score />
-	</section>
-	<footer class="footer-buttons">
-		<Footer {game} {double} bind:score />
-	</footer>
+	{#if isPageLoaded}
+		<div class="game-page__grid {game.settings.logo ? 'logo' : ''}" in:blur={{ duration: 300 }}>
+			<aside class="game-page__aside">
+				<div class="game-page__buttons">
+					<Button
+						type="button"
+						className="back-btn small-btn"
+						title="Go Back"
+						onclick={() => {
+							if (localStorage.getItem('preview') === 'true') {
+								localStorage.removeItem('preview');
+								localStorage.removeItem('game');
+								localStorage.removeItem('double');
+								localStorage.removeItem('score');
+							}
+							window.history.back();
+						}}
+					>
+						{#snippet content()}
+							<iconify-icon
+								icon="material-symbols:arrow-forward-ios-rounded"
+								rotate="2"
+								width="2rem"
+							></iconify-icon>
+						{/snippet}
+					</Button>
+					<Button
+						type="button"
+						className="restart-btn small-btn"
+						title="Restart Game"
+						onclick={restartGame}
+					>
+						{#snippet content()}
+							<iconify-icon icon="material-symbols:refresh-rounded" width="2.5rem"></iconify-icon>
+						{/snippet}
+					</Button>
+					<Button
+						type="button"
+						className="finish-btn"
+						title="Finish Game"
+						onclick={() => finishGame(true)}
+					>
+						{#snippet content()}
+							<iconify-icon icon="material-symbols:trophy-rounded" width="2rem"
+							></iconify-icon>Finish
+						{/snippet}
+					</Button>
+					<Button
+						type="button"
+						className="rules-btn small-btn"
+						title="View Game Rules"
+						onclick={() => {}}
+						disabled={true}
+					>
+						{#snippet content()}
+							<iconify-icon icon="material-symbols:info-outline-rounded" width="2.5rem"
+							></iconify-icon>
+						{/snippet}
+					</Button>
+					<Button
+						type="button"
+						className="qr-btn small-btn"
+						title="View QR Code"
+						onclick={() => {}}
+						disabled={true}
+					>
+						{#snippet content()}
+							<iconify-icon icon="material-symbols:qr-code-2-rounded" width="2.5rem"></iconify-icon>
+						{/snippet}
+					</Button>
+				</div>
+				<div class="game-page__score">
+					{#if game.settings.enableScoreModification}
+						<Button
+							type="button"
+							className="subtract-button"
+							title="Subtract 100"
+							onclick={() => {
+								score -= 100;
+							}}
+						>
+							{#snippet content()}
+								-$100
+							{/snippet}
+						</Button>
+					{/if}
+					<span class="game-page__score-text {score < 0 ? 'loss' : score > 0 ? 'win' : ''}">
+						{score < 0 ? score.toString()[0] + '$' + score.toString().slice(1) : '$' + score}
+					</span>
+					{#if game.settings.enableScoreModification}
+						<Button
+							type="button"
+							className="add-button"
+							title="Add 100"
+							onclick={() => {
+								score += 100;
+							}}
+						>
+							{#snippet content()}
+								+$100
+							{/snippet}
+						</Button>
+					{/if}
+				</div>
+			</aside>
+			<header class="game-page__header">
+				{#if game.settings.name}
+					<h1
+						class="game-page__name
+							{game.settings.author ? 'game-page__name--author' : ''}
+							{game.settings.logo ? 'game-page__name--logo' : ''}"
+					>
+						{game.settings.name.trim().replaceAll('\n', ' ')}
+					</h1>
+				{/if}
+				{#if game.settings.author}
+					<h2 class="game-page__author {game.settings.name ? 'game-page__author--name' : ''}">
+						Made by: {game.settings.author.trim().replaceAll('\n', ' ')}
+					</h2>
+				{/if}
+			</header>
+			{#if game.settings.logo}
+				<div class="game-page__logo">
+					<img src={game.settings.logo} alt="Game logo" />
+				</div>
+			{/if}
+			<main class="game-page__main">
+				{#each game.categories as _, cIndex (cIndex)}
+					<Category
+						{game}
+						category={game.categories[cIndex]}
+						{cIndex}
+						{selectedQuestion}
+						{double}
+						bind:score
+						bind:isQuestionModalHidden
+						{preloadedImages}
+					/>
+				{/each}
+			</main>
+		</div>
+	{:else}
+		<div class="game-page__loading">
+			<iconify-icon class="game-page__loading-icon" icon="line-md:loading-twotone-loop" width="8rem"
+			></iconify-icon>
+			<span class="game-page__loading-text">Loading game...</span>
+		</div>
+	{/if}
 </div>

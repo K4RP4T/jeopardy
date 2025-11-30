@@ -28,7 +28,10 @@ export default async function convertJson(data: GameData): Promise<GameData> {
 
     const settings: SettingsData = settingsFactory();
     for (const key of Object.keys(settings)) {
-        if (data.settings && key in data.settings) {
+        if (key in data) {
+            settings[key] = data[key];
+            delete data[key];
+        } else if (data.settings && key in data.settings) {
             settings[key] = data.settings[key];
         }
     }
