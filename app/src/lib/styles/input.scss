@@ -1,0 +1,72 @@
+.input {
+    font-size: 1rem;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 0.5rem;
+    color: var(--text);
+    background: var(--background-dark);
+    resize: none;
+    transition: all 0.3s ease-in-out;
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    &:focus-visible {
+        box-shadow: 0 0 10px 0 var(--text-hover);
+        z-index: 1;
+    }
+
+    &__wrapper {
+        display: flex;
+        flex-direction: row;
+        border-radius: 0.5rem;
+        background: var(--background-dark);
+        transition: all 0.3s ease-in-out;
+
+        &:has(.input:disabled) {
+            opacity: 0.5;
+        }
+
+        .input {
+            flex: 1;
+            border-radius: 0.5rem 0 0 0.5rem;
+
+            &:disabled {
+                opacity: 1;
+            }
+        }
+    }
+
+    &__btn-container {
+        display: flex;
+        flex-direction: column;
+    }
+
+    &__btn {
+        border-radius: 0;
+        padding: 0.5rem;
+        background: var(--background-dark);
+        scale: 1;
+        transform: none;
+
+        &:hover {
+            scale: 1;
+            transform: none;
+        }
+
+        &:first-child {
+            border-radius: 0 0.5rem 0 0;
+        }
+
+        &:last-child {
+            border-radius: 0 0 0.5rem 0;
+        }
+    }
+
+    &[type=number]::-webkit-inner-spin-button,
+    &[type=number]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+    }
+}

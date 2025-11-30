@@ -1,94 +1,61 @@
 <script lang="ts">
 	import { type Game } from '$lib/classes/game.svelte';
 	import { type Category } from '$lib/classes/category.svelte';
-	import { type SelectedQuestionCreate as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
-	import ColumnButtons from './ColumnButtons.svelte';
+	import CategoryControls from './CategoryControls.svelte';
+	import Button from '../Button.svelte';
+	import Input from '../Input.svelte';
+	import { MAX_INPUT_LENGTH } from '$lib/utils/constants';
 
 	interface Props {
 		game: Game;
-		column: Category;
+		category: Category;
 		cIndex: number;
-		selectedQuestion: SelectedQuestion;
 		selectedId: number;
-		isQuestionModalHidden: boolean;
+		categoriesContainer: HTMLElement;
 	}
 
 	let {
 		game,
-		column = $bindable<Category>(),
+		category = $bindable<Category>(),
 		cIndex,
-		selectedQuestion,
 		selectedId = $bindable<number>(),
-		isQuestionModalHidden = $bindable<boolean>()
+		categoriesContainer
 	}: Props = $props();
 
-	function autosave() {
-		localStorage.setItem('create', JSON.stringify(game.get()));
+	function selectCategory() {
+		if (selectedId === cIndex) {
+			selectedId = -1;
+			return;
+		}
+
+		selectedId = cIndex;
+
+		const prev = categoriesContainer.scrollTop;
+		requestAnimationFrame(() => {
+			categoriesContainer.scrollTop = prev;
+		});
 	}
 </script>
 
-<div class="game-column">
-	<ColumnButtons {game} index={cIndex} />
-	<div class="column-header">
-		<textarea
-			id="category-input-{cIndex}"
-			class="game-input category-input"
-			title="Category"
-			autocomplete="off"
-			maxlength="60"
-			placeholder="Category"
-			bind:value={column.category}
-			onfocusout={() => {
-				autosave();
-			}}
-		></textarea>
-	</div>
-	<div class="question-list">
-		{#each column.questions as question, qIndex (qIndex)}
-			<button
-				class="question-button question-button-{(question.q || question.qUrl) &&
-				(question.a || question.aUrl)
-					? qIndex
-					: ''}"
-				class:filled={question.q}
-				title={question.value.toString()}
-				onclick={() => {
-					selectedQuestion.set({
-						category: column.category,
-						value: question.value,
-						cId: cIndex,
-						qId: qIndex
-					});
-					selectedId = qIndex;
-					isQuestionModalHidden = false;
-				}}>{question.q ? question.q : '$' + question.value}</button
-			>
-		{/each}
-	</div>
-</div>
-
-<style>
-	.game-column {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-		width: min(22%, calc(88% / var(--columns)));
-	}
-
-	.column-header {
-		display: flex;
-		flex-direction: row;
-		height: 8.75rem;
-	}
-
-	.category-input {
-		flex: 1;
-		border-radius: 0.5rem;
-	}
-
-	.question-list {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-	}
-</style>
+<CategoryControls {game} index={cIndex} bind:selectedId />
+<Input
+	type="textarea"
+	id="category-input-{cIndex}"
+	className="category-input {selectedId === cIndex ? 'active' : ''}"
+	title="Category"
+	maxlength={MAX_INPUT_LENGTH}
+	bind:value={category.title}
+	onclick={() => {
+		if (selectedId !== cIndex) selectCategory();
+	}}
+/>
+<Button
+	type="button"
+	className="category-btn small-btn {selectedId === cIndex ? 'active' : ''}"
+	title="View Category"
+	onclick={selectCategory}
+>
+	{#snippet content()}
+		<iconify-icon icon="material-symbols:arrow-forward-ios-rounded" width="1.5rem"></iconify-icon>
+	{/snippet}
+</Button>

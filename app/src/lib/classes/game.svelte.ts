@@ -1,138 +1,121 @@
 import { type Category, type CategoryData } from './category.svelte';
-import categoryTemplate from '$lib/utils/categoryTemplate';
-import questionTemplate from '$lib/utils/questionTemplate';
+import { Result } from './result.svelte';
+import { Settings } from './settings.svelte';
+import categoryFactory from '$lib/factories/categoryFactory';
+import questionFactory from '$lib/factories/questionFactory';
+import resultFactory from '$lib/factories/resultFactory';
+import settingsFactory from '$lib/factories/settingsFactory';
 import questionValues from '$lib/utils/questionValues';
-
-export const MIN_COLUMNS = 1;
-export const MAX_COLUMNS = 8;
+import { MIN_CATEGORIES, MAX_CATEGORIES } from '$lib/utils/constants';
 
 export interface GameData {
-	name: string;
-	columns: Category[];
-	winUrl: string;
-	tieUrl: string;
-	lossUrl: string;
-	winIsVideo: boolean;
-	tieIsVideo: boolean;
-	lossIsVideo: boolean;
+	categories: Category[];
+	result: Result;
+	settings: Settings;
 }
 
 export class Game {
-	name: string;
-	columns: Category[];
-	winUrl: string;
-	tieUrl: string;
-	lossUrl: string;
-	winIsVideo: boolean;
-	tieIsVideo: boolean;
-	lossIsVideo: boolean;
+	categories: Category[];
+	result: Result;
+	settings: Settings;
 
 	constructor() {
-		this.name = $state<string>('');
-		this.columns = $state<Category[]>([categoryTemplate]);
-		this.winUrl = $state<string>('');
-		this.tieUrl = $state<string>('');
-		this.lossUrl = $state<string>('');
-		this.winIsVideo = $state<boolean>(false);
-		this.tieIsVideo = $state<boolean>(false);
-		this.lossIsVideo = $state<boolean>(false);
+		this.categories = $state<Category[]>([]);
+		this.result = $state<Result>(resultFactory());
+		this.settings = $state<Settings>(settingsFactory());
 	}
 
 	reset(): void {
-		this.name = '';
-		this.columns = [categoryTemplate];
-		this.winUrl = '';
-		this.tieUrl = '';
-		this.lossUrl = '';
-		this.winIsVideo = false;
-		this.tieIsVideo = false;
-		this.lossIsVideo = false;
+		this.categories = [];
+		this.result = resultFactory();
+		this.settings = settingsFactory();
 	}
 
-	set({ name, columns, winUrl, tieUrl, lossUrl, winIsVideo, tieIsVideo, lossIsVideo }: GameData): void {
-		this.name = name;
-		this.columns = columns;
-		this.winUrl = winUrl;
-		this.tieUrl = tieUrl;
-		this.lossUrl = lossUrl;
-		this.winIsVideo = winIsVideo;
-		this.tieIsVideo = tieIsVideo;
-		this.lossIsVideo = lossIsVideo;
+	set({ categories, result, settings }: GameData): void {
+		this.categories = categories;
+		this.result = result;
+		this.settings = settings;
 	}
 
 	get(): GameData {
 		return {
-			name: this.name,
-			columns: this.columns,
-			winUrl: this.winUrl,
-			tieUrl: this.tieUrl,
-			lossUrl: this.lossUrl,
-			winIsVideo: this.winIsVideo,
-			tieIsVideo: this.tieIsVideo,
-			lossIsVideo: this.lossIsVideo
+			categories: this.categories,
+			result: this.result,
+			settings: this.settings
 		}
 	}
 
-	addColumn(): boolean {
-		if (this.columns.length >= MAX_COLUMNS) return false;
+	addCategory(): boolean {
+		if (this.categories.length >= MAX_CATEGORIES) return false;
 
-		this.columns.push(categoryTemplate);
-
-		return true;
-	}
-
-	moveColumn(index: number, shift: number): boolean {
-		const columnsLength = this.columns.length;
-		if (columnsLength <= MIN_COLUMNS) return false;
-
-		const target: number = ((index + shift % columnsLength) + columnsLength) % columnsLength;
-
-		const temp = this.columns[target];
-		this.columns[target] = this.columns[index];
-		this.columns[index] = temp;
+		this.categories.push(categoryFactory());
 
 		return true;
 	}
 
-	deleteColumn(index: number): boolean {
-		if (this.columns.length <= MIN_COLUMNS) return false;
+	moveCategory(index: number, shift: number): { success: boolean, newIndex: number } {
+		const categoriesLength = this.categories.length;
+		if (categoriesLength <= MIN_CATEGORIES) return { success: false, newIndex: -1 };
 
-		this.columns = this.columns.filter((_, i) => i !== index);
+		const target: number = ((index + shift % categoriesLength) + categoriesLength) % categoriesLength;
+
+		const temp = this.categories[target];
+		this.categories[target] = this.categories[index];
+		this.categories[index] = temp;
+
+		return { success: true, newIndex: target };
+	}
+
+	deleteCategory(index: number): boolean {
+		if (this.categories.length <= MIN_CATEGORIES) return false;
+
+		this.categories = this.categories.filter((_, i) => i !== index);
 
 		return true;
 	}
 
-	resetColumn(index: number): void {
-		this.columns[index].category = '';
-		this.columns[index].questions = questionValues.map(q => questionTemplate(q.value));
+	resetCategory(index: number): void {
+		this.categories[index].title = '';
+		this.categories[index].questions = questionValues.map(q => questionFactory(q.value));
 	}
 
-	setColumn(index: number, { category, questions }: CategoryData): void {
-		this.columns[index].category = category;
-		this.columns[index].questions = questions;
+	setCategory(index: number, { title, questions }: CategoryData): void {
+		this.categories[index].title = title;
+		this.categories[index].questions = questions;
 	}
 
-	getColumn(index: number): CategoryData {
+	getCategory(index: number): CategoryData {
 		return {
-			category: this.columns[index].category,
-			questions: this.columns[index].questions
+			title: this.categories[index].title,
+			questions: this.categories[index].questions
 		};
 	}
 
-	moveQuestion(columnIndex: number, questionIndex: number, targetIndex: number): number {
-		const current = this.columns[columnIndex].questions[questionIndex];
-		const target = this.columns[columnIndex].questions[targetIndex];
+	moveQuestion(cIndex: number, qIndex: number, shift: number): void {
+		const questionsLength = this.categories[cIndex].questions.length;
 
-		this.columns[columnIndex].questions[questionIndex] = {
-			...target,
-			value: current.value
-		};
+		const target: number = ((qIndex + shift % questionsLength) + questionsLength) % questionsLength;
 
-		this.columns[columnIndex].questions[targetIndex] = {
-			...current,
-			value: target.value
-		};
+		const temp = this.categories[cIndex].questions[target];
+		this.categories[cIndex].questions[target] = this.categories[cIndex].questions[qIndex];
+		this.categories[cIndex].questions[qIndex] = temp;
 
-		return target.value;
+		const tempValue = this.categories[cIndex].questions[target].value;
+		this.categories[cIndex].questions[target].value = this.categories[cIndex].questions[qIndex].value;
+		this.categories[cIndex].questions[qIndex].value = tempValue;
+	}
+
+	resetQuestion(cIndex: number, qIndex: number): void {
+		this.categories[cIndex].questions[qIndex].solved = 0;
+		this.categories[cIndex].questions[qIndex].q = '';
+		this.categories[cIndex].questions[qIndex].qUrl = '';
+		this.categories[cIndex].questions[qIndex].qMute = false;
+		this.categories[cIndex].questions[qIndex].qLoop = false;
+		this.categories[cIndex].questions[qIndex].qIsVideo = false;
+		this.categories[cIndex].questions[qIndex].a = '';
+		this.categories[cIndex].questions[qIndex].aUrl = '';
+		this.categories[cIndex].questions[qIndex].aMute = false;
+		this.categories[cIndex].questions[qIndex].aLoop = false;
+		this.categories[cIndex].questions[qIndex].aIsVideo = false;
 	}
 }

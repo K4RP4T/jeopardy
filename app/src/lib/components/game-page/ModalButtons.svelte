@@ -1,86 +1,49 @@
 <script lang="ts">
-	import { type Game } from '$lib/classes/game.svelte';
-	import { type SelectedQuestionGame as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
-	import playSound from '$lib/utils/playSound';
+	import { type SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
+	import Button from '../Button.svelte';
 
 	interface Props {
-		game: Game;
 		selectedQuestion: SelectedQuestion;
 		score: number;
+		answerQuestion: (correct: boolean) => void;
 		hideQuestionModal: () => void;
 	}
 
 	let {
-		game,
 		selectedQuestion,
 		score = $bindable<number>(),
+		answerQuestion,
 		hideQuestionModal
 	}: Props = $props();
-
-	const correctSFX = '/audio/correct.wav';
-	const wrongSFX = '/audio/wrong.wav';
-
-	function autosave() {
-		localStorage.setItem('game', JSON.stringify(game.get()));
-		localStorage.setItem('score', score.toString());
-	}
 </script>
 
 {#if selectedQuestion.solved === 0}
-	<button
-		class="modal-button correct"
+	<Button
+		type="button"
+		className="modal__btn correct"
 		title="Correct!"
 		disabled={selectedQuestion.solved !== 0}
-		onclick={() => {
-			if (selectedQuestion.solved !== 0) return;
-			playSound(correctSFX);
-			game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].solved = 1;
-			selectedQuestion.solved = 1;
-			score += selectedQuestion.value;
-			autosave();
-		}}>Correct!</button
+		onclick={() => answerQuestion(true)}
 	>
-	<button
-		class="modal-button wrong"
+		{#snippet content()}
+			Correct!
+		{/snippet}
+	</Button>
+	<Button
+		type="button"
+		className="modal__btn wrong"
 		title="Wrong!"
 		disabled={selectedQuestion.solved !== 0}
-		onclick={() => {
-			if (selectedQuestion.solved !== 0) return;
-			playSound(wrongSFX);
-			game.columns[selectedQuestion.cId].questions[selectedQuestion.qId].solved = -1;
-			selectedQuestion.solved = -1;
-			score -= selectedQuestion.value;
-			autosave();
-		}}>Wrong!</button
+		onclick={() => answerQuestion(false)}
 	>
+		{#snippet content()}
+			Wrong!
+		{/snippet}
+	</Button>
 {:else}
-	<button
-		class="modal-button"
-		title="Continue"
-		onclick={() => {
-			hideQuestionModal();
-		}}>Continue</button
-	>
+	<Button type="button" className="modal__btn" title="Continue" onclick={hideQuestionModal}>
+		{#snippet content()}
+			Continue
+		{/snippet}
+	</Button>
 {/if}
-
-<style>
-	.modal-button.correct {
-		color: var(--win);
-		background-color: var(--win-bg);
-	}
-
-	.modal-button.correct:hover {
-		color: var(--win-hover);
-		background-color: var(--win-bg-hover);
-	}
-
-	.modal-button.wrong {
-		color: var(--loss);
-		background-color: var(--loss-bg);
-	}
-
-	.modal-button.wrong:hover {
-		color: var(--loss-hover);
-		background-color: var(--loss-bg-hover);
-	}
-</style>

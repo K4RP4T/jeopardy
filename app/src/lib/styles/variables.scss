@@ -1,0 +1,93 @@
+@use 'sass:color';
+
+$body-light: #2D75C7;
+$body-dark: #012A5E;
+$text: #FFFFFF;
+$text-hover: #A8D4FF;
+$background-light: #0A2F6B;
+$background-dark: #001427;
+
+$blue: #007B63;
+$blue-hover: #009374;
+$blue-bg: #D6FFF4;
+$blue-bg-hover: #EBFFF9;
+
+$green: #3A7300;
+$green-hover: #4A8C00;
+$green-bg: #E2FFCC;
+$green-bg-hover: #F2FFE6;
+
+$yellow: #7A7A00;
+$yellow-hover: #949400;
+$yellow-bg: #FFFFCC;
+$yellow-bg-hover: #FFFFE6;
+
+$orange: #A65300;
+$orange-hover: #BF6000;
+$orange-bg: #FFE0CC;
+$orange-bg-hover: #FFF0E6;
+
+$red: #B00020;
+$red-hover: #D00027;
+$red-bg: #FFD6D6;
+$red-bg-hover: #FFEAEA;
+
+$win: #00B300;
+$win-hover: #00CC00;
+$win-bg: #D6FFD6;
+$win-bg-hover: #EBFFEB;
+
+$loss: #CC0000;
+$loss-hover: #E00000;
+$loss-bg: #FFD6D6;
+$loss-bg-hover: #FFEAEA;
+
+$rainbow: #D4A017;
+$rainbow-bg: #F6EBD1;
+
+:root {
+    --body-light: #{$body-light};
+    --body-dark: #{$body-dark};
+    --text: #{$text};
+    --text-hover: #{$text-hover};
+    --background-light: #{$background-light};
+    --background-dark: #{$background-dark};
+
+    --blue: #{$blue};
+    --blue-hover: #{$blue-hover};
+    --blue-bg: #{$blue-bg};
+    --blue-bg-hover: #{$blue-bg-hover};
+
+    --green: #{$green};
+    --green-hover: #{$green-hover};
+    --green-bg: #{$green-bg};
+    --green-bg-hover: #{$green-bg-hover};
+
+    --yellow: #{$yellow};
+    --yellow-hover: #{$yellow-hover};
+    --yellow-bg: #{$yellow-bg};
+    --yellow-bg-hover: #{$yellow-bg-hover};
+
+    --orange: #{$orange};
+    --orange-hover: #{$orange-hover};
+    --orange-bg: #{$orange-bg};
+    --orange-bg-hover: #{$orange-bg-hover};
+
+    --red: #{$red};
+    --red-hover: #{$red-hover};
+    --red-bg: #{$red-bg};
+    --red-bg-hover: #{$red-bg-hover};
+
+    --win: #{$win};
+    --win-hover: #{$win-hover};
+    --win-bg: #{$win-bg};
+    --win-bg-hover: #{$win-bg-hover};
+
+    --loss: #{$loss};
+    --loss-hover: #{$loss-hover};
+    --loss-bg: #{$loss-bg};
+    --loss-bg-hover: #{$loss-bg-hover};
+
+    --rainbow: #{$rainbow};
+    --rainbow-bg: #{$rainbow-bg};
+}

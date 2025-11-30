@@ -1,0 +1,280 @@
+@use 'variables.scss' as *;
+@use 'mixins.scss' as *;
+
+.overlay {
+    display: flex;
+    justify-content: center;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--overlay-color-bg, rgba(0, 0, 0, 0.5));
+    backdrop-filter: blur(4px);
+    z-index: 99;
+}
+
+.modal {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid var(--header-color, var(--text));
+    border-radius: 0.5rem;
+    filter: var(--modal-shadow, drop-shadow(0px 0px 30px var(--text-hover)));
+    color: var(--text);
+    min-height: 288px;
+    max-height: 753px;
+    height: fit-content;
+    min-width: 512px;
+    max-width: 1280px;
+    width: fit-content;
+    overflow: hidden;
+    z-index: 100;
+
+    &__header {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1rem;
+        min-height: 5rem;
+        font-size: 1.25rem;
+        background: var(--header-color-bg, var(--background-dark));
+        color: var(--header-color, var(--text));
+        overflow: hidden;
+        overflow-wrap: anywhere;
+        transition: all 0.3s ease-in-out;
+    }
+
+    &__icon {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: center;
+        font-weight: 700;
+        padding: 0.5rem;
+        min-height: 3rem;
+        min-width: 3rem;
+        overflow: visible;
+        overflow-wrap: normal;
+    }
+
+    &__caption {
+        flex: 100;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        font-weight: 500;
+        margin-inline: 1rem;
+    }
+
+    &__cancel {
+        flex: 1;
+        padding: 0.5rem;
+        min-height: 3rem;
+        min-width: 3rem;
+        font-size: 1.25rem;
+        background: transparent !important;
+        color: inherit !important;
+        box-shadow: none !important;
+        transform: none !important;
+        transition: scale 0.3s ease-in-out;
+
+        iconify-icon {
+            stroke: currentColor;
+            stroke-width: 1px;
+        }
+
+        &::before {
+            display: none;
+        }
+
+        &:hover {
+            scale: 1.2;
+        }
+
+        &--timer {
+            justify-content: flex-end;
+            text-align: center;
+            font-weight: 700;
+            overflow: visible;
+            overflow-wrap: normal;
+
+            &:disabled,
+            &.disabled,
+            &:disabled:hover,
+            &.disabled:hover {
+                background: transparent !important;
+                opacity: 1 !important;
+                cursor: default !important;
+                scale: 1 !important;
+            }
+        }
+    }
+
+    &__timer {
+        display: flex;
+        width: 100%;
+        height: 0.5rem;
+        background: var(--header-color-bg, var(--background-dark));
+
+        &--fill {
+            height: 100%;
+            width: 0%;
+            background: var(--header-color, var(--text));
+        }
+    }
+
+    &__content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        text-align: center;
+        gap: 1rem;
+        padding: 1rem;
+        height: 100%;
+        font-size: 1.25rem;
+        background: var(--background-light);
+        border-top: 2px solid var(--header-color, var(--text));
+        overflow-x: hidden;
+        overflow-y: auto;
+        overflow-wrap: anywhere;
+        white-space: break-spaces;
+    }
+
+    &__text {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding-block: 1rem;
+
+        span {
+            line-height: 1.75rem;
+            white-space: normal;
+        }
+
+        &.score {
+            font-size: 2.5rem;
+        }
+
+        &.win,
+        &.tie,
+        &.loss,
+        &.rainbow,
+        .win,
+        .tie,
+        .loss,
+        .rainbow {
+            font-weight: 700;
+        }
+
+        &.win,
+        .win {
+            color: var(--win);
+        }
+
+        &.tie,
+        .tie {
+            color: var(--text);
+        }
+
+        &.loss,
+        .loss {
+            color: var(--loss);
+        }
+
+        &.rainbow,
+        .rainbow {
+            color: var(--rainbow);
+        }
+    }
+
+    &__video {
+        flex: 0 1 auto;
+        display: flex;
+        justify-content: center;
+        height: 100%;
+        width: 100%;
+
+        iframe {
+            width: 830px;
+            aspect-ratio: 16/9;
+            border: none;
+        }
+    }
+
+    &__image {
+        flex: 0 1 auto;
+        display: flex;
+        justify-content: center;
+        min-height: 0;
+        height: 100%;
+        width: 100%;
+
+        img {
+            flex-shrink: 1;
+            max-width: 100%;
+            max-height: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+    }
+
+    &__footer {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        border-top: 2px solid var(--header-color, var(--text));
+    }
+
+    &__btn {
+        flex: 1;
+        font-size: 1.5rem;
+        border-radius: 0;
+        box-shadow: none;
+        scale: 1;
+        transform: none;
+
+        &:hover {
+            box-shadow: none;
+            scale: 1;
+            transform: none;
+        }
+    }
+
+    &.rainbow {
+        animation: rainbow-border 5s linear infinite, rainbow-filter 5s linear infinite;
+
+        .modal {
+            &__header {
+                animation: rainbow-color 5s linear infinite, rainbow-background 5s linear infinite;
+            }
+
+            &__timer {
+                animation: rainbow-background 5s linear infinite;
+
+                &--fill {
+                    animation: rainbow-bar 5s linear infinite;
+                }
+            }
+
+            &__content {
+                animation: rainbow-border 5s linear infinite;
+            }
+
+            &__footer {
+                animation: rainbow-border 5s linear infinite;
+            }
+        }
+    }
+}

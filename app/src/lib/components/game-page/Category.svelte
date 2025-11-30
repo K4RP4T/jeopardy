@@ -1,16 +1,18 @@
 <script lang="ts">
 	import { type Game } from '$lib/classes/game.svelte';
 	import { type Category } from '$lib/classes/category.svelte';
-	import { type SelectedQuestionGame as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
-	import { type DailyDouble } from '$lib/classes/dailyDouble.svelte';
+	import { type Question } from '$lib/classes/question.svelte';
+	import { type SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
+	import { type Double } from '$lib/classes/double.svelte';
 	import playSound from '$lib/utils/playSound';
+	import Button from '../Button.svelte';
 
 	interface Props {
 		game: Game;
-		column: Category;
+		category: Category;
 		cIndex: number;
 		selectedQuestion: SelectedQuestion;
-		dailyDouble: DailyDouble;
+		double: Double;
 		score: number;
 		isQuestionModalHidden: boolean;
 		preloadedImages: Map<string, HTMLImageElement>;
@@ -18,131 +20,102 @@
 
 	let {
 		game,
-		column,
+		category,
 		cIndex,
 		selectedQuestion,
-		dailyDouble,
+		double,
 		score = $bindable<number>(),
 		isQuestionModalHidden = $bindable<boolean>(),
 		preloadedImages
 	}: Props = $props();
 
-	const dailyDoubleSFX = '/audio/dailydouble.mp3';
+	const doubleSFX = '/audio/double.mp3';
 
-	function autosave() {
-		localStorage.setItem('game', JSON.stringify(game.get()));
-		localStorage.setItem('score', score.toString());
+	function loadQuestion(question: Question, qIndex: number) {
+		if (question.solved !== 0) {
+			let multiplier = 1;
+
+			if (double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex)) {
+				multiplier = 2;
+			}
+
+			if (question.solved === 1) {
+				score -= question.value * multiplier;
+			} else {
+				score += question.value * multiplier;
+			}
+
+			question.solved = 0;
+		}
+
+		selectedQuestion.set({
+			category: category.title,
+			solved: question.solved,
+			value: question.value,
+			q: question.q,
+			qUrl: question.qUrl,
+			qMute: question.qMute,
+			qLoop: question.qLoop,
+			qIsVideo: question.qIsVideo,
+			a: question.a,
+			aUrl: question.aUrl,
+			aMute: question.aMute,
+			aLoop: question.aLoop,
+			aIsVideo: question.aIsVideo,
+			cId: cIndex,
+			qId: qIndex,
+			double: double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex),
+			timerDuration: game.settings.timerDuration,
+			timerElapsed: 0,
+			timerRunning: game.settings.enableTimer,
+			isFinal: false
+		});
+
+		if (selectedQuestion.double) {
+			selectedQuestion.value *= 2;
+			playSound(doubleSFX);
+		}
+
+		if (!selectedQuestion.qIsVideo && selectedQuestion.qUrl) {
+			const img = preloadedImages.get(selectedQuestion.qUrl);
+			selectedQuestion.qUrl = img ? img.src : selectedQuestion.qUrl;
+		}
+		if (!selectedQuestion.aIsVideo && selectedQuestion.aUrl) {
+			const img = preloadedImages.get(selectedQuestion.aUrl);
+			selectedQuestion.aUrl = img ? img.src : selectedQuestion.aUrl;
+		}
+
+		isQuestionModalHidden = false;
 	}
 </script>
 
-<div class="game-column">
-	<div class="category" title="Category">{column.category}</div>
-	<div class="question-list">
-		{#each column.questions as question, qIndex (qIndex)}
-			<button
-				class="question-button question-button-{qIndex}"
-				style={(question.solved !== 0
-					? 'background-color: var(--background-dark); opacity: 0.5;' +
-						(cIndex === dailyDouble.cId && qIndex === dailyDouble.qId
-							? 'box-shadow: inset 0 0 50px 5px var(--gold);'
-							: 'box-shadow: none;')
-					: '') +
-					(question.solved === -1
-						? 'color: var(--loss);'
-						: question.solved === 1
-							? 'color: var(--win);'
-							: '')}
-				title={question.value.toString()}
-				onclick={() => {
-					if (question.solved !== 0) {
-						let multiplier = 1;
-
-						if (cIndex === dailyDouble.cId && qIndex === dailyDouble.qId) {
-							multiplier = 2;
-						}
-
-						if (question.solved === 1) {
-							score -= question.value * multiplier;
-						} else {
-							score += question.value * multiplier;
-						}
-
-						question.solved = 0;
-						autosave();
-					}
-
-					selectedQuestion.set({
-						category: column.category,
-						solved: question.solved,
-						value: question.value,
-						q: question.q,
-						a: question.a,
-						qUrl: question.qUrl,
-						aUrl: question.aUrl,
-						qIsVideo: question.qIsVideo,
-						aIsVideo: question.aIsVideo,
-						cId: cIndex,
-						qId: qIndex,
-						dailyDouble: cIndex === dailyDouble.cId && qIndex === dailyDouble.qId
-					});
-
-					if (selectedQuestion.dailyDouble) {
-						selectedQuestion.value *= 2;
-						selectedQuestion.q = `Daily Double!\n${selectedQuestion.q}`;
-						playSound(dailyDoubleSFX);
-					}
-
-					// Use preloaded images if available
-					if (!selectedQuestion.qIsVideo && selectedQuestion.qUrl) {
-						const img = preloadedImages.get(selectedQuestion.qUrl);
-						selectedQuestion.qUrl = img ? img.src : selectedQuestion.qUrl;
-					}
-					if (!selectedQuestion.aIsVideo && selectedQuestion.aUrl) {
-						const img = preloadedImages.get(selectedQuestion.aUrl);
-						selectedQuestion.aUrl = img ? img.src : selectedQuestion.aUrl;
-					}
-
-					isQuestionModalHidden = false;
-				}}
-				>${dailyDouble.cId === cIndex && dailyDouble.qId === qIndex && question.solved !== 0
-					? question.value * 2
-					: question.value}</button
-			>
-		{/each}
+<div class="game-category">
+	<div class="category" title="Category">
+		{category.title ? category.title.trim().replaceAll('\n', ' ') : `Category ${cIndex + 1}`}
 	</div>
+	<ol class="question-list">
+		{#each category.questions as question, qIndex (qIndex)}
+			<li>
+				<Button
+					type="button"
+					className="question-button question-button--{qIndex}
+						{question.solved !== 0 ? 'question-button--solved' : ''}
+						{question.solved === 1 ? 'win' : ''}
+						{question.solved === -1 ? 'loss' : ''}
+						{double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex) ? 'rainbow' : ''}"
+					title={question.value.toString()}
+					onclick={() => {
+						loadQuestion(question, qIndex);
+					}}
+				>
+					{#snippet content()}
+						${double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex) &&
+						question.solved !== 0
+							? question.value * 2
+							: question.value}
+					{/snippet}
+				</Button>
+			</li>
+		{/each}
+	</ol>
 </div>
-
-<style>
-	.game-column {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-		width: min(22%, calc(88% / var(--columns)));
-	}
-
-	.question-list {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-	}
-
-	.category {
-		display: flex;
-		flex-wrap: wrap;
-		flex-direction: row;
-		align-items: center;
-		justify-content: center;
-		text-align: center;
-		font-size: 2rem;
-		font-weight: 500;
-		padding: 0.25rem;
-		height: calc(2.5rem + 2.5rem * var(--columns));
-		border: none;
-		border-radius: 0.5rem;
-		color: var(--text);
-		background-color: var(--background-light);
-		box-shadow: inset 0 0 100px 10px var(--background-dark);
-		overflow: hidden;
-		overflow-wrap: anywhere;
-	}
-</style>

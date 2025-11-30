@@ -3,6 +3,7 @@
 	import { goto } from '$app/navigation';
 	import loadFile from '$lib/utils/loadFile';
 	import jeopardyLogo from '$lib/assets/jeopardy-logo.png';
+	import Button from '$lib/components/Button.svelte';
 
 	let fileInput = $state<HTMLInputElement | null>(null);
 	let isGameStarted = $state<boolean>(false);
@@ -27,60 +28,34 @@
 	<title>Jeopardy!</title>
 </svelte:head>
 
-<main class="container">
+<main class="main-page">
 	<img src={jeopardyLogo} alt="Jeopardy!" />
-	<div class="main-buttons">
-		<a title="Create Game" href="/create">Create</a>
-		<button title="Play Game" onclick={() => selectFile()}>Play</button>
-		<input
-			id="load-game-input"
-			type="file"
-			accept=".json"
-			bind:this={fileInput}
-			onchange={async (e) => {
-				if (await loadFile(e, 'root')) goto('/game');
-			}}
-		/>
-		{#if isGameStarted}
-			<a title="Resume Game" href="/game">Resume</a>
-		{/if}
+	<div class="main-page__buttons">
+		<Button type="link" title="Create Game" href="/create">
+			{#snippet content()}
+				<iconify-icon icon="material-symbols:build-outline-rounded" width="4rem"
+				></iconify-icon>Create
+			{/snippet}
+		</Button>
+		<Button type="button" title="Play Game" onclick={selectFile}>
+			{#snippet content()}
+				<iconify-icon icon="material-symbols:sports-esports-outline-rounded" width="4rem"></iconify-icon>Play
+			{/snippet}
+		</Button>
+		<Button type="link" title="Resume Game" href="/game" disabled={!isGameStarted}>
+			{#snippet content()}
+				<iconify-icon icon="material-symbols:resume-outline-rounded" width="4rem"></iconify-icon>Resume
+			{/snippet}
+		</Button>
 	</div>
 </main>
 
-<style>
-	.container {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: stretch;
-	}
-
-	img {
-		margin-bottom: 4rem;
-	}
-
-	.main-buttons {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: stretch;
-		gap: 2rem;
-	}
-
-	a,
-	button {
-		font-size: 2.5rem;
-		padding: 1rem 2rem;
-		background-color: var(--background-light);
-		box-shadow: inset 0 0 50px 10px var(--background-dark);
-	}
-
-	a:hover,
-	button:hover {
-		box-shadow: none;
-	}
-
-	#load-game-input {
-		display: none;
-	}
-</style>
+<input
+	id="load-game-input"
+	type="file"
+	accept=".jeopardy.json,.json"
+	bind:this={fileInput}
+	onchange={async (e) => {
+		if (await loadFile(e, 'root')) goto('/game');
+	}}
+/>

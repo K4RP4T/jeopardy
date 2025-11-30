@@ -1,112 +1,296 @@
 <script lang="ts">
+	import { onMount, tick } from 'svelte';
+	import { goto } from '$app/navigation';
+	import { blur } from 'svelte/transition';
+	import { flip } from 'svelte/animate';
 	import { Game } from '$lib/classes/game.svelte';
-	import { SelectedQuestionCreate as SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import ModalSelect from '$lib/components/create-page/ModalSelect.svelte';
-	import ModalInput from '$lib/components/create-page/ModalInput.svelte';
-	import Header from '$lib/components/create-page/Header.svelte';
+	import { Double } from '$lib/classes/double.svelte';
 	import Category from '$lib/components/create-page/Category.svelte';
-	import URLInput from '$lib/components/create-page/URLInput.svelte';
-	import Footer from '$lib/components/create-page/Footer.svelte';
-	import valueToColor from '$lib/utils/valueToColor';
+	import Button from '$lib/components/Button.svelte';
+	import Input from '$lib/components/Input.svelte';
+	import QuestionInput from '$lib/components/create-page/QuestionInput.svelte';
+	import QuestionControls from '$lib/components/create-page/QuestionControls.svelte';
+	import Settings from '$lib/components/create-page/Settings.svelte';
+	import Modal from '$lib/components/Modal.svelte';
+	import downloadJson from '$lib/utils/downloadJson';
+	import loadFile from '$lib/utils/loadFile';
+	import { MAX_CATEGORIES, MAX_INPUT_LENGTH } from '$lib/utils/constants';
 
 	const game = new Game();
-	const selectedQuestion = new SelectedQuestion();
 	let selectedId = $state<number>(-1);
-	let isQuestionModalHidden = $state<boolean>(true);
 	let fileInput = $state<HTMLInputElement | null>(null);
+	let categoriesContainer = $state<HTMLElement | null>(null);
+	let isModalHidden = $state<boolean>(true);
+	let isPageLoaded = $state<boolean>(false);
 
-	function hideQuestionModal() {
-		isQuestionModalHidden = true;
-		selectedQuestion.reset();
+	function addCategory() {
+		if (!game.addCategory()) {
+			alert(`You can only have up to ${MAX_CATEGORIES} categories.`);
+			return;
+		}
+
+		tick().then(() => {
+			if (!categoriesContainer) return;
+
+			const categoryInput: HTMLTextAreaElement | null = categoriesContainer.querySelector(
+				`#category-input-${game.categories.length - 1}`
+			);
+
+			if (!categoryInput) return;
+
+			categoryInput.click();
+
+			requestAnimationFrame(() => {
+				if (!categoriesContainer) return;
+
+				categoriesContainer.scrollTo({
+					top: categoriesContainer.scrollHeight,
+					behavior: 'smooth'
+				});
+			});
+		});
 	}
+
+	function selectFile() {
+		if (!fileInput) {
+			alert('Something went wrong. Please try again.');
+			return;
+		}
+		fileInput.click();
+	}
+
+	function saveGame() {
+		downloadJson(game);
+		localStorage.removeItem('create');
+	}
+
+	function loadGame(onLoad: boolean) {
+		const gameData = localStorage.getItem('create');
+		if (!gameData) {
+			if (!onLoad) alert('Failed loading the game.');
+			return;
+		}
+		const parsedGame: Game = new Game();
+		parsedGame.set(JSON.parse(gameData));
+		if (!parsedGame || !Array.isArray(parsedGame.categories)) {
+			if (!onLoad) alert('Invalid JSON format. Please ensure the JSON file is correct.');
+			return;
+		}
+
+		if (game.categories.length > 0) {
+			selectedId = -1;
+			game.reset();
+
+			setTimeout(() => {
+				game.set(parsedGame.get());
+			}, 300);
+		} else {
+			game.set(parsedGame.get());
+		}
+	}
+
+	function resetGame() {
+		if (!confirm('Are you sure you want to clear all data? This action cannot be undone.')) return;
+
+		selectedId = -1;
+		game.reset();
+		localStorage.removeItem('create');
+	}
+
+	function previewGame() {
+		const double = new Double(
+			game.settings.enableDouble,
+			game.settings.doubleCount,
+			game.categories.length
+		);
+
+		localStorage.setItem('preview', 'true');
+		localStorage.setItem('game', JSON.stringify(game.get()));
+		localStorage.setItem('double', JSON.stringify(double.get()));
+		localStorage.setItem('score', '0');
+
+		goto('/game');
+	}
+
+	function toggleModal() {
+		isModalHidden = !isModalHidden;
+	}
+
+	onMount(() => {
+		isPageLoaded = false;
+
+		loadGame(true);
+
+		isPageLoaded = true;
+	});
+
+	$effect(() => {
+		localStorage.setItem('create', JSON.stringify(game.get()));
+	});
 </script>
 
 <svelte:head>
 	<title>Jeopardy! - Creator</title>
 </svelte:head>
 
-<Modal
-	bind:isHidden={isQuestionModalHidden}
-	hide={hideQuestionModal}
-	--header-color={`var(--${valueToColor(selectedQuestion.value, false)})`}
-	--header-color-bg={`var(--${valueToColor(selectedQuestion.value, false)}-bg)`}
->
-	{#snippet icon()}
-		<ModalSelect {game} {selectedQuestion} bind:selectedId />
-	{/snippet}
-	{#snippet header()}
-		<span>{selectedQuestion.category}</span>
-	{/snippet}
-	{#snippet content()}
-		<ModalInput {game} {selectedQuestion} type="question" />
-		<ModalInput {game} {selectedQuestion} type="answer" />
-	{/snippet}
-	{#snippet footer()}
-		<button
-			class="modal-button"
-			title="Done"
-			onclick={() => {
-				hideQuestionModal();
-			}}>Done</button
-		>
-	{/snippet}
-</Modal>
+<svelte:body
+	onkeydown={(e) => {
+		if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') {
+			e.preventDefault();
+			saveGame();
+		}
+	}}
+/>
 
-<div class="container">
-	<header class="game-header">
-		<Header {game} />
-	</header>
-	<main class="game-grid" style="--columns: {game.columns.length}">
-		{#each game.columns as _, cIndex (cIndex)}
-			<Category
-				{game}
-				bind:column={game.columns[cIndex]}
-				{cIndex}
-				{selectedQuestion}
-				bind:selectedId
-				bind:isQuestionModalHidden
-			/>
-		{/each}
-	</main>
-	<section class="images-header">
-		<URLInput {game} type="win" />
-		<URLInput {game} type="tie" />
-		<URLInput {game} type="loss" />
-	</section>
-	<footer class="footer-buttons">
-		<Footer {game} {fileInput} />
-	</footer>
+<div class="create-page">
+	<Modal bind:isHidden={isModalHidden} hide={toggleModal}>
+		{#snippet icon()}
+			<iconify-icon icon="material-symbols:settings-rounded" width="2rem"></iconify-icon>
+		{/snippet}
+		{#snippet header()}
+			<span>Game Settings</span>
+		{/snippet}
+		{#snippet content()}
+			<Settings {game} />
+		{/snippet}
+		{#snippet footer()}
+			<Button type="button" className="modal__btn" title="Apply" onclick={toggleModal}>
+				{#snippet content()}Apply{/snippet}
+			</Button>
+		{/snippet}
+	</Modal>
+
+	{#if isPageLoaded}
+		<div class="create-page__grid" in:blur={{ duration: 300 }}>
+			<aside class="create-page__buttons">
+				<Button type="link" className="back-btn small-btn" title="Go Back" href="/">
+					{#snippet content()}
+						<iconify-icon
+							icon="material-symbols:arrow-forward-ios-rounded"
+							rotate="2"
+							width="1.5rem"
+						></iconify-icon>
+					{/snippet}
+				</Button>
+				<Button
+					type="button"
+					className="add-btn"
+					title="Add Category"
+					disabled={game.categories.length >= MAX_CATEGORIES}
+					onclick={addCategory}
+				>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:add-2-rounded" width="1.5rem"></iconify-icon>
+					{/snippet}
+				</Button>
+				<Button
+					type="button"
+					className="settings-btn small-btn"
+					title="Open Settings"
+					onclick={toggleModal}
+				>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:settings-rounded" width="1.5rem"></iconify-icon>
+					{/snippet}
+				</Button>
+			</aside>
+			<header class="create-page__header">
+				<Button
+					type="button"
+					className="reset-btn small-btn"
+					title="Reset Game"
+					onclick={resetGame}
+				>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:delete-forever-rounded" width="1.5rem"
+						></iconify-icon>
+					{/snippet}
+				</Button>
+				<Button
+					type="button"
+					className="preview-btn small-btn"
+					title="Preview Game"
+					onclick={previewGame}
+				>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:search-rounded" width="1.5rem"></iconify-icon>
+					{/snippet}
+				</Button>
+				<Input
+					type="text"
+					id="name-input"
+					title="Game Name"
+					maxlength={MAX_INPUT_LENGTH}
+					bind:value={game.settings.name}
+				/>
+				<Button type="button" className="load-btn small-btn" title="Load Game" onclick={selectFile}>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:upload-2-rounded" width="1.5rem"></iconify-icon>
+					{/snippet}
+				</Button>
+				<Button type="button" className="save-btn small-btn" title="Save Game" onclick={saveGame}>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:save-rounded" width="1.5rem"></iconify-icon>
+					{/snippet}
+				</Button>
+			</header>
+			<aside class="create-page__categories" bind:this={categoriesContainer}>
+				{#each game.categories as category, cIndex (category)}
+					<div
+						class="category-container"
+						transition:blur={{ duration: 300 }}
+						animate:flip={{ duration: 300 }}
+					>
+						<Category
+							{game}
+							bind:category={game.categories[cIndex]}
+							{cIndex}
+							bind:selectedId
+							{categoriesContainer}
+						/>
+					</div>
+				{/each}
+			</aside>
+			<main class="create-page__main">
+				{#if selectedId !== -1}
+					<div class="question-container" transition:blur={{ duration: 300 }}>
+						<ol class="question-values">
+							{#each game.categories[selectedId].questions as question, qIndex (question)}
+								<li class="question-value question-value--{qIndex}">${question.value}</li>
+							{/each}
+						</ol>
+						<ol class="question-inputs">
+							{#each game.categories[selectedId].questions as question, qIndex (question)}
+								<li class="question-answer-pair" animate:flip={{ duration: 300 }}>
+									<QuestionInput {game} cId={selectedId} qId={qIndex} type="question" />
+									<QuestionInput {game} cId={selectedId} qId={qIndex} type="answer" />
+									<QuestionControls {game} cId={selectedId} qId={qIndex} />
+								</li>
+							{/each}
+						</ol>
+					</div>
+				{/if}
+			</main>
+		</div>
+	{:else}
+		<div class="create-page__loading">
+			<iconify-icon
+				class="create-page__loading-icon"
+				icon="line-md:loading-twotone-loop"
+				width="8rem"
+			></iconify-icon>
+			<span class="create-page__loading-text">Loading creator...</span>
+		</div>
+	{/if}
 </div>
 
-<style>
-	.container {
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-		gap: 2rem;
-		width: 100%;
-		padding: 2rem 0;
-	}
-
-	.game-header {
-		display: flex;
-		flex-direction: row;
-		width: 63rem;
-	}
-
-	.game-grid {
-		display: flex;
-		flex-direction: row;
-		justify-content: center;
-		gap: 1rem;
-		width: 88%;
-	}
-
-	.images-header {
-		display: flex;
-		flex-direction: column;
-		width: 63rem;
-	}
-</style>
+<input
+	id="load-game-input"
+	type="file"
+	accept=".jeopardy.json,.json"
+	bind:this={fileInput}
+	onchange={async (e) => {
+		if (await loadFile(e, 'create')) loadGame(false);
+		if (fileInput) fileInput.value = '';
+	}}
+/>

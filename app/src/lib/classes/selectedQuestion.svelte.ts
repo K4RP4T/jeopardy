@@ -1,135 +1,139 @@
-export interface SelectedQuestionCreateData {
+export interface SelectedQuestionData {
     category: string;
     value: number;
+    solved: number;
+    q: string;
+    qUrl: string;
+    qMute: boolean;
+    qLoop: boolean;
+    qIsVideo: boolean;
+    a: string;
+    aUrl: string;
+    aMute: boolean;
+    aLoop: boolean;
+    aIsVideo: boolean;
     cId: number;
     qId: number;
+    double: boolean;
+    timerDuration: number;
+    timerElapsed: number;
+    timerRunning: boolean;
+    isFinal: boolean;
 }
 
-export class SelectedQuestionCreate {
+export class SelectedQuestion {
     category: string;
     value: number;
+    solved: number;
+    q: string;
+    qUrl: string;
+    qMute: boolean;
+    qLoop: boolean;
+    qIsVideo: boolean;
+    a: string;
+    aUrl: string;
+    aMute: boolean;
+    aLoop: boolean;
+    aIsVideo: boolean;
     cId: number;
     qId: number;
+    double: boolean;
+    timerDuration: number;
+    timerElapsed: number;
+    timerRunning: boolean;
+    isFinal: boolean;
 
     constructor() {
         this.category = $state<string>('');
         this.value = $state<number>(0);
-        this.cId = $state<number>(-1);
-        this.qId = $state<number>(-1);
-    }
-
-    reset(): void {
-        this.category = '';
-        this.value = 0;
-        this.cId = -1;
-        this.qId = -1;
-    }
-
-    set({ category, value, cId, qId }: SelectedQuestionCreateData): void {
-        this.category = category;
-        this.value = value;
-        this.cId = cId;
-        this.qId = qId;
-    }
-
-    get(): SelectedQuestionCreateData {
-        return {
-            category: this.category,
-            value: this.value,
-            cId: this.cId,
-            qId: this.qId
-        };
-    }
-}
-
-export interface SelectedQuestionGameData {
-    category: string;
-    value: number;
-    q: string;
-    a: string;
-    solved: number;
-    qUrl: string;
-    aUrl: string;
-    qIsVideo: boolean;
-    aIsVideo: boolean;
-    cId: number;
-    qId: number;
-    dailyDouble: boolean;
-}
-
-export class SelectedQuestionGame {
-    category: string;
-    value: number;
-    q: string;
-    a: string;
-    solved: number;
-    qUrl: string;
-    aUrl: string;
-    qIsVideo: boolean;
-    aIsVideo: boolean;
-    cId: number;
-    qId: number;
-    dailyDouble: boolean;
-
-    constructor() {
-        this.category = $state<string>('');
-        this.value = $state<number>(0);
-        this.q = $state<string>('');
-        this.a = $state<string>('');
         this.solved = $state<number>(0);
+        this.q = $state<string>('');
         this.qUrl = $state<string>('');
-        this.aUrl = $state<string>('');
+        this.qMute = $state<boolean>(false);
+        this.qLoop = $state<boolean>(false);
         this.qIsVideo = $state<boolean>(false);
+        this.a = $state<string>('');
+        this.aUrl = $state<string>('');
+        this.aMute = $state<boolean>(false);
+        this.aLoop = $state<boolean>(false);
         this.aIsVideo = $state<boolean>(false);
         this.cId = $state<number>(-1);
         this.qId = $state<number>(-1);
-        this.dailyDouble = $state<boolean>(false);
+        this.double = $state<boolean>(false);
+        this.timerDuration = $state<number>(0);
+        this.timerElapsed = $state<number>(0);
+        this.timerRunning = $state<boolean>(false);
+        this.isFinal = $state<boolean>(false);
     }
 
     reset(): void {
         this.category = '';
         this.value = 0;
-        this.q = '';
-        this.a = '';
         this.solved = 0;
+        this.q = '';
         this.qUrl = '';
-        this.aUrl = '';
+        this.qMute = false;
+        this.qLoop = false;
         this.qIsVideo = false;
+        this.a = '';
+        this.aUrl = '';
+        this.aMute = false;
+        this.aLoop = false;
         this.aIsVideo = false;
         this.cId = -1;
         this.qId = -1;
-        this.dailyDouble = false;
+        this.double = false;
+        this.timerDuration = 0;
+        this.timerElapsed = 0;
+        this.timerRunning = false;
+        this.isFinal = false;
     }
 
-    set({ category, value, q, a, solved, qUrl, aUrl, qIsVideo, aIsVideo, cId, qId, dailyDouble }: SelectedQuestionGameData): void {
+    set({ category, value, solved, q, qUrl, qMute, qLoop, qIsVideo, a, aUrl, aMute, aLoop, aIsVideo, cId, qId, double, timerDuration, timerElapsed, timerRunning, isFinal }: SelectedQuestionData): void {
         this.category = category;
         this.value = value;
-        this.q = q;
-        this.a = a;
         this.solved = solved;
+        this.q = q;
         this.qUrl = qUrl;
-        this.aUrl = aUrl;
+        this.qMute = qMute;
+        this.qLoop = qLoop;
         this.qIsVideo = qIsVideo;
+        this.a = a;
+        this.aUrl = aUrl;
+        this.aMute = aMute;
+        this.aLoop = aLoop;
         this.aIsVideo = aIsVideo;
         this.cId = cId;
         this.qId = qId;
-        this.dailyDouble = dailyDouble;
+        this.double = double;
+        this.timerDuration = timerDuration;
+        this.timerElapsed = timerElapsed;
+        this.timerRunning = timerRunning;
+        this.isFinal = isFinal;
     }
 
-    get(): SelectedQuestionGameData {
+    get(): SelectedQuestionData {
         return {
             category: this.category,
             value: this.value,
-            q: this.q,
-            a: this.a,
             solved: this.solved,
+            q: this.q,
             qUrl: this.qUrl,
-            aUrl: this.aUrl,
+            qMute: this.qMute,
+            qLoop: this.qLoop,
             qIsVideo: this.qIsVideo,
+            a: this.a,
+            aUrl: this.aUrl,
+            aMute: this.aMute,
+            aLoop: this.aLoop,
             aIsVideo: this.aIsVideo,
             cId: this.cId,
             qId: this.qId,
-            dailyDouble: this.dailyDouble
+            double: this.double,
+            timerDuration: this.timerDuration,
+            timerElapsed: this.timerElapsed,
+            timerRunning: this.timerRunning,
+            isFinal: this.isFinal
         };
     }
 }

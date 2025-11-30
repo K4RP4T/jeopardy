@@ -1,0 +1,252 @@
+@use 'sass:color';
+@use 'variables.scss' as *;
+
+@mixin page-container() {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 928px;
+    min-height: 928px;
+    max-height: 928px;
+    width: 100%;
+    min-width: 1280px;
+    max-width: 1920px;
+    padding: 1.5rem;
+    margin: auto;
+}
+
+@mixin flex-row($gap: 1rem) {
+    display: flex;
+    flex-direction: row;
+    gap: $gap;
+    width: 100%;
+}
+
+@mixin flex-column($gap: 1rem) {
+    display: flex;
+    flex-direction: column;
+    gap: $gap;
+    width: 100%;
+}
+
+@mixin list() {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+@mixin rainbow-color() {
+    @keyframes rainbow-color {
+        0% {
+            color: color.adjust($rainbow, $hue: 0deg);
+        }
+
+        14% {
+            color: color.adjust($rainbow, $hue: 51.5deg);
+        }
+
+        28% {
+            color: color.adjust($rainbow, $hue: 103deg);
+        }
+
+        43% {
+            color: color.adjust($rainbow, $hue: 154.5deg);
+        }
+
+        57% {
+            color: color.adjust($rainbow, $hue: 206deg);
+        }
+
+        71% {
+            color: color.adjust($rainbow, $hue: 257.5deg);
+        }
+
+        86% {
+            color: color.adjust($rainbow, $hue: 309deg);
+        }
+
+        100% {
+            color: color.adjust($rainbow, $hue: 360deg);
+        }
+    }
+}
+
+@mixin rainbow-background() {
+    @keyframes rainbow-background {
+        0% {
+            background: color.adjust($rainbow-bg, $hue: 0deg);
+        }
+
+        14% {
+            background: color.adjust($rainbow-bg, $hue: 51.5deg);
+        }
+
+        28% {
+            background: color.adjust($rainbow-bg, $hue: 103deg);
+        }
+
+        43% {
+            background: color.adjust($rainbow-bg, $hue: 154.5deg);
+        }
+
+        57% {
+            background: color.adjust($rainbow-bg, $hue: 206deg);
+        }
+
+        71% {
+            background: color.adjust($rainbow-bg, $hue: 257.5deg);
+        }
+
+        86% {
+            background: color.adjust($rainbow-bg, $hue: 309deg);
+        }
+
+        100% {
+            background: color.adjust($rainbow-bg, $hue: 360deg);
+        }
+    }
+}
+
+@mixin rainbow-bar() {
+    @keyframes rainbow-bar {
+        0% {
+            background: color.adjust($rainbow, $hue: 0deg);
+        }
+
+        14% {
+            background: color.adjust($rainbow, $hue: 51.5deg);
+        }
+
+        28% {
+            background: color.adjust($rainbow, $hue: 103deg);
+        }
+
+        43% {
+            background: color.adjust($rainbow, $hue: 154.5deg);
+        }
+
+        57% {
+            background: color.adjust($rainbow, $hue: 206deg);
+        }
+
+        71% {
+            background: color.adjust($rainbow, $hue: 257.5deg);
+        }
+
+        86% {
+            background: color.adjust($rainbow, $hue: 309deg);
+        }
+
+        100% {
+            background: color.adjust($rainbow, $hue: 360deg);
+        }
+    }
+}
+
+@mixin rainbow-border() {
+    @keyframes rainbow-border {
+        0% {
+            border-color: color.adjust($rainbow, $hue: 0deg);
+        }
+
+        14% {
+            border-color: color.adjust($rainbow, $hue: 51.5deg);
+        }
+
+        28% {
+            border-color: color.adjust($rainbow, $hue: 103deg);
+        }
+
+        43% {
+            border-color: color.adjust($rainbow, $hue: 154.5deg);
+        }
+
+        57% {
+            border-color: color.adjust($rainbow, $hue: 206deg);
+        }
+
+        71% {
+            border-color: color.adjust($rainbow, $hue: 257.5deg);
+        }
+
+        86% {
+            border-color: color.adjust($rainbow, $hue: 309deg);
+        }
+
+        100% {
+            border-color: color.adjust($rainbow, $hue: 360deg);
+        }
+    }
+}
+
+@mixin rainbow-shadow() {
+    @keyframes rainbow-shadow {
+        0% {
+            box-shadow: inset 0 0 20px 0 color.adjust($rainbow, $hue: 0deg);
+        }
+
+        14% {
+            box-shadow: inset 0 0 20px 0 color.adjust($rainbow, $hue: 51.5deg);
+        }
+
+        28% {
+            box-shadow: inset 0 0 20px 0 color.adjust($rainbow, $hue: 103deg);
+        }
+
+        43% {
+            box-shadow: inset 0 0 20px 0 color.adjust($rainbow, $hue: 154.5deg);
+        }
+
+        57% {
+            box-shadow: inset 0 0 20px 0 color.adjust($rainbow, $hue: 206deg);
+        }
+
+        71% {
+            box-shadow: inset 0 0 20px 0 color.adjust($rainbow, $hue: 257.5deg);
+        }
+
+        86% {
+            box-shadow: inset 0 0 20px 0 color.adjust($rainbow, $hue: 309deg);
+        }
+
+        100% {
+            box-shadow: inset 0 0 20px 0 color.adjust($rainbow, $hue: 360deg);
+        }
+    }
+}
+
+@mixin rainbow-filter() {
+    @keyframes rainbow-filter {
+        0% {
+            filter: drop-shadow(0px 0px 75px color.adjust($rainbow, $hue: 0deg));
+        }
+
+        14% {
+            filter: drop-shadow(0px 0px 75px color.adjust($rainbow, $hue: 51.5deg));
+        }
+
+        28% {
+            filter: drop-shadow(0px 0px 75px color.adjust($rainbow, $hue: 103deg));
+        }
+
+        43% {
+            filter: drop-shadow(0px 0px 75px color.adjust($rainbow, $hue: 154.5deg));
+        }
+
+        57% {
+            filter: drop-shadow(0px 0px 75px color.adjust($rainbow, $hue: 206deg));
+        }
+
+        71% {
+            filter: drop-shadow(0px 0px 75px color.adjust($rainbow, $hue: 257.5deg));
+        }
+
+        86% {
+            filter: drop-shadow(0px 0px 75px color.adjust($rainbow, $hue: 309deg));
+        }
+
+        100% {
+            filter: drop-shadow(0px 0px 75px color.adjust($rainbow, $hue: 360deg));
+        }
+    }
+}
