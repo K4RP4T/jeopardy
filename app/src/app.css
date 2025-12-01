@@ -300,6 +300,17 @@
 }
 .modal__header {
   display: flex;
+  flex-direction: column;
+  border-bottom: 2px solid var(--header-color, var(--text));
+  background: var(--header-color-bg, var(--background-dark));
+  color: var(--header-color, var(--text));
+  transition: all 0.3s ease-in-out;
+}
+.modal__header:has(.modal__timer) {
+  border-bottom: none;
+}
+.modal__top {
+  display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: space-between;
@@ -307,11 +318,18 @@
   padding: 1rem;
   min-height: 5rem;
   font-size: 1.25rem;
-  background: var(--header-color-bg, var(--background-dark));
-  color: var(--header-color, var(--text));
   overflow: hidden;
   overflow-wrap: anywhere;
-  transition: all 0.3s ease-in-out;
+}
+.modal__timer {
+  width: 100%;
+  height: 0.5rem;
+  border-bottom: 2px solid var(--header-color, var(--text));
+}
+.modal__timer--fill {
+  width: 0%;
+  border-block: 5px solid var(--header-color, var(--text));
+  background: var(--header-color, var(--text));
 }
 .modal__icon {
   flex: 1;
@@ -370,17 +388,6 @@
   cursor: default !important;
   scale: 1 !important;
 }
-.modal__timer {
-  display: flex;
-  width: 100%;
-  height: 0.5rem;
-  background: var(--header-color-bg, var(--background-dark));
-}
-.modal__timer--fill {
-  height: 100%;
-  width: 0%;
-  background: var(--header-color, var(--text));
-}
 .modal__content {
   flex: 1;
   display: flex;
@@ -393,7 +400,6 @@
   height: 100%;
   font-size: 1.25rem;
   background: var(--background-light);
-  border-top: 2px solid var(--header-color, var(--text));
   overflow-x: hidden;
   overflow-y: auto;
   overflow-wrap: anywhere;
@@ -484,13 +490,13 @@
   animation: rainbow-border 5s linear infinite, rainbow-filter 5s linear infinite;
 }
 .modal.rainbow .modal__header {
-  animation: rainbow-color 5s linear infinite, rainbow-background 5s linear infinite;
+  animation: rainbow-color 5s linear infinite, rainbow-background 5s linear infinite, rainbow-border 5s linear infinite;
 }
 .modal.rainbow .modal__timer {
-  animation: rainbow-background 5s linear infinite;
+  animation: rainbow-border 5s linear infinite;
 }
 .modal.rainbow .modal__timer--fill {
-  animation: rainbow-bar 5s linear infinite;
+  animation: rainbow-border 5s linear infinite, rainbow-bar 5s linear infinite;
 }
 .modal.rainbow .modal__content {
   animation: rainbow-border 5s linear infinite;
