@@ -60,30 +60,32 @@
 		onoutroend={() => (isClickable = false)}
 	>
 		<div class="modal__header">
-			<div class="modal__icon">{@render icon()}</div>
-			<div class="modal__caption">{@render header()}</div>
-			{#if timerRunning}
-				<Button
-					type="button"
-					className="modal__cancel modal__cancel--timer"
-					title="Timer"
-					disabled={true}
-				>
-					{#snippet content()}
-						{Math.max(0, Math.ceil(timerDuration - timerElapsed))}s
-					{/snippet}
-				</Button>
-			{:else}
-				<Button type="button" className="modal__cancel" title="Cancel" onclick={hide}>
-					{#snippet content()}
-						<iconify-icon icon="material-symbols:close-rounded" width="2rem"></iconify-icon>
-					{/snippet}
-				</Button>
+			<div class="modal__top">
+				<div class="modal__icon">{@render icon()}</div>
+				<div class="modal__caption">{@render header()}</div>
+				{#if timerRunning}
+					<Button
+						type="button"
+						className="modal__cancel modal__cancel--timer"
+						title="Timer"
+						disabled={true}
+					>
+						{#snippet content()}
+							{Math.max(0, Math.ceil(timerDuration - timerElapsed))}s
+						{/snippet}
+					</Button>
+				{:else}
+					<Button type="button" className="modal__cancel" title="Cancel" onclick={hide}>
+						{#snippet content()}
+							<iconify-icon icon="material-symbols:close-rounded" width="2rem"></iconify-icon>
+						{/snippet}
+					</Button>
+				{/if}
+			</div>
+			{#if timer}
+				{@render timer()}
 			{/if}
 		</div>
-		{#if timer}
-			{@render timer()}
-		{/if}
 		<div class="modal__content">
 			{@render content()}
 		</div>
