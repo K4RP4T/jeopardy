@@ -361,6 +361,7 @@
 		className={selectedQuestion.double ? 'rainbow' : ''}
 		--header-color={`var(--${selectedQuestion.isFinal ? 'rainbow' : selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
 		--header-color-bg={`var(--${selectedQuestion.isFinal ? 'rainbow' : selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
+		--modal-shadow={selectedQuestion.isFinal ? 'drop-shadow(0 0 30px var(--rainbow))' : ''}
 	>
 		{#snippet icon()}
 			<span>
