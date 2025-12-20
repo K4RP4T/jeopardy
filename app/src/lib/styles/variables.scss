@@ -1,11 +1,21 @@
 @use 'sass:color';
 
-$body-light: #2D75C7;
-$body-dark: #012A5E;
-$text: #FFFFFF;
-$text-hover: #A8D4FF;
-$background-light: #0A2F6B;
-$background-dark: #001427;
+@mixin set-theme($theme-hue) {
+    --text: #{$text};
+    --text-hover: #{color.change($text-hover, $hue: $theme-hue + 1)};
+    --body-light: #{color.change($body-light, $hue: $theme-hue + 7)};
+    --body-dark: #{color.change($body-dark, $hue: $theme-hue + 10)};
+    --background-light: #{color.change($background-light, $hue: $theme-hue + 13)};
+    --background-dark: #{color.change($background-dark, $hue: $theme-hue)};
+}
+
+$theme-hue: 255;
+$text: oklch(1 0 0);
+$text-hover: oklch(0.85 0.1 $theme-hue + 1);
+$body-light: oklch(0.5 0.15 $theme-hue + 7);
+$body-dark: oklch(0.3 0.1 $theme-hue + 10);
+$background-light: oklch(0.3 0.15 $theme-hue + 13);
+$background-dark: oklch(0.2 0.05 $theme-hue);
 
 $blue: #007B63;
 $blue-hover: #009374;
@@ -46,12 +56,65 @@ $rainbow: #D4A017;
 $rainbow-bg: #F6EBD1;
 
 :root {
-    --body-light: #{$body-light};
-    --body-dark: #{$body-dark};
-    --text: #{$text};
-    --text-hover: #{$text-hover};
-    --background-light: #{$background-light};
-    --background-dark: #{$background-dark};
+    &[data-theme=red] {
+        $theme-hue: 15;
+        @include set-theme($theme-hue);
+    }
+
+    &[data-theme=amber] {
+        $theme-hue: 45;
+        @include set-theme($theme-hue);
+    }
+
+    &[data-theme=orange] {
+        $theme-hue: 75;
+        @include set-theme($theme-hue);
+    }
+
+    &[data-theme=yellow] {
+        $theme-hue: 105;
+        @include set-theme($theme-hue);
+    }
+
+    &[data-theme=green] {
+        $theme-hue: 135;
+        @include set-theme($theme-hue);
+    }
+
+    &[data-theme=jade] {
+        $theme-hue: 165;
+        @include set-theme($theme-hue);
+    }
+
+    &[data-theme=teal] {
+        $theme-hue: 195;
+        @include set-theme($theme-hue);
+    }
+
+    &[data-theme=azure] {
+        $theme-hue: 225;
+        @include set-theme($theme-hue);
+    }
+
+    &[data-theme=blue] {
+        $theme-hue: 255;
+        @include set-theme($theme-hue);
+    }
+
+    &[data-theme=violet] {
+        $theme-hue: 285;
+        @include set-theme($theme-hue);
+    }
+
+    &[data-theme=purple] {
+        $theme-hue: 315;
+        @include set-theme($theme-hue);
+    }
+
+    &[data-theme=pink] {
+        $theme-hue: 345;
+        @include set-theme($theme-hue);
+    }
 
     --blue: #{$blue};
     --blue-hover: #{$blue-hover};

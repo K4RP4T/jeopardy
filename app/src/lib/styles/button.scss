@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use 'variables.scss' as *;
 
 .btn {
@@ -37,7 +38,7 @@
         background:
             linear-gradient(120deg,
                 transparent,
-                rgba($text, 0.2),
+                color.change($text, $alpha: 0.2),
                 transparent);
         transition: left 0.3s ease-in-out;
     }
