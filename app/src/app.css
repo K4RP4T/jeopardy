@@ -1,10 +1,100 @@
+:root[data-theme=red] {
+  --text: oklch(100% 0 0deg);
+  --text-hover: oklch(85% 0.1 16deg);
+  --body-light: oklch(50% 0.15 22deg);
+  --body-dark: oklch(30% 0.1 25deg);
+  --background-light: oklch(30% 0.15 28deg);
+  --background-dark: oklch(20% 0.05 15deg);
+}
+:root[data-theme=amber] {
+  --text: oklch(100% 0 0deg);
+  --text-hover: oklch(85% 0.1 46deg);
+  --body-light: oklch(50% 0.15 52deg);
+  --body-dark: oklch(30% 0.1 55deg);
+  --background-light: oklch(30% 0.15 58deg);
+  --background-dark: oklch(20% 0.05 45deg);
+}
+:root[data-theme=orange] {
+  --text: oklch(100% 0 0deg);
+  --text-hover: oklch(85% 0.1 76deg);
+  --body-light: oklch(50% 0.15 82deg);
+  --body-dark: oklch(30% 0.1 85deg);
+  --background-light: oklch(30% 0.15 88deg);
+  --background-dark: oklch(20% 0.05 75deg);
+}
+:root[data-theme=yellow] {
+  --text: oklch(100% 0 0deg);
+  --text-hover: oklch(85% 0.1 106deg);
+  --body-light: oklch(50% 0.15 112deg);
+  --body-dark: oklch(30% 0.1 115deg);
+  --background-light: oklch(30% 0.15 118deg);
+  --background-dark: oklch(20% 0.05 105deg);
+}
+:root[data-theme=green] {
+  --text: oklch(100% 0 0deg);
+  --text-hover: oklch(85% 0.1 136deg);
+  --body-light: oklch(50% 0.15 142deg);
+  --body-dark: oklch(30% 0.1 145deg);
+  --background-light: oklch(30% 0.15 148deg);
+  --background-dark: oklch(20% 0.05 135deg);
+}
+:root[data-theme=jade] {
+  --text: oklch(100% 0 0deg);
+  --text-hover: oklch(85% 0.1 166deg);
+  --body-light: oklch(50% 0.15 172deg);
+  --body-dark: oklch(30% 0.1 175deg);
+  --background-light: oklch(30% 0.15 178deg);
+  --background-dark: oklch(20% 0.05 165deg);
+}
+:root[data-theme=teal] {
+  --text: oklch(100% 0 0deg);
+  --text-hover: oklch(85% 0.1 196deg);
+  --body-light: oklch(50% 0.15 202deg);
+  --body-dark: oklch(30% 0.1 205deg);
+  --background-light: oklch(30% 0.15 208deg);
+  --background-dark: oklch(20% 0.05 195deg);
+}
+:root[data-theme=azure] {
+  --text: oklch(100% 0 0deg);
+  --text-hover: oklch(85% 0.1 226deg);
+  --body-light: oklch(50% 0.15 232deg);
+  --body-dark: oklch(30% 0.1 235deg);
+  --background-light: oklch(30% 0.15 238deg);
+  --background-dark: oklch(20% 0.05 225deg);
+}
+:root[data-theme=blue] {
+  --text: oklch(100% 0 0deg);
+  --text-hover: oklch(85% 0.1 256deg);
+  --body-light: oklch(50% 0.15 262deg);
+  --body-dark: oklch(30% 0.1 265deg);
+  --background-light: oklch(30% 0.15 268deg);
+  --background-dark: oklch(20% 0.05 255deg);
+}
+:root[data-theme=violet] {
+  --text: oklch(100% 0 0deg);
+  --text-hover: oklch(85% 0.1 286deg);
+  --body-light: oklch(50% 0.15 292deg);
+  --body-dark: oklch(30% 0.1 295deg);
+  --background-light: oklch(30% 0.15 298deg);
+  --background-dark: oklch(20% 0.05 285deg);
+}
+:root[data-theme=purple] {
+  --text: oklch(100% 0 0deg);
+  --text-hover: oklch(85% 0.1 316deg);
+  --body-light: oklch(50% 0.15 322deg);
+  --body-dark: oklch(30% 0.1 325deg);
+  --background-light: oklch(30% 0.15 328deg);
+  --background-dark: oklch(20% 0.05 315deg);
+}
+:root[data-theme=pink] {
+  --text: oklch(100% 0 0deg);
+  --text-hover: oklch(85% 0.1 346deg);
+  --body-light: oklch(50% 0.15 352deg);
+  --body-dark: oklch(30% 0.1 355deg);
+  --background-light: oklch(30% 0.15 358deg);
+  --background-dark: oklch(20% 0.05 345deg);
+}
 :root {
-  --body-light: #2D75C7;
-  --body-dark: #012A5E;
-  --text: #FFFFFF;
-  --text-hover: #A8D4FF;
-  --background-light: #0A2F6B;
-  --background-dark: #001427;
   --blue: #007B63;
   --blue-hover: #009374;
   --blue-bg: #D6FFF4;
@@ -70,7 +160,7 @@
   left: -200%;
   width: 200%;
   height: 100%;
-  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  background: linear-gradient(120deg, transparent, oklch(100% 0 0deg / 0.2), transparent);
   transition: left 0.3s ease-in-out;
 }
 .btn:hover, .btn:focus-visible {
@@ -719,23 +809,42 @@ body .main-page {
   max-width: 1920px;
   padding: 1.5rem;
   margin: auto;
-  justify-content: center;
+  align-items: center;
   width: unset;
-  gap: 4rem;
+  gap: 2rem;
+}
+body .main-page img {
+  width: 1280px;
+  height: auto;
 }
 body .main-page__buttons {
   display: flex;
   flex-direction: column;
   gap: 2rem;
+  width: 100%;
 }
 body .main-page__buttons .btn {
   justify-content: flex-start;
   gap: 1rem;
-  padding-inline: 38%;
-  min-height: 6rem;
+  padding: 0.5rem 38%;
   font-size: 2.5rem;
 }
 body .main-page__buttons .btn iconify-icon {
+  min-height: 4rem;
+  min-width: 4rem;
+}
+body .main-page__themes {
+  display: flex;
+  justify-content: space-between;
+  gap: 2rem;
+}
+body .main-page__themes .btn {
+  justify-content: center;
+  padding: 0.5rem;
+  min-width: unset;
+  min-height: unset;
+}
+body .main-page__themes .btn iconify-icon {
   min-height: 4rem;
   min-width: 4rem;
 }
