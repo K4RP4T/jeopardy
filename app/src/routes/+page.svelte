@@ -16,6 +16,11 @@
 		fileInput.click();
 	}
 
+	function selectTheme(theme: string) {
+		document.documentElement.setAttribute('data-theme', theme);
+		localStorage.setItem('theme', theme);
+	}
+
 	onMount(() => {
 		const gameData = localStorage.getItem('game');
 		if (gameData) {
@@ -47,6 +52,68 @@
 				<iconify-icon icon="material-symbols:resume-outline-rounded" width="4rem"></iconify-icon>Resume
 			{/snippet}
 		</Button>
+		<div class="main-page__themes">
+			<Button type="button" title="Red Theme" onclick={() => selectTheme('red')}>
+				{#snippet content()}
+					<iconify-icon icon="material-symbols:health-cross-outline-rounded" width="4rem"></iconify-icon>
+				{/snippet}
+			</Button>
+			<Button type="button" title="Amber Theme" onclick={() => selectTheme('amber')}>
+				{#snippet content()}
+					<iconify-icon icon="material-symbols:volcano-outline-rounded" width="4rem"></iconify-icon>
+				{/snippet}
+			</Button>
+			<Button type="button" title="Orange Theme" onclick={() => selectTheme('orange')}>
+				{#snippet content()}
+					<iconify-icon icon="material-symbols:mode-heat-outline-rounded" width="4rem"></iconify-icon>
+				{/snippet}
+			</Button>
+			<Button type="button" title="Yellow Theme" onclick={() => selectTheme('yellow')}>
+				{#snippet content()}
+					<iconify-icon icon="material-symbols:star-outline-rounded" width="4rem"></iconify-icon>
+				{/snippet}
+			</Button>
+			<Button type="button" title="Green Theme" onclick={() => selectTheme('green')}>
+				{#snippet content()}
+					<iconify-icon icon="material-symbols:eco-outline-rounded" width="4rem"></iconify-icon>
+				{/snippet}
+			</Button>
+			<Button type="button" title="Jade Theme" onclick={() => selectTheme('jade')}>
+				{#snippet content()}
+					<iconify-icon icon="material-symbols:pill-outline" width="4rem"></iconify-icon>
+				{/snippet}
+			</Button>
+			<Button type="button" title="Teal Theme" onclick={() => selectTheme('teal')}>
+				{#snippet content()}
+					<iconify-icon icon="material-symbols:diamond-outline-rounded" width="4rem"></iconify-icon>
+				{/snippet}
+			</Button>
+			<Button type="button" title="Azure Theme" onclick={() => selectTheme('azure')}>
+				{#snippet content()}
+					<iconify-icon icon="material-symbols:ac-unit-rounded" width="4rem"></iconify-icon>
+				{/snippet}
+			</Button>
+			<Button type="button" title="Blue Theme" onclick={() => selectTheme('blue')}>
+				{#snippet content()}
+					<iconify-icon icon="material-symbols:water-drop-outline-rounded" width="4rem"></iconify-icon>
+				{/snippet}
+			</Button>
+			<Button type="button" title="Violet Theme" onclick={() => selectTheme('violet')}>
+				{#snippet content()}
+					<iconify-icon icon="material-symbols:science-outline" width="4rem"></iconify-icon>
+				{/snippet}
+			</Button>
+			<Button type="button" title="Purple Theme" onclick={() => selectTheme('purple')}>
+				{#snippet content()}
+					<iconify-icon icon="material-symbols:spa-outline-rounded" width="4rem"></iconify-icon>
+				{/snippet}
+			</Button>
+			<Button type="button" title="Pink Theme" onclick={() => selectTheme('pink')}>
+				{#snippet content()}
+					<iconify-icon icon="material-symbols:favorite-outline-rounded" width="4rem"></iconify-icon>
+				{/snippet}
+			</Button>
+		</div>
 	</div>
 </main>
 
