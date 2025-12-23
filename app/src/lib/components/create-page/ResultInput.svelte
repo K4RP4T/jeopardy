@@ -32,6 +32,23 @@
 				<Button
 					type="button"
 					className="url-btn"
+					title={game.result.winOnlySound ? 'Only Sound' : 'Video & Sound'}
+					onclick={() => {
+						game.result.winOnlySound = !game.result.winOnlySound;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon
+							icon="material-symbols:{game.result.winOnlySound
+								? 'music-video'
+								: 'hangout-video'}-rounded"
+							width="1.5rem"
+						></iconify-icon>
+					{/snippet}
+				</Button>
+				<Button
+					type="button"
+					className="url-btn"
 					title={game.result.winMute ? 'Muted' : 'Unmuted'}
 					onclick={() => {
 						game.result.winMute = !game.result.winMute;
@@ -98,6 +115,23 @@
 				<Button
 					type="button"
 					className="url-btn"
+					title={game.result.tieOnlySound ? 'Only Sound' : 'Video & Sound'}
+					onclick={() => {
+						game.result.tieOnlySound = !game.result.tieOnlySound;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon
+							icon="material-symbols:{game.result.tieOnlySound
+								? 'music-video'
+								: 'hangout-video'}-rounded"
+							width="1.5rem"
+						></iconify-icon>
+					{/snippet}
+				</Button>
+				<Button
+					type="button"
+					className="url-btn"
 					title={game.result.tieMute ? 'Muted' : 'Unmuted'}
 					onclick={() => {
 						game.result.tieMute = !game.result.tieMute;
@@ -161,6 +195,23 @@
 				bind:value={game.result.lossUrl}
 			/>
 			{#if game.result.lossIsVideo}
+				<Button
+					type="button"
+					className="url-btn"
+					title={game.result.lossOnlySound ? 'Only Sound' : 'Video & Sound'}
+					onclick={() => {
+						game.result.lossOnlySound = !game.result.lossOnlySound;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon
+							icon="material-symbols:{game.result.lossOnlySound
+								? 'music-video'
+								: 'hangout-video'}-rounded"
+							width="1.5rem"
+						></iconify-icon>
+					{/snippet}
+				</Button>
 				<Button
 					type="button"
 					className="url-btn"

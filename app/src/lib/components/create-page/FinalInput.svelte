@@ -34,6 +34,23 @@
 				<Button
 					type="button"
 					className="url-btn"
+					title={game.settings.finalQuestion.qOnlySound ? 'Only Sound' : 'Video & Sound'}
+					onclick={() => {
+						game.settings.finalQuestion.qOnlySound = !game.settings.finalQuestion.qOnlySound;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon
+							icon="material-symbols:{game.settings.finalQuestion.qOnlySound
+								? 'music-video'
+								: 'hangout-video'}-rounded"
+							width="1.5rem"
+						></iconify-icon>
+					{/snippet}
+				</Button>
+				<Button
+					type="button"
+					className="url-btn"
 					title={game.settings.finalQuestion.qMute ? 'Muted' : 'Unmuted'}
 					disabled={!game.settings.enableFinal}
 					onclick={() => {
@@ -106,6 +123,23 @@
 				bind:value={game.settings.finalQuestion.aUrl}
 			/>
 			{#if game.settings.finalQuestion.aIsVideo}
+				<Button
+					type="button"
+					className="url-btn"
+					title={game.settings.finalQuestion.aOnlySound ? 'Only Sound' : 'Video & Sound'}
+					onclick={() => {
+						game.settings.finalQuestion.aOnlySound = !game.settings.finalQuestion.aOnlySound;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon
+							icon="material-symbols:{game.settings.finalQuestion.aOnlySound
+								? 'music-video'
+								: 'hangout-video'}-rounded"
+							width="1.5rem"
+						></iconify-icon>
+					{/snippet}
+				</Button>
 				<Button
 					type="button"
 					className="url-btn"

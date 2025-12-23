@@ -34,6 +34,23 @@
 				<Button
 					type="button"
 					className="url-btn"
+					title={game.categories[cId].questions[qId].qOnlySound ? 'Only Sound' : 'Video & Sound'}
+					onclick={() => {
+						game.categories[cId].questions[qId].qOnlySound = !game.categories[cId].questions[qId].qOnlySound;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon
+							icon="material-symbols:{game.categories[cId].questions[qId].qOnlySound
+								? 'music-video'
+								: 'hangout-video'}-rounded"
+							width="1.5rem"
+						></iconify-icon>
+					{/snippet}
+				</Button>
+				<Button
+					type="button"
+					className="url-btn"
 					title={game.categories[cId].questions[qId].qMute ? 'Muted' : 'Unmuted'}
 					onclick={() => {
 						game.categories[cId].questions[qId].qMute = !game.categories[cId].questions[qId].qMute;
@@ -102,6 +119,23 @@
 				bind:value={game.categories[cId].questions[qId].aUrl}
 			/>
 			{#if game.categories[cId].questions[qId].aIsVideo}
+				<Button
+					type="button"
+					className="url-btn"
+					title={game.categories[cId].questions[qId].aOnlySound ? 'Only Sound' : 'Video & Sound'}
+					onclick={() => {
+						game.categories[cId].questions[qId].aOnlySound = !game.categories[cId].questions[qId].aOnlySound;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon
+							icon="material-symbols:{game.categories[cId].questions[qId].aOnlySound
+								? 'music-video'
+								: 'hangout-video'}-rounded"
+							width="1.5rem"
+						></iconify-icon>
+					{/snippet}
+				</Button>
 				<Button
 					type="button"
 					className="url-btn"
