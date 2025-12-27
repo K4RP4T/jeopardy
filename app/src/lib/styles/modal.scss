@@ -228,13 +228,11 @@
             width: 100%;
             border-radius: 0.5rem;
             color: var(--text);
-            background: linear-gradient(150deg, var(--background-light), var(--background-dark));
-            box-shadow: inset 0 0 5px 1px var(--background-dark);
+            background: var(--background-dark);
 
             &__btn {
                 padding: 0.5rem;
                 background: transparent;
-                box-shadow: none;
                 scale: 1;
                 transform: none;
             }
@@ -251,7 +249,7 @@
             &__progress-bar {
                 height: 0.5rem;
                 width: 100%;
-                background: var(--body-light);
+                background: var(--background-light);
                 border-radius: 0.5rem;
 
                 &--fill {
