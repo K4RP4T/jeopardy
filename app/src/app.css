@@ -224,6 +224,7 @@
 }
 .input__wrapper .input {
   flex: 1;
+  width: 100%;
   border-radius: 0.5rem 0 0 0.5rem;
 }
 .input__wrapper .input:disabled {
@@ -671,12 +672,12 @@
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--background-light);
+  background: var(--background-dark);
   border-radius: 0;
 }
 
 ::-webkit-scrollbar-corner {
-  background: var(--background-light);
+  background: var(--background-dark);
   border-radius: 0;
 }
 
@@ -860,7 +861,7 @@ body .layout {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  min-height: 100vh;
+  min-height: 100dvh;
 }
 body .main-page {
   display: flex;
@@ -1115,26 +1116,57 @@ body #load-game-input {
   flex: 1;
   display: flex;
   flex-direction: column;
+  position: relative;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease-in-out;
+}
+.create-page .input-area:not(:has(.collapsed)) .url-input-container {
+  opacity: 0;
+}
+.create-page .input-area .text-input-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  height: var(--big-row-height);
   border-radius: 0.5rem;
   background: var(--background-dark);
   transition: all 0.3s ease-in-out;
+  z-index: 1;
 }
-.create-page .input-area .text-input {
+.create-page .input-area .text-input-container.collapsed {
+  height: 2.5rem;
+}
+.create-page .input-area .text-input-container .text-input {
   flex: 1;
-  border-radius: 0.5rem 0.5rem 0 0;
-  padding-bottom: 0;
+  border-radius: 0.5rem 0 0 0.5rem;
+}
+.create-page .input-area .text-input-container .more-btn {
+  padding: 0.5rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: var(--background-dark);
+  scale: 1;
+  transform: none;
+}
+.create-page .input-area .text-input-container:has(:disabled), .create-page .input-area .text-input-container:has(.disabled) {
+  background: transparent;
 }
 .create-page .input-area .url-input-container {
   display: flex;
   flex-direction: row;
-  align-items: stretch;
-  min-height: 2.5rem;
-  max-height: 2.5rem;
+  position: absolute;
+  top: 3.25rem;
+  height: 2.5rem;
+  width: 100%;
+  border-radius: 0.5rem;
+  background: var(--background-dark);
+  transition: all 0.3s ease-in-out;
+  z-index: 0;
 }
 .create-page .input-area .url-input-container .url-input {
   flex: 1;
   font-size: 0.75rem;
-  border-radius: 0 0 0 0.5rem;
+  border-radius: 0.5rem 0 0 0.5rem;
+  width: 100%;
 }
 .create-page .input-area .url-input-container .url-btn {
   padding: 0.5rem;
@@ -1144,18 +1176,28 @@ body #load-game-input {
   transform: none;
 }
 .create-page .input-area .url-input-container .url-btn:last-child {
-  border-radius: 0 0 0.5rem 0;
+  border-radius: 0 0.5rem 0.5rem 0;
 }
-.create-page .input-area .btn:disabled,
-.create-page .input-area .btn.disabled,
-.create-page .input-area .btn:disabled:hover,
-.create-page .input-area .btn.disabled:hover,
-.create-page .input-area .input:disabled,
-.create-page .input-area .input.disabled {
-  opacity: 1 !important;
+.create-page .input-area .url-input-container.video-options {
+  gap: 0.75rem;
+  top: 6.5rem;
+  background: transparent;
 }
-.create-page .input-area:has(:disabled), .create-page .input-area:has(.disabled) {
-  opacity: 0.5 !important;
+.create-page .input-area .url-input-container.video-options .video-buttons-container {
+  display: flex;
+  flex-direction: row;
+  border-radius: 0.5rem;
+  background: var(--background-dark);
+  transition: all 0.3s ease-in-out;
+}
+.create-page .input-area .url-input-container.video-options .video-buttons-container:has(:disabled), .create-page .input-area .url-input-container.video-options .video-buttons-container:has(.disabled) {
+  background: transparent;
+}
+.create-page .input-area .url-input-container.video-options .url-btn:first-child {
+  border-radius: 0.5rem 0 0 0.5rem;
+}
+.create-page .input-area .url-input-container:has(:disabled), .create-page .input-area .url-input-container:has(.disabled) {
+  background: transparent;
 }
 .create-page .controls {
   display: flex;

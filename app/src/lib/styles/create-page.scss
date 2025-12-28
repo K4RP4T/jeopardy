@@ -202,27 +202,66 @@
         flex: 1;
         display: flex;
         flex-direction: column;
+        position: relative;
         border-radius: 0.5rem;
-        background: var(--background-dark);
         transition: all 0.3s ease-in-out;
 
-        .text-input {
-            flex: 1;
-            border-radius: 0.5rem 0.5rem 0 0;
-            padding-bottom: 0;
+        &:not(:has(.collapsed)) {
+            .url-input-container {
+                opacity: 0;
+            }
+        }
+
+        .text-input-container {
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            height: var(--big-row-height);
+            border-radius: 0.5rem;
+            background: var(--background-dark);
+            transition: all 0.3s ease-in-out;
+            z-index: 1;
+
+            &.collapsed {
+                height: 2.5rem;
+            }
+
+            .text-input {
+                flex: 1;
+                border-radius: 0.5rem 0 0 0.5rem;
+            }
+
+            .more-btn {
+                padding: 0.5rem;
+                border-radius: 0 0.5rem 0.5rem 0;
+                background: var(--background-dark);
+                scale: 1;
+                transform: none;
+            }
+
+            &:has(:disabled),
+            &:has(.disabled) {
+                background: transparent;
+            }
         }
 
         .url-input-container {
             display: flex;
             flex-direction: row;
-            align-items: stretch;
-            min-height: 2.5rem;
-            max-height: 2.5rem;
+            position: absolute;
+            top: 3.25rem;
+            height: 2.5rem;
+            width: 100%;
+            border-radius: 0.5rem;
+            background: var(--background-dark);
+            transition: all 0.3s ease-in-out;
+            z-index: 0;
 
             .url-input {
                 flex: 1;
                 font-size: 0.75rem;
-                border-radius: 0 0 0 0.5rem;
+                border-radius: 0.5rem 0 0 0.5rem;
+                width: 100%;
             }
 
             .url-btn {
@@ -233,23 +272,39 @@
                 transform: none;
 
                 &:last-child {
-                    border-radius: 0 0 0.5rem 0;
+                    border-radius: 0 0.5rem 0.5rem 0;
                 }
             }
-        }
 
-        .btn:disabled,
-        .btn.disabled,
-        .btn:disabled:hover,
-        .btn.disabled:hover,
-        .input:disabled,
-        .input.disabled {
-            opacity: 1 !important;
-        }
+            &.video-options {
+                gap: 0.75rem;
+                top: 6.5rem;
+                background: transparent;
 
-        &:has(:disabled),
-        &:has(.disabled) {
-            opacity: 0.5 !important;
+                .video-buttons-container {
+                    display: flex;
+                    flex-direction: row;
+                    border-radius: 0.5rem;
+                    background: var(--background-dark);
+                    transition: all 0.3s ease-in-out;
+
+                    &:has(:disabled),
+                    &:has(.disabled) {
+                        background: transparent;
+                    }
+                }
+
+                .url-btn {
+                    &:first-child {
+                        border-radius: 0.5rem 0 0 0.5rem;
+                    }
+                }
+            }
+
+            &:has(:disabled),
+            &:has(.disabled) {
+                background: transparent;
+            }
         }
     }
 

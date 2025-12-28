@@ -12,12 +12,12 @@
 }
 
 ::-webkit-scrollbar-track {
-    background: var(--background-light);
+    background: var(--background-dark);
     border-radius: 0;
 }
 
 ::-webkit-scrollbar-corner {
-    background: var(--background-light);
+    background: var(--background-dark);
     border-radius: 0;
 }
 
@@ -53,7 +53,7 @@ body {
         flex-direction: column;
         justify-content: center;
         align-items: center;
-        min-height: 100vh;
+        min-height: 100dvh;
     }
 
     .main-page {
