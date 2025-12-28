@@ -157,7 +157,7 @@
   content: "";
   position: absolute;
   top: 0;
-  left: -200%;
+  left: -201%;
   width: 200%;
   height: 100%;
   background: linear-gradient(120deg, transparent, oklch(100% 0 0deg / 0.2), transparent);
@@ -191,7 +191,7 @@
   transform: none !important;
 }
 .btn:disabled::before, .btn:disabled:hover::before, .btn:disabled:active::before, .btn:disabled.active::before, .btn.disabled::before, .btn.disabled:hover::before, .btn.disabled:active::before, .btn.disabled.active::before {
-  left: -200% !important;
+  left: -201% !important;
 }
 
 .input {
@@ -261,7 +261,7 @@
   align-items: center;
   justify-content: flex-start;
   gap: 0.5rem;
-  padding-block: 1rem;
+  padding-block: 0.5rem;
   width: fit-content;
   font-size: 1rem;
   color: var(--text);
@@ -931,7 +931,8 @@ body #load-game-input {
   padding: 1.5rem;
   margin: auto;
   --big-row-height: 9rem;
-  --small-row-height: 3.5rem;
+  --medium-row-height: 3.5rem;
+  --small-row-height: 2.5rem;
 }
 .create-page__loading {
   display: flex;
@@ -978,16 +979,16 @@ body #load-game-input {
   flex-direction: row;
   gap: 1rem;
   width: 100%;
-  min-height: var(--small-row-height);
-  max-height: var(--small-row-height);
+  min-height: var(--medium-row-height);
+  max-height: var(--medium-row-height);
 }
 .create-page__header {
   display: flex;
   flex-direction: row;
   gap: 1rem;
   width: 100%;
-  min-height: var(--small-row-height);
-  max-height: var(--small-row-height);
+  min-height: var(--medium-row-height);
+  max-height: var(--medium-row-height);
 }
 .create-page__header .input {
   flex: 1;
@@ -1134,7 +1135,7 @@ body #load-game-input {
   z-index: 1;
 }
 .create-page .input-area .text-input-container.collapsed {
-  height: 2.5rem;
+  height: var(--small-row-height);
 }
 .create-page .input-area .text-input-container .text-input {
   flex: 1;
@@ -1155,7 +1156,7 @@ body #load-game-input {
   flex-direction: row;
   position: absolute;
   top: 3.25rem;
-  height: 2.5rem;
+  height: var(--small-row-height);
   width: 100%;
   border-radius: 0.5rem;
   background: var(--background-dark);
@@ -1262,10 +1263,6 @@ body #load-game-input {
   min-height: var(--big-row-height);
   max-height: var(--big-row-height);
   min-width: 345px;
-}
-.create-page .modal__content .settings .input-area.result-area {
-  min-height: 7.75rem;
-  max-height: 7.75rem;
 }
 .create-page .modal__content .settings #author-input {
   flex: 2;

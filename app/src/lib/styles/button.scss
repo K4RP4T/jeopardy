@@ -32,7 +32,7 @@
         content: '';
         position: absolute;
         top: 0;
-        left: -200%;
+        left: -201%;
         width: 200%;
         height: 100%;
         background:
@@ -84,7 +84,7 @@
         transform: none !important;
 
         &::before {
-            left: -200% !important;
+            left: -201% !important;
         }
     }
 }

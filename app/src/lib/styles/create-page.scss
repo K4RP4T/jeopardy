@@ -5,7 +5,8 @@
     @include page-container();
 
     --big-row-height: 9rem;
-    --small-row-height: 3.5rem;
+    --medium-row-height: 3.5rem;
+    --small-row-height: 2.5rem;
 
     &__loading {
         @include flex-column($gap: 2rem);
@@ -59,15 +60,15 @@
     &__buttons {
         @include flex-row();
 
-        min-height: var(--small-row-height);
-        max-height: var(--small-row-height);
+        min-height: var(--medium-row-height);
+        max-height: var(--medium-row-height);
     }
 
     &__header {
         @include flex-row();
 
-        min-height: var(--small-row-height);
-        max-height: var(--small-row-height);
+        min-height: var(--medium-row-height);
+        max-height: var(--medium-row-height);
 
         .input {
             flex: 1;
@@ -223,7 +224,7 @@
             z-index: 1;
 
             &.collapsed {
-                height: 2.5rem;
+                height: var(--small-row-height);
             }
 
             .text-input {
@@ -250,7 +251,7 @@
             flex-direction: row;
             position: absolute;
             top: 3.25rem;
-            height: 2.5rem;
+            height: var(--small-row-height);
             width: 100%;
             border-radius: 0.5rem;
             background: var(--background-dark);
@@ -374,11 +375,6 @@
                     min-height: var(--big-row-height);
                     max-height: var(--big-row-height);
                     min-width: 345px;
-
-                    &.result-area {
-                        min-height: 7.75rem;
-                        max-height: 7.75rem;
-                    }
                 }
 
                 #author-input {
