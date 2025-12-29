@@ -293,12 +293,16 @@
                     &:has(.disabled) {
                         background: transparent;
                     }
+
+                    .url-btn {
+                        &:first-child {
+                            border-radius: 0.5rem 0 0 0.5rem;
+                        }
+                    }
                 }
 
-                .url-btn {
-                    &:first-child {
-                        border-radius: 0.5rem 0 0 0.5rem;
-                    }
+                .video-input {
+                    font-size: 0.75rem;
                 }
             }
 

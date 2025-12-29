@@ -96,7 +96,7 @@
 </script>
 
 <div class="game-category">
-	<div class="category" title="Category">
+	<div class="category">
 		{category.title ? category.title.trim().replaceAll('\n', ' ') : `Category ${cIndex + 1}`}
 	</div>
 	<ol class="question-list">
@@ -109,7 +109,7 @@
 						{question.solved === 1 ? 'win' : ''}
 						{question.solved === -1 ? 'loss' : ''}
 						{double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex) ? 'rainbow' : ''}"
-					title={question.value.toString()}
+					title={'$' + question.value.toString() + ' question'}
 					onclick={() => {
 						loadQuestion(question, qIndex);
 					}}

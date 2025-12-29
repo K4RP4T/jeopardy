@@ -10,10 +10,20 @@
 	let { selectedQuestion }: Props = $props();
 
 	const qUrl = selectedQuestion.qIsVideo
-		? embedUrl(selectedQuestion.qUrl, selectedQuestion.qMute, selectedQuestion.qLoop)
+		? embedUrl(
+				selectedQuestion.qUrl,
+				selectedQuestion.qMute,
+				selectedQuestion.qLoop,
+				selectedQuestion.qStart
+			)
 		: selectedQuestion.qUrl;
 	const aUrl = selectedQuestion.aIsVideo
-		? embedUrl(selectedQuestion.aUrl, selectedQuestion.aMute, selectedQuestion.aLoop)
+		? embedUrl(
+				selectedQuestion.aUrl,
+				selectedQuestion.aMute,
+				selectedQuestion.aLoop,
+				selectedQuestion.aStart
+			)
 		: selectedQuestion.aUrl;
 </script>
 
@@ -22,17 +32,15 @@
 	{#if selectedQuestion.qUrl}
 		{#if selectedQuestion.qIsVideo && qUrl}
 			<div class="modal__video">
-				<iframe
-					id="question-player"
-					src={qUrl}
+				<Player
+					className="question-player"
 					title="Question video"
-					allowfullscreen
-					allow="autoplay"
-					style={selectedQuestion.qOnlySound ? 'width: 0; height: 0;' : ''}
-				></iframe>
-				{#if selectedQuestion.qOnlySound}
-					<Player className="question-player" />
-				{/if}
+					url={qUrl}
+					onlySound={selectedQuestion.qOnlySound}
+					loop={selectedQuestion.qLoop}
+					start={selectedQuestion.qStart}
+					end={selectedQuestion.qEnd}
+				/>
 			</div>
 		{:else}
 			<div class="modal__image">
@@ -45,17 +53,15 @@
 	{#if selectedQuestion.aUrl}
 		{#if selectedQuestion.aIsVideo && aUrl}
 			<div class="modal__video">
-				<iframe
-					id="answer-player"
-					src={aUrl}
+				<Player
+					className="answer-player"
 					title="Answer video"
-					allowfullscreen
-					allow="autoplay"
-					style={selectedQuestion.aOnlySound ? 'width: 0; height: 0;' : ''}
-				></iframe>
-				{#if selectedQuestion.aOnlySound}
-					<Player className="answer-player" />
-				{/if}
+					url={aUrl}
+					onlySound={selectedQuestion.aOnlySound}
+					loop={selectedQuestion.aLoop}
+					start={selectedQuestion.aStart}
+					end={selectedQuestion.aEnd}
+				/>
 			</div>
 		{:else}
 			<div class="modal__image">
