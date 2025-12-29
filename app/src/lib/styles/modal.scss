@@ -1,3 +1,4 @@
+@use 'sass:color';
 @use 'variables.scss' as *;
 @use 'mixins.scss' as *;
 
@@ -219,6 +220,55 @@
             aspect-ratio: 16/9;
             border: none;
         }
+
+        .player {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            border-radius: 0.5rem;
+            color: var(--text);
+            background: var(--background-dark);
+
+            &__btn {
+                padding: 0.5rem;
+                background: transparent;
+                scale: 1;
+                transform: none;
+            }
+
+            &__progress {
+                flex: 1;
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+                padding-block: 0.5rem;
+                height: 100%;
+            }
+            
+            &__progress-bar {
+                height: 0.5rem;
+                width: 100%;
+                background: var(--background-light);
+                border-radius: 0.5rem;
+
+                &--fill {
+                    height: 100%;
+                    width: 0%;
+                    background: var(--text);
+                    border-radius: 0.5rem;
+                }
+            }
+
+            &__timer {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 0.5rem;
+                height: 100%;
+                font-size: 0.625rem;
+            }
+        }
     }
 
     &__image {
@@ -257,6 +307,42 @@
             box-shadow: none;
             scale: 1;
             transform: none;
+        }
+
+        &.correct {
+            color: var(--win);
+            background: linear-gradient(150deg, var(--win-bg-hover), var(--win-bg));
+            box-shadow: none;
+
+            &::before {
+                background:
+                    linear-gradient(120deg,
+                        transparent,
+                        color.change($win, $alpha: 0.2),
+                        transparent);
+            }
+
+            &:hover {
+                color: var(--win-hover);
+            }
+        }
+
+        &.wrong {
+            color: var(--loss);
+            background: linear-gradient(150deg, var(--loss-bg-hover), var(--loss-bg));
+            box-shadow: none;
+
+            &::before {
+                background:
+                    linear-gradient(120deg,
+                        transparent,
+                        color.change($loss, $alpha: 0.2),
+                        transparent);
+            }
+
+            &:hover {
+                color: var(--loss-hover);
+            }
         }
     }
 

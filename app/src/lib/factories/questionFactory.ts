@@ -5,14 +5,20 @@ const questionFactory = (value: number): QuestionData => ({
     value,
     q: '',
     qUrl: '',
+    qIsVideo: false,
+    qOnlySound: false,
     qMute: false,
     qLoop: false,
-    qIsVideo: false,
+    qStart: 0,
+    qEnd: 0,
     a: '',
     aUrl: '',
+    aIsVideo: false,
+    aOnlySound: false,
     aMute: false,
     aLoop: false,
-    aIsVideo: false
+    aStart: 0,
+    aEnd: 0
 });
 
 export default questionFactory;

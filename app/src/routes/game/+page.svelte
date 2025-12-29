@@ -7,14 +7,11 @@
 	import { Double } from '$lib/classes/double.svelte';
 	import Modal from '$lib/components/Modal.svelte';
 	import ModalResult from '$lib/components/game-page/ModalResult.svelte';
-	import ModalQuestion from '$lib/components/game-page/ModalQuestion.svelte';
-	import ModalButtons from '$lib/components/game-page/ModalButtons.svelte';
-	import ModalTimer from '$lib/components/game-page/ModalTimer.svelte';
+	import QuestionModal from '$lib/components/game-page/QuestionModal.svelte';
 	import Category from '$lib/components/game-page/Category.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import preloadImages from '$lib/utils/preloadImages';
 	import playSound from '$lib/utils/playSound';
-	import valueToColor from '$lib/utils/valueToColor';
 
 	const game = new Game();
 	const selectedQuestion = new SelectedQuestion();
@@ -63,11 +60,6 @@
 	const tiePath = `/audio/tie/${tieSFX[randomTieIndex]}.mp3`;
 	const winPath = `/audio/win/${winSFX[randomWinIndex]}.mp3`;
 
-	const correctSFX = '/audio/correct.wav';
-	const doubleCorrectSFX = '/audio/double-correct.mp3';
-	const wrongSFX = '/audio/wrong.wav';
-	const doubleWrongSFX = '/audio/double-wrong.mp3';
-
 	function restartGame() {
 		if (confirm('Are you sure you want to restart the game?')) {
 			game.categories.forEach((category) => {
@@ -86,44 +78,6 @@
 		}
 	}
 
-	function answerQuestion(correct: boolean) {
-		if (selectedQuestion.solved !== 0) return;
-
-		if (correct) {
-			selectedQuestion.double ? playSound(doubleCorrectSFX) : playSound(correctSFX);
-
-			if (selectedQuestion.cId !== -1 && selectedQuestion.qId !== -1) {
-				game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = 1;
-			} else {
-				game.settings.finalQuestion.solved = 1;
-			}
-
-			selectedQuestion.solved = 1;
-			score += selectedQuestion.value;
-		} else {
-			selectedQuestion.double ? playSound(doubleWrongSFX) : playSound(wrongSFX);
-
-			if (selectedQuestion.cId !== -1 && selectedQuestion.qId !== -1) {
-				game.categories[selectedQuestion.cId].questions[selectedQuestion.qId].solved = -1;
-			} else {
-				game.settings.finalQuestion.solved = -1;
-			}
-
-			selectedQuestion.solved = -1;
-			score -= selectedQuestion.value;
-		}
-
-		selectedQuestion.timerRunning = false;
-	}
-
-	function hideQuestionModal() {
-		if (selectedQuestion.timerRunning) return;
-
-		if (game.settings.finalQuestion.solved !== 0) finishGame(false);
-
-		isQuestionModalHidden = true;
-	}
-
 	function loadFinalQuestion() {
 		selectedQuestion.set({
 			category: game.settings.finalCategory,
@@ -131,14 +85,20 @@
 			value: Math.abs(score),
 			q: game.settings.finalQuestion.q,
 			qUrl: game.settings.finalQuestion.qUrl,
+			qIsVideo: game.settings.finalQuestion.qIsVideo,
+			qOnlySound: game.settings.finalQuestion.qOnlySound,
 			qMute: game.settings.finalQuestion.qMute,
 			qLoop: game.settings.finalQuestion.qLoop,
-			qIsVideo: game.settings.finalQuestion.qIsVideo,
+			qStart: game.settings.finalQuestion.qStart,
+			qEnd: game.settings.finalQuestion.qEnd,
 			a: game.settings.finalQuestion.a,
 			aUrl: game.settings.finalQuestion.aUrl,
+			aIsVideo: game.settings.finalQuestion.aIsVideo,
+			aOnlySound: game.settings.finalQuestion.aOnlySound,
 			aMute: game.settings.finalQuestion.aMute,
 			aLoop: game.settings.finalQuestion.aLoop,
-			aIsVideo: game.settings.finalQuestion.aIsVideo,
+			aStart: game.settings.finalQuestion.aStart,
+			aEnd: game.settings.finalQuestion.aEnd,
 			cId: -1,
 			qId: -1,
 			double: false,
@@ -347,51 +307,13 @@
 	</Modal>
 
 	<!-- Question Modal -->
-	<Modal
+	<QuestionModal
+		{game}
 		bind:isHidden={isQuestionModalHidden}
-		timerDuration={selectedQuestion.timerDuration}
-		bind:timerElapsed={selectedQuestion.timerElapsed}
-		bind:timerRunning={selectedQuestion.timerRunning}
-		hide={() => {
-			if (selectedQuestion.isFinal) {
-				answerQuestion(false);
-			}
-			hideQuestionModal();
-		}}
-		className={selectedQuestion.double ? 'rainbow' : ''}
-		--header-color={`var(--${selectedQuestion.isFinal ? 'rainbow' : selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'})`}
-		--header-color-bg={`var(--${selectedQuestion.isFinal ? 'rainbow' : selectedQuestion.solved === 0 ? valueToColor(selectedQuestion.value) : selectedQuestion.solved === 1 ? 'win' : 'loss'}-bg)`}
-		--modal-shadow={selectedQuestion.isFinal ? 'drop-shadow(0 0 30px var(--rainbow))' : ''}
-	>
-		{#snippet icon()}
-			<span>
-				{selectedQuestion.solved === -1
-					? '-'
-					: selectedQuestion.solved === 1
-						? '+'
-						: ''}${selectedQuestion.value}
-			</span>
-		{/snippet}
-		{#snippet header()}
-			<span>{selectedQuestion.category.trim().replaceAll('\n', ' ')}</span>
-		{/snippet}
-		{#snippet timer()}
-			{#if game.settings.enableTimer}
-				<ModalTimer
-					duration={game.settings.timerDuration}
-					bind:elapsed={selectedQuestion.timerElapsed}
-					bind:running={selectedQuestion.timerRunning}
-					{answerQuestion}
-				/>
-			{/if}
-		{/snippet}
-		{#snippet content()}
-			<ModalQuestion {selectedQuestion} />
-		{/snippet}
-		{#snippet footer()}
-			<ModalButtons {selectedQuestion} bind:score {answerQuestion} {hideQuestionModal} />
-		{/snippet}
-	</Modal>
+		{selectedQuestion}
+		bind:score
+		{finishGame}
+	/>
 
 	{#if isPageLoaded}
 		<div class="game-page__grid {game.settings.logo ? 'logo' : ''}" in:blur={{ duration: 300 }}>

@@ -338,44 +338,4 @@
             }
         }
     }
-
-    .modal {
-        &__btn {
-            &.correct {
-                color: var(--win);
-                background: linear-gradient(150deg, var(--win-bg-hover), var(--win-bg));
-                box-shadow: none;
-
-                &::before {
-                    background:
-                        linear-gradient(120deg,
-                            transparent,
-                            color.change($win, $alpha: 0.2),
-                            transparent);
-                }
-
-                &:hover {
-                    color: var(--win-hover);
-                }
-            }
-
-            &.wrong {
-                color: var(--loss);
-                background: linear-gradient(150deg, var(--loss-bg-hover), var(--loss-bg));
-                box-shadow: none;
-
-                &::before {
-                    background:
-                        linear-gradient(120deg,
-                            transparent,
-                            color.change($loss, $alpha: 0.2),
-                            transparent);
-                }
-
-                &:hover {
-                    color: var(--loss-hover);
-                }
-            }
-        }
-    }
 }
