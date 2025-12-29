@@ -54,14 +54,20 @@
 			value: question.value,
 			q: question.q,
 			qUrl: question.qUrl,
+			qIsVideo: question.qIsVideo,
+			qOnlySound: question.qOnlySound,
 			qMute: question.qMute,
 			qLoop: question.qLoop,
-			qIsVideo: question.qIsVideo,
+			qStart: question.qStart,
+			qEnd: question.qEnd,
 			a: question.a,
 			aUrl: question.aUrl,
+			aIsVideo: question.aIsVideo,
+			aOnlySound: question.aOnlySound,
 			aMute: question.aMute,
 			aLoop: question.aLoop,
-			aIsVideo: question.aIsVideo,
+			aStart: question.aStart,
+			aEnd: question.aEnd,
 			cId: cIndex,
 			qId: qIndex,
 			double: double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex),
@@ -90,7 +96,7 @@
 </script>
 
 <div class="game-category">
-	<div class="category" title="Category">
+	<div class="category">
 		{category.title ? category.title.trim().replaceAll('\n', ' ') : `Category ${cIndex + 1}`}
 	</div>
 	<ol class="question-list">
@@ -103,7 +109,7 @@
 						{question.solved === 1 ? 'win' : ''}
 						{question.solved === -1 ? 'loss' : ''}
 						{double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex) ? 'rainbow' : ''}"
-					title={question.value.toString()}
+					title={'$' + question.value.toString() + ' question'}
 					onclick={() => {
 						loadQuestion(question, qIndex);
 					}}

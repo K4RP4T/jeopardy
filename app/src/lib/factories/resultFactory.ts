@@ -3,19 +3,28 @@ import { type ResultData } from "$lib/classes/result.svelte";
 const resultFactory = (): ResultData => ({
     win: '',
     winUrl: '',
+    winIsVideo: false,
+    winOnlySound: false,
     winMute: false,
     winLoop: false,
-    winIsVideo: false,
+    winStart: 0,
+    winEnd: 0,
     tie: '',
     tieUrl: '',
+    tieIsVideo: false,
+    tieOnlySound: false,
     tieMute: false,
     tieLoop: false,
-    tieIsVideo: false,
+    tieStart: 0,
+    tieEnd: 0,
     loss: '',
     lossUrl: '',
+    lossIsVideo: false,
+    lossOnlySound: false,
     lossMute: false,
     lossLoop: false,
-    lossIsVideo: false
+    lossStart: 0,
+    lossEnd: 0,
 });
 
 export default resultFactory;

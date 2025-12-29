@@ -109,13 +109,19 @@ export class Game {
 		this.categories[cIndex].questions[qIndex].solved = 0;
 		this.categories[cIndex].questions[qIndex].q = '';
 		this.categories[cIndex].questions[qIndex].qUrl = '';
+		this.categories[cIndex].questions[qIndex].qIsVideo = false;
+		this.categories[cIndex].questions[qIndex].qOnlySound = false;
 		this.categories[cIndex].questions[qIndex].qMute = false;
 		this.categories[cIndex].questions[qIndex].qLoop = false;
-		this.categories[cIndex].questions[qIndex].qIsVideo = false;
+		this.categories[cIndex].questions[qIndex].qStart = 0;
+		this.categories[cIndex].questions[qIndex].qEnd = 0;
 		this.categories[cIndex].questions[qIndex].a = '';
 		this.categories[cIndex].questions[qIndex].aUrl = '';
+		this.categories[cIndex].questions[qIndex].aIsVideo = false;
+		this.categories[cIndex].questions[qIndex].aOnlySound = false;
 		this.categories[cIndex].questions[qIndex].aMute = false;
 		this.categories[cIndex].questions[qIndex].aLoop = false;
-		this.categories[cIndex].questions[qIndex].aIsVideo = false;
+		this.categories[cIndex].questions[qIndex].aStart = 0;
+		this.categories[cIndex].questions[qIndex].aEnd = 0;
 	}
 }
