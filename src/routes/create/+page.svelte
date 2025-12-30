@@ -60,6 +60,12 @@
 	}
 
 	function saveGame() {
+		game.categories.forEach((category) => {
+			category.questions.forEach((question) => {
+				question.solved = 0;
+			});
+		});
+
 		downloadJson(game);
 		localStorage.removeItem('create');
 	}
@@ -70,6 +76,7 @@
 			if (!onLoad) alert('Failed loading the game.');
 			return;
 		}
+		
 		const parsedGame: Game = new Game();
 		parsedGame.set(JSON.parse(gameData));
 		if (!parsedGame || !Array.isArray(parsedGame.categories)) {
