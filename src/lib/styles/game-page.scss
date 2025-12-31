@@ -129,31 +129,31 @@
         box-shadow: inset 0 0 5px 1px var(--background-dark);
     }
 
-    
+
     &__name {
         font-weight: 600;
         font-size: 2.5rem;
         line-height: var(--small-row-height);
         padding-block: 1.25rem;
         margin: 0;
-        
+
         &--author {
             font-size: 2rem;
             padding-block: 0;
         }
-        
+
         &--logo {
             font-size: 2rem;
         }
     }
-    
+
     &__author {
         font-weight: 600;
         font-size: 2rem;
         line-height: var(--small-row-height);
         padding-block: 1.75rem;
         margin: 0;
-        
+
         &--name {
             font-weight: 400;
             font-size: 1.25rem;
@@ -215,124 +215,168 @@
             @include flex-column();
             @include list();
 
-            .question-button {
-                height: var(--medium-row-height);
-                width: 100%;
-                font-weight: 700;
+            .question-item {
+                position: relative;
 
-                &--filled {
-                    font-size: 1rem;
-                    padding: 0.25rem;
+                .question-button {
+                    height: var(--medium-row-height);
+                    width: 100%;
+                    font-weight: 700;
+
+                    &--filled {
+                        font-size: 1rem;
+                        padding: 0.25rem;
+                    }
+
+                    &--solved {
+                        opacity: 0.33;
+
+                        &.win {
+                            color: var(--win) !important;
+                        }
+
+                        &.loss {
+                            color: var(--loss) !important;
+                        }
+
+                        &.rainbow {
+                            animation: rainbow-background 5s linear infinite, rainbow-shadow 5s linear infinite;
+                        }
+                    }
+
+                    &--0 {
+                        color: var(--blue);
+                        background: linear-gradient(150deg, var(--blue-bg-hover), var(--blue-bg));
+                        box-shadow: inset 0 0 5px 1px var(--blue);
+
+                        &::before {
+                            background:
+                                linear-gradient(120deg,
+                                    transparent,
+                                    color.change($blue, $alpha: 0.2),
+                                    transparent);
+                        }
+
+                        &:hover {
+                            color: var(--blue-hover);
+                            box-shadow: 0 0 10px 0 var(--blue-hover);
+                        }
+                    }
+
+                    &--1 {
+                        color: var(--green);
+                        background: linear-gradient(150deg, var(--green-bg-hover), var(--green-bg));
+                        box-shadow: inset 0 0 5px 1px var(--green);
+
+                        &::before {
+                            background:
+                                linear-gradient(120deg,
+                                    transparent,
+                                    color.change($green, $alpha: 0.2),
+                                    transparent);
+                        }
+
+                        &:hover {
+                            color: var(--green-hover);
+                            box-shadow: 0 0 10px 0 var(--green-hover);
+                        }
+                    }
+
+                    &--2 {
+                        color: var(--yellow);
+                        background: linear-gradient(150deg, var(--yellow-bg-hover), var(--yellow-bg));
+                        box-shadow: inset 0 0 5px 1px var(--yellow);
+
+                        &::before {
+                            background:
+                                linear-gradient(120deg,
+                                    transparent,
+                                    color.change($yellow, $alpha: 0.2),
+                                    transparent);
+                        }
+
+                        &:hover {
+                            color: var(--yellow-hover);
+                            box-shadow: 0 0 10px 0 var(--yellow-hover);
+                        }
+                    }
+
+                    &--3 {
+                        color: var(--orange);
+                        background: linear-gradient(150deg, var(--orange-bg-hover), var(--orange-bg));
+                        box-shadow: inset 0 0 5px 1px var(--orange);
+
+                        &::before {
+                            background:
+                                linear-gradient(120deg,
+                                    transparent,
+                                    color.change($orange, $alpha: 0.2),
+                                    transparent);
+                        }
+
+                        &:hover {
+                            color: var(--orange-hover);
+                            box-shadow: 0 0 10px 0 var(--orange-hover);
+                        }
+                    }
+
+                    &--4 {
+                        color: var(--red);
+                        background: linear-gradient(150deg, var(--red-bg-hover), var(--red-bg));
+                        box-shadow: inset 0 0 5px 1px var(--red);
+
+                        &::before {
+                            background:
+                                linear-gradient(120deg,
+                                    transparent,
+                                    color.change($red, $alpha: 0.2),
+                                    transparent);
+                        }
+
+                        &:hover {
+                            color: var(--red-hover);
+                            box-shadow: 0 0 10px 0 var(--red-hover);
+                        }
+                    }
                 }
 
-                &--solved {
-                    opacity: 0.33;
+                .badge {
+                    position: absolute;
+                    top: 0.5rem;
+                    right: 0.5rem;
+                    border-radius: 0.5rem;
+                    font-size: 0.75rem;
+                    font-weight: 600;
+                    background-color: transparent;
+                    pointer-events: none;
+                    z-index: 2;
 
-                    &.win {
-                        color: var(--win) !important;
+                    &--solved {
+                        opacity: 0.33;
+
+                        &.rainbow {
+                            animation: rainbow-color 5s linear infinite;
+                        }
                     }
 
-                    &.loss {
-                        color: var(--loss) !important;
+                    &--0 {
+                        color: var(--blue);
                     }
 
-                    &.rainbow {
-                        animation: rainbow-background 5s linear infinite, rainbow-shadow 5s linear infinite;
-                    }
-                }
-
-                &--0 {
-                    color: var(--blue);
-                    background: linear-gradient(150deg, var(--blue-bg-hover), var(--blue-bg));
-                    box-shadow: inset 0 0 5px 1px var(--blue);
-
-                    &::before {
-                        background:
-                            linear-gradient(120deg,
-                                transparent,
-                                color.change($blue, $alpha: 0.2),
-                                transparent);
+                    &--1 {
+                        color: var(--green);
                     }
 
-                    &:hover {
-                        color: var(--blue-hover);
-                        box-shadow: 0 0 10px 0 var(--blue-hover);
-                    }
-                }
-
-                &--1 {
-                    color: var(--green);
-                    background: linear-gradient(150deg, var(--green-bg-hover), var(--green-bg));
-                    box-shadow: inset 0 0 5px 1px var(--green);
-
-                    &::before {
-                        background:
-                            linear-gradient(120deg,
-                                transparent,
-                                color.change($green, $alpha: 0.2),
-                                transparent);
+                    &--2 {
+                        color: var(--yellow);
                     }
 
-                    &:hover {
-                        color: var(--green-hover);
-                        box-shadow: 0 0 10px 0 var(--green-hover);
-                    }
-                }
-
-                &--2 {
-                    color: var(--yellow);
-                    background: linear-gradient(150deg, var(--yellow-bg-hover), var(--yellow-bg));
-                    box-shadow: inset 0 0 5px 1px var(--yellow);
-
-                    &::before {
-                        background:
-                            linear-gradient(120deg,
-                                transparent,
-                                color.change($yellow, $alpha: 0.2),
-                                transparent);
+                    &--3 {
+                        color: var(--orange);
                     }
 
-                    &:hover {
-                        color: var(--yellow-hover);
-                        box-shadow: 0 0 10px 0 var(--yellow-hover);
-                    }
-                }
-
-                &--3 {
-                    color: var(--orange);
-                    background: linear-gradient(150deg, var(--orange-bg-hover), var(--orange-bg));
-                    box-shadow: inset 0 0 5px 1px var(--orange);
-
-                    &::before {
-                        background:
-                            linear-gradient(120deg,
-                                transparent,
-                                color.change($orange, $alpha: 0.2),
-                                transparent);
-                    }
-
-                    &:hover {
-                        color: var(--orange-hover);
-                        box-shadow: 0 0 10px 0 var(--orange-hover);
-                    }
-                }
-
-                &--4 {
-                    color: var(--red);
-                    background: linear-gradient(150deg, var(--red-bg-hover), var(--red-bg));
-                    box-shadow: inset 0 0 5px 1px var(--red);
-
-                    &::before {
-                        background:
-                            linear-gradient(120deg,
-                                transparent,
-                                color.change($red, $alpha: 0.2),
-                                transparent);
-                    }
-
-                    &:hover {
-                        color: var(--red-hover);
-                        box-shadow: 0 0 10px 0 var(--red-hover);
+                    &--4 {
+                        color: var(--red);
                     }
                 }
             }

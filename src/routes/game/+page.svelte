@@ -102,9 +102,10 @@
 			cId: -1,
 			qId: -1,
 			double: false,
-			timerDuration: game.settings.timerDuration,
+			enableTimer: game.settings.finalQuestion.enableTimer || game.settings.enableTimer,
+			timerDuration: game.settings.finalQuestion.enableTimer ? game.settings.finalQuestion.timerDuration : game.settings.timerDuration,
 			timerElapsed: 0,
-			timerRunning: game.settings.enableTimer,
+			timerRunning: game.settings.finalQuestion.enableTimer || game.settings.enableTimer,
 			isFinal: true
 		});
 

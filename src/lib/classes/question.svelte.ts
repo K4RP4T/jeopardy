@@ -17,6 +17,8 @@ export interface QuestionData {
     aLoop: boolean;
     aStart: number;
     aEnd: number;
+    enableTimer: boolean;
+    timerDuration: number;
 }
 
 export class Question {
@@ -38,6 +40,8 @@ export class Question {
     aLoop: boolean;
     aStart: number;
     aEnd: number;
+    enableTimer: boolean;
+    timerDuration: number;
 
     constructor(value: number) {
         this.solved = $state<number>(0);
@@ -58,5 +62,7 @@ export class Question {
         this.aLoop = $state<boolean>(false);
         this.aStart = $state<number>(0);
         this.aEnd = $state<number>(0);
+        this.enableTimer = $state<boolean>(false);
+        this.timerDuration = $state<number>(0);
     }
 }

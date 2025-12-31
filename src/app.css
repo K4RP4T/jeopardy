@@ -1123,8 +1123,17 @@ body #load-game-input {
   border-radius: 0.5rem;
   transition: all 0.3s ease-in-out;
 }
-.create-page .input-area:not(:has(.collapsed)) .url-input-container {
+.create-page .input-area:not(:has(.show-media-options)) .media-input-container {
   opacity: 0;
+}
+.create-page .input-area:not(:has(.show-timer-options)) .timer-input-container {
+  opacity: 0;
+}
+.create-page .input-area:has(.show-media-options) .timer-input-container {
+  z-index: -1;
+}
+.create-page .input-area:has(.show-timer-options) .media-input-container {
+  z-index: -1;
 }
 .create-page .input-area .text-input-container {
   display: flex;
@@ -1136,24 +1145,44 @@ body #load-game-input {
   transition: all 0.3s ease-in-out;
   z-index: 1;
 }
-.create-page .input-area .text-input-container.collapsed {
+.create-page .input-area .text-input-container.show-media-options {
   height: var(--small-row-height);
+}
+.create-page .input-area .text-input-container.show-timer-options {
+  height: 5.75rem;
 }
 .create-page .input-area .text-input-container .text-input {
   flex: 1;
   border-radius: 0.5rem 0 0 0.5rem;
 }
-.create-page .input-area .text-input-container .more-btn {
-  padding: 0.5rem;
+.create-page .input-area .text-input-container .text-input-options {
+  display: flex;
+  flex-direction: column;
   border-radius: 0 0.5rem 0.5rem 0;
+  min-width: 2.5rem;
+  max-width: 2.5rem;
+}
+.create-page .input-area .text-input-container .text-input-options .more-btn {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 0;
   background: var(--background-dark);
   scale: 1;
   transform: none;
 }
+.create-page .input-area .text-input-container .text-input-options .more-btn.hidden {
+  display: none;
+}
+.create-page .input-area .text-input-container .text-input-options .more-btn.first {
+  border-top-right-radius: 0.5rem;
+}
+.create-page .input-area .text-input-container .text-input-options .more-btn.last {
+  border-bottom-right-radius: 0.5rem;
+}
 .create-page .input-area .text-input-container:has(:disabled), .create-page .input-area .text-input-container:has(.disabled) {
   background: transparent;
 }
-.create-page .input-area .url-input-container {
+.create-page .input-area .media-input-container {
   display: flex;
   flex-direction: row;
   position: absolute;
@@ -1165,45 +1194,56 @@ body #load-game-input {
   transition: all 0.3s ease-in-out;
   z-index: 0;
 }
-.create-page .input-area .url-input-container .url-input {
+.create-page .input-area .media-input-container .media-input {
   flex: 1;
   font-size: 0.75rem;
   border-radius: 0.5rem 0 0 0.5rem;
   width: 100%;
 }
-.create-page .input-area .url-input-container .url-btn {
+.create-page .input-area .media-input-container .media-btn {
   padding: 0.5rem;
   border-radius: 0;
   background: var(--background-dark);
   scale: 1;
   transform: none;
 }
-.create-page .input-area .url-input-container .url-btn:last-child {
+.create-page .input-area .media-input-container .media-btn:last-child {
   border-radius: 0 0.5rem 0.5rem 0;
 }
-.create-page .input-area .url-input-container.video-options {
+.create-page .input-area .media-input-container.video-options {
   gap: 0.75rem;
   top: 6.5rem;
   background: transparent;
 }
-.create-page .input-area .url-input-container.video-options .video-buttons-container {
+.create-page .input-area .media-input-container.video-options .video-buttons-container {
   display: flex;
   flex-direction: row;
   border-radius: 0.5rem;
   background: var(--background-dark);
   transition: all 0.3s ease-in-out;
 }
-.create-page .input-area .url-input-container.video-options .video-buttons-container:has(:disabled), .create-page .input-area .url-input-container.video-options .video-buttons-container:has(.disabled) {
+.create-page .input-area .media-input-container.video-options .video-buttons-container:has(:disabled), .create-page .input-area .media-input-container.video-options .video-buttons-container:has(.disabled) {
   background: transparent;
 }
-.create-page .input-area .url-input-container.video-options .video-buttons-container .url-btn:first-child {
+.create-page .input-area .media-input-container.video-options .video-buttons-container .media-btn:first-child {
   border-radius: 0.5rem 0 0 0.5rem;
 }
-.create-page .input-area .url-input-container.video-options .video-input {
+.create-page .input-area .media-input-container.video-options .video-input {
   font-size: 0.75rem;
 }
-.create-page .input-area .url-input-container:has(:disabled), .create-page .input-area .url-input-container:has(.disabled) {
+.create-page .input-area .media-input-container:has(:disabled), .create-page .input-area .media-input-container:has(.disabled) {
   background: transparent;
+}
+.create-page .input-area .timer-input-container {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+  position: absolute;
+  top: 6.5rem;
+  height: var(--small-row-height);
+  width: 100%;
+  transition: all 0.3s ease-in-out;
+  z-index: 0;
 }
 .create-page .controls {
   display: flex;
@@ -1233,7 +1273,7 @@ body #load-game-input {
 .create-page .controls .btn:hover {
   box-shadow: 0 0 10px 0 var(--text-hover);
 }
-.create-page .controls .btn iconify-icon {
+.create-page .controls .btn.up-btn iconify-icon, .create-page .controls .btn.down-btn iconify-icon {
   stroke: currentColor;
   stroke-width: 1px;
 }
@@ -1493,86 +1533,121 @@ body #load-game-input {
   margin: 0;
   padding: 0;
 }
-.game-page .game-category .question-list .question-button {
+.game-page .game-category .question-list .question-item {
+  position: relative;
+}
+.game-page .game-category .question-list .question-item .question-button {
   height: var(--medium-row-height);
   width: 100%;
   font-weight: 700;
 }
-.game-page .game-category .question-list .question-button--filled {
+.game-page .game-category .question-list .question-item .question-button--filled {
   font-size: 1rem;
   padding: 0.25rem;
 }
-.game-page .game-category .question-list .question-button--solved {
+.game-page .game-category .question-list .question-item .question-button--solved {
   opacity: 0.33;
 }
-.game-page .game-category .question-list .question-button--solved.win {
+.game-page .game-category .question-list .question-item .question-button--solved.win {
   color: var(--win) !important;
 }
-.game-page .game-category .question-list .question-button--solved.loss {
+.game-page .game-category .question-list .question-item .question-button--solved.loss {
   color: var(--loss) !important;
 }
-.game-page .game-category .question-list .question-button--solved.rainbow {
+.game-page .game-category .question-list .question-item .question-button--solved.rainbow {
   animation: rainbow-background 5s linear infinite, rainbow-shadow 5s linear infinite;
 }
-.game-page .game-category .question-list .question-button--0 {
+.game-page .game-category .question-list .question-item .question-button--0 {
   color: var(--blue);
   background: linear-gradient(150deg, var(--blue-bg-hover), var(--blue-bg));
   box-shadow: inset 0 0 5px 1px var(--blue);
 }
-.game-page .game-category .question-list .question-button--0::before {
+.game-page .game-category .question-list .question-item .question-button--0::before {
   background: linear-gradient(120deg, transparent, rgba(0, 123, 99, 0.2), transparent);
 }
-.game-page .game-category .question-list .question-button--0:hover {
+.game-page .game-category .question-list .question-item .question-button--0:hover {
   color: var(--blue-hover);
   box-shadow: 0 0 10px 0 var(--blue-hover);
 }
-.game-page .game-category .question-list .question-button--1 {
+.game-page .game-category .question-list .question-item .question-button--1 {
   color: var(--green);
   background: linear-gradient(150deg, var(--green-bg-hover), var(--green-bg));
   box-shadow: inset 0 0 5px 1px var(--green);
 }
-.game-page .game-category .question-list .question-button--1::before {
+.game-page .game-category .question-list .question-item .question-button--1::before {
   background: linear-gradient(120deg, transparent, rgba(58, 115, 0, 0.2), transparent);
 }
-.game-page .game-category .question-list .question-button--1:hover {
+.game-page .game-category .question-list .question-item .question-button--1:hover {
   color: var(--green-hover);
   box-shadow: 0 0 10px 0 var(--green-hover);
 }
-.game-page .game-category .question-list .question-button--2 {
+.game-page .game-category .question-list .question-item .question-button--2 {
   color: var(--yellow);
   background: linear-gradient(150deg, var(--yellow-bg-hover), var(--yellow-bg));
   box-shadow: inset 0 0 5px 1px var(--yellow);
 }
-.game-page .game-category .question-list .question-button--2::before {
+.game-page .game-category .question-list .question-item .question-button--2::before {
   background: linear-gradient(120deg, transparent, rgba(122, 122, 0, 0.2), transparent);
 }
-.game-page .game-category .question-list .question-button--2:hover {
+.game-page .game-category .question-list .question-item .question-button--2:hover {
   color: var(--yellow-hover);
   box-shadow: 0 0 10px 0 var(--yellow-hover);
 }
-.game-page .game-category .question-list .question-button--3 {
+.game-page .game-category .question-list .question-item .question-button--3 {
   color: var(--orange);
   background: linear-gradient(150deg, var(--orange-bg-hover), var(--orange-bg));
   box-shadow: inset 0 0 5px 1px var(--orange);
 }
-.game-page .game-category .question-list .question-button--3::before {
+.game-page .game-category .question-list .question-item .question-button--3::before {
   background: linear-gradient(120deg, transparent, rgba(166, 83, 0, 0.2), transparent);
 }
-.game-page .game-category .question-list .question-button--3:hover {
+.game-page .game-category .question-list .question-item .question-button--3:hover {
   color: var(--orange-hover);
   box-shadow: 0 0 10px 0 var(--orange-hover);
 }
-.game-page .game-category .question-list .question-button--4 {
+.game-page .game-category .question-list .question-item .question-button--4 {
   color: var(--red);
   background: linear-gradient(150deg, var(--red-bg-hover), var(--red-bg));
   box-shadow: inset 0 0 5px 1px var(--red);
 }
-.game-page .game-category .question-list .question-button--4::before {
+.game-page .game-category .question-list .question-item .question-button--4::before {
   background: linear-gradient(120deg, transparent, rgba(176, 0, 32, 0.2), transparent);
 }
-.game-page .game-category .question-list .question-button--4:hover {
+.game-page .game-category .question-list .question-item .question-button--4:hover {
   color: var(--red-hover);
   box-shadow: 0 0 10px 0 var(--red-hover);
+}
+.game-page .game-category .question-list .question-item .badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  border-radius: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background-color: transparent;
+  pointer-events: none;
+  z-index: 2;
+}
+.game-page .game-category .question-list .question-item .badge--solved {
+  opacity: 0.33;
+}
+.game-page .game-category .question-list .question-item .badge--solved.rainbow {
+  animation: rainbow-color 5s linear infinite;
+}
+.game-page .game-category .question-list .question-item .badge--0 {
+  color: var(--blue);
+}
+.game-page .game-category .question-list .question-item .badge--1 {
+  color: var(--green);
+}
+.game-page .game-category .question-list .question-item .badge--2 {
+  color: var(--yellow);
+}
+.game-page .game-category .question-list .question-item .badge--3 {
+  color: var(--orange);
+}
+.game-page .game-category .question-list .question-item .badge--4 {
+  color: var(--red);
 }
 
 /*# sourceMappingURL=app.css.map */
