@@ -18,7 +18,9 @@ const questionFactory = (value: number): QuestionData => ({
     aMute: false,
     aLoop: false,
     aStart: 0,
-    aEnd: 0
+    aEnd: 0,
+    enableTimer: false,
+    timerDuration: 0
 });
 
 export default questionFactory;

@@ -71,9 +71,10 @@
 			cId: cIndex,
 			qId: qIndex,
 			double: double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex),
-			timerDuration: game.settings.timerDuration,
+			enableTimer: question.enableTimer || game.settings.enableTimer,
+			timerDuration: question.enableTimer ? question.timerDuration : game.settings.timerDuration,
 			timerElapsed: 0,
-			timerRunning: game.settings.enableTimer,
+			timerRunning: question.enableTimer || game.settings.enableTimer,
 			isFinal: false
 		});
 

@@ -1,8 +1,10 @@
 <script lang="ts">
 	import { type Game } from '$lib/classes/game.svelte';
 	import Button from '../Button.svelte';
+	import Checkbox from '../Checkbox.svelte';
 	import Input from '../Input.svelte';
 	import NumberInput from '../NumberInput.svelte';
+	import { MIN_TIMER_DURATION, MAX_TIMER_DURATION } from '$lib/utils/constants';
 
 	interface Props {
 		game: Game;
@@ -13,13 +15,18 @@
 
 	let { game, cId, qId, type }: Props = $props();
 
-	let isQuestionCollapsed = $state(false);
-	let isAnswerCollapsed = $state(false);
+	let showQuestionMediaOptions = $state(false);
+	let showQuestionTimerOptions = $state(false);
+	let showAnswerMediaOptions = $state(false);
 </script>
 
 <div class="input-area">
 	{#if type === 'question'}
-		<div class="text-input-container" class:collapsed={isQuestionCollapsed}>
+		<div
+			class="text-input-container"
+			class:show-media-options={showQuestionMediaOptions}
+			class:show-timer-options={showQuestionTimerOptions}
+		>
 			<Input
 				type="textarea"
 				id="question-input-{cId}-{qId}"
@@ -27,35 +34,66 @@
 				title="Question"
 				bind:value={game.categories[cId].questions[qId].q}
 			/>
-			<Button
-				type="button"
-				className="more-btn"
-				title={isQuestionCollapsed ? 'Expand' : 'Collapse'}
-				onclick={() => {
-					isQuestionCollapsed = !isQuestionCollapsed;
-				}}
-			>
-				{#snippet content()}
-					<iconify-icon
-						icon="material-symbols:{isQuestionCollapsed
-							? 'expand-content'
-							: 'collapse-content'}-rounded"
-						width="1.5rem"
-					></iconify-icon>
-				{/snippet}
-			</Button>
+			<div class="text-input-options">
+				<Button
+					type="button"
+					className="more-btn {showQuestionMediaOptions || showQuestionTimerOptions
+						? 'first last'
+						: 'hidden'}"
+					title="Hide Options"
+					onclick={() => {
+						showQuestionMediaOptions = false;
+						showQuestionTimerOptions = false;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:expand-all-rounded" width="1.5rem"></iconify-icon>
+					{/snippet}
+				</Button>
+				<Button
+					type="button"
+					className="more-btn {showQuestionMediaOptions || showQuestionTimerOptions
+						? 'hidden'
+						: 'first'}"
+					title="Show Media Options"
+					onclick={() => {
+						showQuestionMediaOptions = true;
+						showQuestionTimerOptions = false;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:settings-rounded" width="1.5rem"></iconify-icon>
+					{/snippet}
+				</Button>
+				<Button
+					type="button"
+					className="more-btn {showQuestionMediaOptions || showQuestionTimerOptions
+						? 'hidden'
+						: 'last'}"
+					title="Show Timer Options"
+					onclick={() => {
+						showQuestionMediaOptions = false;
+						showQuestionTimerOptions = true;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:schedule-outline-rounded" width="1.5rem"
+						></iconify-icon>
+					{/snippet}
+				</Button>
+			</div>
 		</div>
-		<div class="url-input-container">
+		<div class="media-input-container">
 			<Input
 				type="text"
 				id="question-media-input-{cId}-{qId}"
-				className="url-input"
+				className="media-input"
 				title="Question {game.categories[cId].questions[qId].qIsVideo ? 'YT Video' : 'Image'} URL"
 				bind:value={game.categories[cId].questions[qId].qUrl}
 			/>
 			<Button
 				type="button"
-				className="url-btn"
+				className="media-btn"
 				title="Toggle Media Type"
 				onclick={() => {
 					game.categories[cId].questions[qId].qIsVideo =
@@ -72,7 +110,7 @@
 				{/snippet}
 			</Button>
 		</div>
-		<div class="url-input-container video-options">
+		<div class="media-input-container video-options">
 			<NumberInput
 				id="question-video-start-input-{cId}-{qId}"
 				className="video-input"
@@ -92,7 +130,7 @@
 			<div class="video-buttons-container">
 				<Button
 					type="button"
-					className="url-btn"
+					className="media-btn"
 					title={game.categories[cId].questions[qId].qMute ? 'Muted' : 'Unmuted'}
 					disabled={!game.categories[cId].questions[qId].qIsVideo}
 					onclick={() => {
@@ -110,7 +148,7 @@
 				</Button>
 				<Button
 					type="button"
-					className="url-btn"
+					className="media-btn"
 					title={game.categories[cId].questions[qId].qLoop ? 'Looping' : 'Not Looping'}
 					disabled={!game.categories[cId].questions[qId].qIsVideo}
 					onclick={() => {
@@ -128,7 +166,7 @@
 				</Button>
 				<Button
 					type="button"
-					className="url-btn"
+					className="media-btn"
 					title={game.categories[cId].questions[qId].qOnlySound ? 'Only Sound' : 'Video & Sound'}
 					disabled={!game.categories[cId].questions[qId].qIsVideo}
 					onclick={() => {
@@ -147,8 +185,34 @@
 				</Button>
 			</div>
 		</div>
+		<div class="timer-input-container">
+			<Checkbox
+				id="timer-checkbox-{cId}-{qId}"
+				className="timer-checkbox"
+				title="Toggle Individual Question Timer"
+				bind:checked={game.categories[cId].questions[qId].enableTimer}
+				onchange={() => {
+					if (game.categories[cId].questions[qId].enableTimer) {
+						game.categories[cId].questions[qId].timerDuration = 60;
+					} else {
+						game.categories[cId].questions[qId].timerDuration = 0;
+					}
+				}}
+			>
+				{#snippet content()}Individual Question Timer{/snippet}
+			</Checkbox>
+			<NumberInput
+				id="timer-input-{cId}-{qId}"
+				className="timer-input"
+				title="Timer Duration (s)"
+				min={MIN_TIMER_DURATION}
+				max={MAX_TIMER_DURATION}
+				disabled={!game.categories[cId].questions[qId].enableTimer}
+				bind:value={game.categories[cId].questions[qId].timerDuration}
+			/>
+		</div>
 	{:else if type === 'answer'}
-		<div class="text-input-container" class:collapsed={isAnswerCollapsed}>
+		<div class="text-input-container" class:show-media-options={showAnswerMediaOptions}>
 			<Input
 				type="textarea"
 				id="answer-input-{cId}-{qId}"
@@ -156,35 +220,44 @@
 				title="Answer"
 				bind:value={game.categories[cId].questions[qId].a}
 			/>
-			<Button
-				type="button"
-				className="more-btn"
-				title={isAnswerCollapsed ? 'Expand' : 'Collapse'}
-				onclick={() => {
-					isAnswerCollapsed = !isAnswerCollapsed;
-				}}
-			>
-				{#snippet content()}
-					<iconify-icon
-						icon="material-symbols:{isAnswerCollapsed
-							? 'expand-content'
-							: 'collapse-content'}-rounded"
-						width="1.5rem"
-					></iconify-icon>
-				{/snippet}
-			</Button>
+			<div class="text-input-options">
+				<Button
+					type="button"
+					className="more-btn {showAnswerMediaOptions ? 'first last' : 'hidden'}"
+					title="Hide Options"
+					onclick={() => {
+						showAnswerMediaOptions = false;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:expand-all-rounded" width="1.5rem"></iconify-icon>
+					{/snippet}
+				</Button>
+				<Button
+					type="button"
+					className="more-btn {showAnswerMediaOptions ? 'hidden' : 'first last'}"
+					title="Show Media Options"
+					onclick={() => {
+						showAnswerMediaOptions = true;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:settings-rounded" width="1.5rem"></iconify-icon>
+					{/snippet}
+				</Button>
+			</div>
 		</div>
-		<div class="url-input-container">
+		<div class="media-input-container">
 			<Input
 				type="text"
 				id="answer-media-input-{cId}-{qId}"
-				className="url-input"
+				className="media-input"
 				title="Answer {game.categories[cId].questions[qId].aIsVideo ? 'YT Video' : 'Image'} URL"
 				bind:value={game.categories[cId].questions[qId].aUrl}
 			/>
 			<Button
 				type="button"
-				className="url-btn"
+				className="media-btn"
 				title="Toggle Media Type"
 				onclick={() => {
 					game.categories[cId].questions[qId].aIsVideo =
@@ -201,7 +274,7 @@
 				{/snippet}
 			</Button>
 		</div>
-		<div class="url-input-container video-options">
+		<div class="media-input-container video-options">
 			<NumberInput
 				id="answer-video-start-input-{cId}-{qId}"
 				className="video-input"
@@ -221,7 +294,7 @@
 			<div class="video-buttons-container">
 				<Button
 					type="button"
-					className="url-btn"
+					className="media-btn"
 					title={game.categories[cId].questions[qId].aMute ? 'Muted' : 'Unmuted'}
 					disabled={!game.categories[cId].questions[qId].aIsVideo}
 					onclick={() => {
@@ -239,7 +312,7 @@
 				</Button>
 				<Button
 					type="button"
-					className="url-btn"
+					className="media-btn"
 					title={game.categories[cId].questions[qId].aLoop ? 'Looping' : 'Not Looping'}
 					disabled={!game.categories[cId].questions[qId].aIsVideo}
 					onclick={() => {
@@ -257,7 +330,7 @@
 				</Button>
 				<Button
 					type="button"
-					className="url-btn"
+					className="media-btn"
 					title={game.categories[cId].questions[qId].aOnlySound ? 'Only Sound' : 'Video & Sound'}
 					disabled={!game.categories[cId].questions[qId].aIsVideo}
 					onclick={() => {

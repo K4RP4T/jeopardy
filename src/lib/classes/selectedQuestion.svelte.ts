@@ -21,6 +21,7 @@ export interface SelectedQuestionData {
     cId: number;
     qId: number;
     double: boolean;
+    enableTimer: boolean;
     timerDuration: number;
     timerElapsed: number;
     timerRunning: boolean;
@@ -50,6 +51,7 @@ export class SelectedQuestion {
     cId: number;
     qId: number;
     double: boolean;
+    enableTimer: boolean;
     timerDuration: number;
     timerElapsed: number;
     timerRunning: boolean;
@@ -78,6 +80,7 @@ export class SelectedQuestion {
         this.cId = $state<number>(-1);
         this.qId = $state<number>(-1);
         this.double = $state<boolean>(false);
+        this.enableTimer = $state<boolean>(false);
         this.timerDuration = $state<number>(0);
         this.timerElapsed = $state<number>(0);
         this.timerRunning = $state<boolean>(false);
@@ -107,13 +110,14 @@ export class SelectedQuestion {
         this.cId = -1;
         this.qId = -1;
         this.double = false;
+        this.enableTimer = false;
         this.timerDuration = 0;
         this.timerElapsed = 0;
         this.timerRunning = false;
         this.isFinal = false;
     }
 
-    set({ category, value, solved, q, qUrl, qIsVideo, qOnlySound, qMute, qLoop, qStart, qEnd, a, aUrl, aIsVideo, aOnlySound, aMute, aLoop, aStart, aEnd, cId, qId, double, timerDuration, timerElapsed, timerRunning, isFinal }: SelectedQuestionData): void {
+    set({ category, value, solved, q, qUrl, qIsVideo, qOnlySound, qMute, qLoop, qStart, qEnd, a, aUrl, aIsVideo, aOnlySound, aMute, aLoop, aStart, aEnd, cId, qId, double, enableTimer, timerDuration, timerElapsed, timerRunning, isFinal }: SelectedQuestionData): void {
         this.category = category;
         this.value = value;
         this.solved = solved;
@@ -136,6 +140,7 @@ export class SelectedQuestion {
         this.cId = cId;
         this.qId = qId;
         this.double = double;
+        this.enableTimer = enableTimer;
         this.timerDuration = timerDuration;
         this.timerElapsed = timerElapsed;
         this.timerRunning = timerRunning;
@@ -166,6 +171,7 @@ export class SelectedQuestion {
             cId: this.cId,
             qId: this.qId,
             double: this.double,
+            enableTimer: this.enableTimer,
             timerDuration: this.timerDuration,
             timerElapsed: this.timerElapsed,
             timerRunning: this.timerRunning,

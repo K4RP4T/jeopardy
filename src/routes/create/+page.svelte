@@ -76,7 +76,7 @@
 			if (!onLoad) alert('Failed loading the game.');
 			return;
 		}
-		
+
 		const parsedGame: Game = new Game();
 		parsedGame.set(JSON.parse(gameData));
 		if (!parsedGame || !Array.isArray(parsedGame.categories)) {
@@ -110,6 +110,12 @@
 			game.settings.doubleCount,
 			game.categories.length
 		);
+
+		game.categories.forEach((category) => {
+			category.questions.forEach((question) => {
+				question.solved = 0;
+			});
+		});
 
 		localStorage.setItem('preview', 'true');
 		localStorage.setItem('game', JSON.stringify(game.get()));

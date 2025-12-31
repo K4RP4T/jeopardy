@@ -1123,8 +1123,17 @@ body #load-game-input {
   border-radius: 0.5rem;
   transition: all 0.3s ease-in-out;
 }
-.create-page .input-area:not(:has(.collapsed)) .url-input-container {
+.create-page .input-area:not(:has(.show-media-options)) .media-input-container {
   opacity: 0;
+}
+.create-page .input-area:not(:has(.show-timer-options)) .timer-input-container {
+  opacity: 0;
+}
+.create-page .input-area:has(.show-media-options) .timer-input-container {
+  z-index: -1;
+}
+.create-page .input-area:has(.show-timer-options) .media-input-container {
+  z-index: -1;
 }
 .create-page .input-area .text-input-container {
   display: flex;
@@ -1136,24 +1145,44 @@ body #load-game-input {
   transition: all 0.3s ease-in-out;
   z-index: 1;
 }
-.create-page .input-area .text-input-container.collapsed {
+.create-page .input-area .text-input-container.show-media-options {
   height: var(--small-row-height);
+}
+.create-page .input-area .text-input-container.show-timer-options {
+  height: 5.75rem;
 }
 .create-page .input-area .text-input-container .text-input {
   flex: 1;
   border-radius: 0.5rem 0 0 0.5rem;
 }
-.create-page .input-area .text-input-container .more-btn {
-  padding: 0.5rem;
+.create-page .input-area .text-input-container .text-input-options {
+  display: flex;
+  flex-direction: column;
   border-radius: 0 0.5rem 0.5rem 0;
+  min-width: 2.5rem;
+  max-width: 2.5rem;
+}
+.create-page .input-area .text-input-container .text-input-options .more-btn {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 0;
   background: var(--background-dark);
   scale: 1;
   transform: none;
 }
+.create-page .input-area .text-input-container .text-input-options .more-btn.hidden {
+  display: none;
+}
+.create-page .input-area .text-input-container .text-input-options .more-btn.first {
+  border-top-right-radius: 0.5rem;
+}
+.create-page .input-area .text-input-container .text-input-options .more-btn.last {
+  border-bottom-right-radius: 0.5rem;
+}
 .create-page .input-area .text-input-container:has(:disabled), .create-page .input-area .text-input-container:has(.disabled) {
   background: transparent;
 }
-.create-page .input-area .url-input-container {
+.create-page .input-area .media-input-container {
   display: flex;
   flex-direction: row;
   position: absolute;
@@ -1165,45 +1194,56 @@ body #load-game-input {
   transition: all 0.3s ease-in-out;
   z-index: 0;
 }
-.create-page .input-area .url-input-container .url-input {
+.create-page .input-area .media-input-container .media-input {
   flex: 1;
   font-size: 0.75rem;
   border-radius: 0.5rem 0 0 0.5rem;
   width: 100%;
 }
-.create-page .input-area .url-input-container .url-btn {
+.create-page .input-area .media-input-container .media-btn {
   padding: 0.5rem;
   border-radius: 0;
   background: var(--background-dark);
   scale: 1;
   transform: none;
 }
-.create-page .input-area .url-input-container .url-btn:last-child {
+.create-page .input-area .media-input-container .media-btn:last-child {
   border-radius: 0 0.5rem 0.5rem 0;
 }
-.create-page .input-area .url-input-container.video-options {
+.create-page .input-area .media-input-container.video-options {
   gap: 0.75rem;
   top: 6.5rem;
   background: transparent;
 }
-.create-page .input-area .url-input-container.video-options .video-buttons-container {
+.create-page .input-area .media-input-container.video-options .video-buttons-container {
   display: flex;
   flex-direction: row;
   border-radius: 0.5rem;
   background: var(--background-dark);
   transition: all 0.3s ease-in-out;
 }
-.create-page .input-area .url-input-container.video-options .video-buttons-container:has(:disabled), .create-page .input-area .url-input-container.video-options .video-buttons-container:has(.disabled) {
+.create-page .input-area .media-input-container.video-options .video-buttons-container:has(:disabled), .create-page .input-area .media-input-container.video-options .video-buttons-container:has(.disabled) {
   background: transparent;
 }
-.create-page .input-area .url-input-container.video-options .video-buttons-container .url-btn:first-child {
+.create-page .input-area .media-input-container.video-options .video-buttons-container .media-btn:first-child {
   border-radius: 0.5rem 0 0 0.5rem;
 }
-.create-page .input-area .url-input-container.video-options .video-input {
+.create-page .input-area .media-input-container.video-options .video-input {
   font-size: 0.75rem;
 }
-.create-page .input-area .url-input-container:has(:disabled), .create-page .input-area .url-input-container:has(.disabled) {
+.create-page .input-area .media-input-container:has(:disabled), .create-page .input-area .media-input-container:has(.disabled) {
   background: transparent;
+}
+.create-page .input-area .timer-input-container {
+  display: flex;
+  flex-direction: row;
+  gap: 0.75rem;
+  position: absolute;
+  top: 6.5rem;
+  height: var(--small-row-height);
+  width: 100%;
+  transition: all 0.3s ease-in-out;
+  z-index: 0;
 }
 .create-page .controls {
   display: flex;
@@ -1233,7 +1273,7 @@ body #load-game-input {
 .create-page .controls .btn:hover {
   box-shadow: 0 0 10px 0 var(--text-hover);
 }
-.create-page .controls .btn iconify-icon {
+.create-page .controls .btn.up-btn iconify-icon, .create-page .controls .btn.down-btn iconify-icon {
   stroke: currentColor;
   stroke-width: 1px;
 }
