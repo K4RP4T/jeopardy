@@ -102,7 +102,7 @@
 	</div>
 	<ol class="question-list">
 		{#each category.questions as question, qIndex (qIndex)}
-			<li>
+			<li class="question-item">
 				<Button
 					type="button"
 					className="question-button question-button--{qIndex}
@@ -122,6 +122,15 @@
 							: question.value}
 					{/snippet}
 				</Button>
+				{#if question.enableTimer || game.settings.enableTimer}
+					<span
+						class="badge badge--{qIndex}
+						{question.solved !== 0 ? 'badge--solved' : ''}
+						{double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex) ? 'rainbow' : ''}"
+					>
+						{question.enableTimer ? question.timerDuration : game.settings.timerDuration}s
+					</span>
+				{/if}
 			</li>
 		{/each}
 	</ol>
