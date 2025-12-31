@@ -123,5 +123,7 @@ export class Game {
 		this.categories[cIndex].questions[qIndex].aLoop = false;
 		this.categories[cIndex].questions[qIndex].aStart = 0;
 		this.categories[cIndex].questions[qIndex].aEnd = 0;
+		this.categories[cIndex].questions[qIndex].enableTimer = false;
+		this.categories[cIndex].questions[qIndex].timerDuration = 0;
 	}
 }

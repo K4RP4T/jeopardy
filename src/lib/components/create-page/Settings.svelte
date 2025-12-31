@@ -108,7 +108,7 @@
 			<Checkbox
 				id="timer-checkbox"
 				className="settings__checkbox"
-				title="Toggle Question Timer"
+				title="Toggle Global Question Timer"
 				bind:checked={game.settings.enableTimer}
 				onchange={() => {
 					if (game.settings.enableTimer) {
@@ -118,7 +118,7 @@
 					}
 				}}
 			>
-				{#snippet content()}Question Timer{/snippet}
+				{#snippet content()}Global Question Timer{/snippet}
 			</Checkbox>
 			<NumberInput
 				id="timer-input"

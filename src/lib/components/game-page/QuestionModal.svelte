@@ -97,9 +97,9 @@
 		<span>{selectedQuestion.category.trim().replaceAll('\n', ' ')}</span>
 	{/snippet}
 	{#snippet timer()}
-		{#if game.settings.enableTimer}
+		{#if selectedQuestion.enableTimer}
 			<ModalTimer
-				duration={game.settings.timerDuration}
+				duration={selectedQuestion.timerDuration}
 				bind:elapsed={selectedQuestion.timerElapsed}
 				bind:running={selectedQuestion.timerRunning}
 				{answerQuestion}

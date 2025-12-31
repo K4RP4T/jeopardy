@@ -71,7 +71,7 @@
 		onclick={deleteCategory}
 	>
 		{#snippet content()}
-			<iconify-icon icon="material-symbols:close-rounded" width="1.5rem"></iconify-icon>
+			<iconify-icon icon="material-symbols:delete-rounded" width="1.5rem"></iconify-icon>
 		{/snippet}
 	</Button>
 	<Button

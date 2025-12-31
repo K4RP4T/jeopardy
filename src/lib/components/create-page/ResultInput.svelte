@@ -11,14 +11,14 @@
 
 	let { game, type }: Props = $props();
 
-	let isWinCollapsed = $state(false);
-	let isTieCollapsed = $state(false);
-	let isLossCollapsed = $state(false);
+	let showWinMediaOptions = $state(false);
+	let showTieMediaOptions = $state(false);
+	let showLossMediaOptions = $state(false);
 </script>
 
 <div class="input-area">
 	{#if type === 'win'}
-		<div class="text-input-container" class:collapsed={isWinCollapsed}>
+		<div class="text-input-container" class:show-media-options={showWinMediaOptions}>
 			<Input
 				type="textarea"
 				id="win-input"
@@ -26,33 +26,44 @@
 				title="Win Text"
 				bind:value={game.result.win}
 			/>
-			<Button
-				type="button"
-				className="more-btn"
-				title={isWinCollapsed ? 'Expand' : 'Collapse'}
-				onclick={() => {
-					isWinCollapsed = !isWinCollapsed;
-				}}
-			>
-				{#snippet content()}
-					<iconify-icon
-						icon="material-symbols:{isWinCollapsed ? 'expand-content' : 'collapse-content'}-rounded"
-						width="1.5rem"
-					></iconify-icon>
-				{/snippet}
-			</Button>
+			<div class="text-input-options">
+				<Button
+					type="button"
+					className="more-btn {showWinMediaOptions ? 'first last' : 'hidden'}"
+					title="Hide Options"
+					onclick={() => {
+						showWinMediaOptions = false;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:expand-all-rounded" width="1.5rem"></iconify-icon>
+					{/snippet}
+				</Button>
+				<Button
+					type="button"
+					className="more-btn {showWinMediaOptions ? 'hidden' : 'first last'}"
+					title="Show Media Options"
+					onclick={() => {
+						showWinMediaOptions = true;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:settings-rounded" width="1.5rem"></iconify-icon>
+					{/snippet}
+				</Button>
+			</div>
 		</div>
-		<div class="url-input-container">
+		<div class="media-input-container">
 			<Input
 				type="text"
 				id="win-media-input"
-				className="url-input"
+				className="media-input"
 				title="Win {game.result.winIsVideo ? 'YT Video' : 'Image'} URL"
 				bind:value={game.result.winUrl}
 			/>
 			<Button
 				type="button"
-				className="url-btn win"
+				className="media-btn win"
 				title="Toggle Media Type"
 				onclick={() => {
 					game.result.winIsVideo = !game.result.winIsVideo;
@@ -68,7 +79,7 @@
 				{/snippet}
 			</Button>
 		</div>
-		<div class="url-input-container video-options">
+		<div class="media-input-container video-options">
 			<NumberInput
 				id="win-video-start-input"
 				className="video-input"
@@ -88,7 +99,7 @@
 			<div class="video-buttons-container">
 				<Button
 					type="button"
-					className="url-btn"
+					className="media-btn"
 					title={game.result.winMute ? 'Muted' : 'Unmuted'}
 					disabled={!game.result.winIsVideo}
 					onclick={() => {
@@ -104,7 +115,7 @@
 				</Button>
 				<Button
 					type="button"
-					className="url-btn"
+					className="media-btn"
 					title={game.result.winLoop ? 'Looping' : 'Not Looping'}
 					disabled={!game.result.winIsVideo}
 					onclick={() => {
@@ -120,7 +131,7 @@
 				</Button>
 				<Button
 					type="button"
-					className="url-btn"
+					className="media-btn"
 					title={game.result.winOnlySound ? 'Only Sound' : 'Video & Sound'}
 					disabled={!game.result.winIsVideo}
 					onclick={() => {
@@ -139,7 +150,7 @@
 			</div>
 		</div>
 	{:else if type === 'tie'}
-		<div class="text-input-container" class:collapsed={isTieCollapsed}>
+		<div class="text-input-container" class:show-media-options={showTieMediaOptions}>
 			<Input
 				type="textarea"
 				id="tie-input"
@@ -147,33 +158,44 @@
 				title="Tie Text"
 				bind:value={game.result.tie}
 			/>
-			<Button
-				type="button"
-				className="more-btn"
-				title={isTieCollapsed ? 'Expand' : 'Collapse'}
-				onclick={() => {
-					isTieCollapsed = !isTieCollapsed;
-				}}
-			>
-				{#snippet content()}
-					<iconify-icon
-						icon="material-symbols:{isTieCollapsed ? 'expand-content' : 'collapse-content'}-rounded"
-						width="1.5rem"
-					></iconify-icon>
-				{/snippet}
-			</Button>
+			<div class="text-input-options">
+				<Button
+					type="button"
+					className="more-btn {showTieMediaOptions ? 'first last' : 'hidden'}"
+					title="Hide Options"
+					onclick={() => {
+						showTieMediaOptions = false;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:expand-all-rounded" width="1.5rem"></iconify-icon>
+					{/snippet}
+				</Button>
+				<Button
+					type="button"
+					className="more-btn {showTieMediaOptions ? 'hidden' : 'first last'}"
+					title="Show Media Options"
+					onclick={() => {
+						showTieMediaOptions = true;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:settings-rounded" width="1.5rem"></iconify-icon>
+					{/snippet}
+				</Button>
+			</div>
 		</div>
-		<div class="url-input-container">
+		<div class="media-input-container">
 			<Input
 				type="text"
 				id="tie-media-input"
-				className="url-input"
+				className="media-input"
 				title="Tie {game.result.tieIsVideo ? 'YT Video' : 'Image'} URL"
 				bind:value={game.result.tieUrl}
 			/>
 			<Button
 				type="button"
-				className="url-btn tie"
+				className="media-btn tie"
 				title="Toggle Media Type"
 				onclick={() => {
 					game.result.tieIsVideo = !game.result.tieIsVideo;
@@ -189,7 +211,7 @@
 				{/snippet}
 			</Button>
 		</div>
-		<div class="url-input-container video-options">
+		<div class="media-input-container video-options">
 			<NumberInput
 				id="tie-video-start-input"
 				className="video-input"
@@ -209,7 +231,7 @@
 			<div class="video-buttons-container">
 				<Button
 					type="button"
-					className="url-btn"
+					className="media-btn"
 					title={game.result.tieMute ? 'Muted' : 'Unmuted'}
 					disabled={!game.result.tieIsVideo}
 					onclick={() => {
@@ -225,7 +247,7 @@
 				</Button>
 				<Button
 					type="button"
-					className="url-btn"
+					className="media-btn"
 					title={game.result.tieLoop ? 'Looping' : 'Not Looping'}
 					disabled={!game.result.tieIsVideo}
 					onclick={() => {
@@ -241,7 +263,7 @@
 				</Button>
 				<Button
 					type="button"
-					className="url-btn"
+					className="media-btn"
 					title={game.result.tieOnlySound ? 'Only Sound' : 'Video & Sound'}
 					disabled={!game.result.tieIsVideo}
 					onclick={() => {
@@ -260,7 +282,7 @@
 			</div>
 		</div>
 	{:else if type === 'loss'}
-		<div class="text-input-container" class:collapsed={isLossCollapsed}>
+		<div class="text-input-container" class:show-media-options={showLossMediaOptions}>
 			<Input
 				type="textarea"
 				id="loss-input"
@@ -268,35 +290,44 @@
 				title="Loss Text"
 				bind:value={game.result.loss}
 			/>
-			<Button
-				type="button"
-				className="more-btn"
-				title={isLossCollapsed ? 'Expand' : 'Collapse'}
-				onclick={() => {
-					isLossCollapsed = !isLossCollapsed;
-				}}
-			>
-				{#snippet content()}
-					<iconify-icon
-						icon="material-symbols:{isLossCollapsed
-							? 'expand-content'
-							: 'collapse-content'}-rounded"
-						width="1.5rem"
-					></iconify-icon>
-				{/snippet}
-			</Button>
+			<div class="text-input-options">
+				<Button
+					type="button"
+					className="more-btn {showLossMediaOptions ? 'first last' : 'hidden'}"
+					title="Hide Options"
+					onclick={() => {
+						showLossMediaOptions = false;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:expand-all-rounded" width="1.5rem"></iconify-icon>
+					{/snippet}
+				</Button>
+				<Button
+					type="button"
+					className="more-btn {showLossMediaOptions ? 'hidden' : 'first last'}"
+					title="Show Media Options"
+					onclick={() => {
+						showLossMediaOptions = true;
+					}}
+				>
+					{#snippet content()}
+						<iconify-icon icon="material-symbols:settings-rounded" width="1.5rem"></iconify-icon>
+					{/snippet}
+				</Button>
+			</div>
 		</div>
-		<div class="url-input-container">
+		<div class="media-input-container">
 			<Input
 				type="text"
 				id="loss-media-input"
-				className="url-input"
+				className="media-input"
 				title="Loss {game.result.lossIsVideo ? 'YT Video' : 'Image'} URL"
 				bind:value={game.result.lossUrl}
 			/>
 			<Button
 				type="button"
-				className="url-btn loss"
+				className="media-btn loss"
 				title="Toggle Media Type"
 				onclick={() => {
 					game.result.lossIsVideo = !game.result.lossIsVideo;
@@ -312,7 +343,7 @@
 				{/snippet}
 			</Button>
 		</div>
-		<div class="url-input-container video-options">
+		<div class="media-input-container video-options">
 			<NumberInput
 				id="loss-video-start-input"
 				className="video-input"
@@ -332,7 +363,7 @@
 			<div class="video-buttons-container">
 				<Button
 					type="button"
-					className="url-btn"
+					className="media-btn"
 					title={game.result.lossMute ? 'Muted' : 'Unmuted'}
 					disabled={!game.result.lossIsVideo}
 					onclick={() => {
@@ -348,7 +379,7 @@
 				</Button>
 				<Button
 					type="button"
-					className="url-btn"
+					className="media-btn"
 					title={game.result.lossLoop ? 'Looping' : 'Not Looping'}
 					disabled={!game.result.lossIsVideo}
 					onclick={() => {
@@ -364,7 +395,7 @@
 				</Button>
 				<Button
 					type="button"
-					className="url-btn"
+					className="media-btn"
 					title={game.result.lossOnlySound ? 'Only Sound' : 'Video & Sound'}
 					disabled={!game.result.lossIsVideo}
 					onclick={() => {
