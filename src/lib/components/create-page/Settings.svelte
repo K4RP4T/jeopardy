@@ -82,15 +82,7 @@
 				id="double-checkbox"
 				className="settings__checkbox"
 				title="Toggle Double Jeopardy"
-				disabled={game.categories.length === 0}
 				bind:checked={game.settings.enableDouble}
-				onchange={() => {
-					if (game.settings.enableDouble) {
-						game.settings.doubleCount = 1;
-					} else {
-						game.settings.doubleCount = 0;
-					}
-				}}
 			>
 				{#snippet content()}Double Jeopardy{/snippet}
 			</Checkbox>
@@ -98,8 +90,8 @@
 				id="double-input"
 				className="settings__input"
 				title="Doubles Count"
-				min={1}
-				max={Math.max(game.categories.length * 5, 1)}
+				min={0}
+				max={Math.max(game.categories.length * 5, 0)}
 				disabled={!game.settings.enableDouble}
 				bind:value={game.settings.doubleCount}
 			/>
@@ -110,13 +102,6 @@
 				className="settings__checkbox"
 				title="Toggle Global Question Timer"
 				bind:checked={game.settings.enableTimer}
-				onchange={() => {
-					if (game.settings.enableTimer) {
-						game.settings.timerDuration = 60;
-					} else {
-						game.settings.timerDuration = 0;
-					}
-				}}
 			>
 				{#snippet content()}Global Question Timer{/snippet}
 			</Checkbox>

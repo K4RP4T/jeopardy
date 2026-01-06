@@ -143,7 +143,7 @@
 </script>
 
 <svelte:head>
-	<title>Jeopardy! - Creator</title>
+	<title>Creator - Jeopardy!</title>
 </svelte:head>
 
 <svelte:body

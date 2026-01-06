@@ -208,7 +208,7 @@
 </script>
 
 <svelte:head>
-	<title>Jeopardy! - Game</title>
+	<title>Game - Jeopardy!</title>
 </svelte:head>
 
 <div class="game-page">
