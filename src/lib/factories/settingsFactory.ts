@@ -8,7 +8,7 @@ const settingsFactory = (): SettingsData => ({
     enableScoreModification: false,
     enableHints: false,
     enableTimer: false,
-    timerDuration: 0,
+    timerDuration: 60,
     enableDouble: false,
     doubleCount: 0,
     enableFinal: false,

@@ -20,7 +20,7 @@ const questionFactory = (value: number): QuestionData => ({
     aStart: 0,
     aEnd: 0,
     enableTimer: false,
-    timerDuration: 0
+    timerDuration: 60
 });
 
 export default questionFactory;
