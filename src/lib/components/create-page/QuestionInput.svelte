@@ -191,13 +191,6 @@
 				className="timer-checkbox"
 				title="Toggle Individual Question Timer"
 				bind:checked={game.categories[cId].questions[qId].enableTimer}
-				onchange={() => {
-					if (game.categories[cId].questions[qId].enableTimer) {
-						game.categories[cId].questions[qId].timerDuration = 60;
-					} else {
-						game.categories[cId].questions[qId].timerDuration = 0;
-					}
-				}}
 			>
 				{#snippet content()}Individual Question Timer{/snippet}
 			</Checkbox>

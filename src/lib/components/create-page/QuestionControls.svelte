@@ -28,6 +28,7 @@
 			cId: cId,
 			qId: qId,
 			double: false,
+			enableTimer: false,
 			timerDuration: 0,
 			timerElapsed: 0,
 			timerRunning: false,

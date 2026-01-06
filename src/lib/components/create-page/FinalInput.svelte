@@ -40,6 +40,7 @@
 						? 'first last'
 						: 'hidden'}"
 					title="Hide Options"
+					disabled={!game.settings.enableFinal}
 					onclick={() => {
 						showQuestionMediaOptions = false;
 						showQuestionTimerOptions = false;
@@ -55,6 +56,7 @@
 						? 'hidden'
 						: 'first'}"
 					title="Show Media Options"
+					disabled={!game.settings.enableFinal}
 					onclick={() => {
 						showQuestionMediaOptions = true;
 						showQuestionTimerOptions = false;
@@ -70,6 +72,7 @@
 						? 'hidden'
 						: 'last'}"
 					title="Show Timer Options"
+					disabled={!game.settings.enableFinal}
 					onclick={() => {
 						showQuestionMediaOptions = false;
 						showQuestionTimerOptions = true;
@@ -190,13 +193,6 @@
 				className="timer-checkbox"
 				title="Toggle Individual Question Timer"
 				bind:checked={game.settings.finalQuestion.enableTimer}
-				onchange={() => {
-					if (game.settings.finalQuestion.enableTimer) {
-						game.settings.finalQuestion.timerDuration = 60;
-					} else {
-						game.settings.finalQuestion.timerDuration = 0;
-					}
-				}}
 			>
 				{#snippet content()}Individual Question Timer{/snippet}
 			</Checkbox>
@@ -225,6 +221,7 @@
 					type="button"
 					className="more-btn {showAnswerMediaOptions ? 'first last' : 'hidden'}"
 					title="Hide Options"
+					disabled={!game.settings.enableFinal}
 					onclick={() => {
 						showAnswerMediaOptions = false;
 					}}
@@ -237,6 +234,7 @@
 					type="button"
 					className="more-btn {showAnswerMediaOptions ? 'hidden' : 'first last'}"
 					title="Show Media Options"
+					disabled={!game.settings.enableFinal}
 					onclick={() => {
 						showAnswerMediaOptions = true;
 					}}
