@@ -223,6 +223,7 @@
 					type="button"
 					className="preview-btn small-btn"
 					title="Preview Game"
+					tooltip={true}
 					onclick={previewGame}
 				>
 					{#snippet content()}
