@@ -691,6 +691,10 @@
   background: var(--text-hover);
 }
 
+::selection {
+  background-color: var(--body-light);
+}
+
 @keyframes rainbow-color {
   0% {
     color: #d4a017;
