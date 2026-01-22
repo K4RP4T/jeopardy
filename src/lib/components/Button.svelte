@@ -8,6 +8,7 @@
 		className?: string;
 		title: string;
 		tooltip?: boolean;
+		tooltipDuration?: number;
 		tooltipDelay?: number;
 		disabled?: boolean;
 		href?: string;
@@ -23,6 +24,7 @@
 		className,
 		title,
 		tooltip,
+		tooltipDuration,
 		tooltipDelay,
 		disabled,
 		href,
@@ -47,6 +49,7 @@
 		{id}
 		class={'btn ' + (className ?? '') + (disabled ? ' disabled' : '')}
 		data-tooltip={tooltip ? title : null}
+		data-duration={tooltipDuration}
 		data-delay={tooltipDelay}
 		title={tooltip ? null : title}
 		aria-label={title}
@@ -73,6 +76,7 @@
 		{id}
 		class={'btn ' + (className ?? '') + (disabled ? ' disabled' : '')}
 		data-tooltip={tooltip ? title : null}
+		data-duration={tooltipDuration}
 		data-delay={tooltipDelay}
 		title={tooltip ? null : title}
 		aria-label={title}

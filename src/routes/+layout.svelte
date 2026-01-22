@@ -9,26 +9,27 @@
 	let { children }: Props = $props();
 
 	function toggleTooltip(e: MouseEvent) {
-		setTimeout(() => {
-			const target = e.target as HTMLElement;
-			const content = target.getAttribute('data-tooltip');
+		const target = e.target as HTMLElement;
+		const content = target.getAttribute('data-tooltip');
 
-			if (!content) {
-				tooltipShow = false;
-				return;
-			}
+		if (!content) {
+			tooltipShow = false;
+			return;
+		}
 
-			tooltipContent = content;
-			tooltipDelay = parseInt(target.getAttribute('data-delay') ?? `${TOOLTIP_DELAY}`);
-			anchorRect = target.getBoundingClientRect();
-			tooltipShow = true;
-		}, 100);
+		tooltipContent = content;
+		tooltipDuration = parseInt(target.getAttribute('data-duration') ?? `${TOOLTIP_DURATION}`);
+		tooltipDelay = parseInt(target.getAttribute('data-delay') ?? `${TOOLTIP_DELAY}`);
+		anchorRect = target.getBoundingClientRect();
+		tooltipShow = true;
 	}
 
+	const TOOLTIP_DURATION = 400;
 	const TOOLTIP_DELAY = 300;
 
 	let tooltipShow = $state<boolean>(false);
 	let tooltipContent = $state<string>('');
+	let tooltipDuration = $state<number>(TOOLTIP_DURATION);
 	let tooltipDelay = $state<number>(TOOLTIP_DELAY);
 	let anchorRect = $state<DOMRect | null>(null);
 	let tooltip = $state<HTMLDivElement | null>(null);
@@ -39,6 +40,7 @@
 <Tooltip
 	show={tooltipShow}
 	content={tooltipContent}
+	duration={tooltipDuration}
 	delay={tooltipDelay}
 	{anchorRect}
 	bind:tooltip

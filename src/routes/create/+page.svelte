@@ -176,7 +176,7 @@
 	{#if isPageLoaded}
 		<div class="create-page__grid" in:blur={{ duration: 300 }}>
 			<aside class="create-page__buttons">
-				<Button type="link" className="back-btn small-btn" title="Go Back" href="/">
+				<Button type="link" className="back-btn small-btn" title="Go back" tooltip={true} href="/">
 					{#snippet content()}
 						<iconify-icon
 							icon="material-symbols:arrow-forward-ios-rounded"
@@ -188,7 +188,8 @@
 				<Button
 					type="button"
 					className="add-btn"
-					title="Add Category"
+					title="Add a new category"
+					tooltip={true}
 					disabled={game.categories.length >= MAX_CATEGORIES}
 					onclick={addCategory}
 				>
@@ -199,7 +200,8 @@
 				<Button
 					type="button"
 					className="settings-btn small-btn"
-					title="Open Settings"
+					title="Open game settings menu"
+					tooltip={true}
 					onclick={toggleModal}
 				>
 					{#snippet content()}
@@ -211,7 +213,8 @@
 				<Button
 					type="button"
 					className="reset-btn small-btn"
-					title="Reset Game"
+					title="Clear all data"
+					tooltip={true}
 					onclick={resetGame}
 				>
 					{#snippet content()}
@@ -222,7 +225,7 @@
 				<Button
 					type="button"
 					className="preview-btn small-btn"
-					title="Preview Game"
+					title="Preview your progress"
 					tooltip={true}
 					onclick={previewGame}
 				>
@@ -237,12 +240,12 @@
 					maxlength={MAX_INPUT_LENGTH}
 					bind:value={game.settings.name}
 				/>
-				<Button type="button" className="load-btn small-btn" title="Load Game" onclick={selectFile}>
+				<Button type="button" className="load-btn small-btn" title="Load a previously saved game file" tooltip={true} onclick={selectFile}>
 					{#snippet content()}
 						<iconify-icon icon="material-symbols:upload-2-rounded" width="1.5rem"></iconify-icon>
 					{/snippet}
 				</Button>
-				<Button type="button" className="save-btn small-btn" title="Save Game" onclick={saveGame}>
+				<Button type="button" className="save-btn small-btn" title="[CTRL + S]<br>Save and download the game file" tooltip={true} onclick={saveGame}>
 					{#snippet content()}
 						<iconify-icon icon="material-symbols:save-rounded" width="1.5rem"></iconify-icon>
 					{/snippet}

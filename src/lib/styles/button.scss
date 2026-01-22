@@ -21,6 +21,10 @@
     cursor: pointer;
     transition: all 0.3s ease-in-out;
 
+    * {
+        pointer-events: none;
+    }
+
     &.small-btn {
         min-height: 3.5rem;
         max-height: 3.5rem;
@@ -41,6 +45,7 @@
                 color.change($text, $alpha: 0.2),
                 transparent);
         transition: left 0.3s ease-in-out;
+        pointer-events: none;
     }
 
     &:hover,
