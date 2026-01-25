@@ -48,7 +48,7 @@
 					}}
 				>
 					{#snippet content()}
-						<iconify-icon icon="material-symbols:settings-rounded" width="1.5rem"></iconify-icon>
+						<iconify-icon icon="material-symbols:link-2-rounded" width="1.5rem"></iconify-icon>
 					{/snippet}
 				</Button>
 			</div>
@@ -180,7 +180,7 @@
 					}}
 				>
 					{#snippet content()}
-						<iconify-icon icon="material-symbols:settings-rounded" width="1.5rem"></iconify-icon>
+						<iconify-icon icon="material-symbols:link-2-rounded" width="1.5rem"></iconify-icon>
 					{/snippet}
 				</Button>
 			</div>
@@ -312,7 +312,7 @@
 					}}
 				>
 					{#snippet content()}
-						<iconify-icon icon="material-symbols:settings-rounded" width="1.5rem"></iconify-icon>
+						<iconify-icon icon="material-symbols:link-2-rounded" width="1.5rem"></iconify-icon>
 					{/snippet}
 				</Button>
 			</div>
