@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { type Snippet } from 'svelte';
+	import { type Placement } from '$lib/classes/tooltip.svelte';
 	import playSound from '$lib/utils/playSound';
 
 	interface Props {
@@ -10,7 +11,7 @@
 		tooltip?: boolean;
 		tooltipDuration?: number;
 		tooltipDelay?: number;
-		tooltipPlacement?: 'top' | 'right' | 'bottom' | 'left';
+		tooltipPlacement?: Placement;
 		disabled?: boolean;
 		href?: string;
 		onclick?: (e: MouseEvent) => void;
