@@ -2,8 +2,7 @@
 	import Checkbox from '$lib/components/Checkbox.svelte';
 	import Input from '$lib/components/Input.svelte';
 	import NumberInput from '$lib/components/NumberInput.svelte';
-	import ResultInput from './ResultInput.svelte';
-	import FinalInput from './FinalInput.svelte';
+	import GameInput from './GameInput.svelte';
 	import type { Game } from '$lib/classes/game.svelte';
 	import { MIN_TIMER_DURATION, MAX_TIMER_DURATION, MAX_INPUT_LENGTH } from '$lib/utils/constants';
 
@@ -54,8 +53,8 @@
 		/>
 	</div>
 	<div class="settings__row">
-		<FinalInput {game} type="question" />
-		<FinalInput {game} type="answer" />
+		<GameInput {game} cId={-1} qId={-1} type="Question" isFinal={true} isResult={false} />
+		<GameInput {game} cId={-1} qId={-1} type="Answer" isFinal={true} isResult={false} />
 	</div>
 	<div class="settings__row">
 		<div class="settings__column">
@@ -117,8 +116,8 @@
 		</div>
 	</div>
 	<div class="settings__row">
-		<ResultInput {game} type="win" />
-		<ResultInput {game} type="tie" />
-		<ResultInput {game} type="loss" />
+		<GameInput {game} cId={-1} qId={-1} type="Win" isFinal={false} isResult={true} />
+		<GameInput {game} cId={-1} qId={-1} type="Tie" isFinal={false} isResult={true} />
+		<GameInput {game} cId={-1} qId={-1} type="Loss" isFinal={false} isResult={true} />
 	</div>
 </div>

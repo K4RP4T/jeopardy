@@ -51,7 +51,7 @@
 		className="up-btn"
 		title="Move {title ? title : index + 1 + '. category'} up"
 		tooltip={true}
-		tooltipPlacement="right"
+		tooltipPlacement="left"
 		disabled={game.categories.length <= MIN_CATEGORIES}
 		onclick={() => {
 			moveCategory(-1);
@@ -67,7 +67,7 @@
 		className="delete-btn"
 		title="Delete {title ? title : index + 1 + '. category'}"
 		tooltip={true}
-		tooltipPlacement="right"
+		tooltipPlacement="left"
 		disabled={game.categories.length <= MIN_CATEGORIES}
 		onclick={deleteCategory}
 	>
@@ -80,7 +80,7 @@
 		className="down-btn"
 		title="Move {title ? title : index + 1 + '. category'} down"
 		tooltip={true}
-		tooltipPlacement="right"
+		tooltipPlacement="left"
 		disabled={game.categories.length <= MIN_CATEGORIES}
 		onclick={() => {
 			moveCategory(1);

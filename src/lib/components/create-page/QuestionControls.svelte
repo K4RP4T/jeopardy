@@ -53,7 +53,7 @@
 		className="up-btn"
 		title="Move ${game.categories[cId].questions[qId].value} question up"
 		tooltip={true}
-		tooltipPlacement="left"
+		tooltipPlacement="right"
 		onclick={() => {
 			moveQuestion(-1);
 		}}
@@ -68,7 +68,7 @@
 		className="preview-btn"
 		title="Preview ${game.categories[cId].questions[qId].value} question"
 		tooltip={true}
-		tooltipPlacement="left"
+		tooltipPlacement="right"
 		onclick={previewQuestion}
 	>
 		{#snippet content()}
@@ -80,7 +80,7 @@
 		className="down-btn"
 		title="Move ${game.categories[cId].questions[qId].value} question down"
 		tooltip={true}
-		tooltipPlacement="left"
+		tooltipPlacement="right"
 		onclick={() => {
 			moveQuestion(1);
 		}}
