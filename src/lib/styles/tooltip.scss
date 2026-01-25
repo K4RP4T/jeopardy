@@ -23,22 +23,33 @@
         height: 0;
         border-style: solid;
         border-width: 0.5rem; // do not change
-        transform: translateX(-50%);
     }
-
+    
     &--top {
         .tooltip__arrow {
             border-color: var(--text-hover) transparent transparent transparent;
-            top: 100%;
-            bottom: auto;
+            transform: translateY(0%) translateX(-50%);
+        }
+    }
+
+    &--right {
+        .tooltip__arrow {
+            border-color: transparent var(--text-hover) transparent transparent;
+            transform: translateY(-50%) translateX(-100%);
         }
     }
 
     &--bottom {
         .tooltip__arrow {
             border-color: transparent transparent var(--text-hover) transparent;
-            top: auto;
-            bottom: 100%;
+            transform: translateY(-100%) translateX(-50%);
+        }
+    }
+
+    &--left {
+        .tooltip__arrow {
+            border-color: transparent transparent transparent var(--text-hover);
+            transform: translateY(-50%) translateX(0%);
         }
     }
 }

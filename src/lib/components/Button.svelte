@@ -10,6 +10,7 @@
 		tooltip?: boolean;
 		tooltipDuration?: number;
 		tooltipDelay?: number;
+		tooltipPlacement?: 'top' | 'right' | 'bottom' | 'left';
 		disabled?: boolean;
 		href?: string;
 		onclick?: (e: MouseEvent) => void;
@@ -26,6 +27,7 @@
 		tooltip,
 		tooltipDuration,
 		tooltipDelay,
+		tooltipPlacement,
 		disabled,
 		href,
 		onclick,
@@ -51,6 +53,7 @@
 		data-tooltip={tooltip ? title : null}
 		data-duration={tooltipDuration}
 		data-delay={tooltipDelay}
+		data-placement={tooltipPlacement}
 		title={tooltip ? null : title}
 		aria-label={title}
 		tabindex={disabled ? -1 : 0}
@@ -78,6 +81,7 @@
 		data-tooltip={tooltip ? title : null}
 		data-duration={tooltipDuration}
 		data-delay={tooltipDelay}
+		data-placement={tooltipPlacement}
 		title={tooltip ? null : title}
 		aria-label={title}
 		tabindex={disabled ? -1 : 0}

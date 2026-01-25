@@ -1,12 +1,15 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
 	import { tick } from 'svelte';
+	import type { Placement, Position } from '$lib/classes/tooltip.svelte';
+	import { TOOLTIP_GAP } from '$lib/utils/constants';
 
 	interface Props {
 		show: boolean;
 		content: string;
 		duration: number;
 		delay: number;
+		placement?: Placement;
 		anchorRect: DOMRect | null;
 		tooltip: HTMLDivElement | null;
 	}
@@ -17,26 +20,15 @@
 		duration,
 		delay,
 		anchorRect,
+		placement = 'top',
 		tooltip = $bindable<HTMLDivElement | null>(null)
 	}: Props = $props();
-
-	interface Position {
-		tooltip: {
-			top: number;
-			left: number;
-			placement: 'top' | 'bottom';
-		};
-		arrow: {
-			top: number;
-			left: number;
-		};
-	}
 
 	let position = $state<Position>({
 		tooltip: {
 			top: 0,
 			left: 0,
-			placement: 'top'
+			placement: placement
 		},
 		arrow: {
 			top: 0,
@@ -46,20 +38,18 @@
 
 	let resizeObserver: ResizeObserver | null = null;
 
-	const GAP = 8;
-
 	const updatePosition = async () => {
 		if (!tooltip || !anchorRect) return;
 
 		await tick();
 
-		position = computeTooltipPosition(anchorRect, tooltip.getBoundingClientRect(), 'top');
+		position = computeTooltipPosition(anchorRect, tooltip.getBoundingClientRect(), placement);
 	};
 
 	function computeTooltipPosition(
 		anchor: DOMRect,
 		tooltip: DOMRect,
-		placement: 'top' | 'bottom'
+		placement: Placement
 	): Position {
 		const vw = window.innerWidth;
 		const vh = window.innerHeight;
@@ -71,29 +61,50 @@
 		let arrowLeft = 0;
 
 		switch (placement) {
-			case 'bottom':
-				tooltipTop = anchor.bottom + GAP;
-				tooltipLeft = anchor.left + anchor.width / 2 - tooltip.width / 2;
-				arrowTop = -GAP * 2;
-				break;
-
 			case 'top':
-				tooltipTop = anchor.top - tooltip.height - GAP;
+				tooltipTop = anchor.top - tooltip.height - TOOLTIP_GAP;
 				tooltipLeft = anchor.left + anchor.width / 2 - tooltip.width / 2;
 				arrowTop = tooltip.height;
 				break;
-		}
 
-		if (placement === 'bottom' && tooltipTop + tooltip.height > vh)
-			return computeTooltipPosition(anchor, tooltip, 'top');
+			case 'right':
+				tooltipTop = anchor.top + anchor.height / 2 - tooltip.height / 2;
+				tooltipLeft = anchor.right + TOOLTIP_GAP;
+				arrowLeft = 0;
+				break;
+
+			case 'bottom':
+				tooltipTop = anchor.bottom + TOOLTIP_GAP;
+				tooltipLeft = anchor.left + anchor.width / 2 - tooltip.width / 2;
+				arrowTop = 0;
+				break;
+
+			case 'left':
+				tooltipTop = anchor.top + anchor.height / 2 - tooltip.height / 2;
+				tooltipLeft = anchor.left - tooltip.width - TOOLTIP_GAP;
+				arrowLeft = tooltip.width;
+				break;
+		}
 
 		if (placement === 'top' && tooltipTop < 0)
 			return computeTooltipPosition(anchor, tooltip, 'bottom');
 
-		tooltipTop = Math.max(GAP, Math.min(tooltipTop, vh - tooltip.height - GAP));
-		tooltipLeft = Math.max(GAP, Math.min(tooltipLeft, vw - tooltip.width - GAP));
+		if (placement === 'right' && tooltipLeft + tooltip.width > vw)
+			return computeTooltipPosition(anchor, tooltip, 'left');
 
-		arrowLeft = anchor.left + anchor.width / 2 - tooltipLeft;
+		if (placement === 'bottom' && tooltipTop + tooltip.height > vh)
+			return computeTooltipPosition(anchor, tooltip, 'top');
+
+		if (placement === 'left' && tooltipLeft < 0)
+			return computeTooltipPosition(anchor, tooltip, 'right');
+
+		tooltipTop = Math.max(TOOLTIP_GAP, Math.min(tooltipTop, vh - tooltip.height - TOOLTIP_GAP));
+		tooltipLeft = Math.max(TOOLTIP_GAP, Math.min(tooltipLeft, vw - tooltip.width - TOOLTIP_GAP));
+
+		if (placement === 'top' || placement === 'bottom')
+			arrowLeft = anchor.left + anchor.width / 2 - tooltipLeft;
+		else if (placement === 'left' || placement === 'right')
+			arrowTop = anchor.top + anchor.height / 2 - tooltipTop;
 
 		return {
 			tooltip: { top: tooltipTop, left: tooltipLeft, placement },
@@ -119,7 +130,7 @@
 	});
 </script>
 
-{#if show}
+{#if show && content}
 	<div
 		class="tooltip tooltip--{position.tooltip.placement}"
 		style="top: {position.tooltip.top}px; left: {position.tooltip.left}px;"
