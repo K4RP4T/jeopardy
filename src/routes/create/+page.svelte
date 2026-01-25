@@ -8,7 +8,7 @@
 	import Category from '$lib/components/create-page/Category.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import Input from '$lib/components/Input.svelte';
-	import QuestionInput from '$lib/components/create-page/QuestionInput.svelte';
+	import GameInput from '$lib/components/create-page/GameInput.svelte';
 	import QuestionControls from '$lib/components/create-page/QuestionControls.svelte';
 	import Settings from '$lib/components/create-page/Settings.svelte';
 	import Modal from '$lib/components/Modal.svelte';
@@ -279,8 +279,8 @@
 						<ol class="question-inputs">
 							{#each game.categories[selectedId].questions as question, qIndex (question)}
 								<li class="question-answer-pair" animate:flip={{ duration: 300 }}>
-									<QuestionInput {game} cId={selectedId} qId={qIndex} type="question" />
-									<QuestionInput {game} cId={selectedId} qId={qIndex} type="answer" />
+									<GameInput {game} cId={selectedId} qId={qIndex} type="Question" isFinal={false} isResult={false} />
+									<GameInput {game} cId={selectedId} qId={qIndex} type="Answer" isFinal={false} isResult={false} />
 									<QuestionControls {game} cId={selectedId} qId={qIndex} />
 								</li>
 							{/each}
