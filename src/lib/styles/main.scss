@@ -30,6 +30,10 @@
     }
 }
 
+::selection {
+    background-color: var(--body-light);
+}
+
 body {
     @include rainbow-color;
     @include rainbow-background;

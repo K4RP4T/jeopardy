@@ -323,7 +323,8 @@
 					<Button
 						type="button"
 						className="back-btn small-btn"
-						title="Go Back"
+						title="Go back"
+						tooltip={true}
 						onclick={() => {
 							if (localStorage.getItem('preview') === 'true') {
 								localStorage.removeItem('preview');
@@ -345,7 +346,8 @@
 					<Button
 						type="button"
 						className="restart-btn small-btn"
-						title="Restart Game"
+						title="Restart the game"
+						tooltip={true}
 						onclick={restartGame}
 					>
 						{#snippet content()}
@@ -355,7 +357,8 @@
 					<Button
 						type="button"
 						className="finish-btn"
-						title="Finish Game"
+						title={game.settings.enableFinal ? 'Reveal Final Jeopardy' : 'Proceed to results'}
+						tooltip={true}
 						onclick={() => finishGame(true)}
 					>
 						{#snippet content()}
@@ -366,7 +369,8 @@
 					<Button
 						type="button"
 						className="rules-btn small-btn"
-						title="View Game Rules"
+						title="Feature not yet implemented"
+						tooltip={true}
 						onclick={() => {}}
 						disabled={true}
 					>
@@ -378,7 +382,8 @@
 					<Button
 						type="button"
 						className="qr-btn small-btn"
-						title="View QR Code"
+						title="Feature not yet implemented"
+						tooltip={true}
 						onclick={() => {}}
 						disabled={true}
 					>

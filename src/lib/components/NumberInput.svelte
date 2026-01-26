@@ -1,6 +1,7 @@
 <script lang="ts">
 	import Button from './Button.svelte';
 	import { INTERVAL_DELAY, TIMEOUT_DELAY } from '$lib/utils/constants';
+	import once from '$lib/utils/once';
 
 	interface Props {
 		id: string;
@@ -26,6 +27,7 @@
 
 	let interval: number;
 	let timeout: number;
+	let input: HTMLInputElement;
 
 	function increment() {
 		if (typeof value === 'number') {
@@ -74,7 +76,9 @@
 		{max}
 		{onclick}
 		onfocusout={() => (value = Math.min(Math.max(value, min), max))}
+		onfocusin={once(() => input.select())}
 		bind:value
+		bind:this={input}
 	/>
 	<span class={'input__btn-container ' + (className ?? '')}>
 		<Button

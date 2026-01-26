@@ -12,16 +12,21 @@
 	import QuestionControls from '$lib/components/create-page/QuestionControls.svelte';
 	import Settings from '$lib/components/create-page/Settings.svelte';
 	import Modal from '$lib/components/Modal.svelte';
+	import QuestionModal from '$lib/components/game-page/QuestionModal.svelte';
 	import downloadJson from '$lib/utils/downloadJson';
 	import loadFile from '$lib/utils/loadFile';
+	import { SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 	import { MAX_CATEGORIES, MAX_INPUT_LENGTH } from '$lib/utils/constants';
 
 	const game = new Game();
 	let selectedId = $state<number>(-1);
 	let fileInput = $state<HTMLInputElement | null>(null);
 	let categoriesContainer = $state<HTMLElement | null>(null);
-	let isModalHidden = $state<boolean>(true);
+	let isSettingsModalHidden = $state<boolean>(true);
 	let isPageLoaded = $state<boolean>(false);
+	let score = $state<number>(0);
+	let isQuestionModalHidden = $state<boolean>(true);
+	const selectedQuestion = new SelectedQuestion();
 
 	function addCategory() {
 		if (!game.addCategory()) {
@@ -126,7 +131,7 @@
 	}
 
 	function toggleModal() {
-		isModalHidden = !isModalHidden;
+		isSettingsModalHidden = !isSettingsModalHidden;
 	}
 
 	onMount(() => {
@@ -156,7 +161,15 @@
 />
 
 <div class="create-page">
-	<Modal bind:isHidden={isModalHidden} hide={toggleModal}>
+	<QuestionModal
+		{game}
+		bind:isHidden={isQuestionModalHidden}
+		{selectedQuestion}
+		bind:score
+		finishGame={() => {}}
+	/>
+
+	<Modal bind:isHidden={isSettingsModalHidden} hide={toggleModal}>
 		{#snippet icon()}
 			<iconify-icon icon="material-symbols:settings-rounded" width="2rem"></iconify-icon>
 		{/snippet}
@@ -164,7 +177,7 @@
 			<span>Game Settings</span>
 		{/snippet}
 		{#snippet content()}
-			<Settings {game} />
+			<Settings {game} bind:isSettingsModalHidden bind:isQuestionModalHidden {selectedQuestion} />
 		{/snippet}
 		{#snippet footer()}
 			<Button type="button" className="modal__btn" title="Apply" onclick={toggleModal}>
@@ -240,12 +253,24 @@
 					maxlength={MAX_INPUT_LENGTH}
 					bind:value={game.settings.name}
 				/>
-				<Button type="button" className="load-btn small-btn" title="Load a previously saved game file" tooltip={true} onclick={selectFile}>
+				<Button
+					type="button"
+					className="load-btn small-btn"
+					title="Load a previously saved game file"
+					tooltip={true}
+					onclick={selectFile}
+				>
 					{#snippet content()}
 						<iconify-icon icon="material-symbols:upload-2-rounded" width="1.5rem"></iconify-icon>
 					{/snippet}
 				</Button>
-				<Button type="button" className="save-btn small-btn" title="[CTRL + S]<br>Save and download the game file" tooltip={true} onclick={saveGame}>
+				<Button
+					type="button"
+					className="save-btn small-btn"
+					title="[CTRL + S]<br>Save and download the game file"
+					tooltip={true}
+					onclick={saveGame}
+				>
 					{#snippet content()}
 						<iconify-icon icon="material-symbols:save-rounded" width="1.5rem"></iconify-icon>
 					{/snippet}
@@ -279,9 +304,29 @@
 						<ol class="question-inputs">
 							{#each game.categories[selectedId].questions as question, qIndex (question)}
 								<li class="question-answer-pair" animate:flip={{ duration: 300 }}>
-									<GameInput {game} cId={selectedId} qId={qIndex} type="Question" isFinal={false} isResult={false} />
-									<GameInput {game} cId={selectedId} qId={qIndex} type="Answer" isFinal={false} isResult={false} />
-									<QuestionControls {game} cId={selectedId} qId={qIndex} />
+									<GameInput
+										{game}
+										cId={selectedId}
+										qId={qIndex}
+										type="Question"
+										isFinal={false}
+										isResult={false}
+									/>
+									<GameInput
+										{game}
+										cId={selectedId}
+										qId={qIndex}
+										type="Answer"
+										isFinal={false}
+										isResult={false}
+									/>
+									<QuestionControls
+										{game}
+										cId={selectedId}
+										qId={qIndex}
+										bind:isQuestionModalHidden
+										{selectedQuestion}
+									/>
 								</li>
 							{/each}
 						</ol>
