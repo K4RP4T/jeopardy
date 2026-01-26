@@ -15,11 +15,11 @@
 	let isQuestionModalHidden = $state<boolean>(true);
 	let score = $state<number>(0);
 	const selectedQuestion = new SelectedQuestion();
-	
+
 	function moveQuestion(direction: number) {
 		game.moveQuestion(cId, qId, direction);
 	}
-	
+
 	function previewQuestion() {
 		selectedQuestion.set({
 			...game.categories[cId].questions[qId],
@@ -34,7 +34,7 @@
 			timerRunning: false,
 			isFinal: false
 		});
-		
+
 		isQuestionModalHidden = false;
 	}
 </script>
@@ -51,7 +51,9 @@
 	<Button
 		type="button"
 		className="up-btn"
-		title="Move Question Up"
+		title="Move ${game.categories[cId].questions[qId].value} question up"
+		tooltip={true}
+		tooltipPlacement="right"
 		onclick={() => {
 			moveQuestion(-1);
 		}}
@@ -61,7 +63,14 @@
 			></iconify-icon>
 		{/snippet}
 	</Button>
-	<Button type="button" className="preview-btn" title="Preview Question" onclick={previewQuestion}>
+	<Button
+		type="button"
+		className="preview-btn"
+		title="Preview ${game.categories[cId].questions[qId].value} question"
+		tooltip={true}
+		tooltipPlacement="right"
+		onclick={previewQuestion}
+	>
 		{#snippet content()}
 			<iconify-icon icon="material-symbols:search-rounded" width="1.5rem"></iconify-icon>
 		{/snippet}
@@ -69,7 +78,9 @@
 	<Button
 		type="button"
 		className="down-btn"
-		title="Move Question Down"
+		title="Move ${game.categories[cId].questions[qId].value} question down"
+		tooltip={true}
+		tooltipPlacement="right"
 		onclick={() => {
 			moveQuestion(1);
 		}}

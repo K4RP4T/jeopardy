@@ -7,9 +7,10 @@
 		game: Game;
 		index: number;
 		selectedId: number;
+		title: string;
 	}
 
-	let { game, index, selectedId = $bindable<number>() }: Props = $props();
+	let { game, index, selectedId = $bindable<number>(), title }: Props = $props();
 
 	function moveCategory(direction: number) {
 		const result = game.moveCategory(index, direction);
@@ -48,7 +49,9 @@
 	<Button
 		type="button"
 		className="up-btn"
-		title="Move Category Up"
+		title="Move {title ? title : index + 1 + '. category'} up"
+		tooltip={true}
+		tooltipPlacement="left"
 		disabled={game.categories.length <= MIN_CATEGORIES}
 		onclick={() => {
 			moveCategory(-1);
@@ -62,7 +65,9 @@
 	<Button
 		type="button"
 		className="delete-btn"
-		title="Delete Category"
+		title="Delete {title ? title : index + 1 + '. category'}"
+		tooltip={true}
+		tooltipPlacement="left"
 		disabled={game.categories.length <= MIN_CATEGORIES}
 		onclick={deleteCategory}
 	>
@@ -73,7 +78,9 @@
 	<Button
 		type="button"
 		className="down-btn"
-		title="Move Category Down"
+		title="Move {title ? title : index + 1 + '. category'} down"
+		tooltip={true}
+		tooltipPlacement="left"
 		disabled={game.categories.length <= MIN_CATEGORIES}
 		onclick={() => {
 			moveCategory(1);

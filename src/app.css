@@ -147,6 +147,9 @@
   cursor: pointer;
   transition: all 0.3s ease-in-out;
 }
+.btn * {
+  pointer-events: none;
+}
 .btn.small-btn {
   min-height: 3.5rem;
   max-height: 3.5rem;
@@ -162,6 +165,7 @@
   height: 100%;
   background: linear-gradient(120deg, transparent, oklch(100% 0 0deg / 0.2), transparent);
   transition: left 0.3s ease-in-out;
+  pointer-events: none;
 }
 .btn:hover, .btn:focus-visible {
   box-shadow: 0 0 10px 0 var(--text-hover);
@@ -661,6 +665,45 @@
 }
 .modal.rainbow .modal__footer {
   animation: rainbow-border 5s linear infinite;
+}
+
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1000;
+}
+.tooltip__content {
+  font-size: 0.75rem;
+  line-height: 150%;
+  text-align: center;
+  padding: 0.75rem;
+  border: 1px solid var(--text-hover);
+  border-radius: 0.75rem;
+  color: var(--text);
+  background: var(--background-dark);
+}
+.tooltip__arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0.5rem;
+}
+.tooltip--top .tooltip__arrow {
+  border-color: var(--text-hover) transparent transparent transparent;
+  transform: translateY(0%) translateX(-50%);
+}
+.tooltip--right .tooltip__arrow {
+  border-color: transparent var(--text-hover) transparent transparent;
+  transform: translateY(-50%) translateX(-100%);
+}
+.tooltip--bottom .tooltip__arrow {
+  border-color: transparent transparent var(--text-hover) transparent;
+  transform: translateY(-100%) translateX(-50%);
+}
+.tooltip--left .tooltip__arrow {
+  border-color: transparent transparent transparent var(--text-hover);
+  transform: translateY(-50%) translateX(0%);
 }
 
 * {
