@@ -5,12 +5,23 @@
 	import GameInput from './GameInput.svelte';
 	import type { Game } from '$lib/classes/game.svelte';
 	import { MIN_TIMER_DURATION, MAX_TIMER_DURATION, MAX_INPUT_LENGTH } from '$lib/utils/constants';
+	import Button from '../Button.svelte';
+	import previewQuestion from '$lib/utils/previewQuestion';
+	import type { SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 
 	interface Props {
 		game: Game;
+		isSettingsModalHidden: boolean;
+		isQuestionModalHidden: boolean;
+		selectedQuestion: SelectedQuestion;
 	}
 
-	let { game }: Props = $props();
+	let {
+		game,
+		isSettingsModalHidden = $bindable<boolean>(),
+		isQuestionModalHidden = $bindable<boolean>(),
+		selectedQuestion
+	}: Props = $props();
 </script>
 
 <div class="settings">
@@ -42,15 +53,34 @@
 				{#snippet content()}Final Jeopardy{/snippet}
 			</Checkbox>
 		</div>
-		<Input
-			type="text"
-			id="final-category-input"
-			className="settings__input"
-			title="Final Category"
-			maxlength={MAX_INPUT_LENGTH}
-			disabled={!game.settings.enableFinal}
-			bind:value={game.settings.finalCategory}
-		/>
+		<div class="input__wrapper">
+			<Input
+				type="text"
+				id="final-category-input"
+				className="settings__input"
+				title="Final Category"
+				maxlength={MAX_INPUT_LENGTH}
+				disabled={!game.settings.enableFinal}
+				bind:value={game.settings.finalCategory}
+			/>
+			<Button
+				type="button"
+				className="preview-btn"
+				title="Preview final question"
+				tooltip={true}
+				tooltipPlacement="right"
+				disabled={!game.settings.enableFinal}
+				onclick={() => {
+					isSettingsModalHidden = true;
+					previewQuestion(game, -1, -1, true, selectedQuestion);
+					isQuestionModalHidden = false;
+				}}
+			>
+				{#snippet content()}
+					<iconify-icon icon="material-symbols:search-rounded" width="1.5rem"></iconify-icon>
+				{/snippet}
+			</Button>
+		</div>
 	</div>
 	<div class="settings__row">
 		<GameInput {game} cId={-1} qId={-1} type="Question" isFinal={true} isResult={false} />
