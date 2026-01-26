@@ -105,6 +105,15 @@
 			>
 				{#snippet content()}Hints{/snippet}
 			</Checkbox>
+			<Checkbox
+				id="reveal-hints-checkbox"
+				className="settings__checkbox"
+				title="Reveal Questions with Hints"
+				bind:checked={game.settings.revealHints}
+				disabled={!game.settings.enableHints}
+			>
+				{#snippet content()}Show Hint Icons{/snippet}
+			</Checkbox>
 		</div>
 		<div class="settings__column">
 			<Checkbox
@@ -124,6 +133,15 @@
 				disabled={!game.settings.enableDouble}
 				bind:value={game.settings.doubleCount}
 			/>
+			<Checkbox
+				id="reveal-double-checkbox"
+				className="settings__checkbox"
+				title="Reveal Double Jeopardy Questions"
+				bind:checked={game.settings.revealDouble}
+				disabled={!game.settings.enableDouble}
+			>
+				{#snippet content()}Show Double Jeopardy{/snippet}
+			</Checkbox>
 		</div>
 		<div class="settings__column">
 			<Checkbox
@@ -143,6 +161,14 @@
 				disabled={!game.settings.enableTimer}
 				bind:value={game.settings.timerDuration}
 			/>
+			<Checkbox
+				id="reveal-timer-checkbox"
+				className="settings__checkbox"
+				title="Reveal Question Timer Icons"
+				bind:checked={game.settings.revealTimer}
+			>
+				{#snippet content()}Show Timer Icons{/snippet}
+			</Checkbox>
 		</div>
 	</div>
 	<div class="settings__row">

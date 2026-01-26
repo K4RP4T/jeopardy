@@ -238,7 +238,10 @@
                         &.loss {
                             color: var(--loss) !important;
                         }
+                    }
 
+                    &--solved,
+                    &--revealed {
                         &.rainbow {
                             animation: rainbow-background 5s linear infinite, rainbow-shadow 5s linear infinite;
                         }
@@ -353,7 +356,10 @@
 
                     &--solved {
                         opacity: 0.33;
+                    }
 
+                    &--solved,
+                    &--revealed {
                         &.rainbow {
                             animation: rainbow-color 5s linear infinite;
                         }

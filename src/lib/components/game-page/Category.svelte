@@ -109,6 +109,7 @@
 						{question.solved !== 0 ? 'question-button--solved' : ''}
 						{question.solved === 1 ? 'win' : ''}
 						{question.solved === -1 ? 'loss' : ''}
+						{game.settings.revealDouble ? 'question-button--revealed' : ''}
 						{double.doubles.some((d) => d.cId === cIndex && d.qId === qIndex) ? 'rainbow' : ''}"
 					title={'$' + question.value.toString() + ' question'}
 					onclick={() => {
@@ -122,7 +123,7 @@
 							: question.value}
 					{/snippet}
 				</Button>
-				{#if question.enableTimer || game.settings.enableTimer}
+				{#if (question.enableTimer || game.settings.enableTimer) && game.settings.revealTimer}
 					<span
 						class="badge badge--{qIndex}
 						{question.solved !== 0 ? 'badge--solved' : ''}
