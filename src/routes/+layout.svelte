@@ -12,16 +12,18 @@
 	let { children }: Props = $props();
 
 	function toggleTooltip(e: MouseEvent) {
-		const target = e.target as HTMLElement;
+		let target = e.target as HTMLElement;
 
 		if (!target.dataset.tooltip) {
-			tooltipContent = '';
-			tooltipShow = false;
-			return;
+			target = target.closest('[data-tooltip]') as HTMLElement;
+			if (!target) {
+				tooltipContent = '';
+				tooltipShow = false;
+				return;
+			}
 		}
 
-		tooltipContent = target.dataset.tooltip;
-
+		tooltipContent = target.dataset.tooltip!;
 		tooltipDuration = parseInt(target.dataset.duration ?? `${TOOLTIP_DURATION}`);
 		tooltipDelay = parseInt(target.dataset.delay ?? `${TOOLTIP_DELAY}`);
 		tooltipPlacement = (target.dataset.placement as Placement) ?? 'top';

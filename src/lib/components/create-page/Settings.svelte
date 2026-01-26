@@ -47,7 +47,8 @@
 			<Checkbox
 				id="final-checkbox"
 				className="settings__checkbox"
-				title="Toggle Final Jeopardy"
+				title="Final Jeopardy is the last question of the game.<br>It has a unique category, and its value equals the player's current score.<br>The player can choose to go all in or decline to answer."
+				tooltip={true}
 				bind:checked={game.settings.enableFinal}
 			>
 				{#snippet content()}Final Jeopardy{/snippet}
@@ -91,7 +92,8 @@
 			<Checkbox
 				id="score-checkbox"
 				className="settings__checkbox"
-				title="Toggle Score Modification"
+				title="Toggle the ability to modify player score during the game"
+				tooltip={true}
 				bind:checked={game.settings.enableScoreModification}
 			>
 				{#snippet content()}Score Modification{/snippet}
@@ -99,7 +101,8 @@
 			<Checkbox
 				id="hints-checkbox"
 				className="settings__checkbox"
-				title="Toggle Hints"
+				title="Feature not yet implemented"
+				tooltip={true}
 				bind:checked={game.settings.enableHints}
 				disabled={true}
 			>
@@ -108,7 +111,8 @@
 			<Checkbox
 				id="reveal-hints-checkbox"
 				className="settings__checkbox"
-				title="Reveal Questions with Hints"
+				title="Feature not yet implemented"
+				tooltip={true}
 				bind:checked={game.settings.revealHints}
 				disabled={!game.settings.enableHints}
 			>
@@ -119,7 +123,8 @@
 			<Checkbox
 				id="double-checkbox"
 				className="settings__checkbox"
-				title="Toggle Double Jeopardy"
+				title="Toggle randomly chosen questions with double the value"
+				tooltip={true}
 				bind:checked={game.settings.enableDouble}
 			>
 				{#snippet content()}Double Jeopardy{/snippet}
@@ -136,7 +141,8 @@
 			<Checkbox
 				id="reveal-double-checkbox"
 				className="settings__checkbox"
-				title="Reveal Double Jeopardy Questions"
+				title="Reveal Double Jeopardy questions before they are answered"
+				tooltip={true}
 				bind:checked={game.settings.revealDouble}
 				disabled={!game.settings.enableDouble}
 			>
@@ -147,7 +153,8 @@
 			<Checkbox
 				id="timer-checkbox"
 				className="settings__checkbox"
-				title="Toggle Global Question Timer"
+				title="Toggle a global timer for each question"
+				tooltip={true}
 				bind:checked={game.settings.enableTimer}
 			>
 				{#snippet content()}Global Question Timer{/snippet}
@@ -164,7 +171,8 @@
 			<Checkbox
 				id="reveal-timer-checkbox"
 				className="settings__checkbox"
-				title="Reveal Question Timer Icons"
+				title="Reveal icons on questions that have a set timer"
+				tooltip={true}
 				bind:checked={game.settings.revealTimer}
 			>
 				{#snippet content()}Show Timer Icons{/snippet}

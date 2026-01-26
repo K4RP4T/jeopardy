@@ -593,7 +593,8 @@
 				<Checkbox
 					id={getInputId() + '-timer-checkbox'}
 					className="timer-checkbox"
-					title="Toggle Individual Question Timer"
+					title="Toggle an individual timer for this question"
+					tooltip={true}
 					disabled={!game.settings.enableFinal}
 					bind:checked={game.settings.finalQuestion.enableTimer}
 				>
@@ -612,7 +613,8 @@
 				<Checkbox
 					id={getInputId() + '-timer-checkbox'}
 					className="timer-checkbox"
-					title="Toggle Individual Question Timer"
+					title="Toggle an individual timer for this question"
+					tooltip={true}
 					bind:checked={game.categories[cId].questions[qId].enableTimer}
 				>
 					{#snippet content()}Individual Question Timer{/snippet}
