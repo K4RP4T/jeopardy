@@ -8,20 +8,25 @@
 	import Category from '$lib/components/create-page/Category.svelte';
 	import Button from '$lib/components/Button.svelte';
 	import Input from '$lib/components/Input.svelte';
-	import QuestionInput from '$lib/components/create-page/QuestionInput.svelte';
+	import GameInput from '$lib/components/create-page/GameInput.svelte';
 	import QuestionControls from '$lib/components/create-page/QuestionControls.svelte';
 	import Settings from '$lib/components/create-page/Settings.svelte';
 	import Modal from '$lib/components/Modal.svelte';
+	import QuestionModal from '$lib/components/game-page/QuestionModal.svelte';
 	import downloadJson from '$lib/utils/downloadJson';
 	import loadFile from '$lib/utils/loadFile';
+	import { SelectedQuestion } from '$lib/classes/selectedQuestion.svelte';
 	import { MAX_CATEGORIES, MAX_INPUT_LENGTH } from '$lib/utils/constants';
 
 	const game = new Game();
 	let selectedId = $state<number>(-1);
 	let fileInput = $state<HTMLInputElement | null>(null);
 	let categoriesContainer = $state<HTMLElement | null>(null);
-	let isModalHidden = $state<boolean>(true);
+	let isSettingsModalHidden = $state<boolean>(true);
 	let isPageLoaded = $state<boolean>(false);
+	let score = $state<number>(0);
+	let isQuestionModalHidden = $state<boolean>(true);
+	const selectedQuestion = new SelectedQuestion();
 
 	function addCategory() {
 		if (!game.addCategory()) {
@@ -126,7 +131,7 @@
 	}
 
 	function toggleModal() {
-		isModalHidden = !isModalHidden;
+		isSettingsModalHidden = !isSettingsModalHidden;
 	}
 
 	onMount(() => {
@@ -156,7 +161,15 @@
 />
 
 <div class="create-page">
-	<Modal bind:isHidden={isModalHidden} hide={toggleModal}>
+	<QuestionModal
+		{game}
+		bind:isHidden={isQuestionModalHidden}
+		{selectedQuestion}
+		bind:score
+		finishGame={() => {}}
+	/>
+
+	<Modal bind:isHidden={isSettingsModalHidden} hide={toggleModal}>
 		{#snippet icon()}
 			<iconify-icon icon="material-symbols:settings-rounded" width="2rem"></iconify-icon>
 		{/snippet}
@@ -164,7 +177,7 @@
 			<span>Game Settings</span>
 		{/snippet}
 		{#snippet content()}
-			<Settings {game} />
+			<Settings {game} bind:isSettingsModalHidden bind:isQuestionModalHidden {selectedQuestion} />
 		{/snippet}
 		{#snippet footer()}
 			<Button type="button" className="modal__btn" title="Apply" onclick={toggleModal}>
@@ -176,7 +189,7 @@
 	{#if isPageLoaded}
 		<div class="create-page__grid" in:blur={{ duration: 300 }}>
 			<aside class="create-page__buttons">
-				<Button type="link" className="back-btn small-btn" title="Go Back" href="/">
+				<Button type="link" className="back-btn small-btn" title="Go back" tooltip={true} href="/">
 					{#snippet content()}
 						<iconify-icon
 							icon="material-symbols:arrow-forward-ios-rounded"
@@ -188,7 +201,8 @@
 				<Button
 					type="button"
 					className="add-btn"
-					title="Add Category"
+					title="Add a new category"
+					tooltip={true}
 					disabled={game.categories.length >= MAX_CATEGORIES}
 					onclick={addCategory}
 				>
@@ -199,7 +213,8 @@
 				<Button
 					type="button"
 					className="settings-btn small-btn"
-					title="Open Settings"
+					title="Open game settings menu"
+					tooltip={true}
 					onclick={toggleModal}
 				>
 					{#snippet content()}
@@ -211,7 +226,8 @@
 				<Button
 					type="button"
 					className="reset-btn small-btn"
-					title="Reset Game"
+					title="Clear all data"
+					tooltip={true}
 					onclick={resetGame}
 				>
 					{#snippet content()}
@@ -222,7 +238,8 @@
 				<Button
 					type="button"
 					className="preview-btn small-btn"
-					title="Preview Game"
+					title="Preview your progress"
+					tooltip={true}
 					onclick={previewGame}
 				>
 					{#snippet content()}
@@ -236,12 +253,24 @@
 					maxlength={MAX_INPUT_LENGTH}
 					bind:value={game.settings.name}
 				/>
-				<Button type="button" className="load-btn small-btn" title="Load Game" onclick={selectFile}>
+				<Button
+					type="button"
+					className="load-btn small-btn"
+					title="Load a previously saved game file"
+					tooltip={true}
+					onclick={selectFile}
+				>
 					{#snippet content()}
 						<iconify-icon icon="material-symbols:upload-2-rounded" width="1.5rem"></iconify-icon>
 					{/snippet}
 				</Button>
-				<Button type="button" className="save-btn small-btn" title="Save Game" onclick={saveGame}>
+				<Button
+					type="button"
+					className="save-btn small-btn"
+					title="[CTRL + S]<br>Save and download the game file"
+					tooltip={true}
+					onclick={saveGame}
+				>
 					{#snippet content()}
 						<iconify-icon icon="material-symbols:save-rounded" width="1.5rem"></iconify-icon>
 					{/snippet}
@@ -275,9 +304,29 @@
 						<ol class="question-inputs">
 							{#each game.categories[selectedId].questions as question, qIndex (question)}
 								<li class="question-answer-pair" animate:flip={{ duration: 300 }}>
-									<QuestionInput {game} cId={selectedId} qId={qIndex} type="question" />
-									<QuestionInput {game} cId={selectedId} qId={qIndex} type="answer" />
-									<QuestionControls {game} cId={selectedId} qId={qIndex} />
+									<GameInput
+										{game}
+										cId={selectedId}
+										qId={qIndex}
+										type="Question"
+										isFinal={false}
+										isResult={false}
+									/>
+									<GameInput
+										{game}
+										cId={selectedId}
+										qId={qIndex}
+										type="Answer"
+										isFinal={false}
+										isResult={false}
+									/>
+									<QuestionControls
+										{game}
+										cId={selectedId}
+										qId={qIndex}
+										bind:isQuestionModalHidden
+										{selectedQuestion}
+									/>
 								</li>
 							{/each}
 						</ol>

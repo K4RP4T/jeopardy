@@ -37,7 +37,7 @@
 	}
 </script>
 
-<CategoryControls {game} index={cIndex} bind:selectedId />
+<CategoryControls {game} index={cIndex} bind:selectedId title={category.title} />
 <Input
 	type="textarea"
 	id="category-input-{cIndex}"
@@ -52,7 +52,10 @@
 <Button
 	type="button"
 	className="category-btn small-btn {selectedId === cIndex ? 'active' : ''}"
-	title="View Category"
+	title={(selectedId === cIndex ? 'Hide contents of ' : 'Show contents of ') +
+		(category.title || cIndex + 1 + '. category')}
+	tooltip={true}
+	tooltipPlacement="right"
 	onclick={selectCategory}
 >
 	{#snippet content()}

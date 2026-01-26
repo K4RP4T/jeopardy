@@ -1,0 +1,55 @@
+@use 'variables.scss' as *;
+@use 'mixins.scss' as *;
+
+.tooltip {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1000;
+
+    &__content {
+        font-size: 0.75rem;
+        line-height: 150%;
+        text-align: center;
+        padding: 0.75rem;
+        border: 1px solid var(--text-hover);
+        border-radius: 0.75rem;
+        color: var(--text);
+        background: var(--background-dark);
+    }
+
+    &__arrow {
+        position: absolute;
+        width: 0;
+        height: 0;
+        border-style: solid;
+        border-width: 0.5rem; // do not change
+    }
+    
+    &--top {
+        .tooltip__arrow {
+            border-color: var(--text-hover) transparent transparent transparent;
+            transform: translateY(0%) translateX(-50%);
+        }
+    }
+
+    &--right {
+        .tooltip__arrow {
+            border-color: transparent var(--text-hover) transparent transparent;
+            transform: translateY(-50%) translateX(-100%);
+        }
+    }
+
+    &--bottom {
+        .tooltip__arrow {
+            border-color: transparent transparent var(--text-hover) transparent;
+            transform: translateY(-100%) translateX(-50%);
+        }
+    }
+
+    &--left {
+        .tooltip__arrow {
+            border-color: transparent transparent transparent var(--text-hover);
+            transform: translateY(-50%) translateX(0%);
+        }
+    }
+}

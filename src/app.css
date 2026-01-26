@@ -147,6 +147,9 @@
   cursor: pointer;
   transition: all 0.3s ease-in-out;
 }
+.btn * {
+  pointer-events: none;
+}
 .btn.small-btn {
   min-height: 3.5rem;
   max-height: 3.5rem;
@@ -162,6 +165,7 @@
   height: 100%;
   background: linear-gradient(120deg, transparent, oklch(100% 0 0deg / 0.2), transparent);
   transition: left 0.3s ease-in-out;
+  pointer-events: none;
 }
 .btn:hover, .btn:focus-visible {
   box-shadow: 0 0 10px 0 var(--text-hover);
@@ -383,7 +387,7 @@
   filter: var(--modal-shadow, drop-shadow(0px 0px 30px var(--text-hover)));
   color: var(--text);
   min-height: 288px;
-  max-height: 753px;
+  max-height: 765px;
   height: fit-content;
   min-width: 512px;
   max-width: 1280px;
@@ -663,6 +667,45 @@
   animation: rainbow-border 5s linear infinite;
 }
 
+.tooltip {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1000;
+}
+.tooltip__content {
+  font-size: 0.75rem;
+  line-height: 150%;
+  text-align: center;
+  padding: 0.75rem;
+  border: 1px solid var(--text-hover);
+  border-radius: 0.75rem;
+  color: var(--text);
+  background: var(--background-dark);
+}
+.tooltip__arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 0.5rem;
+}
+.tooltip--top .tooltip__arrow {
+  border-color: var(--text-hover) transparent transparent transparent;
+  transform: translateY(0%) translateX(-50%);
+}
+.tooltip--right .tooltip__arrow {
+  border-color: transparent var(--text-hover) transparent transparent;
+  transform: translateY(-50%) translateX(-100%);
+}
+.tooltip--bottom .tooltip__arrow {
+  border-color: transparent transparent var(--text-hover) transparent;
+  transform: translateY(-100%) translateX(-50%);
+}
+.tooltip--left .tooltip__arrow {
+  border-color: transparent transparent transparent var(--text-hover);
+  transform: translateY(-50%) translateX(0%);
+}
+
 * {
   font-family: "Martian Mono", "Arimo", "Inter", monospace, sans-serif;
   box-sizing: border-box;
@@ -689,6 +732,10 @@
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--text-hover);
+}
+
+::selection {
+  background-color: var(--body-light);
 }
 
 @keyframes rainbow-color {
@@ -1304,6 +1351,9 @@ body #load-game-input {
   min-height: var(--small-row-height);
   max-height: var(--small-row-height);
 }
+.create-page .modal__content .settings .input__wrapper {
+  flex: 2;
+}
 .create-page .modal__content .settings .input-area {
   min-height: var(--big-row-height);
   max-height: var(--big-row-height);
@@ -1316,8 +1366,12 @@ body #load-game-input {
   flex: 1;
   font-size: 0.75rem;
 }
-.create-page .modal__content .settings #final-category-input {
-  flex: 2;
+.create-page .modal__content .settings #final-category-input + .preview-btn {
+  padding: 0.5rem;
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: var(--background-dark);
+  scale: 1;
+  transform: none;
 }
 
 .game-page {
@@ -1554,7 +1608,7 @@ body #load-game-input {
 .game-page .game-category .question-list .question-item .question-button--solved.loss {
   color: var(--loss) !important;
 }
-.game-page .game-category .question-list .question-item .question-button--solved.rainbow {
+.game-page .game-category .question-list .question-item .question-button--solved.rainbow, .game-page .game-category .question-list .question-item .question-button--revealed.rainbow {
   animation: rainbow-background 5s linear infinite, rainbow-shadow 5s linear infinite;
 }
 .game-page .game-category .question-list .question-item .question-button--0 {
@@ -1631,7 +1685,7 @@ body #load-game-input {
 .game-page .game-category .question-list .question-item .badge--solved {
   opacity: 0.33;
 }
-.game-page .game-category .question-list .question-item .badge--solved.rainbow {
+.game-page .game-category .question-list .question-item .badge--solved.rainbow, .game-page .game-category .question-list .question-item .badge--revealed.rainbow {
   animation: rainbow-color 5s linear infinite;
 }
 .game-page .game-category .question-list .question-item .badge--0 {

@@ -433,6 +433,12 @@
                     max-height: var(--small-row-height);
                 }
 
+                .input {
+                    &__wrapper {
+                        flex: 2;
+                    }
+                }
+
                 .input-area {
                     min-height: var(--big-row-height);
                     max-height: var(--big-row-height);
@@ -449,7 +455,13 @@
                 }
 
                 #final-category-input {
-                    flex: 2;
+                    &+.preview-btn {
+                        padding: 0.5rem;
+                        border-radius: 0 0.5rem 0.5rem 0;
+                        background: var(--background-dark);
+                        scale: 1;
+                        transform: none;
+                    }
                 }
             }
         }
