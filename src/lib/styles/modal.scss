@@ -110,7 +110,7 @@
         color: inherit !important;
         box-shadow: none !important;
         transform: none !important;
-        transition: scale 0.3s ease-in-out;
+        transition: transform 0.3s ease-in-out;
 
         iconify-icon {
             stroke: currentColor;
@@ -122,7 +122,7 @@
         }
 
         &:hover {
-            scale: 1.2;
+            transform: scale(1.2) !important;
         }
 
         &--timer {
@@ -139,7 +139,7 @@
                 background: transparent !important;
                 opacity: 1 !important;
                 cursor: default !important;
-                scale: 1 !important;
+                transform: none !important;
             }
         }
     }
@@ -233,7 +233,6 @@
             &__btn {
                 padding: 0.5rem;
                 background: transparent;
-                scale: 1;
                 transform: none;
             }
 
@@ -300,12 +299,10 @@
         font-size: 1.5rem;
         border-radius: 0;
         box-shadow: none;
-        scale: 1;
         transform: none;
 
         &:hover {
             box-shadow: none;
-            scale: 1;
             transform: none;
         }
 

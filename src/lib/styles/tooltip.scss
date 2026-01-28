@@ -24,6 +24,10 @@
         border-style: solid;
         border-width: 0.5rem; // do not change
     }
+
+    &--visible {
+        transform: scale(1);
+    }
     
     &--top {
         .tooltip__arrow {

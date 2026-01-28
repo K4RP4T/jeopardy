@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { fade } from 'svelte/transition';
+	import { cubicInOut } from 'svelte/easing';
 	import { tick } from 'svelte';
 	import type { Placement, Position } from '$lib/classes/tooltip.svelte';
 	import { TOOLTIP_GAP } from '$lib/utils/constants';
@@ -134,7 +135,7 @@
 	<div
 		class="tooltip tooltip--{position.tooltip.placement}"
 		style="top: {position.tooltip.top}px; left: {position.tooltip.left}px;"
-		in:fade={{ duration: duration, delay: delay }}
+		in:fade={{ duration: duration, delay: delay, easing: cubicInOut }}
 		out:fade={{ duration: 50 }}
 		bind:this={tooltip}
 	>

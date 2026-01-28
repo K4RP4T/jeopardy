@@ -170,8 +170,7 @@
 .btn:hover, .btn:focus-visible {
   box-shadow: 0 0 10px 0 var(--text-hover);
   z-index: 1;
-  scale: 1.02;
-  transform: translateY(-2px);
+  transform: scale(1.02) translateY(-2px);
 }
 .btn:hover::before, .btn:focus-visible::before {
   left: 0%;
@@ -180,8 +179,7 @@
   background: linear-gradient(150deg, var(--background-dark), var(--background-light));
   box-shadow: 0 0 15px 0 var(--text);
   z-index: 1;
-  scale: 0.98;
-  transform: translateY(0px);
+  transform: scale(0.98) translateY(0px);
 }
 .btn:active::before, .btn.active::before {
   left: 0%;
@@ -192,7 +190,6 @@
   background: var(--background-dark) !important;
   box-shadow: none !important;
   z-index: unset !important;
-  scale: 1 !important;
   transform: none !important;
 }
 .btn:disabled::before, .btn:disabled:hover::before, .btn:disabled:active::before, .btn:disabled.active::before, .btn.disabled::before, .btn.disabled:hover::before, .btn.disabled:active::before, .btn.disabled.active::before {
@@ -244,11 +241,9 @@
   border-radius: 0;
   padding: 0.5rem;
   background: var(--background-dark);
-  scale: 1;
   transform: none;
 }
 .input__btn:hover {
-  scale: 1;
   transform: none;
 }
 .input__btn:first-child {
@@ -338,24 +333,19 @@
 }
 @keyframes checkbox {
   0% {
-    transform: rotate(0deg);
-    scale: 1;
+    transform: scale(1) rotate(0deg);
   }
   25% {
-    transform: rotate(-15deg);
-    scale: 1.1;
+    transform: scale(1.1) rotate(-15deg);
   }
   50% {
-    transform: rotate(0deg);
-    scale: 1.2;
+    transform: scale(1.2) rotate(0deg);
   }
   75% {
-    transform: rotate(15deg);
-    scale: 1.1;
+    transform: scale(1.1) rotate(15deg);
   }
   100% {
-    transform: rotate(0deg);
-    scale: 1;
+    transform: scale(1) rotate(0deg);
   }
 }
 
@@ -460,7 +450,7 @@
   color: inherit !important;
   box-shadow: none !important;
   transform: none !important;
-  transition: scale 0.3s ease-in-out;
+  transition: transform 0.3s ease-in-out;
 }
 .modal__cancel iconify-icon {
   stroke: currentColor;
@@ -470,7 +460,7 @@
   display: none;
 }
 .modal__cancel:hover {
-  scale: 1.2;
+  transform: scale(1.2) !important;
 }
 .modal__cancel--timer {
   justify-content: flex-end;
@@ -483,7 +473,7 @@
   background: transparent !important;
   opacity: 1 !important;
   cursor: default !important;
-  scale: 1 !important;
+  transform: none !important;
 }
 .modal__content {
   flex: 1;
@@ -561,7 +551,6 @@
 .modal__video .player__btn {
   padding: 0.5rem;
   background: transparent;
-  scale: 1;
   transform: none;
 }
 .modal__video .player__progress {
@@ -618,12 +607,10 @@
   font-size: 1.5rem;
   border-radius: 0;
   box-shadow: none;
-  scale: 1;
   transform: none;
 }
 .modal__btn:hover {
   box-shadow: none;
-  scale: 1;
   transform: none;
 }
 .modal__btn.correct {
@@ -688,6 +675,9 @@
   height: 0;
   border-style: solid;
   border-width: 0.5rem;
+}
+.tooltip--visible {
+  transform: scale(1);
 }
 .tooltip--top .tooltip__arrow {
   border-color: var(--text-hover) transparent transparent transparent;
@@ -1214,7 +1204,6 @@ body #load-game-input {
   padding: 0.5rem;
   border-radius: 0;
   background: var(--background-dark);
-  scale: 1;
   transform: none;
 }
 .create-page .input-area .text-input-container .text-input-options .more-btn.hidden {
@@ -1251,7 +1240,6 @@ body #load-game-input {
   padding: 0.5rem;
   border-radius: 0;
   background: var(--background-dark);
-  scale: 1;
   transform: none;
 }
 .create-page .input-area .media-input-container .media-btn:last-child {
@@ -1308,7 +1296,6 @@ body #load-game-input {
   border-radius: 0;
   background: transparent;
   box-shadow: none;
-  scale: 1;
   transform: none;
 }
 .create-page .controls .btn:first-child {
@@ -1370,7 +1357,6 @@ body #load-game-input {
   padding: 0.5rem;
   border-radius: 0 0.5rem 0.5rem 0;
   background: var(--background-dark);
-  scale: 1;
   transform: none;
 }
 

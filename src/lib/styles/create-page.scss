@@ -266,7 +266,6 @@
                     padding: 0.5rem;
                     border-radius: 0;
                     background: var(--background-dark);
-                    scale: 1;
                     transform: none;
 
                     &.hidden {
@@ -312,7 +311,6 @@
                 padding: 0.5rem;
                 border-radius: 0;
                 background: var(--background-dark);
-                scale: 1;
                 transform: none;
 
                 &:last-child {
@@ -384,7 +382,6 @@
             border-radius: 0;
             background: transparent;
             box-shadow: none;
-            scale: 1;
             transform: none;
 
             &:first-child {
@@ -459,7 +456,6 @@
                         padding: 0.5rem;
                         border-radius: 0 0.5rem 0.5rem 0;
                         background: var(--background-dark);
-                        scale: 1;
                         transform: none;
                     }
                 }
