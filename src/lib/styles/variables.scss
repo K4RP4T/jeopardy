@@ -3,6 +3,7 @@
 @mixin set-theme($theme-hue) {
     --text: #{$text};
     --text-hover: #{color.change($text-hover, $hue: $theme-hue + 1)};
+    --text-placeholder: #{color.change($text-placeholder, $hue: $theme-hue + 2)};
     --body-light: #{color.change($body-light, $hue: $theme-hue + 7)};
     --body-dark: #{color.change($body-dark, $hue: $theme-hue + 10)};
     --background-light: #{color.change($background-light, $hue: $theme-hue + 13)};
@@ -12,6 +13,7 @@
 $theme-hue: 255;
 $text: oklch(1 0 0);
 $text-hover: oklch(0.85 0.1 $theme-hue + 1);
+$text-placeholder: oklch(0.6 0.05 $theme-hue + 2);
 $body-light: oklch(0.5 0.15 $theme-hue + 7);
 $body-dark: oklch(0.3 0.1 $theme-hue + 10);
 $background-light: oklch(0.3 0.15 $theme-hue + 13);

@@ -1,5 +1,10 @@
+@use 'sass:color';
+@use 'variables.scss' as *;
+@use 'mixins.scss' as *;
+
 .input {
     font-size: 1rem;
+    line-height: 1.4rem;
     padding: 0.5rem;
     border: none;
     border-radius: 0.5rem;
@@ -16,6 +21,40 @@
     &:focus-visible {
         box-shadow: 0 0 10px 0 var(--text-hover);
         z-index: 1;
+    }
+
+    &--label {
+        padding-top: 1.75rem;
+    }
+
+    &--text {
+
+    }
+
+    &--textarea {
+        padding-bottom: 0.25rem;
+    }
+
+    &__label {
+        position: absolute;
+        left: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--text-placeholder);
+        background: var(--background-dark);
+        z-index: 2;
+        
+        &--text {
+            top: 0.5rem;
+            padding-right: 0.25rem;
+            border-right: 2px solid var(--text-placeholder);
+        }
+        
+        &--textarea {
+            top: 0;
+            padding-top: 0.25rem;
+            padding-bottom: 0.25rem;
+            border-bottom: 2px solid var(--text-placeholder);
+        }
     }
 
     &__wrapper {

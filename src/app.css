@@ -1,6 +1,7 @@
 :root[data-theme=red] {
   --text: oklch(100% 0 0deg);
   --text-hover: oklch(85% 0.1 16deg);
+  --text-placeholder: oklch(60% 0.05 17deg);
   --body-light: oklch(50% 0.15 22deg);
   --body-dark: oklch(30% 0.1 25deg);
   --background-light: oklch(30% 0.15 28deg);
@@ -9,6 +10,7 @@
 :root[data-theme=amber] {
   --text: oklch(100% 0 0deg);
   --text-hover: oklch(85% 0.1 46deg);
+  --text-placeholder: oklch(60% 0.05 47deg);
   --body-light: oklch(50% 0.15 52deg);
   --body-dark: oklch(30% 0.1 55deg);
   --background-light: oklch(30% 0.15 58deg);
@@ -17,6 +19,7 @@
 :root[data-theme=orange] {
   --text: oklch(100% 0 0deg);
   --text-hover: oklch(85% 0.1 76deg);
+  --text-placeholder: oklch(60% 0.05 77deg);
   --body-light: oklch(50% 0.15 82deg);
   --body-dark: oklch(30% 0.1 85deg);
   --background-light: oklch(30% 0.15 88deg);
@@ -25,6 +28,7 @@
 :root[data-theme=yellow] {
   --text: oklch(100% 0 0deg);
   --text-hover: oklch(85% 0.1 106deg);
+  --text-placeholder: oklch(60% 0.05 107deg);
   --body-light: oklch(50% 0.15 112deg);
   --body-dark: oklch(30% 0.1 115deg);
   --background-light: oklch(30% 0.15 118deg);
@@ -33,6 +37,7 @@
 :root[data-theme=green] {
   --text: oklch(100% 0 0deg);
   --text-hover: oklch(85% 0.1 136deg);
+  --text-placeholder: oklch(60% 0.05 137deg);
   --body-light: oklch(50% 0.15 142deg);
   --body-dark: oklch(30% 0.1 145deg);
   --background-light: oklch(30% 0.15 148deg);
@@ -41,6 +46,7 @@
 :root[data-theme=jade] {
   --text: oklch(100% 0 0deg);
   --text-hover: oklch(85% 0.1 166deg);
+  --text-placeholder: oklch(60% 0.05 167deg);
   --body-light: oklch(50% 0.15 172deg);
   --body-dark: oklch(30% 0.1 175deg);
   --background-light: oklch(30% 0.15 178deg);
@@ -49,6 +55,7 @@
 :root[data-theme=teal] {
   --text: oklch(100% 0 0deg);
   --text-hover: oklch(85% 0.1 196deg);
+  --text-placeholder: oklch(60% 0.05 197deg);
   --body-light: oklch(50% 0.15 202deg);
   --body-dark: oklch(30% 0.1 205deg);
   --background-light: oklch(30% 0.15 208deg);
@@ -57,6 +64,7 @@
 :root[data-theme=azure] {
   --text: oklch(100% 0 0deg);
   --text-hover: oklch(85% 0.1 226deg);
+  --text-placeholder: oklch(60% 0.05 227deg);
   --body-light: oklch(50% 0.15 232deg);
   --body-dark: oklch(30% 0.1 235deg);
   --background-light: oklch(30% 0.15 238deg);
@@ -65,6 +73,7 @@
 :root[data-theme=blue] {
   --text: oklch(100% 0 0deg);
   --text-hover: oklch(85% 0.1 256deg);
+  --text-placeholder: oklch(60% 0.05 257deg);
   --body-light: oklch(50% 0.15 262deg);
   --body-dark: oklch(30% 0.1 265deg);
   --background-light: oklch(30% 0.15 268deg);
@@ -73,6 +82,7 @@
 :root[data-theme=violet] {
   --text: oklch(100% 0 0deg);
   --text-hover: oklch(85% 0.1 286deg);
+  --text-placeholder: oklch(60% 0.05 287deg);
   --body-light: oklch(50% 0.15 292deg);
   --body-dark: oklch(30% 0.1 295deg);
   --background-light: oklch(30% 0.15 298deg);
@@ -81,6 +91,7 @@
 :root[data-theme=purple] {
   --text: oklch(100% 0 0deg);
   --text-hover: oklch(85% 0.1 316deg);
+  --text-placeholder: oklch(60% 0.05 317deg);
   --body-light: oklch(50% 0.15 322deg);
   --body-dark: oklch(30% 0.1 325deg);
   --background-light: oklch(30% 0.15 328deg);
@@ -89,6 +100,7 @@
 :root[data-theme=pink] {
   --text: oklch(100% 0 0deg);
   --text-hover: oklch(85% 0.1 346deg);
+  --text-placeholder: oklch(60% 0.05 347deg);
   --body-light: oklch(50% 0.15 352deg);
   --body-dark: oklch(30% 0.1 355deg);
   --background-light: oklch(30% 0.15 358deg);
@@ -198,6 +210,7 @@
 
 .input {
   font-size: 1rem;
+  line-height: 1.4rem;
   padding: 0.5rem;
   border: none;
   border-radius: 0.5rem;
@@ -213,6 +226,31 @@
 .input:focus-visible {
   box-shadow: 0 0 10px 0 var(--text-hover);
   z-index: 1;
+}
+.input--label {
+  padding-top: 1.75rem;
+}
+.input--textarea {
+  padding-bottom: 0.25rem;
+}
+.input__label {
+  position: absolute;
+  left: 0.5rem;
+  font-size: 0.75rem;
+  color: var(--text-placeholder);
+  background: var(--background-dark);
+  z-index: 2;
+}
+.input__label--text {
+  top: 0.5rem;
+  padding-right: 0.25rem;
+  border-right: 2px solid var(--text-placeholder);
+}
+.input__label--textarea {
+  top: 0;
+  padding-top: 0.25rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 2px solid var(--text-placeholder);
 }
 .input__wrapper {
   flex: 1;

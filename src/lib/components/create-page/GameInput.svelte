@@ -65,6 +65,7 @@
 				id={getInputId()}
 				className="text-input"
 				title={getInputTitle()}
+				label={true}
 				disabled={!game.settings.enableFinal}
 				bind:value={game.settings.finalQuestion[type === 'Question' ? 'q' : 'a']}
 			/>
@@ -74,6 +75,7 @@
 				id={getInputId()}
 				className="text-input"
 				title={getInputTitle()}
+				label={true}
 				bind:value={game.result[type.toLowerCase() as 'win' | 'tie' | 'loss']}
 			/>
 		{:else}
@@ -82,6 +84,7 @@
 				id={getInputId()}
 				className="text-input"
 				title={getInputTitle()}
+				label={true}
 				bind:value={game.categories[cId].questions[qId][type === 'Question' ? 'q' : 'a']}
 			/>
 		{/if}
@@ -148,6 +151,7 @@
 				id={getInputId() + '-media'}
 				className="media-input"
 				title={getMediaInputTitle()}
+				label={true}
 				disabled={!game.settings.enableFinal}
 				bind:value={game.settings.finalQuestion[type === 'Question' ? 'qUrl' : 'aUrl']}
 			/>
@@ -183,6 +187,7 @@
 				id={getInputId() + '-media'}
 				className="media-input"
 				title={getMediaInputTitle()}
+				label={true}
 				bind:value={game.result[(type.toLowerCase() + 'Url') as 'winUrl' | 'tieUrl' | 'lossUrl']}
 			/>
 			<Button
@@ -222,6 +227,7 @@
 				id={getInputId() + '-media'}
 				className="media-input"
 				title={getMediaInputTitle()}
+				label={true}
 				bind:value={game.categories[cId].questions[qId][type === 'Question' ? 'qUrl' : 'aUrl']}
 			/>
 			<Button

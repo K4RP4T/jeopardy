@@ -3,7 +3,8 @@
 		type: 'text' | 'textarea';
 		id: string;
 		className?: string;
-		title?: string;
+		title: string;
+		label?: boolean;
 		disabled?: boolean;
 		maxlength?: number;
 		onclick?: () => void;
@@ -15,6 +16,7 @@
 		id,
 		className,
 		title,
+		label,
 		disabled,
 		maxlength,
 		onclick,
@@ -23,12 +25,15 @@
 </script>
 
 {#if type === 'text'}
+	{#if label}
+		<label for={id} class="input__label input__label--text">{title}</label>
+	{/if}
 	<input
 		{type}
 		{id}
-		class={'input ' + (className ?? '')}
-		placeholder={title}
-		{title}
+		class={'input input--text ' + (className ?? '') + (label ? ' input--label' : '')}
+		placeholder={label ? '' : title}
+		title={label ? '' : title}
 		aria-label={title}
 		{disabled}
 		autocomplete="off"
@@ -37,11 +42,14 @@
 		bind:value
 	/>
 {:else if type === 'textarea'}
+	{#if label}
+		<label for={id} class="input__label input__label--textarea">{title}</label>
+	{/if}
 	<textarea
 		{id}
-		class={'input ' + (className ?? '')}
-		placeholder={title}
-		{title}
+		class={'input input--textarea ' + (className ?? '') + (label ? ' input--label' : '')}
+		placeholder={label ? '' : title}
+		title={label ? '' : title}
 		aria-label={title}
 		{disabled}
 		autocomplete="off"

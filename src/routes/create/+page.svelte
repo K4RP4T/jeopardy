@@ -250,6 +250,7 @@
 					type="text"
 					id="name-input"
 					title="Game Name"
+					label={true}
 					maxlength={MAX_INPUT_LENGTH}
 					bind:value={game.settings.name}
 				/>

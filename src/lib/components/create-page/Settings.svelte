@@ -31,6 +31,7 @@
 			id="author-input"
 			className="settings__input"
 			title="Author Name"
+			label={true}
 			maxlength={MAX_INPUT_LENGTH}
 			bind:value={game.settings.author}
 		/>
@@ -39,6 +40,7 @@
 			id="logo-input"
 			className="settings__input"
 			title="Logo Image URL"
+			label={true}
 			bind:value={game.settings.logo}
 		/>
 	</div>
@@ -60,6 +62,7 @@
 				id="final-category-input"
 				className="settings__input"
 				title="Final Category"
+				label={true}
 				maxlength={MAX_INPUT_LENGTH}
 				disabled={!game.settings.enableFinal}
 				bind:value={game.settings.finalCategory}

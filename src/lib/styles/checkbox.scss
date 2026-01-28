@@ -1,4 +1,6 @@
+@use 'sass:color';
 @use 'variables.scss' as *;
+@use 'mixins.scss' as *;
 
 .checkbox {
     display: flex;
