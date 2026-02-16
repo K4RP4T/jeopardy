@@ -71,6 +71,8 @@
 			});
 		});
 
+		game.settings.finalQuestion.solved = 0;
+
 		downloadJson(game);
 		localStorage.removeItem('create');
 	}
