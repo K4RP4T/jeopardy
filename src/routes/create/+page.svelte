@@ -124,6 +124,8 @@
 			});
 		});
 
+		game.settings.finalQuestion.solved = 0;
+
 		localStorage.setItem('preview', 'true');
 		localStorage.setItem('game', JSON.stringify(game.get()));
 		localStorage.setItem('double', JSON.stringify(double.get()));
